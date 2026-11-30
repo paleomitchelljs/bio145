@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 125" width="36" height="125" stroke-linejoin="round" stroke-linecap="round">
+<desc>Air-displacement micropipette, side view, tip down: plunger button on top, tip-ejector button beside it, handle with finger hook and volume window (gray, no digits), tapered shaft with ejector sleeve, and a disposable conical tip holding liquid (fill). Fact: the plunger moves a piston that displaces an air cushion, so liquid enters only the disposable tip, which the ejector releases (Gilson-type design; ISO 8655-2). Generic, not a specific product.</desc>
+<path d="M15,63 L29,63 L25,94 L19,94Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M13,17 C7,16 3,20 3,28 C3,31.5 6.5,31.5 6.5,28 C6.5,23 9,22.5 13,23Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="26" y="8" width="7" height="7" rx="2" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="20" y="6" width="4" height="10" rx="2" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<rect x="15.5" y="2" width="13" height="5.5" rx="2.5" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M12,18 C12,14 14,14 16,14 L28,14 C30,14 32,14 32,18 L31,61 C31,64 30,64 28,64 L16,64 C14,64 13,64 13,61Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<rect x="17" y="32" width="10" height="13" rx="2" fill="#FFFFFF" stroke="#464646" stroke-width="1"/>
+<path d="M19.5,35.5 L24.5,35.5" fill="none" stroke="#B2B2B2" stroke-width="1"/>
+<path d="M19.5,38.5 L24.5,38.5" fill="none" stroke="#B2B2B2" stroke-width="1"/>
+<path d="M19.5,41.5 L24.5,41.5" fill="none" stroke="#B2B2B2" stroke-width="1"/>
+<rect x="16" y="84" width="12" height="5" rx="2" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M17.8,93 L26.2,93 L22.9,122 C22.5,123.3 21.5,123.3 21.1,122Z" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<path d="M20.5,109.5 L23.5,109.5 L22.3,121.8 C22.1,122.4 21.9,122.4 21.7,121.8Z" fill="#B8D8E9" stroke="none"/>
+<path d="M20.5,109.5 L23.5,109.5" fill="none" stroke="#003F62" stroke-width="1"/>
+</svg>

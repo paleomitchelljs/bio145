@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" stroke-linejoin="round" stroke-linecap="round">
+<desc>Pluripotent stem cell (ESC or iPSC), drawn generically: small round cell (fill) with a large nucleus (shade) taking up most of the cell (high nucleus-to-cytoplasm ratio), fine chromatin, and a prominent nucleolus (large dark dot) with a smaller second one. Fact: human and mouse ES cells (and iPS cells) are small, with a high nucleus-to-cytoplasm ratio and prominent nucleoli [Thomson 1998; Takahashi 2007]. No shape is unique to stem cells; the large nucleolus and thin cytoplasm are what this icon shows. Labelable: nucleus, nucleolus.</desc>
+<circle cx="22" cy="22" r="19.5" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="22.6" cy="22.4" r="15.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="25" cy="19.5" r="4" fill="#003F62" stroke="none" fill-opacity="0.45"/>
+<circle cx="17.5" cy="27" r="2.2" fill="#003F62" stroke="none" fill-opacity="0.45"/>
+</svg>

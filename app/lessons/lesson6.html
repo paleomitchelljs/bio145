@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
 <style> #A_grid { touch-action:none; cursor:crosshair; } </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 6</h1></header>
@@ -234,14 +235,14 @@ function B_start() { if (B_D) return; B_D = Drill.make({ mount: $("B_drill"), ba
 
 const KX = Kit.extra({ before: "stageB", off: 6 + B_CARDS.length, prev: "A", next: "D", stages: [
   { key: "X1", label: "B", type: "classify", title: "One ring or two", tip: "Every nucleotide is a phosphate, a sugar and a base. The bases come in two shapes: purines have two fused rings, pyrimidines one.",
-    voice: ["Purines are A and G, two rings. Pyrimidines are C, T and U, one ring: 'cut pie'.", "A pairs with T (U in RNA), G with C. That is geometry, not chemistry: a two-ring base across from a one-ring base keeps the helix the same width all the way along."],
+    voice: ["Pentose: what does that mean? Can I connect A to C?", "Purines are A and G, two rings. Pyrimidines are C, T and U, one ring: 'cut pie'.", "A pairs with T (U in RNA), G with C. That is geometry, not chemistry: a two-ring base across from a one-ring base keeps the helix the same width all the way along."],
     solved: "A and G are purines (two rings); C, T and U are pyrimidines (one ring). Every pair is one of each, so the helix keeps one width.",
     bins: ["Purine (two rings)", "Pyrimidine (one ring)"],
     items: [["Adenine", 0], ["Guanine", 0], ["Cytosine", 1], ["Thymine", 1], ["Uracil", 1],
       { q: "This base", bin: 0, w: 180, h: 90, draw(ctx, w, h) { const r = 20, cx = 70, cy = 46; ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; const poly = (x, y, n, rr, rot) => { ctx.beginPath(); for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n; i ? ctx.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)) : ctx.moveTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } ctx.closePath(); ctx.stroke(); }; poly(cx, cy, 6, r, 0); poly(cx + r * 1.62, cy, 5, r * 0.85, Math.PI); } },
       { q: "This base", bin: 1, w: 180, h: 90, draw(ctx, w, h) { const r = 20, cx = 90, cy = 46; ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; i ? ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)) : ctx.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } ctx.closePath(); ctx.stroke(); } }] },
-  { key: "X2", label: "C", type: "pick", title: "Nucleotides and what they carry", tip: "A nucleotide: phosphate, sugar, base. Joined phosphate to sugar by phosphodiester bonds, they make the backbone of DNA and RNA.",
-    voice: ["Ribose versus deoxyribose: one oxygen. That one oxygen is the difference between RNA and DNA.", "The tRNA is where the code lives: swap the amino acids on the anticodons and every protein changes. A frozen accident."],
+  { key: "X2", label: "C", type: "pick", title: "Nucleotides and what they carry", pic: ["dna", "trna"], tip: "A nucleotide: phosphate, sugar, base. Joined phosphate to sugar by phosphodiester bonds, they make the backbone of DNA and RNA.",
+    voice: ["Cyclic adenosine monophosphate: what do you think it's related to?", "Ribose versus deoxyribose: one oxygen. That one oxygen is the difference between RNA and DNA.", "The tRNA is where the code lives: swap the amino acids on the anticodons and every protein changes. A frozen accident."],
     qs: [
       { q: "The three parts of every nucleotide are…", ok: "A phosphate, a sugar and a base", no: ["An amino group, a carboxyl group and a side chain", "Glycerol and two fatty acids", "A sugar, a base and a hydroxyl group"], why: "Amino groups and side chains belong to amino acids (lesson 5)." },
       { q: "Ribose and deoxyribose differ by…", ok: "One oxygen", no: ["One carbon", "A whole phosphate", "The base they carry"], why: "Deoxy-: an oxygen missing at the 2′ carbon. Ribose for RNA, deoxyribose for DNA." },

@@ -14,6 +14,7 @@
   .gam span { font:12px ui-monospace,Menlo,monospace; padding:2px 6px; border:1px dashed #b4a06a; border-radius:10px; background:#fbf7ea; }
   .pcol { display:flex; flex-direction:column; align-items:center; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 25</h1></header>
@@ -21,7 +22,7 @@
 <nav class="toc" id="toc">
   <a href="#stageA" id="tocA">A</a>
   <a href="#stageB" id="tocB" class="locked">B</a>
-  <a href="#stageC" id="tocC" class="locked">D</a>
+  <a href="#stageC" id="tocC" class="locked">E</a>
 </nav>
 
 <!-- ========== STAGE A — set the parents, watch the offspring (JM: "after meiosis interactive, one where students set parent
@@ -31,6 +32,7 @@
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
     <div class="voice"><ul>
+      <li>True-breeding purple × true-breeding white: what do the kids look like?</li>
       <li>Each parent hands each offspring one of its two copies, at random. That is all meiosis does to a family.</li>
       <li>Click the parents' alleles to set them, then <b>Go</b> to raise 48 offspring. Hit each target.</li>
     </ul></div>
@@ -111,8 +113,8 @@
 
 <!-- ========== STAGE C — the drill ========== -->
 <section class="stage stage-locked" id="stageC">
-  <h2 class="stage-h">D</h2>
-  <div class="lock-banner">Finish Stage C to unlock this section.</div>
+  <h2 class="stage-h">E</h2>
+  <div class="lock-banner">Finish Stage D to unlock this section.</div>
   <div class="panel stage-intro"><div class="voice"><ul><li>Cross cards come back with new parents; answer as a fraction like 3/4. Two right in a row masters a card.</li></ul></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
@@ -250,20 +252,37 @@ const C_CARDS = [
 ];
 const C_BANK = ["alleles", "no", "allele", "homozygous", "heterozygous", "dominant", "recessive", "genotype", "phenotype", "true-breeding", "F1", "F2", "test cross", "segregation", "Punnett square"];
 C_CARDS.push(
-  { q: "Selfing a Pp plant, what fraction of the offspring are pp?", a: ["1/4", "one quarter", "0.25", "25%"] });
-C_BANK.push("1/4");
+  { q: "Selfing a Pp plant, what fraction of the offspring are pp?", a: ["1/4", "one quarter", "0.25", "25%"] },
+  { q: "An F1 (Pp) crossed back to its white parent: ratio of purple to white? (like 3:1)", a: ["1:1", "1 to 1"] },
+  { q: "A disease allele that makes a poison: one copy is enough. Its phenotype is…", a: "dominant" },
+  { q: "Someone with one working copy and one broken copy of a recessive disease gene.", a: ["carrier", "a carrier"] },
+  { q: "The gene behind red hair in people and white scales in some lizards.", a: ["mc1r"] },
+  { q: "The most alleles one diploid person can carry at one locus.", a: ["2", "two"] });
+C_BANK.push("1/4", "1:1", "carrier", "MC1R", "2");
 let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(10 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
-const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", next: "D", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Count an F2", tip: "The F1 plants were all Pp. Selfed, they give these offspring, one at a time. Each card is one offspring's genotype; sort it by the flower it will have. Purple pigment shows whenever at least one P is present.",
+const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", next: "E", stages: [
+  { key: "X1", label: "C", type: "classify", title: "Count an F2", pic: ["flower", "flower"], tip: "The F1 plants were all Pp. Selfed, they give these offspring, one at a time. Each card is one offspring's genotype; sort it by the flower it will have. Purple pigment shows whenever at least one P is present.",
     voice: ["Mendel counted: F2 about 3:1. His real counts ran from 2.82:1 to 3.15:1.", "Count them yourself, and watch the ratio settle."],
     solved: "About 3 purple to 1 white, and rarely exactly: forty plants can easily give 2.5:1 or 3.5:1. One Pp in four selfings is pp.",
     bins: ["Purple", "White"], n: 40, ratio: 4,
     make: () => { const a = pick(["P", "p"]), b = pick(["P", "p"]), g = [a, b].sort().join(""); return { q: "Offspring <b class='mono'>" + g + "</b>", bin: g === "pp" ? 1 : 0 }; } }
+  ,{ key: "X2", label: "D", type: "pick", title: "Paint, dose and poison", pic: ["flower", "man", "gecko"], tip: "One pigment gene, its broken copies, and what one copy can do.",
+    voice: ["Purple paint plus nothing: what color?", "Dominant and recessive describe the phenotype, not the allele.", "I put my MC1R in a test tube. What color is the tube's hair?"],
+    solved: "One working copy of a pigment gene can be enough paint (dominant purple), or half the dose (pink). A poison needs only one copy (Huntington's). The same gene does different things in different bodies, and there are many ways to break it.",
+    qs: [
+      { q: "One allele makes purple pigment; the other is broken and makes nothing. Why is Pp purple?", ok: "One copy makes enough pigment to look purple", no: ["The P allele switches the p allele off", "The p allele is destroyed in the heterozygote", "Pp plants make a new kind of pigment"], why: "Purple paint plus nothing is purple." },
+      { q: "In snapdragons, red × white gives pink F1. What is going on?", ok: "Color depends on the dose: one copy, half the pigment", no: ["The pigments blend and can't separate again", "Pink is a third allele", "The white allele is dominant there"], why: "Selfing the pinks brings red and white back: no blending." },
+      { q: "Huntington's disease shows with one bad copy. Why?", ok: "The allele makes something toxic; one copy is enough", no: ["The bad allele is more common", "The good allele is broken in carriers", "Two copies cancel out"], why: "A poison doesn't need a partner." },
+      { q: "Why does the Huntington's allele last, even though it kills?", ok: "It acts around 40, after most people have had kids", no: ["Carriers never show it", "It helps carriers survive childhood", "It arises new every generation"], why: "Selection can't see what happens after reproduction." },
+      { q: "MC1R gives a man reddish hair and a lizard white scales. What does that show?", ok: "The body around a gene decides what its protein does", no: ["Men and lizards have unrelated MC1R genes", "MC1R is dominant in one and recessive in the other", "Hair and scales are the same trait"], why: "In a test tube it gives no hair and no color at all." },
+      { q: "How many alleles can a population have at the flower-color locus?", ok: "Many: the protein can break in many places", no: ["Exactly two: P and p", "Three at most", "One per plant"], why: "Two phenotypes; many alleles behind each." },
+      { q: "Two white plants carry the same gene, broken in different places. Their kids are…", ok: "White: neither parent has a working copy", no: ["Purple: the two breaks fix each other", "Pink: half a dose each", "A 3:1 mix"], why: "Broken anywhere is white, every time." },
+      { q: "Which of Mendel's ideas holds the least often?", ok: "Dominance", no: ["Segregation", "Independent assortment", "That each parent passes one copy"], why: "Copies may not count equally." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson25", version: 3, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson25", version: 4, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => KX.resize());

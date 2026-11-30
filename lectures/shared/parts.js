@@ -7,7 +7,7 @@
  *   fig      fig: a name in Deck.figs, opts; the figure's elements with class st and data-s="n" show from local step n
  *            (local step = build - from, or the item's nth build), data-u="n" hides them again from step n; all: every step at once
  *   photo    img (under ../img, committed: openly licensed, see img/CREDITS.md) or src (under ../media, local only),
- *            alt, credit, diagram (inverts on the chalkboard)
+ *            alt, credit, diagram (inverts on the chalkboard); size [w, h] and marks label things on it (see below)
  *   vote     id, q, opts, ans (index), why. Keys 1-n add a hand, shift takes one back; P shows the answer
  *   cmp      cols: [{ h, cls, lines: ['text' | { t, sub, at }] }]; lines arrive one per build from at, column by column
  *   sort     id, bins: [{ t, box }], tray: box, chips: [{ t, bin }]. Drag chips; P marks them right or wrong
@@ -102,7 +102,7 @@
     const steps = [...host.querySelectorAll('.st')];
     return {
       show(b) {
-        const k = def.all ? Infinity : localStep(def, b);
+        const k = def.all ? 1e9 : localStep(def, b);   /* "all": every step at once (Infinity would fail the k < u test) */
         steps.forEach((e) => {
           const s = +(e.dataset.s || 0), u = e.dataset.u != null ? +e.dataset.u : Infinity;
           e.classList.toggle('on', k >= s && k < u);
@@ -111,19 +111,49 @@
     };
   };
 
-  /* ---------- a photo from the PowerPoints ---------- */
+  /* ---------- a photo, micrograph or painting ----------
+   * marks (needs size: the image's [width, height] in pixels) label things on it: { t, p: [x, y] the thing,
+   * l: [x, y] the label's center, at }, positions as fractions of the image. A mark shows from local step `at`. */
+  let photoSeq = 0;
   D.parts.photo = function (def, host) {
     const fig = D.el('figure', 'photo-fig', host);
-    const img = D.el('img', 'photo' + (def.diagram ? ' diagram' : ''), fig);
-    img.alt = def.alt || ''; img.draggable = false;
-    img.addEventListener('error', () => {
-      img.remove();
+    const src = def.img ? '../img/' + def.img : '../media/' + def.src;
+    const miss = (el) => {
+      el.remove();
       const m = D.el('div', 'photo-miss', null, def.img ? `${D.esc(def.alt || def.img)}<br><span style="font-size:19px">img/${D.esc(def.img)} is missing</span>`
         : `${D.esc(def.alt || def.src)}<br><span style="font-size:19px">media/${D.esc(def.src)} (local only: run tools/pull_media.py)</span>`);
       fig.insertBefore(m, fig.firstChild);
-    });
-    img.src = def.img ? '../img/' + def.img : '../media/' + def.src;
+    };
+    let steps = [];
+    if (def.marks && def.size) {
+      const [W, H] = def.size, u = 1 / Math.min(def.box[2] / W, (def.box[3] - (def.credit ? 31 : 0)) / H), id = 'pc' + (++photoSeq);
+      const n = (v) => Math.round(v * 10) / 10, fs = 27 * u, pad = 12 * u;
+      const marks = def.marks.map((m) => {
+        const px = m.p[0] * W, py = m.p[1] * H, lx = m.l[0] * W, ly = m.l[1] * H, bw = m.t.length * fs * 0.5 + 2 * pad, bh = fs + 1.3 * pad;
+        return `<g class="st" data-s="${m.at || 0}"><path d="M${n(lx)} ${n(ly)}L${n(px)} ${n(py)}" style="stroke:var(--card);stroke-width:${n(7 * u)};stroke-linecap:round"/>` +
+          `<path d="M${n(lx)} ${n(ly)}L${n(px)} ${n(py)}" style="stroke:var(--ink);stroke-width:${n(3 * u)};stroke-linecap:round"/>` +
+          `<circle cx="${n(px)}" cy="${n(py)}" r="${n(8 * u)}" style="fill:var(--accent);stroke:var(--outline);stroke-width:${n(2.5 * u)}"/>` +
+          `<rect x="${n(lx - bw / 2)}" y="${n(ly - bh / 2)}" width="${n(bw)}" height="${n(bh)}" rx="${n(10 * u)}" style="fill:var(--card);stroke:var(--rule);stroke-width:${n(2.5 * u)}"/>` +
+          `<text x="${n(lx)}" y="${n(ly + fs * 0.34)}" class="f-t f-mid" style="font-size:${n(fs)}px">${D.esc(m.t)}</text></g>`;
+      }).join('');
+      fig.insertAdjacentHTML('beforeend', `<svg class="photo-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${D.esc(def.alt || '')}">` +
+        `<clipPath id="${id}"><rect width="${W}" height="${H}" rx="${n(12 * u)}"/></clipPath><image href="${src}" width="${W}" height="${H}" clip-path="url(#${id})"/>${marks}</svg>`);
+      const svgEl = fig.lastElementChild;
+      svgEl.querySelector('image').addEventListener('error', () => miss(svgEl));
+      steps = [...svgEl.querySelectorAll('.st')];
+    } else {
+      const img = D.el('img', 'photo' + (def.diagram ? ' diagram' : '') + (def.mono ? ' mono' : ''), fig);   /* mono: a one-ink icon, inverted on the chalkboard */
+      img.alt = def.alt || ''; img.draggable = false;
+      img.addEventListener('error', () => miss(img));
+      img.src = src;
+    }
     if (def.credit) D.el('figcaption', '', fig, D.esc(def.credit));
+    return {
+      show(b) {
+        const k = localStep(def, b);
+        steps.forEach((e) => e.classList.toggle('on', k >= +e.dataset.s));
+      }
+    };
   };
 
   /* ---------- the room votes ---------- */

@@ -38,3 +38,12 @@
 .kit-cbin.flash { border-color:var(--accent2); }
 .kit-cnt { font:600 22px ui-monospace,Menlo,monospace; color:var(--ink); margin-top:2px; }
 .kit-ratio { font:12.5px ui-monospace,Menlo,monospace; color:var(--muted); margin-top:8px; min-height:16px; text-align:center; }
+/* BioCartoon icons (kit.js pics / pic) */
+.kit-ico { height:1.7em; width:auto; vertical-align:middle; margin:-3px 6px -3px 0; pointer-events:none; }
+.kit-binpic { display:block; height:46px; width:auto; margin:0 auto 4px; pointer-events:none; }
+.kit-cardpic { display:block; height:84px; width:auto; margin:2px auto 6px; pointer-events:none; }
+.kit-pics { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:center; padding:10px 6px 2px; }
+.kit-pic { height:96px; width:auto; }
+.kit-qpics { display:flex; gap:14px; margin:0 0 8px; }
+.kit-qpic { height:88px; width:auto; }
+.tile .kit-ico { height:1.5em; }

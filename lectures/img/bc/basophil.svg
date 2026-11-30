@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60" stroke-linejoin="round" stroke-linecap="round">
+<desc>Basophil: round cell (fill) with a lobed, S-shaped nucleus (shade) partly obscured by large, coarse, dark granules (ink dots) lying over the nucleus and cytoplasm. Fact: 12 to 15 um, bilobed or S-shaped nucleus masked by large basophilic granules (Junqueira's Basic Histology).</desc>
+<circle cx="30" cy="30" r="26" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M19,22 C21.1,20.5 25.7,19.2 28,20 C30.3,20.8 31,26.3 33,27 C35,27.7 38.2,23.3 40,24 C41.8,24.7 43.8,28.5 44,31 C44.2,33.5 42.8,38.2 41,39 C39.2,39.8 35.3,35.8 33,36 C30.7,36.2 29.5,39.8 27,40 C24.5,40.2 19.9,38.8 18,37 C16.1,35.2 15.3,31.5 15.5,29 C15.7,26.5 16.9,23.5 19,22Z" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="17" cy="17" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="25" cy="13" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="34" cy="13" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="42" cy="17" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="48" cy="25" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="12" cy="26" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="11" cy="35" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="49" cy="36" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="15" cy="44" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="22" cy="48" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="31" cy="49" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="40" cy="47" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="46" cy="43" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="23" cy="26" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="36" cy="30" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="28" cy="34" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="21" cy="33" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="38" cy="37" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="30" cy="25" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="43" cy="29.5" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="31" cy="42" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+<circle cx="24" cy="41" r="2.4" fill="#003F62" stroke="none" fill-opacity="0.75"/>
+</svg>

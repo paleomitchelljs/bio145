@@ -93,7 +93,13 @@
 
   /* a step wrapper: <g class="st" data-s="n"> */
   const st = (s, inner, u) => `<g class="st" data-s="${s}"${u != null ? ` data-u="${u}"` : ''}>${inner}</g>`;
-  const svg = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+  /* a figure with BioCartoon icons in it (D.ico) gets their credit line in its bottom right corner, unless it already has one */
+  const icoNote = (w, h, inner) => {
+    if (inner.indexOf('icons: ') >= 0 || !D.icoCredit) return '';
+    const names = [...new Set([...inner.matchAll(/href="\.\.\/img\/bc\/([^".]+)\./g)].map((m) => m[1]))];
+    return names.length ? D.icoCredit(names, w - 4, h - 4, 'end') : '';
+  };
+  const svg = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${inner}${icoNote(w, h, inner)}</svg>`;
   const t = (x, y, s, cls) => `<text class="${cls || 'f-t'}" x="${x}" y="${y}">${s}</text>`;
 
   D.chem = { mol, balls, bohr, water, arrow, line, st, svg, t };

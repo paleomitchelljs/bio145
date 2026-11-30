@@ -143,7 +143,7 @@
 
   function visible(d, b) {
     if (d.extra && !S.extras) return false;
-    if (d.ans && !S.answers) return false;
+    if (d.ans === true && !S.answers) return false;   /* an answer-only item; a vote's numeric ans is its right option */
     if (d.builds) return d.builds.includes(b);
     return b >= (d.at || 0) && b < (d.until == null ? Infinity : d.until);
   }

@@ -149,8 +149,8 @@
       id: 'kinds', title: 'Kinds of biology', mins: [49.2, 50],
       builds: none(2),
       items: [
-        { kind: 'cmp', box: [200, 140, 1200, 400], builds: [0, 1], together: true, at: 0, cols: [{ h: 'Big', lines: ['ecologists', 'anatomists', 'herpetologists', 'ornithologists', 'mammalogists'] }, { h: 'Small', lines: ['microbiologists', 'geneticists'] }] },
-        { kind: 'points', box: [200, 600, 1200, 100], builds: [1], cls: 'plain', lines: [{ t: 'Next: atoms, chapter 2. Read it before lecture.', at: 1 }] }
+        { kind: 'fig', box: [60, 100, 1480, 500], fig: 'kinds', all: true },
+        { kind: 'points', box: [200, 620, 1200, 80], builds: [1], cls: 'plain', lines: [{ t: 'Next: atoms, chapter 2. Read it before lecture.', at: 1 }] }
       ]
     },
     {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60" width="160" height="60" stroke-linejoin="round" stroke-linecap="round">
+<desc>Mass spectrometer as three connected stages, left to right: ion source (electrospray emitter, gray shade, spraying charged droplets, blue shade), mass analyzer (quadrupole rods, gray fill, with ions in blue base following an oscillating path in blue shade), and detector (plate, gray shade, with signal output). Boxes are white with gray outlines. Fact: every mass spectrometer has an ion source that makes gas-phase ions, a mass analyzer that separates them by mass-to-charge ratio (m/z), and a detector that counts ions at each m/z. Generic, not a specific instrument. Labelable: ion source, mass analyzer, detector, ions.</desc>
+<path d="M46,30 L58,30" fill="none" stroke="#464646" stroke-width="1.5"/>
+<path d="M118,30 L128,30" fill="none" stroke="#464646" stroke-width="1.5"/>
+<rect x="2" y="12" width="44" height="36" rx="4" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<path d="M6,27 L20,27 L27,30 L20,33 L6,33 Z" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+<path d="M27,30 L42,22 M27,30 L42,38" fill="none" stroke="#B2B2B2" stroke-width="1"/>
+<circle cx="31" cy="30" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="35" cy="27" r="1.4" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="35" cy="33" r="1.4" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="39" cy="30" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="40" cy="25.5" r="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="40" cy="34.5" r="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="58" y="12" width="60" height="36" rx="4" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<rect x="63" y="17" width="50" height="6" rx="3" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<rect x="63" y="37" width="50" height="6" rx="3" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<path d="M63,30 C63.5,29.5 65.1,27.6 66.1,26.8 C67.2,26.1 68.2,25.5 69.2,25.5 C70.3,25.5 71.3,26.1 72.4,26.8 C73.4,27.6 74.5,28.9 75.5,30 C76.5,31.1 77.6,32.4 78.6,33.2 C79.7,33.9 80.7,34.5 81.8,34.5 C82.8,34.5 83.8,33.9 84.9,33.2 C85.9,32.4 87,31.1 88,30 C89,28.9 90.1,27.6 91.1,26.8 C92.2,26.1 93.2,25.5 94.2,25.5 C95.3,25.5 96.3,26.1 97.4,26.8 C98.4,27.6 99.5,28.9 100.5,30 C101.5,31.1 102.6,32.4 103.6,33.2 C104.7,33.9 105.7,34.5 106.8,34.5 C107.8,34.5 108.8,33.9 109.9,33.2 C110.9,32.4 112.5,30.5 113,30" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<circle cx="69.2" cy="25.5" r="1.7" fill="#0072B2" stroke="none"/>
+<circle cx="78.6" cy="33.2" r="1.7" fill="#0072B2" stroke="none"/>
+<circle cx="88.0" cy="30.0" r="1.7" fill="#0072B2" stroke="none"/>
+<circle cx="97.4" cy="26.8" r="1.7" fill="#0072B2" stroke="none"/>
+<circle cx="106.8" cy="34.5" r="1.7" fill="#0072B2" stroke="none"/>
+<circle cx="52" cy="30" r="1.7" fill="#0072B2" stroke="none"/>
+<circle cx="123" cy="30" r="1.7" fill="#0072B2" stroke="none"/>
+<rect x="128" y="12" width="30" height="36" rx="4" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<rect x="138" y="18" width="8" height="24" rx="2" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+<path d="M133,30 C133.2,30 133.8,30 134.5,30 C135.2,30 136.6,30 137,30" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M146,30 L152,30 L152,25" fill="none" stroke="#464646" stroke-width="1"/>
+</svg>

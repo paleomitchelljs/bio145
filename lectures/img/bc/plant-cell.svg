@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64" width="88" height="64" stroke-linejoin="round" stroke-linecap="round">
+<desc>Plant cell: a rectangular cell wall (shade band, outer 1.5 px outline) outside the plasma membrane (inner 1 px outline); a large central vacuole (wash, bounded by the tonoplast) fills most of the cell, pressing the thin cytoplasm (fill) and the nucleus (shade oval with a nucleolus, upper left) against the periphery; several small chloroplasts (fill lenses with shade grana) lie in the thin cytoplasm along the wall. Fact: a mature plant cell has a cellulose cell wall outside its plasma membrane and a large central vacuole occupying most of its volume, so the nucleus and chloroplasts sit in a thin layer of cytoplasm at the periphery [Alberts; OpenStax Bio]. Labelable: cell wall, plasma membrane, vacuole, nucleus, chloroplast, cytoplasm.</desc>
+<rect x="1.5" y="1.5" width="85" height="61" rx="5" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<rect x="5.5" y="5.5" width="77" height="53" rx="3" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<path d="M17,16.2 C17.9,16.7 19.2,17.5 20.4,17.9 C21.5,18.4 22.6,18.8 23.8,18.9 C24.9,19.1 26,19 27.1,18.8 C28.2,18.5 29.4,18 30.5,17.5 C31.6,17 32.8,16.3 33.9,15.8 C35,15.2 36.1,14.6 37.2,14.2 C38.4,13.7 39.5,13.3 40.6,13 C41.8,12.7 42.9,12.6 44,12.4 C45.1,12.2 46.2,12.1 47.4,12 C48.5,11.9 49.6,12 50.8,12 C51.9,12 53,12 54.1,12 C55.2,12 56.4,12 57.5,12 C58.6,12 59.8,12 60.9,12 C62,12 63.1,12 64.2,12 C65.4,12 66.5,12 67.6,12 C68.8,12 70.1,11.9 71,12 C71.9,12.1 72.3,12.1 72.9,12.4 C73.5,12.6 74.1,13 74.5,13.5 C75,13.9 75.4,14.5 75.6,15.1 C75.9,15.7 75.9,16.2 76,17 C76.1,17.8 76,19 76,20 C76,21 76,22 76,23 C76,24 76,25 76,26 C76,27 76,28 76,29 C76,30 76,31 76,32 C76,33 76,34 76,35 C76,36 76,37 76,38 C76,39 76,40 76,41 C76,42 76,43 76,44 C76,45 76.1,46.2 76,47 C75.9,47.8 75.9,48.3 75.6,48.9 C75.4,49.5 75,50.1 74.5,50.5 C74.1,51 73.5,51.4 72.9,51.6 C72.3,51.9 71.9,51.9 71,52 C70.1,52.1 68.8,52 67.6,52 C66.5,52 65.4,52 64.2,52 C63.1,52 62,52 60.9,52 C59.8,52 58.6,52 57.5,52 C56.4,52 55.2,52 54.1,52 C53,52 51.9,52 50.8,52 C49.6,52 48.5,52 47.4,52 C46.2,52 45.1,52 44,52 C42.9,52 41.8,52 40.6,52 C39.5,52 38.4,52 37.2,52 C36.1,52 35,52 33.9,52 C32.8,52 31.6,52 30.5,52 C29.4,52 28.2,52 27.1,52 C26,52 24.9,52 23.8,52 C22.6,52 21.5,52 20.4,52 C19.2,52 17.9,52.1 17,52 C16.1,51.9 15.7,51.9 15.1,51.6 C14.5,51.4 13.9,51 13.5,50.5 C13,50.1 12.6,49.5 12.4,48.9 C12.1,48.3 12.1,47.8 12,47 C11.9,46.2 12,45 12,44 C12,43 12,42 12,41 C12,40 12,39 12,38 C12,37 12,36 12,35 C12,34 12,33 12,32 C12,31 12,30 12,29 C12,28 12,27 12,26 C12,25 12,24 12,23 C12,22 12,21 12,20 C12,19 11.8,17.8 12,17 C12.2,16.2 13,15.5 13.5,15.2 C14,14.9 14.5,15.2 15.1,15.4 C15.7,15.6 16.1,15.8 17,16.2Z" fill="#E6F1F7" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="25" cy="12.5" rx="8" ry="5" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="26.5" cy="12.2" r="1.8" fill="#003F62" stroke="none" fill-opacity="0.45"/>
+<ellipse cx="45" cy="8.6" rx="4.6" ry="2.2" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="42.6" y="7.6" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="45.8" y="7.6" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="62" cy="8.6" rx="4.6" ry="2.2" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="59.6" y="7.6" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="62.8" y="7.6" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="79.4" cy="26" rx="4.6" ry="2.2" transform="rotate(90 79.4 26)" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="78.4" y="23.6" width="2" height="1.6" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="78.4" y="26.8" width="2" height="1.6" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="79.4" cy="42" rx="4.6" ry="2.2" transform="rotate(90 79.4 42)" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="78.4" y="39.6" width="2" height="1.6" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="78.4" y="42.8" width="2" height="1.6" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="64" cy="55.4" rx="4.6" ry="2.2" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="61.6" y="54.4" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="64.8" y="54.4" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="42" cy="55.4" rx="4.6" ry="2.2" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="39.6" y="54.4" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="42.8" y="54.4" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="24" cy="55.4" rx="4.6" ry="2.2" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="21.6" y="54.4" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="24.8" y="54.4" width="1.6" height="2" rx="0.6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="8.6" cy="40" rx="4.6" ry="2.2" transform="rotate(90 8.6 40)" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="7.6" y="37.6" width="2" height="1.6" rx="0.6" fill="#66AAD1" stroke="none"/>
+<rect x="7.6" y="40.8" width="2" height="1.6" rx="0.6" fill="#66AAD1" stroke="none"/>
+</svg>

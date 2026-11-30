@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 111" width="36" height="111" stroke-linejoin="round" stroke-linecap="round">
+<desc>Conical centrifuge tube (15/50 mL type), side view: screw cap with grip ridges (gray shade), cylindrical body (white, gray outline) with graduation ticks (gray), conical bottom, and liquid (blue fill). Fact: a long cylindrical body ending in a cone of about 60 degrees, so a pellet collects at the tip when spun; screw cap, not a hinged lid, and a body far taller than wide. Labelable: cap, liquid, conical tip (pellet).</desc>
+<path d="M6,16 L30,16 L30,84 C30,90 21,106 19.5,107.5 C18.8,108.2 17.2,108.2 16.5,107.5 C15,106 6,90 6,84 Z" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<path d="M6.75,52 L29.25,52 L29.25,84 C29.25,89.8 20.6,105.4 19,106.8 C18.4,107.4 17.6,107.4 17,106.8 C15.4,105.4 6.75,89.8 6.75,84 Z" fill="#B8D8E9" stroke="none"/>
+<path d="M6.75,52 L29.25,52" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M9,30 L14,30" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<path d="M9,40 L12,40" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<path d="M9,50 L14,50" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<path d="M9,60 L12,60" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<path d="M9,70 L14,70" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<path d="M9,80 L12,80" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<rect x="4.5" y="13" width="27" height="4" rx="1.5" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<rect x="3" y="2" width="30" height="12" rx="2.5" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M8,4.5 L8,11.5" fill="none" stroke="#464646" stroke-width="1"/>
+<path d="M13,4.5 L13,11.5" fill="none" stroke="#464646" stroke-width="1"/>
+<path d="M18,4.5 L18,11.5" fill="none" stroke="#464646" stroke-width="1"/>
+<path d="M23,4.5 L23,11.5" fill="none" stroke="#464646" stroke-width="1"/>
+<path d="M28,4.5 L28,11.5" fill="none" stroke="#464646" stroke-width="1"/>
+</svg>

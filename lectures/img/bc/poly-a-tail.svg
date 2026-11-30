@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 24" width="100" height="24" stroke-linejoin="round" stroke-linecap="round">
+<desc>mRNA 3' end with its poly(A) tail: the end of the mRNA strand (base, 3' UTR) followed by a run of adenosines (shade beads) at the 3' end, right. Fact: after cleavage of the pre-mRNA, poly(A) polymerase adds about 200 A (mammals) to the 3' end only [Alberts; OpenStax Biology 2e].</desc>
+<path d="M3,12 C4.2,14.6 5.3,17 6.5,17 C7.7,17 8.8,14.6 10,12 C11.2,9.4 12.3,7 13.5,7 C14.7,7 15.8,9.4 17,12 C18.2,14.6 19.3,17 20.5,17 C21.7,17 22.8,14.6 24,12 C25.2,9.4 26.3,7 27.5,7 C28.7,7 29.8,9.4 31,12 C32.2,14.6 33.3,17 34.5,17 C35.7,17 36.8,14.6 38,12 C39.2,9.4 40.3,7 41.5,7 C42.7,7 43.8,9.4 45,12 C45.7,13.5 46.3,15 47,15.9" fill="none" stroke="#0072B2" stroke-width="2"/>
+<circle cx="51" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="56.6" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="62.2" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="67.8" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="73.4" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="79" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="84.6" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="90.2" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="95.8" cy="12" r="2.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 80" width="110" height="80" stroke-linejoin="round" stroke-linecap="round">
+<desc>Benchtop short-read sequencer, MiSeq form factor (Illumina; unbranded drawing), front view: white housing on the left, slightly lower than the tower (white), dark tower (gray shade) carrying the touchscreen (blue wash), a light strip under the screen (blue base), the reagent compartment door at the right (gray shade) and the dark flow-cell compartment that juts out at the lower left (gray shade, lid line). Fact: one flow cell is imaged in a small compartment at the front left while reagent and buffer cartridges sit behind the door to its right (sequencing by synthesis with reversible dye terminators; Bentley et al. 2008). Labelable: screen, flow-cell compartment, reagent compartment.</desc>
+<rect x="3" y="15" width="52" height="62" rx="5" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<rect x="44" y="3" width="63" height="74" rx="5" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="52" y="8" width="47" height="30" rx="1.5" fill="#E6F1F7" stroke="#464646" stroke-width="1"/>
+<path d="M60.46,15.5 L90.54,15.5" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M60.46,23 L84.9,23" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M60.46,30.5 L90.54,30.5" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M50,43 L101,43" fill="none" stroke="#0072B2" stroke-width="2"/>
+<rect x="58" y="48" width="44" height="26" rx="2" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+<circle cx="97" cy="61" r="1.6" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<rect x="7" y="50" width="45" height="26" rx="3" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M7,57 L52,57" fill="none" stroke="#464646" stroke-width="1"/>
+</svg>

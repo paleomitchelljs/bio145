@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 100" width="70" height="100" stroke-linejoin="round" stroke-linecap="round">
+<desc>Bacteriophage T4, side view: an elongated (prolate) icosahedral head (fill, 1 px facet hints) that holds the dsDNA genome, a short collar, a contractile tail sheath (shade, 1 px lines for its stacked rings) around the tail tube, a hexagonal baseplate seen edge-on (fill, narrower than the head) with short tail pins, and long tail fibers (ink lines) each bent at a knee about midway, four of the six visible in this view. Fact: T4 has a prolate icosahedral head about 120 by 86 nm, a 100 nm contractile tail ending in a hexagonal baseplate, and six long tail fibers about 145 nm long, each kinked midway, attached to the baseplate [Leiman 2003]. Label: head, collar, tail sheath, baseplate, tail fibers.</desc>
+<path d="M27.5,83 L9,70 L3,92" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M30,83 L15,76 L12,97" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M42.5,83 L61,70 L67,92" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M40,83 L55,76 L58,97" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M33.1,4.2 C35,3 35,3 36.9,4.2 L47.1,10.8 C49,12 49,12 49,14.2 L49,29.8 C49,32 49,32 47.1,33.2 L36.9,39.8 C35,41 35,41 33.1,39.8 L22.9,33.2 C21,32 21,32 21,29.8 L21,14.2 C21,12 21,12 22.9,10.8Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M21.8,12 L48.2,12" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M21.8,32 L48.2,32" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M21.8,12 L28,32 L35,12 L42,32 L48.2,12" fill="none" stroke="#003F62" stroke-width="1"/>
+<rect x="29" y="40.5" width="12" height="4" rx="1.5" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="30" y="44.5" width="10" height="34.5" rx="2" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M30,48.1 L40,48.1" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,51.7 L40,51.7" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,55.3 L40,55.3" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,58.9 L40,58.9" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,62.5 L40,62.5" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,66.1 L40,66.1" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,69.7 L40,69.7" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,73.3 L40,73.3" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30,76.9 L40,76.9" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M30.5,84 L29.5,88" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M39.5,84 L40.5,88" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M28,79.5 C29.2,79.4 32.7,78.8 35,78.8 C37.3,78.8 40.8,79.4 42,79.5 C43.5,79.6 43.5,84.4 42,84.5 C38.5,85 31.5,85 28,84.5 C26.5,84.4 26.5,79.6 28,79.5Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+</svg>

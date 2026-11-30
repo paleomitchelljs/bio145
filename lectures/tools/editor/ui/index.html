@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck Editor</title>
+<link rel="stylesheet" href="/editor/ui/editor.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Deck editor</div>
+  <select id="lecSel" aria-label="Lecture"></select>
+  <div id="status" class="status" aria-live="polite"></div>
+  <div class="top-r">
+    <button type="button" id="flagsBtn" class="btn ghost" aria-expanded="false" hidden></button>
+    <a class="btn ghost" href="/lectures/edits/CHANGELOG.md" target="_blank" rel="noopener">Change log</a>
+    <button type="button" id="revertBtn" class="btn ghost" disabled>Revert</button>
+    <button type="button" id="saveBtn" class="btn primary" disabled title="Save (⌘S)">Save</button>
+  </div>
+  <div id="flagsPop" class="pop" hidden></div>
+</header>
+
+<div class="main">
+  <nav class="side" aria-label="Segments">
+    <div id="segList" class="seglist"></div>
+    <details id="lecFields" class="lecfields"><summary>Lecture name</summary><div></div></details>
+  </nav>
+
+  <section class="stagecol">
+    <div class="pvbar">
+      <button type="button" id="pvPrev" class="btn icon" title="Back (←)" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="pvWhere" class="where"></span>
+      <button type="button" id="pvNext" class="btn icon" title="Next (→)" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="sp"></span>
+      <button type="button" id="pvAnswers" class="btn ghost small" aria-pressed="false" title="Show answers (P)">Answers</button>
+      <button type="button" id="pvTheme" class="btn ghost small" aria-pressed="false" title="Whiteboard / chalkboard (T)">Chalkboard</button>
+    </div>
+    <div id="pv" class="pv">
+      <iframe title="Slide preview" tabindex="0"></iframe>
+      <iframe title="Slide preview" tabindex="0"></iframe>
+    </div>
+    <div id="pvErr" class="pverr" hidden></div>
+    <p class="hint"><kbd>⌥</kbd>-click anything on the slide to jump to its words. ← → step through the builds (click the slide first if a field has the cursor). Changes show here as you type; nothing touches the files until Save.</p>
+  </section>
+
+  <aside id="panel" class="panel" aria-label="Edit this slide"></aside>
+</div>
+
+<dialog id="picker" class="picker" aria-label="Choose an image">
+  <div class="pk-head">
+    <strong>Choose an image</strong>
+    <input id="pkSearch" type="search" placeholder="Search names, credits, where it's used" aria-label="Search images">
+    <div id="pkGroups" class="chips"></div>
+    <label class="btn ghost small upl">Upload…<input id="pkFile" type="file" accept="image/*" hidden></label>
+    <button type="button" id="pkClose" class="btn ghost small">Close</button>
+  </div>
+  <div id="pkGrid" class="pk-grid"><p class="note">Loading…</p></div>
+  <div class="pk-foot">
+    <div id="pkInfo" class="pk-info">Click an image to see its credit; double-click to use it. Drop a file here to upload it to <code>lectures/img/</code>.</div>
+    <button type="button" id="pkUse" class="btn primary" disabled>Use this image</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/editor/ui/editor.js"></script>
+</body>
+</html>

@@ -2,14 +2,31 @@
 (function () {
   'use strict';
   const D = window.Deck, F = D.figs = D.figs || {}, { svg, st, water, arrow, mol, balls } = D.chem;
+  /* BioCartoon icons (img/bc/, listed in shared/bc.js). D.ico(name, x, y, w, h, o) places one inside the box (x, y, w, h),
+   * centered unless o.align is 'bottom' or 'left'; o.flip mirrors it; o.op sets opacity. The CC0 BioCartoon set is drawn
+   * in one blue-gray ink, so on the chalkboard it is inverted (class mono) to stay light-on-dark; colored ones are not.
+   * D.icoCredit(names, x, y, anchor) writes the credit line for those icons (nothing for an empty list). */
+  D.ico = (name, x, y, w, h, o) => {
+    o = o || {};
+    const m = D.bc && D.bc[name];
+    if (!m) return `<rect class="f-dash" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="f-tm f-mid" x="${x + w / 2}" y="${y + h / 2}">${name}?</text>`;
+    const par = o.align === 'bottom' ? 'xMidYMax' : o.align === 'left' ? 'xMinYMid' : o.align === 'top' ? 'xMidYMin' : 'xMidYMid';
+    const tf = o.flip ? ` transform="translate(${2 * x + w} 0) scale(-1 1)"` : '';
+    return `<image class="bc${m.mono ? ' mono' : ''}" href="../img/bc/${m.f}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${par} meet"${tf}${o.op != null ? ` opacity="${o.op}"` : ''}/>`;
+  };
+  D.icoCredit = (names, x, y, anchor) => {
+    const by = {};
+    names.forEach((n) => { const m = D.bc && D.bc[n]; if (!m) return; const lic = m.lic === 'PD' ? 'public domain' : m.lic.replace(/-/g, ' ').replace(' 1.0', ''); const k = m.src === 'BioCartoon' ? `BioCartoon, ${lic}` : `${m.author && m.src !== m.author ? m.author + ', ' : ''}${m.src}, ${lic}`; by[k] = 1; });
+    const s = Object.keys(by);
+    return s.length ? `<text class="f-tm${anchor === 'end' ? ' f-end' : anchor === 'start' ? '' : ' f-mid'}" style="font-size:17px" x="${x}" y="${y}">icons: ${s.join('; ').replace(/&/g, '&amp;')}</text>` : '';
+  };
+
   const txt = (x, y, s, cls, style) => `<text class="${cls || 'f-t'}" x="${x}" y="${y}"${style ? ` style="${style}"` : ''}>${s}</text>`;
 
   /* a tent and a house: prokaryote and eukaryote */
   F.tentHouse = () => svg(1400, 520,
-    st(0, `<g transform="translate(330 260)"><rect class="k3s" x="-220" y="-90" width="440" height="180" rx="90"/><path class="f-ink2 k1l" style="stroke-width:4" d="M-120 0c30-50 60 50 90 0s60 50 90 0 60 50 90 0"/><text class="f-tb f-mid" y="160">Prokaryote</text><text class="f-t2 f-mid" y="205">one room: a tent</text></g>`) +
-    st(1, `<g transform="translate(1030 260)"><rect class="k5s" x="-260" y="-150" width="520" height="300" rx="60"/><circle class="k1s" cx="-90" cy="-10" r="70"/><circle class="f-thin" cx="-90" cy="-10" r="20"/>` +
-      `<rect class="k4s" x="40" y="-90" width="140" height="56" rx="28"/><rect class="k4s" x="70" y="30" width="120" height="50" rx="25"/><path class="f-ink2" d="M-30 100c40-20 80 20 120 0s80 20 120 0"/>` +
-      `<text class="f-tb f-mid" y="200">Eukaryote</text><text class="f-t2 f-mid" y="245">rooms with walls: a house</text></g>`));
+    st(0, D.ico('e-coli', 60, 150, 520, 150) + D.ico('tent', 70, 330, 90, 90) + `<text class="f-tb" x="180" y="375">Prokaryote</text><text class="f-t2" x="180" y="415">one room: a tent</text>`) +
+    st(1, D.ico('plant-cell', 780, 60, 420, 280) + D.ico('house', 760, 330, 90, 90) + `<text class="f-tb" x="870" y="375">Eukaryote</text><text class="f-t2" x="870" y="415">rooms with walls: a house</text>`));
 
   /* salt: a dry crystal, then ions pulled apart by water. opts.dry, opts.wet: the two captions */
   F.saltWater = (o) => {
@@ -53,6 +70,19 @@
     return `<g transform="translate(${x} ${y}) scale(${s} ${s * d})"><circle class="k1s" cx="0" cy="0" r="16"/>` +
       `<path class="f-ink2 lip" style="fill:none;stroke:var(--lipid);stroke-width:5" d="M-6 16v56"/><path style="fill:none;stroke:var(--lipid);stroke-width:5" d="M6 16v24${kink ? 'l10 14v18' : 'v32'}"/></g>`;
   };
+  /* a soap molecule: charged head, one tail (lectures 5, 10) */
+  F.soapGlyph = (x, y, s, flip) => `<g transform="translate(${x} ${y}) scale(${s} ${s * (flip ? -1 : 1)})"><circle class="k2s" cx="0" cy="0" r="14"/><path style="fill:none;stroke:var(--lipid);stroke-width:5" d="M0 14v58"/></g>`;
+  /* a soap bubble's skin: water held between two layers of soap, tails out to the air (lectures 5, 10) */
+  F.bubble = () => {
+    let film = '';
+    for (let i = 0; i < 12; i++) { film += F.soapGlyph(700 + i * 60, 190, 1.3, true) + F.soapGlyph(700 + i * 60, 400, 1.3, false); }
+    return svg(1480, 600,
+      st(0, `<circle class="k1s" cx="300" cy="300" r="210" style="fill:var(--water-soft)"/><path class="f-ink2" d="M180 200c40-50 110-70 160-60"/>` + txt(300, 560, 'a soap bubble', 'f-t f-mid')) +
+      st(1, `<path class="f-dash" d="M470 160L660 60M470 440L660 540"/><rect class="wat" x="660" y="200" width="760" height="190" style="stroke:none"/>` + film +
+        txt(1440, 110, 'air', 'f-t2 f-end') + txt(1440, 300, 'water', 'f-t2 f-end') + txt(1440, 520, 'air', 'f-t2 f-end') +
+        txt(700, 580, 'soap: a charged head, one tail', 'f-t2')));
+  };
+
   /* lectures 2 and 4: a protein chain bent by two hydrogen bonds and locked by a disulfide bridge */
   F.fold = () => {
     const top = [], bot = [];
@@ -81,6 +111,13 @@
       const x = 40 + (i % 3) * 490, y = 60 + Math.floor(i / 3) * 290;
       return st(i, `<rect class="f-card" x="${x}" y="${y}" width="450" height="260" rx="20"/><text class="f-tb" x="${x + 24}" y="${y + 50}">${n}</text><text class="f-t2" x="${x + 24}" y="${y + 240}">${what}</text>` + mol(Object.assign({ x: x + 110, y: y + 145, fs: 32 }, m)));
     }).join(''));
+  };
+
+  /* lectures 5 and 6: which bond joins which subunits. opts.all shows every row at once */
+  F.bondTable = (o) => {
+    o = o || {};
+    const rows = [['Carbohydrates', 'monosaccharides', 'glycosidic', 'k6s'], ['Lipids (fats)', 'glycerol + fatty acids', 'ester', 'k4s'], ['Proteins', 'amino acids', 'peptide', 'k3s'], ['Nucleic acids', 'nucleotides', 'phosphodiester', 'k1s']];
+    return svg(1400, 600, txt(560, 40, 'subunits', 'f-tm') + txt(1000, 40, 'bond', 'f-tm') + rows.map(([m, u, b, cls], i) => st(o.all ? 0 : (i < 2 ? 0 : 1), `<rect class="${cls}" x="60" y="${64 + i * 130}" width="1280" height="110" rx="20"/>` + txt(100, 132 + i * 130, m, 'f-tb') + txt(560, 132 + i * 130, u, 'f-t') + txt(1000, 132 + i * 130, b, 'f-tb'))).join(''));
   };
 
 })();

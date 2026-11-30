@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 40" width="108" height="40" stroke-linejoin="round" stroke-linecap="round">
+<desc>Skeletal muscle fiber (myofiber), segment in side view: long cylindrical cell (fill) with regular cross-striations (thin shade lines) and several flattened nuclei (shade) at the periphery just under the sarcolemma. Fact: skeletal muscle fibers are long, cylindrical, multinucleated, with peripheral nuclei and cross-striations (Junqueira's Basic Histology).</desc>
+<path d="M8,6 L100,6 C104,6 105,10 105,14 L105,26 C105,30 104,34 100,34 L8,34 C4,34 3,30 3,26 L3,14 C3,10 4,6 8,6Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M7.5,6.75 L7.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M11.5,6.75 L11.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M15.5,6.75 L15.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M19.5,6.75 L19.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M23.5,6.75 L23.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M27.5,6.75 L27.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M31.5,6.75 L31.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M35.5,6.75 L35.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M39.5,6.75 L39.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M43.5,6.75 L43.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M47.5,6.75 L47.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M51.5,6.75 L51.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M55.5,6.75 L55.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M59.5,6.75 L59.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M63.5,6.75 L63.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M67.5,6.75 L67.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M71.5,6.75 L71.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M75.5,6.75 L75.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M79.5,6.75 L79.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M83.5,6.75 L83.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M87.5,6.75 L87.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M91.5,6.75 L91.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M95.5,6.75 L95.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M99.5,6.75 L99.5,33.25" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<ellipse cx="18" cy="9.4" rx="7.5" ry="2.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="44" cy="30.6" rx="7.5" ry="2.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="64" cy="9.4" rx="7.5" ry="2.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="88" cy="30.6" rx="7.5" ry="2.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 124" width="92" height="124" stroke-linejoin="round" stroke-linecap="round">
+<desc>Upright light microscope, side view (observer at right): base (gray) with the light source (wash) on the optical axis, condenser below the stage, stage holding a slide with specimen (fill), objectives on a revolving nosepiece ABOVE the stage pointing down, arm at the back with coarse/fine focus knob, and the eyepiece tube inclined toward the observer. Fact: light passes up from the illuminator through condenser, specimen and objective to the eyepiece; in an upright stand the objectives are above the specimen (OpenStax Microbiology Fig. 2.15). Generic, not a specific product. Labelable: eyepiece, nosepiece, objective, stage, slide, condenser, light source, focus knob, arm.</desc>
+<rect x="8" y="108" width="78" height="13" rx="5" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M12,109 C12,92 15,72 17,56 C19,42 26,30 40,24 L46,38 C36,42 32,50 31,60 C30,74 30,94 30,109Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<rect x="32" y="22" width="40" height="14" rx="4" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M61.3,29.1 L77.3,12.1 A4.5,4.5 0 0 0 70.7,5.9 L54.7,22.9 A4.5,4.5 0 0 0 61.3,29.1Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M77,14.2 L83,7.7 A5.5,5.5 0 0 0 75,0.3 L69,6.8 A5.5,5.5 0 0 0 77,14.2Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M43,36 L69,36 C68,42 44,42 43,36Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M43,39 L49,40 L46,52 L42,51Z" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<path d="M65,40 L70,39 L72,50 L68,51Z" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<path d="M52,40 L60,40 L60,55 C60,57 58.5,58 56,58 C53.5,58 52,57 52,55Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M52,47 L60,47" fill="none" stroke="#464646" stroke-width="1"/>
+<rect x="30" y="66" width="52" height="6" rx="2" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<rect x="42" y="62.5" width="28" height="3.5" rx="1" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<rect x="49" y="72" width="14" height="8" rx="2" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+<path d="M48,108 C48,101 64,101 64,108Z" fill="#E6F1F7" stroke="#464646" stroke-width="1"/>
+<path d="M56,84 L56,100" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<circle cx="22" cy="82" r="7" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<circle cx="22" cy="82" r="3" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+</svg>

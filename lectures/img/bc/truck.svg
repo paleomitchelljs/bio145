@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 81" width="120" height="81" stroke-linejoin="round" stroke-linecap="round">
+<desc>Box truck, side view facing right. Cargo box is fill, cab shade, window wash, chassis and tires gray. Fact: a separate cab at the front and a cargo box on a shared chassis.</desc>
+<path d="M4,56 L116,56 C117.1,56 118,56.9 118,58 L118,62 C118,63.1 117.1,64 116,64 L4,64 C2.9,64 2,63.1 2,62 L2,58 C2,56.9 2.9,56 4,56 Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M5,2 L77,2 C78.7,2 80,3.3 80,5 L80,55 C80,56.7 78.7,58 77,58 L5,58 C3.3,58 2,56.7 2,55 L2,5 C2,3.3 3.3,2 5,2 Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M84,16 L102,16 L116,36 L118,58 L84,58 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M90,23.5 C90,22.7 90.7,22 91.5,22 L98.5,22 C99.3,22 100.4,22.6 100.8,23.3 L108.2,34.7 C108.6,35.4 108.3,36 107.5,36 L91.5,36 C90.7,36 90,35.3 90,34.5 Z" fill="#E6F1F7" stroke="#003F62" stroke-width="1"/>
+<path d="M39,66 C39,73.2 33.2,79 26,79 C18.8,79 13,73.2 13,66 C13,58.8 18.8,53 26,53 C33.2,53 39,58.8 39,66 Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M32.5,66 C32.5,69.6 29.6,72.5 26,72.5 C22.4,72.5 19.5,69.6 19.5,66 C19.5,62.4 22.4,59.5 26,59.5 C29.6,59.5 32.5,62.4 32.5,66 Z" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<path d="M28.1,66 C28.1,67.1 27.1,68.1 26,68.1 C24.9,68.1 23.9,67.1 23.9,66 C23.9,64.9 24.9,63.9 26,63.9 C27.1,63.9 28.1,64.9 28.1,66 Z" fill="#464646" stroke="none"/>
+<path d="M111,66 C111,73.2 105.2,79 98,79 C90.8,79 85,73.2 85,66 C85,58.8 90.8,53 98,53 C105.2,53 111,58.8 111,66 Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M104.5,66 C104.5,69.6 101.6,72.5 98,72.5 C94.4,72.5 91.5,69.6 91.5,66 C91.5,62.4 94.4,59.5 98,59.5 C101.6,59.5 104.5,62.4 104.5,66 Z" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<path d="M100.1,66 C100.1,67.1 99.1,68.1 98,68.1 C96.9,68.1 95.9,67.1 95.9,66 C95.9,64.9 96.9,63.9 98,63.9 C99.1,63.9 100.1,64.9 100.1,66 Z" fill="#464646" stroke="none"/>
+</svg>

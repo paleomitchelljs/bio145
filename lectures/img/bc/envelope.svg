@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 68" width="96" height="68" stroke-linejoin="round" stroke-linecap="round">
+<desc>Sealed envelope, back view. Body is fill, triangular flap shade. Fact: a rectangle with a triangular flap folded down from the top edge to the center.</desc>
+<path d="M7,2 L89,2 C91.8,2 94,4.2 94,7 L94,61 C94,63.8 91.8,66 89,66 L7,66 C4.2,66 2,63.8 2,61 L2,7 C2,4.2 4.2,2 7,2 Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M4,64 L38,30" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M92,64 L58,30" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M6,5.6 C4.4,4.2 4.8,3 7,3 L89,3 C91.2,3 91.6,4.2 90,5.6 L51,39.4 C49.4,40.8 46.6,40.8 45,39.4 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+</svg>

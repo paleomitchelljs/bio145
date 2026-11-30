@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 96" width="74" height="96" stroke-linejoin="round" stroke-linecap="round">
+<desc>Gable-top milk carton. Front is fill, side shade, gable and top seal wash, front band white. A rectangular carton closed by a sloping gable roof folded into a flat top seal.</desc>
+<path d="M45.9,34.6 C45.9,34.1 46.3,33.6 46.9,33.4 L70.7,27.9 C71.2,27.8 71.6,28.2 71.6,28.7 L71.6,86.1 C71.6,86.6 71.2,87.2 70.7,87.3 L46.9,93.7 C46.3,93.9 45.9,93.6 45.9,93 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M2.4,35.1 C2.4,34.3 3,33.7 3.9,33.7 L44.4,33.7 C45.2,33.7 45.9,34.3 45.9,35.1 L45.9,92.5 C45.9,93.3 45.2,94 44.4,94 L3.9,94 C3,94 2.4,93.3 2.4,92.5 Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M3,32.3 C2.6,33 3,33.7 3.9,33.7 L44.4,33.7 C45.2,33.7 46.6,33.5 47.3,33.3 L70.2,28.1 C71,27.9 71.2,27.2 70.7,26.6 L58.7,12 C58.2,11.4 57.1,10.9 56.3,10.9 L13.8,10.9 C12.9,10.9 12,11.5 11.7,12.3 Z" fill="#E6F1F7" stroke="#003F62" stroke-width="1.5"/>
+<path d="M45.9,33.7 L57.8,10.9" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M12.3,3.5 C12.3,2.7 12.9,2 13.8,2 L56.3,2 C57.1,2 57.8,2.7 57.8,3.5 L57.8,10.4 C57.8,11.2 57.1,11.9 56.3,11.9 L13.8,11.9 C12.9,11.9 12.3,11.2 12.3,10.4 Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M3.2,63.3 C5,62 10.8,55.4 14.2,55.4 C17.7,55.4 20.8,63.3 24.1,63.3 C27.4,63.3 30.5,55.4 34,55.4 C37.5,55.4 43.3,62 45.1,63.3 L45.1,93.2 L3.2,93.2 Z" fill="#FFFFFF" stroke="none"/>
+<path d="M3.2,63.3 C5,62 10.8,55.4 14.2,55.4 C17.7,55.4 20.8,63.3 24.1,63.3 C27.4,63.3 30.5,55.4 34,55.4 C37.5,55.4 43.3,62 45.1,63.3" fill="none" stroke="#003F62" stroke-width="1"/>
+</svg>

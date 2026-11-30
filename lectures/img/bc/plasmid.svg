@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 62" width="62" height="62" stroke-linejoin="round" stroke-linecap="round">
+<desc>Plasmid: circular double-stranded DNA (two concentric ink circles). Features are arcs on the circle: gene (shade, upper right, pointed at its clockwise end to show its direction), driven by the promoter (bent ink arrow at 12 o'clock pointing clockwise into the gene); selection marker such as an antibiotic resistance gene (vermillion, lower left; a second group, kept vermillion on recoloring); origin of replication (gray, upper left). Fact: a plasmid is a circle of dsDNA; features are drawn as directed arcs, the promoter arrow pointing into the gene it drives, plus an origin and a selection marker [Alberts].</desc>
+<circle cx="31" cy="31" r="21.5" fill="none" stroke="#003F62" stroke-width="1"/>
+<circle cx="31" cy="31" r="18.5" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M32.7,7.1 C40,7.6 46.8,11.5 50.9,17.6 C55,23.7 56.1,31.4 53.8,38.4 L48.7,40.4 L46.2,35.9 C47.7,31.3 47,26.1 44.3,22.1 C41.5,18 37,15.4 32.1,15Z" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M39.2,53.6 C30.4,56.7 20.6,54.6 14,48 L14.6,42.5 L19.7,42.3 C24.1,46.7 30.6,48.2 36.5,46Z" fill="#F3D2B8" stroke="#753400" stroke-width="1"/>
+<path d="M7,31.8 C6.8,25.6 9,19.6 13.2,14.9 L19.1,20.3 C16.3,23.4 14.9,27.4 15,31.6Z" fill="#DBDBDB" stroke="#464646" stroke-width="1"/>
+<path d="M26.8,7.4 L26.1,2.9 C27.4,2.7 28.7,2.6 30,2.5" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M30.1,5.5 L34,2.7 L29.9,-0.5Z" fill="#003F62" stroke="#003F62" stroke-width="1"/>
+</svg>

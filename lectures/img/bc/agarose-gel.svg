@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 104" width="96" height="104" stroke-linejoin="round" stroke-linecap="round">
+<desc>Agarose gel slab, top view, for DNA electrophoresis: gel (wash) with a row of loading wells (white) at the top end, beside the cathode (negative electrode, dark ink-gray bar); the anode (positive electrode) is the vermillion bar at the bottom end. Polarity is shown only by these two bar colors; when recoloring the gel to vermillion, keep the anode bar distinct from it. Lane 1 is a size ladder with many bands (base), lanes 2-4 are samples with one or two bands (shade). Fact: DNA is negatively charged and migrates from the wells (cathode) toward the anode; smaller fragments move farther, mobility roughly linear in log size, so ladder bands crowd near the wells and spread out lower down. Labelable: wells, ladder, sample lanes, cathode, anode.</desc>
+<rect x="6" y="2" width="84" height="5" rx="2.5" fill="#464646" stroke="#464646" stroke-width="1"/>
+<rect x="6" y="97" width="84" height="5" rx="2.5" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+<rect x="4" y="10" width="88" height="84" rx="4" fill="#E6F1F7" stroke="#003F62" stroke-width="1.5"/>
+<rect x="10.5" y="15" width="13" height="4" rx="1.2" fill="#FFFFFF" stroke="#003F62" stroke-width="1"/>
+<rect x="31.5" y="15" width="13" height="4" rx="1.2" fill="#FFFFFF" stroke="#003F62" stroke-width="1"/>
+<rect x="52.5" y="15" width="13" height="4" rx="1.2" fill="#FFFFFF" stroke="#003F62" stroke-width="1"/>
+<rect x="73.5" y="15" width="13" height="4" rx="1.2" fill="#FFFFFF" stroke="#003F62" stroke-width="1"/>
+<rect x="11" y="25" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="29" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="33" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="37.5" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="42.5" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="48" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="54.5" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="62" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="71" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="11" y="82" width="12" height="2.2" rx="1" fill="#0072B2" stroke="none"/>
+<rect x="32" y="32.7" width="12" height="2.8" rx="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="32" y="61.7" width="12" height="2.8" rx="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="53" y="42.2" width="12" height="2.8" rx="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="74" y="47.7" width="12" height="2.8" rx="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="74" y="70.7" width="12" height="2.8" rx="1.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

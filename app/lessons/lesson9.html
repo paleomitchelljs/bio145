@@ -15,6 +15,7 @@
   .enz button:hover { border-color:var(--ink); }
   .enz button.wrong { border-color:var(--bad); background:#f8e3df; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 9</h1></header>
@@ -366,14 +367,14 @@ D_BANK.push("tubulin", "actin", "keratin", "9+2", "integrins", "fibronectin", "g
 let D_D = null;
 function D_start() { if (D_D) return; D_D = Drill.make({ mount: $("D_drill"), bankMount: $("D_bank"), bank: D_BANK, cards: D_CARDS, onFirst: (i, ok) => Lesson.record(13 + i, ok), onProgress: (k, n) => Lesson.tick("D", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("D") }); }
 
-const KX = Kit.extra({ before: "stageD", off: 13 + D_CARDS.length, prev: "C", next: "F", stages: [
+const KX = Kit.extra({ pics: { "Microtubules": "microtubule", "Microfilaments (actin)": "actin-filament", "Intermediate filaments": "intermediate-filament" }, before: "stageD", off: 13 + D_CARDS.length, prev: "C", next: "F", stages: [
   { key: "X1", label: "D", type: "classify", title: "Three kinds of filament", tip: "Microtubules: hollow tubes of tubulin, about 25 nm across, the biggest. Microfilaments: two twisted strands of actin, about 7 nm, the thinnest. Intermediate filaments: in between, and different in different cell types.",
-    voice: ["Dynamic, not a skeleton. The naming is backwards: microtubules are the big ones. A tubule is hollow; a filament is solid."],
+    voice: ["Something behind you: can you grow an arm out of your back? If you put salt on a slug, what happens?", "Dynamic, not a skeleton. The naming is backwards: microtubules are the big ones. A tubule is hollow; a filament is solid."],
     solved: "Motors and cilia run on microtubules; crawling, streaming and muscle run on actin; intermediate filaments hold against tension and differ by cell type (keratin in skin).",
     bins: ["Microtubules", "Microfilaments (actin)", "Intermediate filaments"],
-    items: [["Hollow, 13 protofilaments of α and β tubulin", 0], ["Kinesin and dynein walk on them", 0], ["The 9+2 core of cilia and flagella", 0], ["The spindle that moves chromosomes", 0], ["Myosin pulls on them in muscle", 1], ["A crawling cell grows them at its leading edge", 1], ["Cytoplasmic streaming in plant cells", 1], ["The ring that pinches an animal cell in two", 1], ["Keratin in skin, hair and scales", 2], ["Neurofilaments in nerve axons", 2], ["Different proteins in different cell types", 2]] },
-  { key: "X2", label: "E", type: "order", title: "A plant cell wall, from the inside out", tip: "The primary wall is laid down while the cell grows and stays flexible; the secondary wall goes on inside it once growth stops, stiffened with lignin. Pectin glues neighbors together.",
-    voice: ["Like a growing bone: flexible while it grows, rigid once it stops. Plasmodesmata run through all of it."],
+    items: [["Hollow, 13 protofilaments of α and β tubulin", 0], ["Kinesin and dynein walk on them", 0], ["The 9+2 core of cilia and flagella", 0], ["The spindle that moves chromosomes", 0], ["Myosin pulls on them in muscle", 1, "skeletal-muscle-fiber"], ["A crawling cell grows them at its leading edge", 1], ["Cytoplasmic streaming in plant cells", 1], ["The ring that pinches an animal cell in two", 1], ["Keratin in skin, hair and scales", 2, "hair-follicle"], ["Neurofilaments in nerve axons", 2, "neuron"], ["Different proteins in different cell types", 2]] },
+  { key: "X2", label: "E", type: "order", title: "A plant cell wall, from the inside out", pic: "plant-cell", tip: "The primary wall is laid down while the cell grows and stays flexible; the secondary wall goes on inside it once growth stops, stiffened with lignin. Pectin glues neighbors together.",
+    voice: ["A flexible wall: is that a very good wall? If the wall is rigid, can you grow? Have you ever made jelly?", "Like a growing bone: flexible while it grows, rigid once it stops. Plasmodesmata run through all of it."],
     solved: "Membrane, then the rigid secondary wall laid down last on the inside, then the flexible primary wall, then the pectin of the middle lamella shared with the neighbor.",
     items: ["Cytoplasm", "Plasma membrane", "Secondary wall (rigid, with lignin)", "Primary wall (flexible, growing)", "Middle lamella (pectin, shared)", "The neighbor's primary wall"] }
 ] });

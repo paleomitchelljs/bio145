@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 31</h1></header>
@@ -23,15 +24,47 @@
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
 <script src="../assets/kit.js"></script>
+<script src="../assets/code.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
 const lvl = S => { const t12 = S.hl; const k = Math.LN2 / t12; return { k, ss: S.rate / k }; };
-Kit.run({ id: "b145_lesson31", num: 31, version: 2, stages: [
-  { type: "order", title: "Run the ribosome", solved: "Enter at A, bond, ratchet to P, leave from E; a release factor at the stop codon ends it.", tip: "A, P and E sites: aminoacyl, peptidyl, exit.",
+/* Lecture 31 order (2026 recording): tRNA, the ribosome's sites, where proteins are made, the rRNA clock, polysomes and the
+   trade-off, why RNA doesn't last, two percent, interfering RNA, the RNA family, mRNA half-lives, the mature mRNA's knobs. */
+const PAIR = { A: "U", U: "A", G: "C", C: "G" };
+function antiQ() {
+  let c; do { c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); } while (Code.aa(c) === "Stop");
+  const a = [...c].map(b => PAIR[b]).join(""), no = [...new Set([[...c].reverse().join(""), a, [...a].reverse().join("")])].filter(x => x !== c).slice(0, 3);
+  while (no.length < 3) { const r = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); if (r !== c && !no.includes(r)) no.push(r); }
+  return { q: "A tRNA's anticodon reads <b class='mono'>3′-" + a + "-5′</b>. Which mRNA codon (5′ to 3′) does it pair with?", ok: c, no, why: c + " codes for " + Code.FULL[Code.aa(c)] + ", so this tRNA always carries it, in a bacterium and in you." };
+}
+Kit.run({ pics: { "Prokaryote": "e-coli", "Eukaryote": "stem-cell", "tRNA": "trna", "rRNA": "ribosome", "mRNA": "pre-mrna", "5′ cap": "mrna-5-cap", "Poly-A tail": "poly-a-tail", "Free ribosome": "ribosome", "Rough ER": "rough-er" }, id: "b145_lesson31", num: 31, version: 3, stages: [
+  { type: "pick", title: "Pair the anticodon", pic: "trna", solved: "Each anticodon pairs with one codon, and each tRNA carries one amino acid. That link is the genetic code.",
+    tip: "The anticodon is written 3′ to 5′ so it lines up under the codon, base for base: A with U, G with C. The questions come back new each time.",
+    voice: ["Anticodon AAG. What's the codon on the mRNA?", "The rest of the T is loops that grip the ribosome. Change them, and that tRNA binds and lets go faster or slower."],
+    qs: [{ make: antiQ }, { make: antiQ }, { make: antiQ }, { make: antiQ },
+      { q: "A codon with a rare tRNA is read slowly. Is a swap to a synonymous codon always silent?", ok: "No: it can change how fast the protein is made", no: ["Yes: the amino acid is the same", "Yes: tRNAs are interchangeable", "No: it always makes a stop"], why: "\"Silent\" codons aren't always silent." }] },
+  { type: "order", title: "Run the ribosome", pic: ["ribosome", "trna"], solved: "Enter at A, bond, ratchet to P, leave from E; a release factor at the stop codon ends it.", tip: "A, P and E sites: aminoacyl, peptidyl, exit.",
     voice: ["Small and large subunits assemble on the mRNA (Voltron). tRNA enters A, bonds form, the ratchet moves everything one codon.", "A release factor at the stop codon."],
     items: ["The small subunit binds the mRNA and the start tRNA sits in the P site", "The large subunit joins", "A tRNA with the next anticodon enters the A site", "A peptide bond forms between the amino acids", "The ribosome ratchets one codon: A → P → E", "The empty tRNA leaves from the E site", "A stop codon enters the A site and a release factor binds", "The polypeptide is released and the subunits separate"] },
+  { type: "classify", title: "Where is it made?", solved: "Proteins that stay in the cytosol come off free ribosomes. Proteins to ship out or put in membranes are made into the rough ER, then tagged and sent by the Golgi.", tip: "Every protein starts on a ribosome in the cytosol. Where it finishes depends on where the protein is going.",
+    voice: ["The mRNA goes out of the nucleus. Then where does it get read?", "Bacteria do it in parallel: ribosomes jump on while the mRNA is still coming off. We process and export first. A costly choice."],
+    bins: ["Free ribosome", "Rough ER"],
+    items: [["Hemoglobin, inside a red blood cell", 0, "red-blood-cell"], ["Glycolysis enzymes", 0], ["Actin for the cytoskeleton", 0, "actin-filament"], ["Insulin, to be secreted", 1, "pancreas"], ["A sodium pump for the plasma membrane", 1], ["Digestive enzymes, sent out of the pancreas", 1], ["An antibody, secreted by a plasma cell", 1, "plasma-cell"], ["A kinase that works in the cytosol", 0]] },
+  { type: "pick", title: "Why RNA doesn't last", pic: ["dna", "pre-mrna"], solved: "Ribose's extra OH makes RNA reactive: good for doing things, bad for lasting. DNA is the archive you don't touch; RNA is the copy you use up.",
+    tip: "Ribose has an OH on its 2′ carbon; deoxyribose has only an H there.",
+    voice: ["What's different between ribose and deoxyribose?", "Don't touch the notebook: you keep the master copy safe, and you work from copies."],
+    qs: [
+      { q: "What's the difference between ribose and deoxyribose?", ok: "Ribose has an extra OH on its 2′ carbon", no: ["Ribose has one fewer carbon", "Deoxyribose has an extra phosphate", "Ribose has uracil attached"], why: "De-oxy: one oxygen fewer." },
+      { q: "Why does that extra OH make RNA fall apart?", ok: "It sticks out and reacts with whatever comes by, including the backbone", no: ["It makes RNA single-stranded", "It repels water", "It blocks base pairing"], why: "Reactive: it does things, and falls apart fast." },
+      { q: "Why keep genes as DNA and work from RNA copies?", ok: "The archive stays safe while the reactive copies do the work", no: ["RNA can't carry a sequence", "DNA can be translated directly", "RNA is made only in bacteria"], why: "Don't touch the notebook." },
+      { q: "Why does 16S rRNA make a good slow clock for telling bacteria apart?", ok: "Every bacterium needs it, and it changes very slowly", no: ["It changes fast in every generation", "Only some bacteria have it", "It is made of DNA"], why: "A ribosome that breaks kills the cell, so changes are rare." },
+      { q: "About what share of your genome codes for protein?", ok: "About 2%", no: ["About 50%", "About 20%", "Nearly all of it"], why: "Much of the rest makes RNAs that never become protein." }] },
+  { type: "classify", title: "Match the RNA to its job", solved: "Most RNAs never become protein: they build ribosomes, carry amino acids, splice, and silence. One microRNA can turn down many mRNAs that share its landing site.", tip: "Different RNAs do different jobs.",
+    voice: ["Only about 2% of the genome codes protein. Interfering RNAs, small nuclear RNAs, long noncoding RNAs: tuning dials."],
+    bins: ["mRNA", "tRNA", "rRNA", "snRNA", "miRNA / siRNA", "snoRNA", "lncRNA"],
+    items: [["Carries the code from the gene to the ribosome", 0], ["Cloverleaf with an anticodon and an amino acid end", 1], ["Forms the ribosome's core", 2], ["Part of the spliceosome", 3], ["Pairs with an mRNA's 3′ UTR and turns it down (RNA interference)", 4], ["Guides modification of rRNA", 5], ["Long, regulatory; such as Xist", 6]] },
   { type: "sim", title: "Set the mRNA's lifetime", solved: "Steady state is rate times lifetime. A short-lived mRNA can be switched off fast; a long-lived one needs only a trickle of transcription.", tip: "Steady state = synthesis rate ÷ decay rate. Half-life t½ gives decay rate ln2/t½. E. coli mRNA lasts about 4 minutes; human mRNA about 10 hours.",
-    voice: ["Rate times duration. Match the half-life to the generation time. E. coli: 10 copies, 5, 2, gone.", "Stability versus translation rate: two separate knobs."],
+    voice: ["Rate times duration. Match the half-life to the generation time. How long is E. coli's life cycle? Its mRNAs last minutes: 10 copies, 5, 2, gone.", "Stability versus translation rate: two separate knobs."],
     w: 640, h: 230,
     controls: [{ id: "rate", label: "Transcripts made per minute", min: 0.01, max: 30, step: 0.01, val: 2, fmt: v => v.toFixed(2) }, { id: "hl", label: "Half-life", min: 1, max: 600, step: 1, val: 4, fmt: v => v + " min" }],
     readout: S => { const l = lvl(S); return "Steady state <b>" + l.ss.toFixed(0) + "</b> copies · reaches 90% of that in <b>" + (3.32 * S.hl).toFixed(0) + "</b> min"; },
@@ -46,34 +79,29 @@ Kit.run({ id: "b145_lesson31", num: 31, version: 2, stages: [
       { text: "A human-style mRNA (half-life 10 hours): reach the same 100 copies with a slow synthesis rate", test: S => S.hl >= 500 && Math.abs(lvl(S).ss - 100) <= 12 },
       { text: "Make an mRNA that turns over so fast the cell can switch it off within 10 minutes (half-life 3 min or less)", test: S => S.hl <= 3 && lvl(S).ss >= 10 },
       { text: "Same synthesis, but stabilize it: raise steady-state copies above 300", test: S => lvl(S).ss > 300 }] },
-  { type: "order", title: "Build a mature mRNA", tip: "Five parts, 5′ to 3′.",
-    voice: ["Cap, 5′ UTR, coding sequence, 3′ UTR, poly-A tail. Batch regulation happens through the 3′ UTR."],
+  { type: "order", title: "Build a mature mRNA", tip: "Five parts, 5′ to 3′.", solved: "Cap, 5′ UTR, coding sequence, 3′ UTR, tail. The 3′ UTR is a landing pad: what binds there sets how long the mRNA lasts and where it goes; a longer tail lasts longer.",
+    voice: ["The knobs. The 5′ end sets mostly how often it's read. The 3′ UTR is a landing pad: stability, where it goes, how often it's read."],
     items: ["5′ cap", "5′ UTR", "Coding sequence (start to stop)", "3′ UTR", "Poly-A tail"] },
-  { type: "classify", title: "Prokaryote or eukaryote translation?", solved: "Bacteria translate while they transcribe; eukaryotes finish, process and export first.", tip: "Efficiency versus flexibility.",
-    voice: ["Bacteria couple transcription and translation; polysomes with many ribosomes. Eukaryotes process the mRNA and export it first."],
-    bins: ["Prokaryote", "Eukaryote"],
-    items: [["Translation begins while the mRNA is still being made", 0], ["The mRNA is capped, spliced and polyadenylated first", 1], ["Transcription and translation occur in separate compartments", 1], ["Translation on rough ER ribosomes", 1], ["Short-lived mRNAs (minutes)", 0], ["Long-lived mRNAs (hours)", 1], ["A polysome of 17 ribosomes on one mRNA", 0]] },
-  { type: "classify", title: "Match the RNA to its job", solved: "Most RNAs never become protein: they build ribosomes, carry amino acids, splice, and silence.", tip: "Different RNAs do different jobs.",
-    voice: ["Only about 2% of the genome codes protein. snRNA, miRNA, siRNA, snoRNA, lncRNA: tuning dials."],
-    bins: ["mRNA", "tRNA", "rRNA", "snRNA", "miRNA / siRNA", "snoRNA", "lncRNA"],
-    items: [["Carries the code from the gene to the ribosome", 0], ["Cloverleaf with an anticodon and an amino acid end", 1], ["Forms the ribosome's core", 2], ["Part of the spliceosome", 3], ["Blocks translation or targets mRNA for destruction (RNA interference)", 4], ["Guides modification of rRNA", 5], ["Long, regulatory; such as Xist", 6]] },
-  { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
-    bank: ["tRNA", "anticodon", "ribosome", "A site", "P site", "E site", "release factor", "polysome", "cap", "5' UTR", "3' UTR", "poly-A tail", "half-life", "siRNA", "miRNA", "snRNA", "lncRNA", "uracil", "plasmid"],
+  { type: "drill", title: "Cards", voice: ["Type each answer. Two right in a row masters a card; a miss comes back a few cards later."],
+    bank: ["tRNA", "anticodon", "A site", "P site", "E site", "release factor", "polysome", "free ribosome", "rough ER", "16S", "ribose", "2′", "cap", "3' UTR", "poly-A tail", "half-life", "lifetime", "siRNA", "miRNA", "snRNA", "Xist", "uracil", "2"],
     cards: [
-      C("The RNA that carries an amino acid.", ["trna", "transfer rna"]), C("The three bases on tRNA that pair with a codon.", ["anticodon", "the anticodon"]),
+      { make() { let c; do { c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); } while (Code.aa(c) === "Stop"); return { q: "mRNA codon <b class='mono'>5′-" + c + "-3′</b>. Type the anticodon, written 3′ to 5′.", a: [...c].map(b => PAIR[b]).join("").toLowerCase() }; } },
+      C("The RNA that carries an amino acid.", ["trna", "transfer rna"]), C("The three bases on a tRNA that pair with a codon.", ["anticodon"]),
       C("The ribosome site where the new tRNA enters.", ["a site", "a"]), C("The ribosome site that holds the growing chain.", ["p site", "p"]), C("The ribosome site where empty tRNAs leave.", ["e site", "e"]),
       C("The protein that releases the polypeptide at a stop codon.", ["release factor"]),
-      C("Several ribosomes on one mRNA.", ["polysome", "polysomes", "polyribosome"]),
-      C("The protective structure at the 5′ end of eukaryotic mRNA.", ["cap", "5' cap", "5′ cap"]),
-      C("The untranslated region before the start codon.", ["5' utr", "5′ utr", "5 prime utr"]),
-      C("The untranslated region after the stop codon.", ["3' utr", "3′ utr", "3 prime utr"]),
-      C("The string of A's at the end of mRNA.", ["poly-a tail", "poly a tail", "poly-a", "poly a"]),
+      C("Several ribosomes reading one mRNA at once.", ["polysome", "polysomes", "polyribosome"]),
+      C("Where a protein that stays in the cytosol is made.", ["free ribosome", "free ribosomes"]),
+      C("Where a protein to be secreted is made.", ["rough er", "rough endoplasmic reticulum", "er"]),
+      C("The rRNA used to tell bacterial species apart.", ["16s", "16s rrna"]),
+      C("RNA's sugar.", ["ribose"]), C("RNA's sugar has an extra OH on which carbon? (like 1′)", ["2'", "2′", "2", "2 prime"]),
+      C("The protective structure at the 5′ end of a eukaryotic mRNA.", ["cap", "5' cap", "5′ cap"]),
+      C("The untranslated region after the stop codon, where many regulators land.", ["3' utr", "3′ utr", "3 prime utr"]),
+      C("The string of A's at the end of an mRNA.", ["poly-a tail", "poly a tail", "poly-a", "poly a"]),
       C("The time for half the copies of an mRNA to decay.", ["half-life", "half life"]),
-      C("Steady-state mRNA level = synthesis rate times…", ["duration", "lifetime", "half-life", "lifespan"]),
-      C("RNA that targets mRNAs for silencing and is made from a long double strand.", ["sirna"]), C("Small regulatory RNA made from a hairpin.", ["mirna"]),
-      C("RNA in the spliceosome.", ["snrna"]), C("Long non-coding RNA that silences an X chromosome.", ["xist", "lncrna"]),
-      C("RNA has this base in place of thymine.", ["uracil"]), C("Percent of the human genome that codes for protein, roughly.", ["2", "2%", "two"]),
-      C("A small circular DNA used as a vector.", ["plasmid", "a plasmid"])] }
+      C("Steady-state mRNA level = synthesis rate times…", ["lifetime", "duration", "half-life", "lifespan"]),
+      C("Small regulatory RNA made from a hairpin, turning down many mRNAs.", ["mirna", "microrna"]), C("Silencing RNA cut from a long double strand.", ["sirna"]),
+      C("RNA in the spliceosome.", ["snrna"]), C("Long noncoding RNA that silences one X chromosome.", ["xist", "lncrna"]),
+      C("RNA has this base in place of thymine.", ["uracil"]), C("Percent of the human genome that codes for protein, roughly.", ["2", "2%", "two"])] }
 ] });
 
 </script>

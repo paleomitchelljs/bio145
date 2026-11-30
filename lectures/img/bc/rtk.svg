@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 108" width="84" height="108" stroke-linejoin="round" stroke-linecap="round">
+<desc>Receptor tyrosine kinase dimer in a membrane (gray band, extracellular side up). Two single-pass receptors (fill), each with an extracellular ligand-binding domain (fill, top), one transmembrane helix, and an intracellular tyrosine kinase domain (shade) followed by a C-terminal tail (base). Ligand (vermillion circles, a second group) is bound to each ectodomain; phosphotyrosines (small vermillion dots) sit on the kinase activation loops and tails, added in trans by the partner kinase. Fact: ligand binding dimerizes RTKs; the juxtaposed kinase domains cross-phosphorylate each other's tyrosines (activation loop and C-terminal tail), creating docking sites for signaling proteins [Alberts; Lemmon 2010].</desc>
+<rect x="0.75" y="46" width="82.5" height="18" fill="#F2F2F2"/>
+<path d="M0.75,46 L83.25,46 M0.75,64 L83.25,64" fill="none" stroke="#B2B2B2" stroke-width="1.5"/>
+<path d="M27.5,42 L27.5,68 A2.5,2.5 0 0 0 32.5,68 L32.5,42 A2.5,2.5 0 0 0 27.5,42Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M21,42 C19.2,40 19.2,35.7 19,32 C18.8,28.3 19.2,23.5 20,20 C20.8,16.5 22.3,13 24,11 C25.7,9 28,8 30,8 C32,8 34.3,9 36,11 C37.7,13 39.2,16.5 40,20 C40.8,23.5 41.2,28.3 41,32 C40.8,35.7 40.8,40 39,42 C37.2,44 33,44 30,44 C27,44 22.8,44 21,42Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M20,70 C18,72.2 17.7,76.7 18,80 C18.3,83.3 20,88 22,90 C24,92 27.3,92 30,92 C32.7,92 36,92 38,90 C40,88 41.7,83.3 42,80 C42.3,76.7 42,72.2 40,70 C38,67.8 33.3,67 30,67 C26.7,67 22,67.8 20,70Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M28,91 C27.5,92 26.7,95.3 25,97 C23.3,98.7 20.5,100.3 18,101 C15.5,101.7 11.3,101 10,101" fill="none" stroke="#0072B2" stroke-width="2"/>
+<path d="M51.5,42 L51.5,68 A2.5,2.5 0 0 0 56.5,68 L56.5,42 A2.5,2.5 0 0 0 51.5,42Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M45,42 C43.2,40 43.2,35.7 43,32 C42.8,28.3 43.2,23.5 44,20 C44.8,16.5 46.3,13 48,11 C49.7,9 52,8 54,8 C56,8 58.3,9 60,11 C61.7,13 63.2,16.5 64,20 C64.8,23.5 65.2,28.3 65,32 C64.8,35.7 64.8,40 63,42 C61.2,44 57,44 54,44 C51,44 46.8,44 45,42Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M44,70 C42,72.2 41.7,76.7 42,80 C42.3,83.3 44,88 46,90 C48,92 51.3,92 54,92 C56.7,92 60,92 62,90 C64,88 65.7,83.3 66,80 C66.3,76.7 66,72.2 64,70 C62,67.8 57.3,67 54,67 C50.7,67 46,67.8 44,70Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M56,91 C56.5,92 57.3,95.3 59,97 C60.7,98.7 63.5,100.3 66,101 C68.5,101.7 72.7,101 74,101" fill="none" stroke="#0072B2" stroke-width="2"/>
+<circle cx="21" cy="9" r="5.5" fill="#F3D2B8" stroke="#753400" stroke-width="1.5"/>
+<circle cx="63" cy="9" r="5.5" fill="#F3D2B8" stroke="#753400" stroke-width="1.5"/>
+<circle cx="21" cy="99.6" r="2.6" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+<circle cx="11" cy="101" r="2.6" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+<circle cx="38" cy="75" r="2.6" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+<circle cx="63" cy="99.6" r="2.6" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+<circle cx="73" cy="101" r="2.6" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+<circle cx="46" cy="75" r="2.6" fill="#D55E00" stroke="#753400" stroke-width="1"/>
+</svg>

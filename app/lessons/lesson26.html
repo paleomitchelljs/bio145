@@ -23,6 +23,7 @@
   .answers button { text-align:left; background:#fff; color:var(--ink); border:1px solid var(--rule); border-radius:4px; padding:6px 9px; font-size:13px; cursor:pointer; }
   .answers button.on { border-color:var(--ink); background:#efeee8; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 26</h1></header>
@@ -30,7 +31,7 @@
 <nav class="toc" id="toc">
   <a href="#stageA" id="tocA">A</a>
   <a href="#stageB" id="tocB" class="locked">B</a>
-  <a href="#stageC" id="tocC" class="locked">F</a>
+  <a href="#stageC" id="tocC" class="locked">G</a>
 </nav>
 
 <!-- ========== STAGE A — mystery traits (JM: "one where students cross fixed phenotypes and the back cross and such to try and
@@ -106,8 +107,8 @@
 
 <!-- ========== STAGE C — the drill ========== -->
 <section class="stage stage-locked" id="stageC">
-  <h2 class="stage-h">F</h2>
-  <div class="lock-banner">Finish Stage E to unlock this section.</div>
+  <h2 class="stage-h">G</h2>
+  <div class="lock-banner">Finish Stage F to unlock this section.</div>
   <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card.</li></ul></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
@@ -257,32 +258,42 @@ C_CARDS.push(
   { q: "Blood type of a person who is Iᴬi.", a: ["a", "type a"] },
   { q: "One gene hiding what another gene does is…", a: ["epistasis", "epistatic"] },
   { q: "A Labrador that is ee at the E gene has what coat?", a: ["yellow"] },
-  { q: "Two BbEe Labradors: the ratio of black : chocolate : yellow puppies.", a: ["9:3:4", "9 3 4", "9 : 3 : 4"] });
-C_BANK.push("plasticity", "epistasis", "yellow", "AB", "9:3:4", "body weight");
+  { q: "Two BbEe Labradors: the ratio of black : chocolate : yellow puppies.", a: ["9:3:4", "9 3 4", "9 : 3 : 4"] },
+  { q: "A Labrador that is bb, with at least one E: what coat?", a: ["chocolate", "brown"] },
+  { q: "The gene behind both an arm defect and a heart defect in the same baby.", a: ["tbx5"] },
+  { q: "Two parents with the same height can have a kid taller than both. The trait is…", a: ["polygenic", "polygenic inheritance"] },
+  { q: "On which chromosome does a bad recessive mutation show in males with one copy?", a: ["x", "the x", "x chromosome"] });
+C_BANK.push("plasticity", "epistasis", "yellow", "AB", "9:3:4", "body weight", "chocolate", "TBX5", "X");
 let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(11 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
-const KX = Kit.extra({ before: "stageC", off: 11 + C_CARDS.length, prev: "B", next: "F", stages: [
+const KX = Kit.extra({ before: "stageC", off: 11 + C_CARDS.length, prev: "B", next: "G", stages: [
   { key: "X1", label: "C", type: "classify", title: "How much does the environment move it?", tip: "Every trait is genes in an environment. Some barely move whatever the environment does; some are mostly environment.",
     voice: ["Genes in an environment. Raise a baby in a cage on white rice and LeBron James is not LeBron James.", "North and South Korea share their genes and differ in height."],
     solved: "Plasticity is a property of the trait, not the gene: the count of eyes barely moves, height moves some, a learned skill moves a lot.",
     bins: ["Low plasticity", "Moderate plasticity", "High plasticity"],
     items: [["Number of eyes", 0], ["Number of limbs", 0], ["Adult height (compare North and South Korea)", 1], ["Body weight", 1], ["Skill at basketball", 2], ["A learned language", 2], ["Which infections your immune system remembers", 2]] },
-  { key: "X2", label: "D", type: "classify", title: "Blood types", tip: "Three alleles at one gene: Iᴬ puts the A sugar on red cells, Iᴮ the B sugar, i neither. Each person carries two.",
+  { key: "X2", label: "D", type: "classify", title: "Blood types", pic: "red-blood-cell", tip: "Three alleles at one gene: Iᴬ puts the A sugar on red cells, Iᴮ the B sugar, i neither. Each person carries two.",
     voice: ["Three alleles, and AB shows both: codominance. Type O carries neither sugar, so it can be given to anyone."],
     solved: "Iᴬ and Iᴮ are codominant: both sugars show. i adds nothing, so Iᴬi is type A and only ii is type O.",
     bins: ["Type A", "Type B", "Type AB", "Type O"], n: 12,
     make: () => { const al = () => pick(["Iᴬ", "Iᴬ", "Iᴮ", "i", "i", "i"]), g = [al(), al()].sort((a, b) => (a === "i") - (b === "i") || a.localeCompare(b)), A = g.includes("Iᴬ"), B = g.includes("Iᴮ");
       return { q: "Genotype <b class='mono'>" + g.join("") + "</b>", bin: A && B ? 2 : A ? 0 : B ? 1 : 3 }; } },
-  { key: "X3", label: "E", type: "classify", title: "Labrador coats", tip: "Two genes, one pathway. B makes black pigment; bb makes brown (chocolate) instead. E deposits the pigment in the hair; an ee dog deposits none and is yellow, whatever it carries at B. The puppies here come from two black parents, both BbEe.",
+  { key: "X3", label: "E", type: "classify", title: "Labrador coats", pic: "dog", tip: "Two genes, one pathway. B makes black pigment; bb makes brown (chocolate) instead. E deposits the pigment in the hair; an ee dog deposits none and is yellow, whatever it carries at B. The puppies here come from two black parents, both BbEe.",
     voice: ["Gene interaction: one gene makes the pigment, another puts it in the hair.", "Sort the puppies. Watch the counts."],
     solved: "ee hides whatever B says, so two BbEe parents give about 9 black : 3 chocolate : 4 yellow, not the 9:3:3:1 of two independent traits. That is epistasis.",
     bins: ["Black", "Chocolate", "Yellow"], n: 32, ratio: 16,
     make: () => { const loc = (x, X) => [pick([X, x]), pick([X, x])].sort().reverse().join(""), b = loc("b", "B"), e = loc("e", "E");
       return { q: "Puppy <b class='mono'>" + b + " " + e + "</b>", bin: e === "ee" ? 2 : b === "bb" ? 1 : 0 }; } }
+  ,{ key: "X4", label: "F", type: "classify", title: "Two parents of the same height", pic: ["man", "woman", "ruler"], tip: "Height here is four genes. Each capital letter is a tall allele, and every tall allele adds the same amount. Both parents carry 4 tall alleles of 8, but not the same ones: mom is <b class='mono'>AA Bb Cc dd</b>, dad is <b class='mono'>aa Bb Cc DD</b>. Each card is one of their kids. Count its tall alleles and compare.",
+    voice: ["Name a protein that matters for height.", "Same height, different alleles. Each kid gets one of each pair."],
+    solved: "A kid can carry as many as 6 tall alleles (taller than both parents) or as few as 2 (shorter than both); most land near the parents. Real height is thousands of loci, plus plasticity on top.",
+    bins: ["Taller than the parents", "Same as the parents", "Shorter than the parents"], n: 24, ratio: 16,
+    make: () => { const two = (x, X) => [pick([X, x]), pick([X, x])].sort().join(""), b = two("b", "B"), c = two("c", "C"), g = ["Aa", b, c, "Dd"], t = g.join("").replace(/[a-z]/g, "").length;
+      return { q: "Kid <b class='mono'>" + g.join(" ") + "</b>", bin: t > 4 ? 0 : t === 4 ? 1 : 2 }; } }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson26", version: 2, stages: KEYS, required: "C", bits: 11 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson26", version: 3, stages: KEYS, required: "C", bits: 11 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "6 of 6"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => KX.resize());

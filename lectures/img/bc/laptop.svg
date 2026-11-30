@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 65" width="96" height="65" stroke-linejoin="round" stroke-linecap="round">
+<desc>Laptop computer, front view with the base in slight perspective: open lid (white, gray outline) with a screen (blue wash) showing an abstract plot (gray axes, a fitted line in blue base, points in blue shade), and the keyboard deck (gray fill, key rows and touchpad in gray shade). Generic, unbranded; stands for a computational analysis step. Labelable: screen (plot), keyboard.</desc>
+<rect x="14" y="3" width="68" height="46" rx="4" fill="#FFFFFF" stroke="#464646" stroke-width="1.5"/>
+<rect x="19" y="8" width="58" height="36" rx="2" fill="#E6F1F7" stroke="#464646" stroke-width="1"/>
+<path d="M25,13 L25,39 L71,39" fill="none" stroke="#7F7F7F" stroke-width="1"/>
+<path d="M28,35 C29.5,34.3 34,32.3 37,31 C40,29.7 43,28.7 46,27 C49,25.3 51.7,23 55,21 C58.3,19 64.2,16 66,15" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<circle cx="31" cy="32" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="38" cy="33" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="44" cy="25" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="50" cy="27" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="57" cy="19" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="63" cy="20" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="36" cy="28" r="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M14,50 L82,50 L93,60 C94,61 93.5,62 92,62 L4,62 C2.5,62 2,61 3,60 Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M20,53 L76,53 M17,56.5 L79,56.5" fill="none" stroke="#B2B2B2" stroke-width="1"/>
+<rect x="40" y="58.5" width="16" height="2" rx="1" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+</svg>

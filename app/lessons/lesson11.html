@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 11</h1></header>
@@ -35,10 +36,22 @@ const pump = S => {
   const ghk = 61.5 * Math.log10((pK * 5 + pNa * 145) / (pK * kIn + pNa * naIn)), vm = ghk + (S.atp ? -3 : 0);
   return { naIn, kIn, vm };
 };
-Kit.run({ id: "b145_lesson11", num: 11, version: 3, stages: [
+Kit.run({ id: "b145_lesson11", num: 11, version: 4, stages: [
+  { type: "pick", title: "Tonicity and gradients", solved: "Water follows solutes, so a cell's own contents are an osmotic problem it pays to manage.", tip: "Hypo- means low, hyper- means high; water follows solutes.",
+    voice: ["Hypo means low (hypothesis: low thought). Water follows solutes.", "A proton pump is a bucket on a pulley: the gradient it builds can later drive ATP synthase."],
+    qs: [
+      { q: "A red blood cell is placed in a solution with less solute than the cell. The solution is…", ok: "Hypotonic, and the cell swells", no: ["Hypertonic, and the cell swells", "Isotonic, and the cell swells", "Hypotonic, and the cell shrinks"], why: "Water moves in toward the higher solute." },
+      { q: "A plant cell in a strongly hypertonic solution…", ok: "Loses water and the membrane pulls from the wall (plasmolysis)", no: ["Bursts", "Stays turgid", "Gains water until it pops"], why: "A wall prevents bursting but not shrinking." },
+      { q: "Why does a cell run antiporters that trade ions for ions?", ok: "To bring things in without changing the total solute", no: ["To make ATP", "To digest the cargo", "To make the cell hypertonic"], why: "Symporters add solute and worsen the osmotic problem." },
+      { q: "How does anchoring enzymes to a membrane speed a pathway?", ok: "It raises their encounter rate with each other and their substrates", no: ["It lowers the activation energy to zero", "It adds ATP", "It makes them nonpolar"], why: "Cristae are folded to hold more membrane (book 4.4, 7.4)." },
+      { q: "Acetylcholine is released by one cell and opens a door on the next. This is…", ok: "A membrane acting as an interface between cells", no: ["Simple diffusion of a gas", "A gap junction", "Active transport against a gradient"], why: "One cell makes the key, the other cell's door opens." }] },
+  { type: "classify", title: "Which way across?", solved: "Down a gradient is free, through the lipids or a protein door. Against it costs ATP, directly or through another gradient. Big cargo goes by vesicle.", tip: "Passive moves down a gradient with no energy. Active spends ATP or uses a gradient someone else made. Bulk moves in vesicles.",
+    voice: ["What lets things simply diffuse through the membrane? What gives a protein its shape?", "Simple diffusion, facilitated diffusion, active transport, vesicles. Uniporter, symporter, antiporter describe the number and direction of cargo."],
+    bins: ["Simple diffusion", "Facilitated diffusion", "Active transport", "Vesicle (bulk) transport"],
+    items: [["Oxygen slipping through the bilayer", 0], ["A steroid hormone entering a cell", 0], ["Water through an aquaporin", 1], ["Glucose through a GLUT carrier", 1], ["A voltage-gated channel opening", 1], ["The Na⁺/K⁺ pump", 2], ["A proton pump", 2], ["A symporter importing glucose with Na⁺", 2], ["A macrophage engulfing a bacterium", 3, "macrophage"], ["Taking up LDL by receptor-mediated endocytosis", 3, "transport-vesicle"], ["A cell releasing insulin by exocytosis", 3, "pancreas"], ["Pinocytosis: a cell sipping fluid", 3]] },
   { type: "sim", title: "What makes the inside negative", tip: "Outside the cell it is always 145 mM Na⁺ and 5 mM K⁺. The bars show the inside. The pump spends one ATP to move 3 Na⁺ out and 2 K⁺ in. K⁺ leak channels let K⁺ cross on its own, down its gradient.",
     solved: "The pump builds the gradients; the K⁺ leaking back out through open channels makes almost all of the voltage. The pump's own 3-for-2 trade is worth about 3 mV.",
-    voice: ["Active transport moves things against the gradient, like spilling water into a full glass: it costs ATP.", "Three out, two in: an antiporter. Where does the negative inside come from?"],
+    voice: ["A bucket on a pulley, pulled up. When you let go, what does that generate?", "Active transport moves things against the gradient, like spilling water into a full glass: it costs ATP.", "Three out, two in: an antiporter. Where does the negative inside come from?"],
     w: 620, h: 250,
     controls: [{ id: "atp", label: "ATP available (the pump runs)", type: "check", val: true }, { id: "leak", label: "K⁺ leak channels open", min: 0, max: 100, step: 1, val: 50, fmt: v => v + "%" }, { id: "hrs", label: "Hours since ATP ran out", min: 0, max: 10, step: 0.5, val: 0, fmt: v => v + " h" }],
     readout: S => { const p = pump(S); return "Na⁺ inside: <b>" + p.naIn.toFixed(0) + " mM</b> · K⁺ inside: <b>" + p.kIn.toFixed(0) + " mM</b> · membrane potential: <b>" + p.vm.toFixed(0) + " mV</b>" + (S.atp && S.hrs > 0 ? " · the pump is running, so time changes nothing" : ""); },
@@ -56,22 +69,10 @@ Kit.run({ id: "b145_lesson11", num: 11, version: 3, stages: [
       { text: "With the pump running and most K⁺ channels open (80% or more), get the inside to −60 mV or below", test: S => S.atp && S.leak >= 80 && pump(S).vm <= -60 },
       { text: "Keep the pump running and close every K⁺ leak channel: the inside sits within 15 mV of zero", test: S => S.atp && S.leak === 0 && pump(S).vm > -15 },
       { text: "Take away the ATP and wait 6 hours or more: Na⁺ inside above 100 mM", test: S => !S.atp && S.hrs >= 6 && pump(S).naIn > 100 }] },
-  { type: "classify", title: "Which way across?", solved: "Down a gradient is free, through the lipids or a protein door. Against it costs ATP, directly or through another gradient. Big cargo goes by vesicle.", tip: "Passive moves down a gradient with no energy. Active spends ATP or uses a gradient someone else made. Bulk moves in vesicles.",
-    voice: ["Simple diffusion, facilitated diffusion, active transport, vesicles. Uniporter, symporter, antiporter describe the number and direction of cargo."],
-    bins: ["Simple diffusion", "Facilitated diffusion", "Active transport", "Vesicle (bulk) transport"],
-    items: [["Oxygen slipping through the bilayer", 0], ["A steroid hormone entering a cell", 0], ["Water through an aquaporin", 1], ["Glucose through a GLUT carrier", 1], ["A voltage-gated channel opening", 1], ["The Na⁺/K⁺ pump", 2], ["A proton pump", 2], ["A symporter importing glucose with Na⁺", 2], ["A macrophage engulfing a bacterium", 3], ["Taking up LDL by receptor-mediated endocytosis", 3], ["A cell releasing insulin by exocytosis", 3], ["Pinocytosis: a cell sipping fluid", 3]] },
-  { type: "classify", title: "Match the junction", solved: "Tight junctions seal, gap junctions connect, desmosomes and adherens junctions hold on; plants run plasmodesmata through their walls.", tip: "Match each job to the junction.",
-    voice: ["Gap junctions pass ions (heart cells beat together). Tight junctions seal sheets. Desmosomes rivet. Adherens link actin through cadherins. Plants have plasmodesmata."],
+  { type: "classify", title: "Match the junction", pic: ["simple-columnar-epithelium", "cardiomyocyte"], solved: "Tight junctions seal, gap junctions connect, desmosomes and adherens junctions hold on; plants run plasmodesmata through their walls.", tip: "Match each job to the junction.",
+    voice: ["When two recognition proteins bind, what happens to the shape of each?", "Gap junctions pass ions (heart cells beat together). Tight junctions seal sheets. Desmosomes rivet. Adherens link actin through cadherins. Plants have plasmodesmata."],
     bins: ["Tight junction", "Gap junction", "Desmosome", "Adherens junction", "Plasmodesmata"],
-    items: [["Seals epithelial cells so gut contents don't leak", 0], ["Made of connexins; lets calcium pass between heart cells", 1], ["A rivet that resists stretching in skin and heart", 2], ["Cadherins link neighbors' actin", 3], ["A channel lined by a desmotubule in plant cell walls", 4], ["Allows cells to beat in synchrony", 1], ["Keeps the lumen separate from the blood", 0]] },
-  { type: "pick", title: "Tonicity and gradients", solved: "Water follows solutes, so a cell's own contents are an osmotic problem it pays to manage.", tip: "Hypo- means low, hyper- means high; water follows solutes.",
-    voice: ["Hypo means low (hypothesis: low thought). Water follows solutes.", "A proton pump is a bucket on a pulley: the gradient it builds can later drive ATP synthase."],
-    qs: [
-      { q: "A red blood cell is placed in a solution with less solute than the cell. The solution is…", ok: "Hypotonic, and the cell swells", no: ["Hypertonic, and the cell swells", "Isotonic, and the cell swells", "Hypotonic, and the cell shrinks"], why: "Water moves in toward the higher solute." },
-      { q: "A plant cell in a strongly hypertonic solution…", ok: "Loses water and the membrane pulls from the wall (plasmolysis)", no: ["Bursts", "Stays turgid", "Gains water until it pops"], why: "A wall prevents bursting but not shrinking." },
-      { q: "Why does a cell run antiporters that trade ions for ions?", ok: "To bring things in without changing the total solute", no: ["To make ATP", "To digest the cargo", "To make the cell hypertonic"], why: "Symporters add solute and worsen the osmotic problem." },
-      { q: "How does anchoring enzymes to a membrane speed a pathway?", ok: "It raises their encounter rate with each other and their substrates", no: ["It lowers the activation energy to zero", "It adds ATP", "It makes them nonpolar"], why: "Cristae are folded to hold more membrane (book 4.4, 7.4)." },
-      { q: "Acetylcholine is released by one cell and opens a door on the next. This is…", ok: "A membrane acting as an interface between cells", no: ["Simple diffusion of a gas", "A gap junction", "Active transport against a gradient"], why: "One cell makes the key, the other cell's door opens." }] },
+    items: [["Seals epithelial cells so gut contents don't leak", 0, "small-intestine"], ["Made of connexins; lets calcium pass between heart cells", 1, "cardiomyocyte"], ["A rivet that resists stretching in skin and heart", 2, "skin-cross-section"], ["Cadherins link neighbors' actin", 3], ["A channel lined by a desmotubule in plant cell walls", 4, "plant-cell"], ["Allows cells to beat in synchrony", 1], ["Keeps the lumen separate from the blood", 0]] },
   { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
     bank: ["potassium", "hypotonic", "hypertonic", "isotonic", "aquaporin", "facilitated diffusion", "active transport", "sodium-potassium pump", "antiporter", "symporter", "uniporter", "electrochemical gradient", "exocytosis", "phagocytosis", "pinocytosis", "receptor-mediated endocytosis", "tight junction", "gap junction", "desmosome", "adherens junction", "plasmodesmata", "connexin", "cadherin"],
     cards: [

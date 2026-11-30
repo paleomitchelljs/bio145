@@ -3,7 +3,7 @@
  * he says the sentences. */
 (function () {
   'use strict';
-  const D = window.Deck, F = D.figs, { svg, st, arrow } = D.chem;
+  const D = window.Deck, F = D.figs, { svg, st, arrow } = D.chem, I = D.ico;
 
   const txt = (x, y, s, cls, style) => `<text class="${cls || 'f-t'}" x="${x}" y="${y}"${style ? ` style="${style}"` : ''}>${s}</text>`;
   const strike = (x1, x2, y) => `<path class="f-ink k2l" style="stroke-width:6" d="M${x1} ${y}H${x2}"/>`;
@@ -68,15 +68,14 @@
       tips.map((t) => `<circle class="${cls}" cx="${t}" cy="205" r="9"/>`).join('');
     const bubble = (x, cls) => `<circle class="${cls}" cx="${x}" cy="560" r="34"/><path class="f-ink k5l" style="stroke-width:4" d="M${x - 20} 560c7-10 13 10 20 0s13 10 20 0"/>`;
     const tag = (x, s, cls) => `<rect class="${cls}" x="${x - 115}" y="138" width="230" height="48" rx="12"/>` + txt(x, 171, s, 'f-t2 f-mid', 'fill:var(--ink)');
-    const rover = (x, y) => `<rect class="f-card" x="${x - 60}" y="${y}" width="120" height="44" rx="8"/><path class="f-ink2" d="M${x + 40} ${y}v-40M${x + 28} ${y - 52}h26v16h-26z"/>` +
-      [-45, 0, 45].map((d) => `<circle class="f-board2" style="stroke:var(--ink-2);stroke-width:3" cx="${x + d}" cy="${y + 58}" r="16"/>`).join('');
     const earth = [130, 380, 630];
     return svg(1480, 620,
       st(0, tree(380, earth, 'k3') + bubble(380, 'k6s') +
         txt(430, 568, 'RNA copying itself, in a bubble of lipids', 'f-t2') + txt(400, 450, 'a genetic code evolves', 'f-t2') + txt(400, 355, 'DNA', 'f-t2') +
+        I('man', 95, 0, 70, 84) + I('e-coli', 310, 20, 140, 50) + I('mushroom', 590, 4, 80, 80) +
         txt(130, 115, 'you', 'f-t f-mid') + txt(380, 115, 'a bacterium', 'f-t f-mid') + txt(630, 115, 'a mushroom', 'f-t f-mid')) +
       st(1, tree(1100, [900, 1100, 1300], 'k1') + bubble(1100, 'k1s') + txt(1100, 115, 'start life over', 'f-tb f-mid') + tag(1100, 'a different code', 'f-card')) +
-      st(2, rover(1370, 470) + txt(1370, 600, 'or on Mars', 'f-t2 f-mid')) +
+      st(2, I('rocket', 1320, 400, 100, 160) + txt(1370, 600, 'or on Mars', 'f-t2 f-mid')) +
       st(3, earth.map((x) => tag(x, 'ACT → threonine', 'f-accsoft')).join('')));
   };
 
@@ -89,25 +88,25 @@
       return `<path class="${i === 1 ? 'f-dash' : 'f-ink2'}" d="M${(x1 + a * dx).toFixed(1)} ${(y1 + a * dy).toFixed(1)}L${(x1 + b * dx).toFixed(1)} ${(y1 + b * dy).toFixed(1)}"/>`;
     }).join('');
     const up = [[150, 300], [330, 232], [520, 205], [700, 192], [870, 190]], down = [[150, 300], [330, 368], [520, 395], [700, 408], [870, 410]];
-    const sperm = `<ellipse class="k3s" cx="1062" cy="190" rx="16" ry="11"/><path class="f-ink2" style="stroke:var(--k3)" d="M1046 190c-12-9-22 9-34 0s-22 9-34 0"/>`;
+    const sperm = I('sperm', 975, 172, 130, 36, { flip: true });
     return svg(1500, 600,
-      st(0, sperm + c(1062, 410, 34) + c(1240, 300, 40) + arrow(1080, 200, 1203, 278) + arrow(1098, 396, 1203, 322) +
+      st(0, sperm + I('oocyte', 1022, 370, 80, 80) + I('zygote', 1192, 252, 96, 96) + arrow(1080, 200, 1203, 278) + arrow(1098, 396, 1203, 322) +
         txt(1062, 145, 'a live sperm', 'f-t2 f-mid') + txt(1062, 478, 'a live egg', 'f-t2 f-mid') + txt(1240, 372, 'a live zygote', 'f-t2 f-mid') + txt(1240, 406, 'you', 'f-t f-mid')) +
       st(1, line(up) + line(down) + [up, down].map((p) => p.slice(1, 4).map(([x, y]) => c(x, y, 20)).join('')).join('') +
-        c(150, 300, 30) + c(870, 190, 30) + c(870, 410, 30) + arrow(902, 190, 974, 190) + arrow(902, 410, 1022, 410) +
-        txt(870, 140, 'your father', 'f-t2 f-mid') + txt(870, 478, 'your mother', 'f-t2 f-mid') +
+        c(150, 300, 30) + I('man', 836, 150, 68, 80) + I('woman', 836, 370, 68, 80) + arrow(902, 190, 974, 190) + arrow(902, 410, 1022, 410) +
+        txt(870, 138, 'your father', 'f-t2 f-mid') + txt(870, 482, 'your mother', 'f-t2 f-mid') +
         txt(60, 375, 'the origin of life', 'f-t2') + txt(60, 407, '3.5 billion years ago', 'f-t2')) +
       st(2, txt(560, 560, 'never not alive', 'f-tacc f-mid', 'font-size:36px')) +
-      st(3, arrow(1282, 300, 1384, 300) + c(1416, 300, 30) + txt(1416, 360, 'a kid', 'f-t2 f-mid')));
+      st(3, arrow(1290, 300, 1384, 300) + I('child', 1392, 262, 48, 76) + txt(1416, 370, 'a kid', 'f-t2 f-mid')));
   };
 
   /* the time machine: one cell in your father divided, and one side of it became you */
   F.divide = () => svg(1400, 560,
-    `<rect class="f-card" x="100" y="50" width="540" height="460" rx="30"/>` + txt(130, 100, 'your father', 'f-t2') +
+    `<rect class="f-card" x="100" y="50" width="540" height="460" rx="30"/>` + I('man', 560, 60, 60, 72) + txt(130, 100, 'your father', 'f-t2') +
     `<circle class="k3s" cx="260" cy="280" r="56"/>` + arrow(322, 250, 432, 196) + arrow(322, 310, 432, 364) +
     `<circle class="k3s" cx="480" cy="180" r="40"/><circle class="k3s" cx="480" cy="380" r="40"/>` + txt(260, 380, 'one cell divides', 'f-t2 f-mid') +
     `<path class="f-dash" d="M522 180H900M522 380H900"/>` + txt(770, 160, 'many divisions later', 'f-tm f-mid') +
-    `<circle class="k3s" cx="950" cy="180" r="40"/><circle class="k3s" cx="950" cy="380" r="40"/>` + txt(1010, 190, 'you') + txt(1010, 390, 'your sibling'));
+    `<circle class="k3s" cx="950" cy="180" r="40"/><circle class="k3s" cx="950" cy="380" r="40"/>` + txt(1010, 190, 'you') + txt(1010, 390, 'your sibling') + I('man', 1190, 130, 60, 90) + I('woman', 1250, 330, 60, 90));
 
   /* homeo, same; stasis, stay. A level held steady: salt goes up, bring it down */
   F.homeo = () => svg(1480, 650,
@@ -142,7 +141,8 @@
   F.scorecard = () => {
     const cols = [520, 760, 980, 1180], V = 1370, ys = [165, 260, 355, 450, 545];
     const rows = [['a bacterium', 'yyyy', 'yes'], ['fire', 'nssy', 'no'], ['a photocopy', 'ynnn', 'no'], ['a virus', 'ynnn', 'not really'], ['a program that copies itself', 'yqyy', '?']];
-    const marks = (i) => txt(40, ys[i] + 10, rows[i][0]) + [...rows[i][1]].map((m, j) => mark[m](cols[j], ys[i])).join('');
+    const pics = [I('e-coli', 22, -24, 86, 36), I('candle', 34, -36, 60, 62), `<g transform="translate(46 -34) scale(0.27)"><rect class="f-card" width="150" height="200" rx="8"/><path class="f-thin" d="M22 44h70M22 74h106M22 104h106"/></g>`, I('virus', 38, -30, 56, 56), I('laptop', 30, -30, 72, 54)];
+    const marks = (i) => `<g transform="translate(0 ${ys[i]})">${pics[i]}</g>` + txt(118, ys[i] + 10, rows[i][0]) + [...rows[i][1]].map((m, j) => mark[m](cols[j], ys[i])).join('');
     const verdict = (i) => txt(V, ys[i] + 11, rows[i][2], 'f-tb f-mid', rows[i][2] === 'yes' ? 'fill:var(--k3)' : '');
     const head = txt(520, 52, 'reproduces', 'f-t2 f-mid') + txt(520, 82, 'with heredity', 'f-t2 f-mid') + txt(760, 82, 'metabolism', 'f-t2 f-mid') +
       txt(980, 82, 'homeostasis', 'f-t2 f-mid') + txt(1180, 82, 'growth', 'f-t2 f-mid') + txt(V, 82, 'alive?', 'f-t2 f-mid') + `<path class="f-thin" d="M30 106H1470M1270 30V590"/>`;
@@ -154,7 +154,7 @@
   /* the pots, as JM writes them on the board: weights at time 0, 1 and 2 */
   F.pots = () => {
     const T = [690, 940, 1210], ys = [140, 245, 350, 460, 550];
-    const pot = (y) => `<g transform="translate(110 ${y})"><path class="k4s" d="M-32-14h64l-10 40h-44z"/><path class="f-ink k3l" style="stroke-width:4" d="M0-14v-24"/><ellipse class="k3s" cx="9" cy="-36" rx="11" ry="6"/></g>`;
+    const pot = (y) => I('houseplant', 80, y - 40, 60, 66);
     const val = (c, r, s, style) => txt(T[c], ys[r] + 12, s, 'f-tb f-mid', style);
     const lab = (r, s) => txt(180, ys[r] + 10, s);
     return svg(1500, 600,
@@ -166,6 +166,16 @@
         val(2, 0, '1.5X') + val(2, 1, 'dead', 'fill:var(--k2)') + val(2, 2, '1.35X')) +
       st(4, `<path class="f-thin" d="M40 405H1460"/>` + pot(ys[3]) + pot(ys[4]) + lab(3, 'less soil') + lab(4, 'more soil') +
         val(0, 3, 'Y &lt; X') + val(0, 4, 'Z &gt; X') + val(2, 3, 'grew less') + val(2, 4, 'grew no more')));
+  };
+
+  /* kinds of biology, big to small: who studies what */
+  F.kinds = () => {
+    const big = [['evergreen-tree', 'ecologists'], ['human-heart', 'anatomists'], ['frog', 'herpetologists'], ['parrot', 'ornithologists'], ['mouse', 'mammalogists']];
+    const small = [['e-coli', 'microbiologists'], ['dna', 'geneticists']];
+    const card = ([ic, s], x) => `<rect class="f-card" x="${x}" y="120" width="180" height="260" rx="20"/>` + I(ic, x + 25, 140, 130, 150) + txt(x + 90, 345, s, 'f-t2 f-mid', 'font-size:22px');
+    return svg(1480, 500,
+      txt(40, 70, 'Big', 'f-tb') + big.map((k, i) => card(k, 30 + i * 196)).join('') +
+      `<path class="f-thin" d="M1010 40V420"/>` + txt(1040, 70, 'Small', 'f-tb') + small.map((k, i) => card(k, 1040 + i * 216)).join('') );
   };
 
   /* where the mass could come from, struck off one at a time */
@@ -225,9 +235,7 @@
     const xs = [220, 520, 820, 1120], names = ['light', 'soil', 'water', 'air'];
     const J = [[360, 'O₂', 'all oxygen: dies'], [760, 'N₂', 'all nitrogen: dies'], [1160, 'CO₂', 'all carbon dioxide: lives']];
     const jar = (c, gas, alive) => `<rect class="f-card" x="${c - 95}" y="240" width="190" height="230" rx="26"/>` + txt(c, 290, gas, 'f-tb f-mid') +
-      (alive ? `<path class="f-ink k3l" style="stroke-width:5" d="M${c} 462V380"/><ellipse class="k3s" cx="${c - 18}" cy="405" rx="20" ry="9"/><ellipse class="k3s" cx="${c + 18}" cy="388" rx="20" ry="9"/>`
-        : `<path class="f-ink2" style="stroke-width:5" d="M${c} 462C${c} 428 ${c + 6} 410 ${c + 28} 406C${c + 44} 404 ${c + 50} 414 ${c + 50} 428"/>` +
-          `<ellipse class="k6s" cx="${c + 50}" cy="443" rx="7" ry="15"/><ellipse class="k6s" transform="rotate(30 ${c - 6} 444)" cx="${c - 6}" cy="444" rx="7" ry="15"/>`);
+      I('houseplant', c - 60, 330, 120, 130, alive ? {} : { op: 0.3 });
     return svg(1500, 600,
       st(0, `<rect class="f-accsoft" x="${xs[3] - 80}" y="40" width="160" height="70" rx="14"/>` +
         names.map((s, i) => txt(xs[i], 92, s, 'f-tb f-mid', i === 2 ? 'fill:var(--muted)' : '')).join('') +

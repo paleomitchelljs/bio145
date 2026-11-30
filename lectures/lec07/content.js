@@ -1,89 +1,136 @@
-/* Lecture 7: Cell size, diffusion, and endosymbiosis. Pacing from refs/outlines/2026_lec07_outline.tex; slide text from
- * lec_chpt04.pptx slides 1-13, reworded toward the outline. */
+/* Lecture 7: scale, diffusion, surface and volume, big cells, microscopes, prokaryotes and eukaryotes, endosymbiosis.
+ * Order from the 2026 recording (Courses/transcripts/145/transcripts/raw/2026_exam02_lec07_transcript.txt); pictures
+ * after lec_chpt04.pptx slides 1-13 and homework 7. The screen follows lecture 1's rules (see the top of
+ * lec01/content.js): the slide shows what JM would draw or point at, a prompt is only a question he puts to the room,
+ * words on a slide are labels.
+ */
 (function (root) {
   'use strict';
-  const L = [60, 110, 760, 660], R = [860, 110, 700, 660], WIDE = [60, 110, 1480, 660];
+  const FULL = [40, 100, 1520, 680];
+  const none = (n) => Array.from({ length: n }, () => ({}));
+  const os = (fig, who) => `OpenStax Biology 2e, Fig. ${fig}${who ? ` (${who})` : ''}, CC BY 4.0`;
+  const pdb = (who) => `${who || 'David S. Goodsell'}, RCSB PDB-101, CC BY 4.0`;
   const segments = [
     {
-      id: 'title', title: 'Cells: size, diffusion, origins', noHead: true, mins: [0, 1],
+      id: 'title', title: 'Why cells are small', noHead: true, mins: [0, 0.5],
       builds: [{}],
-      items: [{ kind: 'title', box: [100, 180, 1400, 460], kick: 'BIO 145 · Lecture 7 · Chapter 4', text: 'Why cells are small', sub: 'Diffusion, surface and volume, and the bacteria living inside you' }]
+      items: [{ kind: 'title', box: [100, 180, 1400, 460], kick: 'BIO 145 · Lecture 7 · Chapter 4', text: 'Why cells are small' }]
     },
     {
-      id: 'scale', title: 'Scale', mins: [1, 7],
-      builds: [{ prompt: 'Small is not one thing' }, {}, { prompt: 'A mitochondrion is bacterium-sized' }],
-      items: [{ kind: 'fig', box: [40, 120, 1520, 560], fig: 'ratios', builds: [0, 1, 2] }]
+      id: 'exam', title: 'Exam 1', mins: [0.5, 2.7],
+      builds: [{}],
+      items: [{
+        kind: 'points', box: [60, 110, 1480, 660], cls: 'big', noLit: true,
+        lines: [{ t: 'Grades are on Moodle', at: 0 }, { t: 'Questions about yours: my office hours', at: 0 }, { t: 'The note scaffold: likely again before Exam 2', at: 0 }]
+      }]
     },
     {
-      id: 'diffusion', title: 'Diffusion', mins: [7, 15],
-      builds: [
-        { prompt: 'Spreading, with no energy spent' },
-        { prompt: 'Open the membrane' },
-        { prompt: 'Entropy, in space' },
-        { prompt: 'A membrane is the difference between water on a table and water in a bowl' },
-        { prompt: 'Fast over short distances. *Very* slow over long ones.' }
-      ],
+      id: 'unit', title: 'The cell unit', mins: [2.7, 3.4],
+      builds: [{}],
+      items: [{ kind: 'fig', box: [40, 160, 1520, 440], fig: 'roadmap' }]
+    },
+    {
+      id: 'scale', title: 'Scale', mins: [3.4, 6.5],
+      builds: none(4),
       items: [
-        { kind: 'diffuse', id: 'd1', box: [40, 110, 1520, 600], builds: [0, 1, 2, 3] },
-        { kind: 'points', box: WIDE, builds: [4], at: 4, cls: 'big', lines: [{ t: 'High concentration to low', sub: 'a bigger difference spreads faster' }, { t: 'Non-random distributions: that is homeostasis', sub: 'keeping things where diffusion wouldn\'t' }, 'Slow over distance: a cell can\'t wait on diffusion across a whale'] }
+        { kind: 'fig', box: FULL, fig: 'scale', builds: [0, 1, 2] },
+        { kind: 'fig', box: FULL, fig: 'ruler', builds: [3] }
       ]
     },
     {
-      id: 'sav', title: 'Surface area and volume', mins: [15, 25],
-      builds: [
-        { prompt: 'Area squared, volume cubed' },
-        { prompt: 'Food comes in through the surface; needs scale with the volume' },
-        { prompt: 'Now cut it up' },
-        { prompt: 'Why a whale is made of many cells' },
-        { prompt: 'Crushed ice melts faster than one big cube' }
-      ],
+      id: 'diffusion', title: 'Diffusion', mins: [6.5, 11.3],
+      builds: none(5),
       items: [
-        { kind: 'cube', id: 'c1', box: [40, 110, 1520, 600], builds: [0, 1, 2, 3] },
-        { kind: 'fig', box: [100, 110, 1400, 600], builds: [4], fig: 'iceCompare', all: true }
+        { kind: 'diffuse', id: 'd1', box: [40, 110, 1520, 600], builds: [0] },
+        { kind: 'fig', box: FULL, fig: 'tableBowl', builds: [1] },
+        { kind: 'fig', box: FULL, fig: 'candle', builds: [2] },
+        { kind: 'fig', box: FULL, fig: 'patterns', builds: [3, 4] }
       ]
     },
     {
-      id: 'big', title: 'The exceptions: big cells', mins: [25, 31],
-      builds: [{ prompt: 'Long and skinny' }, { prompt: 'A nerve that loops around the heart' }, { prompt: 'Short and flat' }, { prompt: 'Full of stored food: an ostrich egg is one cell' }],
+      id: 'gradient', title: 'High to low', mins: [11.3, 13.5],
+      builds: none(3),
       items: [
-        { kind: 'fig', box: L, builds: [0], fig: 'squidAxon' },
-        { kind: 'fig', box: L, builds: [1], fig: 'nerveLoop' },
-        { kind: 'fig', box: L, builds: [2, 3], fig: 'gromia' },
-        { kind: 'points', box: R, at: 0, lines: [{ t: 'Squid giant axon', sub: 'long, about a millimeter wide' }, { t: 'Recurrent laryngeal nerve', sub: 'in a giraffe, or a sauropod: meters' }, { t: 'Valonia, Gromia', sub: 'big, but their contents spread thin' }, { t: 'Eggs', sub: 'mostly stored food' }] }
+        { kind: 'diffuse', id: 'd2', box: [40, 110, 1520, 600], builds: [0] },
+        { kind: 'fig', box: FULL, fig: 'slow', builds: [1, 2] }
       ]
     },
     {
-      id: 'scopes', title: 'Seeing cells', mins: [31, 37],
-      builds: [{ prompt: 'Light' }, { prompt: 'Electrons through a slice' }, { prompt: 'Electrons off the surface' }, { prompt: 'What they show' }],
+      id: 'sav', title: 'Surface area and volume', mins: [13.5, 18.1],
+      builds: [{}, { prompt: 'At what size is the volume bigger than the surface area?' }, {}, {}, {}],
       items: [
-        { kind: 'fig', box: [80, 110, 1440, 600], fig: 'scopes', builds: [0, 1, 2] },
-        { kind: 'photo', box: [60, 110, 480, 640], builds: [3], img: 'os-4-01a-nasal-cells-light.jpg', credit: 'OpenStax Biology 2e, Fig. 4.1a (Ed Uthman), CC BY 4.0', alt: 'Nasal sinus cells under the light microscope, stained purple and pink' },
-        { kind: 'photo', box: [560, 110, 480, 640], builds: [3], img: 'os-4-19-pancreas-rough-er-tem.jpg', credit: 'OpenStax Biology 2e, Fig. 4.19 (Louisa Howard), CC BY 4.0', alt: 'A transmission electron micrograph: nucleus and rough ER in a pancreatic cell' },
-        { kind: 'photo', box: [1060, 110, 480, 640], builds: [3], img: 'os-4-03b-salmonella-sem.jpg', credit: 'OpenStax Biology 2e, Fig. 4.3b (NIAID, NIH), CC BY 4.0', alt: 'A scanning electron micrograph: Salmonella (red) invading human cells (yellow)' }
+        { kind: 'fig', box: FULL, fig: 'cubeTable', builds: [0, 1, 2] },
+        { kind: 'fig', box: FULL, fig: 'feed', builds: [3, 4] }
       ]
     },
     {
-      id: 'prok', title: 'Prokaryotes and eukaryotes', mins: [37, 43],
-      builds: [{ prompt: 'Karyon: nucleus. Pro: before.' }, { prompt: 'A tent and a house' }, { prompt: 'Internal walls cost something' }],
+      id: 'many', title: 'Many small cells', mins: [18.1, 22.5],
+      builds: [{ prompt: 'Why are you made of cells? Why aren\'t you just one thing?' }, { prompt: 'The biggest cell on the planet right now?' }, {}, {}, {}, {}],
       items: [
-        { kind: 'fig', box: [80, 110, 1440, 560], fig: 'tentHouse', builds: [0, 1, 2] },
-        { kind: 'points', box: [80, 690, 1440, 80], builds: [2], cls: 'small plain', lines: [{ t: 'Prokaryotes: a nucleoid region, no internal membranes. Eukaryotes: membrane-bound organelles.', at: 2 }] }
+        { kind: 'fig', box: FULL, fig: 'whale', builds: [0, 3] },
+        { kind: 'fig', box: FULL, fig: 'egg', builds: [1, 2] },
+        { kind: 'cube', id: 'c1', box: [40, 110, 1520, 600], builds: [4], side: 10 },
+        { kind: 'fig', box: FULL, fig: 'iceCompare', builds: [5] }
       ]
     },
     {
-      id: 'endo', title: 'Endosymbiosis', mins: [43, 53],
-      builds: [
-        { prompt: 'A membrane folds in' },
-        { prompt: 'A bacterium is engulfed' },
-        { prompt: 'And kept' },
-        { prompt: 'Then again' },
-        { prompt: 'The evidence' },
-        { prompt: 'Lynn Margulis: dismissed as crazy, proven right' },
-        { prompt: 'Prokaryotes with delusions of grandeur' }
-      ],
+      id: 'big', title: 'Big cells', mins: [22.5, 26.9],
+      builds: none(4),
       items: [
-        { kind: 'fig', box: [40, 110, 1520, 620], fig: 'endo', builds: [0, 1, 2, 3] },
-        { kind: 'points', box: WIDE, builds: [4, 5, 6], at: 4, lines: [{ t: 'Their own circular DNA', sub: 'and they divide by binary fission' }, { t: 'Prokaryote-sized ribosomes; bacterial-style membranes', sub: 'Wolbachia is doing it right now, inside insects' }, { t: 'A plant cell is a chimera of three ancestors', sub: 'host, mitochondrion, chloroplast' }] }
+        { kind: 'fig', box: FULL, fig: 'squidAxon', builds: [0] },
+        { kind: 'fig', box: FULL, fig: 'nerveLoop', builds: [1] },
+        { kind: 'fig', box: FULL, fig: 'shapes', builds: [2] },
+        { kind: 'fig', box: FULL, fig: 'flatCell', builds: [3] }
+      ]
+    },
+    {
+      id: 'light', title: 'Light microscopes', mins: [26.9, 31.8],
+      builds: none(4),
+      items: [
+        { kind: 'fig', box: FULL, fig: 'color', builds: [0] },
+        { kind: 'fig', box: FULL, fig: 'stains', builds: [1, 2] },
+        { kind: 'photo', box: [400, 110, 800, 660], builds: [3], img: 'os-4-01a-nasal-cells-light.jpg', credit: os('4.1a', 'Ed Uthman'), alt: 'Nasal sinus cells under a light microscope, stained purple and pink' }
+      ]
+    },
+    {
+      id: 'electron', title: 'Electron microscopes', mins: [31.8, 36.4],
+      builds: [{}, {}, { prompt: 'Why is the vacuum a downside?' }, {}, {}],
+      items: [
+        { kind: 'fig', box: FULL, fig: 'beam', builds: [0, 1, 2] },
+        { kind: 'fig', box: FULL, fig: 'formFunction', builds: [3] },
+        { kind: 'photo', box: [80, 110, 680, 640], builds: [4], img: 'os-4-19-pancreas-rough-er-tem.jpg', credit: os('4.19', 'Louisa Howard'), alt: 'A transmission electron micrograph: nucleus and rough ER in a pancreatic cell' },
+        { kind: 'photo', box: [840, 110, 680, 640], builds: [4], img: 'os-4-03b-salmonella-sem.jpg', credit: os('4.3b', 'NIAID, NIH'), alt: 'A scanning electron micrograph: Salmonella (red) invading human cells (yellow)' }
+      ]
+    },
+    {
+      id: 'prok', title: 'Prokaryotes and eukaryotes', mins: [36.4, 41.9],
+      builds: none(6),
+      items: [
+        { kind: 'fig', box: FULL, fig: 'karyon', builds: [0] },
+        { kind: 'fig', box: FULL, fig: 'biomass', builds: [1] },
+        { kind: 'fig', box: FULL, fig: 'tentHouse', builds: [2, 3] },
+        { kind: 'fig', box: FULL, fig: 'prokParts', builds: [4] },
+        { kind: 'photo', box: [420, 110, 760, 670], builds: [5], img: 'gs-e-coli.jpg', size: [800, 800], credit: pdb(), alt: 'Painting of part of an E. coli cell at molecular scale: the wall and membranes, ribosomes, and the DNA with no membrane around it',
+          marks: [{ t: 'flagellum', p: [0.22, 0.12], l: [0.10, 0.27] }, { t: 'membranes + wall', p: [0.33, 0.38], l: [0.17, 0.62] }, { t: 'ribosomes', p: [0.62, 0.30], l: [0.80, 0.10] }, { t: 'nucleoid: DNA', p: [0.70, 0.75], l: [0.78, 0.93] }] }
+      ]
+    },
+    {
+      id: 'code', title: 'One genetic code', mins: [41.9, 43.1],
+      builds: [{}],
+      items: [{ kind: 'fig', box: FULL, fig: 'sameCode' }]
+    },
+    {
+      id: 'endo', title: 'Where eukaryotes came from', mins: [43.1, 46.8],
+      builds: none(5),
+      items: [{ kind: 'fig', box: FULL, fig: 'endo' }]
+    },
+    {
+      id: 'inside', title: 'Bacteria inside cells', mins: [46.8, 50],
+      builds: none(2),
+      items: [
+        { kind: 'photo', box: [60, 150, 780, 500], img: 'wm-wolbachia-tem.jpg', size: [1200, 695], credit: 'Scott O\'Neill, PLoS Biology 2004 (doi:10.1371/journal.pbio.0020076), CC BY 2.5', alt: 'Electron micrograph of a fruit fly cell with Wolbachia bacteria inside it, each in its own membrane',
+          marks: [{ t: 'Wolbachia', p: [0.38, 0.43], l: [0.30, 0.07] }, { t: 'an insect cell', p: [0.52, 0.80], l: [0.62, 0.95] }] },
+        { kind: 'fig', box: FULL, fig: 'wolbachia' }
       ]
     }
   ];

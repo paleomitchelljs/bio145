@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 33</h1></header>
@@ -56,33 +57,44 @@ const LACQ = [
   [{ lactose: true, glucose: false, capMut: true }, "A mutant CAP site. Lactose and no glucose."]
 ].map(([c, txt]) => { const l = lac(c); return { q: txt + " Predict transcription of the lac genes.", ok: l.word, no: ["Off", "Low: a trickle", "High: the cells turn blue"].filter(x => x !== l.word), draw: lacDraw(c, false), after: lacDraw(c, true), w: 460, h: 180,
   why: l.blocked ? "The repressor sits on the operator." : l.cap ? "Nothing blocks, and CAP-cAMP helps polymerase on." : "Nothing blocks, but without CAP-cAMP polymerase binds poorly." }; });
-Kit.run({ id: "b145_lesson33", num: 33, version: 3, stages: [
-  { type: "pick", title: "Predict the lac operon", tip: "lacZ, lacY and lacA are transcribed together from one promoter. The repressor grips the operator unless lactose (as allolactose) binds it and pulls it off. CAP, with cAMP, helps RNA polymerase onto the promoter; cAMP is high when glucose is low.",
-    voice: ["Two inputs, one output: two-input logic. The repressor is a roadblock; lactose pulls it off.", "A reporter gene (lacZ) turns cells blue."],
+Kit.run({ id: "b145_lesson33", num: 33, version: 4, stages: [
+  { type: "pick", title: "Predict the lac operon", pic: ["e-coli", "milk-carton"], tip: "lacZ, lacY and lacA are transcribed together from one promoter. The repressor grips the operator unless lactose (as allolactose) binds it and pulls it off. CAP, with cAMP, helps RNA polymerase onto the promoter; cAMP is high when glucose is low.",
+    voice: ["The operator: what is it made of? The repressor? What would make sense to bind the repressor?", "Two inputs, one output. The repressor is a roadblock; lactose, as allolactose, pulls it off. lacZ is still useful as a reporter that turns cells blue."],
     solved: "On only when lactose is present; high only when glucose is also absent. Break the repressor or the operator and it ignores lactose; break the CAP site and it ignores glucose.",
     qs: LACQ },
-  { type: "classify", title: "Open or close the chromatin", solved: "Acetylation always opens; methylation depends on which lysine.", tip: "Acetylation always opens chromatin. Methylation depends on which lysine.",
+  { type: "classify", title: "Open or close the chromatin", pic: "nucleosome", solved: "Acetylation always opens; methylation depends on which lysine.", tip: "Acetylation always opens chromatin. Methylation depends on which lysine.",
     voice: ["Histone octamer, tails with lysines. H3K4me3 opens; H3K9me3 closes."],
     bins: ["Opens chromatin (gene on)", "Closes chromatin (gene off)"],
     items: [["Acetylation of a histone lysine", 0], ["H3K4me3", 0], ["H3K9me3", 1], ["A repressive methyl mark", 1], ["Histone acetyltransferase active at a promoter", 0], ["Heterochromatin", 1]] },
   { type: "classify", title: "Operons and gene control (book, chapter 16)", solved: "Lac is off until lactose turns it on; trp is on until tryptophan turns it off.", tip: "The lac operon is inducible; the trp operon is repressible.",
     voice: ["Prokaryotes control genes at the operon; eukaryotes have more knobs: chromatin, transcription, processing, stability, translation."],
     bins: ["Lac operon (inducible)", "Trp operon (repressible)", "Eukaryote-only controls"],
-    items: [["Normally off; lactose turns it on", 0], ["Normally on; the amino acid tryptophan turns it off", 1], ["Repressor works only when bound to the end product", 1], ["Repressor is released when the inducer binds", 0], ["Enhancers far from the promoter", 2], ["Histone modification", 2], ["Alternative splicing", 2], ["mRNA half-life set by the 3′ UTR", 2]] },
+    items: [["Normally off; lactose turns it on", 0, "milk-carton"], ["Normally on; the amino acid tryptophan turns it off", 1], ["Repressor works only when bound to the end product", 1], ["Repressor is released when the inducer binds", 0], ["Enhancers far from the promoter", 2], ["Histone modification", 2], ["Alternative splicing", 2], ["mRNA half-life set by the 3′ UTR", 2]] },
   { type: "classify", title: "Find the dial", solved: "The same output can be set at five places: chromatin, transcription, processing, mRNA lifetime, translation.", tip: "Multiple knobs, the same output.",
     voice: ["Chromatin state, transcription rate, mRNA processing, mRNA stability, translation rate."],
     bins: ["Chromatin state", "Transcription", "mRNA processing", "mRNA stability", "Translation"],
     items: [["Histone acetylation", 0], ["Enhancers and the TATA box", 1], ["Transcription factors binding the promoter", 1], ["Alternative splicing", 2], ["Capping and polyadenylation", 2], ["miRNA degrades the message", 3], ["3′ UTR sets the half-life", 3], ["Ribosome loading and tRNA supply", 4]] },
   { type: "pick", title: "Introns, transposons, selfish RNA", solved: "Introns began as self-splicing intruders; the genome is a nest of replicators.", tip: "Introns descend from self-splicing elements.",
-    voice: ["Nested dolls of replicators: organism, cell, genome, gene, transcript. Cancer is a cell-level escape. Introns are not for the host."],
+    voice: ["Whatever gets copied more becomes more common, at every level: cells (cancer, held back by neighbors) and DNA (transposons, held back by RNAs that silence them).", "An insert in your genome: what are the only three effects it can have on you?"],
     qs: [
       { q: "Introns are thought to descend from…", ok: "Self-splicing group II elements that inserted into genes", no: ["Viruses of bacteria", "Mitochondrial DNA", "tRNA genes"], why: "A good outcome of an insertion." },
       { q: "How is an intron removed?", ok: "Lariat splicing by the spliceosome", no: ["Reverse transcription", "Methylation", "Translation"], why: "Alternative splicing makes several proteins from one gene." },
-      { q: "A transposon inserting into a gene most often…", ok: "Does little (neutral), sometimes harms", no: ["Always benefits", "Always kills", "Always silences"], why: "LINEs are neutral; occasionally an insert becomes useful." },
+      { q: "A transposon inserting into a gene most often…", ok: "Does little (neutral), sometimes harms", no: ["Always benefits", "Always kills", "Always silences"], why: "Inserts that broke genes mostly vanished with their carriers. LINEs between genes are about a sixth of our DNA, and some still copy with their own reverse transcriptase." },
       { q: "The lac repressor is released from the operator when…", ok: "Lactose (allolactose) binds it", no: ["Glucose binds it", "RNA polymerase pushes it", "The operon is deleted"], why: "Inducer binding changes its shape." },
       { q: "The CAP site boosts transcription when…", ok: "Glucose is low, so cAMP is high", no: ["Glucose is high", "Lactose is absent", "The repressor is bound"], why: "Two inputs: lactose and glucose." }] },
+  { type: "pick", title: "Find the intron, and the odd letters", pic: ["pre-mrna", "spliced-mrna", "trna"], solved: "Every intron starts GU and ends AG, with a branch-point A: one motif, probably one ancestor. DNA uses T so that a U, made when C decays, stands out as damage. The T in a tRNA is a U the cell modified after copying.",
+    tip: "An intron in the pre-mRNA, 5′ to 3′: GU at the start, a branch-point A, a run of pyrimidines (C and U), AG at the end.",
+    voice: ["How does the spliceosome find an intron? It reads a short motif that every intron shares.", "Cytosine slowly decays into uracil. So why would DNA use T, never U?"],
+    qs: [
+      { q: "Which two bases start almost every intron (5′ end)?", ok: "GU", no: ["AG", "AUG", "UAA"], why: "And AG ends it." },
+      { q: "The spliceosome loops the intron through its branch-point A into a…", ok: "Lariat (a lasso)", no: ["Hairpin", "Circle of exons", "Cloverleaf"], why: "Then it joins the exons and the lasso is degraded." },
+      { q: "Why do introns all share one motif?", ok: "They probably share one ancestor, a self-splicing invader", no: ["The motif codes for an amino acid", "Ribosomes need it to start", "Each evolved it independently"], why: "The leading hypothesis, not settled." },
+      { q: "Cut at a different pair of sites, an intron can take an exon with it. That gives…", ok: "Alternative splicing", no: ["A frameshift every time", "A new promoter", "A longer poly-A tail"], why: "Several proteins from one gene." },
+      { q: "Cytosine in DNA slowly decays into…", ok: "Uracil", no: ["Thymine", "Guanine", "Adenine"], why: "A C–G pair becomes U–G." },
+      { q: "Why does DNA use T instead of U?", ok: "So any U in DNA is plainly damage, easy to spot and fix", no: ["T pairs with G more tightly", "U can't pair with A", "T is cheaper to make"], why: "RNA doesn't last long enough to need that." },
+      { q: "A tRNA has a T in one loop. Where did it come from?", ok: "A U the cell modified after copying", no: ["A DNA base copied by mistake", "The ribosome added it", "The amino acid carried it"], why: "Ribothymidine: tRNAs carry many modified bases." }] },
   { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
-    bank: ["operon", "promoter", "operator", "repressor", "inducer", "CAP", "cAMP", "lacZ", "enhancer", "TATA box", "acetylation", "methylation", "histone", "intron", "exon", "spliceosome", "transposon", "alternative splicing", "Xist"],
+    bank: ["operon", "promoter", "operator", "repressor", "inducer", "CAP", "cAMP", "lacZ", "enhancer", "TATA box", "acetylation", "methylation", "histone", "intron", "exon", "spliceosome", "transposon", "alternative splicing", "Xist", "allolactose", "GU", "AG", "lariat", "uracil", "LINEs"],
     cards: [
       C("A cluster of genes transcribed together with one promoter.", ["operon", "an operon"]), C("The DNA site where RNA polymerase begins.", ["promoter"]), C("The DNA site where a repressor binds.", ["operator"]),
       C("The protein that blocks transcription.", ["repressor", "a repressor"]), C("A molecule that turns an operon on by binding the repressor.", ["inducer", "an inducer", "lactose", "allolactose"]),
@@ -95,7 +107,12 @@ Kit.run({ id: "b145_lesson33", num: 33, version: 3, stages: [
       C("The machine that removes introns.", ["spliceosome"]),
       C("A mobile DNA element.", ["transposon", "transposons", "a transposon"]),
       C("Joining exons in different combinations makes proteins by…", ["alternative splicing"]),
-      C("The long non-coding RNA that inactivates an X chromosome.", ["xist"])] }
+      C("The long noncoding RNA that inactivates an X chromosome.", ["xist"]),
+      C("The sugar that actually binds the lac repressor.", ["allolactose"]),
+      C("The two bases at the 5′ end of an intron.", ["gu"]), C("The two bases at the 3′ end of an intron.", ["ag"]),
+      C("The loop shape an intron is cut out as.", ["lariat", "lasso"]),
+      C("Cytosine decays into this base.", ["uracil", "u"]),
+      C("Transposons that copy themselves with their own reverse transcriptase, about a sixth of our DNA.", ["lines", "line", "line elements"])] }
 ] });
 
 </script>

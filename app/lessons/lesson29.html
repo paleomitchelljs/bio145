@@ -16,13 +16,14 @@
   .enz button.wrong { border-color:var(--bad); background:#f8e3df; }
   .steps { font:12px ui-monospace,Menlo,monospace; color:var(--muted); margin-top:8px; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 29</h1></header>
 <div id="score-name" style="max-width:1300px; margin:16px auto 0; padding:0 24px;"></div>
 <nav class="toc" id="toc">
   <a href="#stageA" id="tocA">A</a>
-  <a href="#stageB" id="tocB" class="locked">D</a>
+  <a href="#stageB" id="tocB" class="locked">E</a>
 </nav>
 
 <!-- ========== STAGE A — run the fork (JM: "DNA replication, with students selecting the appropriate enzymes in each step to go all
@@ -67,8 +68,8 @@
 <!-- ========== STAGE B — the cards (JM: "Then they get a series of flash cards where they see a step and type out the next molecule,
      or determine what molecule is broken. A bunch of these to drill the terms and process into their brains.") ========== -->
 <section class="stage stage-locked" id="stageB">
-  <h2 class="stage-h">D</h2>
-  <div class="lock-banner">Finish Stage C to unlock this section.</div>
+  <h2 class="stage-h">E</h2>
+  <div class="lock-banner">Finish Stage D to unlock this section.</div>
   <div class="panel stage-intro"><div class="voice"><ul><li>Each picture is a fork partway through, or one that finished with a molecule missing. Type the molecule. Two right in a row masters a card.</li></ul></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="B_drill"></div></div></div>
@@ -89,6 +90,7 @@
 <script src="../assets/drill.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/fork.js"></script>
+<script src="../assets/code.js"></script>
 <script>
 /* bits: A 0-8 (first pick at each step of pass 1), 9 (pass 2 clean), 10 (pass 3 clean); B 11+ */
 const S = Fork.STEPS;
@@ -149,29 +151,51 @@ B_CARDS.push(
   { q: "Bacteria copy their circular chromosome from how many origins?", a: ["1", "one"] },
   { q: "How many codons in the genetic code?", a: ["64", "sixty-four"] },
   { q: "The codon position where most synonymous changes sit (first, second or third).", a: ["third", "3rd", "3"] },
-  { q: "DNA to RNA to protein: the central…", a: ["dogma", "central dogma"] });
-B_BANK.push("64", "third", "dogma", "1");
+  { q: "DNA to RNA to protein: the central…", a: ["dogma", "central dogma"] },
+  { make() { const t = [0, 1, 2, 3, 4, 5].map(() => pick(["A", "T", "G", "C"])).join(""); return { q: "Template DNA strand <b class='mono'>3′-" + t + "-5′</b>. Type the mRNA, 5′ to 3′.", a: Code.mrnaFromTemplate(t).toLowerCase() }; } },
+  { make() { let c; do { c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); } while (Code.aa(c) === "Stop"); return { q: "mRNA codon <b class='mono'>" + c + "</b>. Type the tRNA anticodon that pairs with it.", a: Code.anticodon(c).toLowerCase() }; } },
+  { q: "How many amino acids does the standard code name?", a: ["20", "twenty"] },
+  { q: "The enzyme that relieves the twisting ahead of the fork.", a: ["topoisomerase", "gyrase"] },
+  { q: "A base change that turns a codon into a stop codon.", a: ["nonsense", "nonsense mutation"] },
+  { q: "A base change that changes the amino acid.", a: ["missense", "missense mutation"] },
+  { q: "A base change that leaves the amino acid the same.", a: ["silent", "silent mutation", "synonymous"] },
+  { q: "Inserting one base shifts the reading…", a: ["frame", "reading frame"] });
+B_BANK.push("64", "third", "dogma", "1", "20", "nonsense", "missense", "silent", "frame");
 let B_D = null;
 function B_start() { if (B_D) return; B_D = Drill.make({ mount: $("B_drill"), bankMount: $("B_bank"), bank: B_BANK, cards: B_CARDS, onFirst: (i, ok) => Lesson.record(11 + i, ok), onProgress: (k, n) => Lesson.tick("B", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("B") }); }
 
-const KX = Kit.extra({ before: "stageB", off: 11 + B_CARDS.length, prev: "A", next: "D", stages: [
+const KX = Kit.extra({ pics: { "Prokaryotes": "e-coli", "Eukaryotes": "stem-cell" }, before: "stageB", off: 11 + B_CARDS.length, prev: "A", next: "E", stages: [
   { key: "X1", label: "B", type: "classify", title: "Bacteria and us", tip: "The same relay runs in both. What differs is the chromosome it runs on.",
     voice: ["Circular versus linear. One origin versus many. Different polymerases, different speeds."],
     solved: "A bacterium copies one circle from one origin, fast. We copy long linear chromosomes from thousands of origins, slower, and the ends need telomeres.",
     bins: ["Prokaryotes", "Eukaryotes", "Both"],
     items: [["One circular chromosome", 0], ["One origin of replication", 0], ["About 1,000 nucleotides added a second", 0], ["Linear chromosomes with telomeres at the ends", 1], ["Many origins on each chromosome", 1], ["About 50 nucleotides added a second", 1], ["Telomerase in the germline and stem cells", 1], ["Primase lays down an RNA primer", 2], ["Okazaki fragments on the lagging strand", 2], ["Ligase seals the gaps", 2]] },
-  { key: "X2", label: "C", type: "pick", title: "From the copy to the code", tip: "DNA to RNA to protein. A codon is three mRNA bases; 64 codons name 20 amino acids and stop.",
-    voice: ["The recipe analogy: DNA is the server, the mRNA is the recipe page you print, you are the tRNA, the dish is the protein.", "The code is arbitrary but frozen: changing it now would break everything at once."],
+  { key: "X2", label: "C", type: "pick", title: "From the copy to the code", pic: ["replication-fork", "dna"], tip: "DNA to RNA to protein. A codon is three mRNA bases; 64 codons name 20 amino acids and stop.",
+    solved: "64 codons name 20 amino acids and stop, read the same way by nearly everything alive. Arbitrary, but frozen.",
+    voice: ["At Thanksgiving, do you care about the recipe or the food?", "The recipe analogy: DNA is the server, the mRNA is the recipe page you print, you are the tRNA, the dish is the protein.", "The code is arbitrary but frozen: changing it now would break everything at once."],
     qs: [
       { q: "How many different codons are there?", ok: "64", no: ["20", "61", "4"], why: "4 × 4 × 4. 61 name amino acids and 3 are stops." },
       { q: "64 codons and only 20 amino acids. Where is most of the redundancy?", ok: "In the third base of the codon", no: ["In the first base", "In the second base", "Spread evenly over all three"], why: "GCU, GCC, GCA and GCG are all alanine." },
       { q: "A jellyfish gene for GFP makes glowing E. coli. What does that show?", ok: "Bacteria and jellyfish read the same code", no: ["Bacteria can splice jellyfish introns", "E. coli makes its own GFP", "The code differs but GFP is lucky"], why: "The code is nearly universal." },
       { q: "A human gene copied straight from a chromosome makes a broken protein in E. coli. Why?", ok: "It has introns, and bacteria cannot remove them", no: ["E. coli uses a different code", "Human genes have no start codon", "Bacteria lack ribosomes"], why: "The fix is cDNA, made from mature mRNA (lesson 34)." },
       { q: "In the recipe analogy, the tRNA is…", ok: "The cook, who reads the page and fetches each ingredient", no: ["The recipe page", "The server the recipe is stored on", "The finished dish"], why: "mRNA is the printed page; the protein is the dish." },
-      { q: "Why can't the genetic code change now?", ok: "Every protein in the cell would change at once", no: ["Codons are chemically fixed to their amino acids", "There are no more codons", "Ribosomes forbid it"], why: "Arbitrary, but frozen." }] }
+      { q: "Why can't the genetic code change now?", ok: "Every protein in the cell would change at once", no: ["Codons are chemically fixed to their amino acids", "There are no more codons", "Ribosomes forbid it"], why: "Arbitrary, but frozen." }] },
+  { key: "X3", label: "D", type: "classify", title: "Change one letter", pic: "mrna-5-cap", tip: "Each card is one change to a gene's mRNA. A swap shows the old codon lit on the wheel and the new codon under it: read the new one off the wheel (first base in the middle, third on the outside). An insertion or deletion of 1, 2, 4 or 5 bases changes how every later codon is read.",
+    voice: ["What a substitution does depends on where it lands in the codon.", "Insert or delete? Pick a number, 1 to 6."],
+    solved: "Most swaps in the third base are silent; swaps in the first two usually change the amino acid; a few make a stop. Adding or losing any number of bases that isn't a multiple of 3 shifts every codon after it.",
+    bins: ["Silent", "Missense", "Nonsense", "Frameshift"], n: 16,
+    make: () => {
+      if (Math.random() < 0.2) { const k = pick([1, 2, 4, 5]), ins = Math.random() < 0.5; return { q: (ins ? "Insert " : "Delete ") + k + " base" + (k > 1 ? "s" : "") + " near the start of the coding sequence", bin: 3 }; }
+      for (;;) {
+        const c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); if (Code.aa(c) === "Stop") continue;
+        const p = Math.random() < 0.5 ? 2 : rint(0, 1), nb = pick(Code.B.split("").filter(b => b !== c[p])), n2 = c.slice(0, p) + nb + c.slice(p + 1);
+        const a1 = Code.aa(c), a2 = Code.aa(n2), bin = a2 === a1 ? 0 : a2 === "Stop" ? 2 : 1;
+        return { q: "<b class='mono'>" + c + "</b> (" + a1 + ") → <b class='mono'>" + n2 + "</b>", bin, w: 300, h: 300, draw: (ctx, w, h) => Code.wheel(ctx, w / 2, h / 2, Math.min(w, h) / 2 - 4, c) };
+      }
+    } }
 ] });
 const KEYS = ["A"].concat(KX.keys, ["B"]);
-Lesson.init({ id: "b145_lesson29", version: 2, stages: KEYS, required: "B", bits: 11 + B_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson29", version: 3, stages: KEYS, required: "B", bits: 11 + B_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "B") B_start(); },
   onReveal: () => { B_start(); B_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "passes", true, "3 of 3"); Lesson.tick("A", "clean", true, "done"); } });
 window.addEventListener("resize", A_paint);

@@ -57,7 +57,7 @@
       `<path class="f-ink2" d="M80 520H1440"/>` +
       st(0, dot(1320) + txt(1440, 490, '1955: first pictures of single atoms', 'f-t f-end')) +
       st(1, dot(160) + txt(80, 490, 'alchemists: distilling things apart', 'f-t') + dot(800) + txt(800, 570, '1869: the periodic table', 'f-t f-mid')) +
-      st(2, crystals + txt(220, 210, 'sea salt', 'f-t2 f-mid') + `<path class="k2s" d="M220 250c-30 44-38 66-38 82a38 38 0 0 0 76 0c0-16-8-38-38-82z"/>` + txt(220, 400, 'blood', 'f-t2 f-mid') +
+      st(2, crystals + txt(220, 210, 'sea salt', 'f-t2 f-mid') + D.ico('red-blood-cell', 170, 260, 100, 100) + txt(220, 400, 'blood', 'f-t2 f-mid') +
         arrow(270, 160, 560, 260) + arrow(270, 320, 560, 300) + `<rect class="f-accsoft" x="570" y="236" width="260" height="84" rx="16"/>` + txt(700, 290, 'sodium', 'f-tb f-mid') +
         txt(700, 360, 'the same sodium either way', 'f-t2 f-mid')) +
       st(3, txt(900, 280, 'an element: can\'t be broken down by chemistry', 'f-t2')));
@@ -155,14 +155,12 @@
 
   /* the semester's thread: sunlight pays to move electrons, and moving electrons lets a cell persist */
   F.throughline = () => {
-    let rays = '';
-    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; rays += `<path class="f-ink k4l" style="stroke-width:5" d="M${(200 + 95 * Math.cos(a)).toFixed(1)} ${(240 + 95 * Math.sin(a)).toFixed(1)}l${(28 * Math.cos(a)).toFixed(1)} ${(28 * Math.sin(a)).toFixed(1)}"/>`; }
     const m = (x) => `<circle class="k5s" cx="${x}" cy="240" r="46"/>`;
     return svg(1480, 480,
-      rays + `<circle class="k4" cx="200" cy="240" r="72"/>` + txt(200, 400, 'the sun: disorder goes up there', 'f-t2 f-mid') + arrow(340, 240, 440, 240) +
+      D.ico('sun', 80, 120, 240, 240) + txt(200, 400, 'the sun: disorder goes up there', 'f-t2 f-mid') + arrow(340, 240, 440, 240) +
       m(540) + m(720) + m(900) + `<circle class="k6" cx="${600}" cy="196" r="10"/>` + `<path class="f-hb" d="M560 200Q630 150 700 200M740 200Q810 150 880 200"/>` + arrow(860, 186, 882, 200, 'f-ink') +
       txt(720, 340, 'electrons moved, molecule to molecule', 'f-t2 f-mid') + txt(720, 380, 'photosynthesis · respiration · ATP', 'f-tm f-mid') + arrow(990, 240, 1090, 240) +
-      `<path class="k3s" d="M1150 180c60-60 200-40 220 30s-30 120-120 110-150-80-100-140z"/>` + txt(1260, 400, 'a cell persists', 'f-t2 f-mid'));
+      D.ico('stem-cell', 1150, 130, 220, 220) + txt(1260, 400, 'a cell persists', 'f-t2 f-mid'));
   };
 
   /* ions: a cation and an anion, attracted, sharing nothing */

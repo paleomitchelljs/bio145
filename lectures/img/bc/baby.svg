@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 51" width="40" height="51" stroke-linejoin="round" stroke-linecap="round">
+<desc>Baby pictogram, sitting, front view: very large round head with a curl of hair, round trunk, short arms and short bent legs splayed forward. Fact: at birth the head is about 1/4 of body length, so seated the head is nearly as tall as the trunk (Moore and Persaud, The Developing Human). Gray by default; recolor to mark a group. Same head and outline weights as man.svg and woman.svg.</desc>
+<path d="M11.4,26.4 L5.9,35.4 A3,3 0 0 0 11.1,38.6 L16.6,29.6 A3,3 0 0 0 11.4,26.4Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M23.4,29.6 L28.9,38.6 A3,3 0 0 0 34.1,35.4 L28.6,26.4 A3,3 0 0 0 23.4,29.6Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M13.6,37.2 L6.6,43.2 A3.8,3.8 0 0 0 11.4,48.8 L18.4,42.8 A3.8,3.8 0 0 0 13.6,37.2Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M21.6,42.8 L28.6,48.8 A3.8,3.8 0 0 0 33.4,43.2 L26.4,37.2 A3.8,3.8 0 0 0 21.6,42.8Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<rect x="11.5" y="23" width="17" height="21" rx="8" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<circle cx="20" cy="13.5" r="10" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M20,3.5 C19,1.2 21.8,0.8 22.6,2.6" fill="none" stroke="#464646" stroke-width="1"/>
+</svg>

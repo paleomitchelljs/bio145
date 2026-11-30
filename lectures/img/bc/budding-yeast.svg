@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 60" width="70" height="60" stroke-linejoin="round" stroke-linecap="round">
+<desc>Budding yeast (Saccharomyces cerevisiae): ovoid mother cell with a smaller daughter bud (upper right) attached at a narrow neck about a third of the bud's width; gray by default. Cells are fill; vacuole and nuclei are shade. Daughter buds are smaller than the mother until they separate.</desc>
+<ellipse cx="55" cy="16" rx="12" ry="11" transform="rotate(-30 55 16)" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<ellipse cx="28" cy="34" rx="22" ry="20" transform="rotate(-10 28 34)" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<ellipse cx="22" cy="38" rx="8" ry="7" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+<ellipse cx="34" cy="28" rx="4.5" ry="4" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+<ellipse cx="56" cy="15" rx="3" ry="2.6" fill="#B2B2B2" stroke="#464646" stroke-width="1"/>
+</svg>

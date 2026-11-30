@@ -16,13 +16,35 @@
      ] });
    Any stage may carry `solved`: a sentence shown in its solved banner once it is beaten (the finding, held back until then).
 
+   Pictures (BioCartoon icons in lectures/img/bc/, listed by lectures/shared/bc.js, which the page loads before kit.js):
+     pics: { "Rough ER": "rough-er", ... }   on the lesson or a stage: any bin, tile, ordered step or classify card whose
+                                             text is exactly a key shows that icon beside it (stage map wins)
+     pic: "name" or ["a", "b"]               on a stage: a strip of pictures under the voice; on a pick question or a
+                                             classify card object: a picture above its text
+     Kit.ico(ctx, name, x, y, w, h)           draws an icon on a canvas (a sim's draw, a card's draw); repaints when it loads
+
    Scoring: one first-try bit per sorted item / ordered slot / pick question / classified card / drill card; a sim goal
    scores when first met.
    Instructor bypass and Study Mode come from stage.js as in the other lessons. */
 const Kit = (function () {
-  const LET = "ABCDEFGH";
+  const LET = "ABCDEFGHIJKL";
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const tipH = (t, tip) => tip ? '<span class="info" tabindex="0">' + t + '<span class="tip"><span>' + tip + "</span></span></span>" : t;
+  const BC = "../../lectures/img/bc/", bcf = n => { const m = window.Deck && window.Deck.bc && window.Deck.bc[n]; return m ? BC + m.f : null; };
+  const icoH = (n, cls) => { const f = bcf(n); return f ? '<img class="' + (cls || "kit-ico") + '" src="' + f + '" alt="" draggable="false">' : ""; };
+  let LESSON_PICS = {};
+  const picOf = (st, t) => (st.pics && st.pics[t]) || LESSON_PICS[t] || null;
+  const withPic = (st, t, html) => { const n = picOf(st, t); return (n ? icoH(n) : "") + html; };
+  /* icons drawn on canvases: cached images; when one finishes loading, everything repaints */
+  const IMG = {};
+  function ico(ctx, n, x, y, w, h) {
+    const f = bcf(n); if (!f) return;
+    let im = IMG[n];
+    if (!im) { im = IMG[n] = new Image(); im.onload = () => window.dispatchEvent(new Event("resize")); im.src = f; }
+    if (!im.complete || !im.naturalWidth) return;
+    const r = Math.min(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * r, dh = im.naturalHeight * r;
+    ctx.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
 
 
   /* one stage's section markup. prev/next are the neighboring stages' visible labels (null at the ends) */
@@ -30,7 +52,8 @@ const Kit = (function () {
     const lab = st.label || st.k;
     return '<section class="stage stage-locked" id="stage' + st.k + '"><h2 class="stage-h">' + lab + "</h2>" +
       '<div class="lock-banner">' + (prev ? "Finish Stage " + prev + " to unlock this section." : "Enter your name above to start.") + "</div>" +
-      '<div class="panel stage-intro"><div class="voice"><ul>' + (st.voice || []).map(v => "<li>" + v + "</li>").join("") + "</ul></div></div>" +
+      '<div class="panel stage-intro"><div class="voice"><ul>' + (st.voice || []).map(v => "<li>" + v + "</li>").join("") + "</ul></div>" +
+      (st.pic ? '<div class="kit-pics">' + [].concat(st.pic).map(n => icoH(n, "kit-pic")).join("") + "</div>" : "") + "</div>" +
       '<div class="stage-body grid"><div class="col"><div class="panel"><h3>' + tipH(st.title || "", st.tip) + '</h3><div id="' + st.k + '_main"></div></div></div>' +
       '<div class="col">' + (st.type === "drill" ? '<div class="panel"><h3>Word bank</h3><div id="' + st.k + '_bank"></div></div>' : "") +
       '<div class="panel"><h3>To finish</h3><ul class="tasks" id="tasks' + st.k + '"></ul><div class="solved-banner" id="solved' + st.k + '">' +
@@ -47,10 +70,10 @@ const Kit = (function () {
       st.bits = items.length;
       const m = $(st.k + "_main"), seen = new Set();
       m.innerHTML = '<div class="tiles kit-tray" id="' + st.k + '_tray"></div><div class="kit-bins">' +
-        st.bins.map((b, i) => '<div class="kit-bin"><div class="kit-binh">' + b + '</div><div class="tiles" data-bin="' + i + '"></div></div>').join("") +
+        st.bins.map((b, i) => '<div class="kit-bin"><div class="kit-binh">' + withPic(st, b, b) + '</div><div class="tiles" data-bin="' + i + '"></div></div>').join("") +
         '</div><div class="buttons"><button class="accent" id="' + st.k + '_chk">Check</button></div><div class="verdict" id="' + st.k + '_v"></div>';
       const tray = $(st.k + "_tray");
-      shuffle(items.map((it, i) => i)).forEach(i => { const d = document.createElement("div"); d.className = "tile"; d.dataset.i = i; d.textContent = items[i].t; tray.appendChild(d); });
+      shuffle(items.map((it, i) => i)).forEach(i => { const d = document.createElement("div"); d.className = "tile"; d.dataset.i = i; d.innerHTML = withPic(st, items[i].t, esc(items[i].t)); tray.appendChild(d); });
       Tiles.wire($("stage" + st.k), () => Lesson.bump(st.k));
       task(st, "m", "Every card in the right place");
       $(st.k + "_chk").onclick = () => {
@@ -74,13 +97,13 @@ const Kit = (function () {
        Generated cards (make): place n right; the first n cards shown are the scored ones. Each bin counts the cards that
        belong in it as they are placed, so where the cards are offspring or cells the counts are the data. */
     T.classify = function (st) {
-      const fixed = !st.make, items = fixed ? st.items.map(it => Array.isArray(it) ? { q: esc(it[0]), bin: typeof it[1] === "number" ? it[1] : st.bins.indexOf(it[1]) } : Object.assign({}, it, { bin: typeof it.bin === "number" ? it.bin : st.bins.indexOf(it.bin) })) : null;
+      const fixed = !st.make, items = fixed ? st.items.map(it => Array.isArray(it) ? { q: esc(it[0]), pic: it[2] || picOf(st, it[0]), bin: typeof it[1] === "number" ? it[1] : st.bins.indexOf(it[1]) } : Object.assign({}, it, { bin: typeof it.bin === "number" ? it.bin : st.bins.indexOf(it.bin) })) : null;
       if (fixed) items.forEach(it => { if (it.bin < 0) throw new Error("bad bin in classify " + st.k); });
       const n = fixed ? items.length : st.n || 20; st.bits = n;
       const m = $(st.k + "_main"), counts = st.bins.map(() => 0);
       let queue = fixed ? shuffle(items.map((_, i) => i)) : [], cur = null, shown = 0, right = 0, done = false; const dots = [], tried = new Set();
       m.innerHTML = '<div class="kit-cwrap"><div class="kit-card" id="' + st.k + '_card"></div></div><div class="kit-dots" id="' + st.k + '_dots"></div>' +
-        '<div class="kit-cbins">' + st.bins.map((b, i) => '<div class="kit-cbin" data-bin="' + i + '"><div class="kit-binh">' + b + '</div><div class="kit-cnt">0</div></div>').join("") + "</div>" +
+        '<div class="kit-cbins">' + st.bins.map((b, i) => '<div class="kit-cbin" data-bin="' + i + '">' + (picOf(st, b) ? icoH(picOf(st, b), "kit-binpic") : "") + '<div class="kit-binh">' + b + '</div><div class="kit-cnt">0</div></div>').join("") + "</div>" +
         '<div class="kit-ratio" id="' + st.k + '_ratio"></div><div class="verdict" id="' + st.k + '_v"></div>';
       task(st, "m", fixed ? "Place every card right" : "Place " + n + " right");
       const card = $(st.k + "_card"), binEls = [...m.querySelectorAll(".kit-cbin")];
@@ -98,7 +121,7 @@ const Kit = (function () {
         if (done) return;
         if (fixed) { if (!queue.length) { finish(); return; } cur = { i: queue.shift() }; Object.assign(cur, items[cur.i]); }
         else { cur = Object.assign({ i: shown }, st.make()); }
-        card.innerHTML = '<div class="kit-cq">' + (cur.q || "") + "</div>";
+        card.innerHTML = (cur.pic ? icoH(cur.pic, "kit-cardpic") : "") + '<div class="kit-cq">' + (cur.q || "") + "</div>";
         if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 300; c.height = cur.h || 140; card.appendChild(c); const g = hiDPI(c); cur.draw(g.ctx, g.w, g.h); }
         card.classList.remove("gone"); paintCounts();
       }
@@ -146,7 +169,7 @@ const Kit = (function () {
         st.items.map((_, i) => '<div class="slot" data-pos="' + i + '"><b>' + (i + 1) + "</b></div>").join("") +
         '</div><div class="buttons"><button class="accent" id="' + st.k + '_chk">Check</button></div><div class="verdict" id="' + st.k + '_v"></div>';
       const tray = $(st.k + "_tray");
-      shuffle(st.items.map((_, i) => i)).forEach(i => { const d = document.createElement("div"); d.className = "tile"; d.dataset.i = i; d.textContent = st.items[i]; tray.appendChild(d); });
+      shuffle(st.items.map((_, i) => i)).forEach(i => { const d = document.createElement("div"); d.className = "tile"; d.dataset.i = i; d.innerHTML = withPic(st, st.items[i], esc(st.items[i])); tray.appendChild(d); });
       Tiles.wire($("stage" + st.k), () => Lesson.bump(st.k));
       task(st, "m", "Every step in order");
       $(st.k + "_chk").onclick = () => {
@@ -173,7 +196,7 @@ const Kit = (function () {
       let cur = null;
       function show() {
         const q = st.qs[qi]; cur = q.make ? q.make() : q; missed = false;
-        $(st.k + "_q").innerHTML = '<span class="kit-n">' + (qi + 1) + " of " + n + "</span> " + cur.q;
+        $(st.k + "_q").innerHTML = (cur.pic ? '<div class="kit-qpics">' + [].concat(cur.pic).map(p => icoH(p, "kit-qpic")).join("") + "</div>" : "") + '<span class="kit-n">' + (qi + 1) + " of " + n + "</span> " + cur.q;
         const cv = $(st.k + "_cv"); cv.innerHTML = "";
         if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 380; c.height = cur.h || 150; cv.appendChild(c); const g = hiDPI(c); cur.draw(g.ctx, g.w, g.h); }
         $(st.k + "_o").innerHTML = shuffle([cur.ok].concat(cur.no)).map(o => '<button data-o="' + esc(o).replace(/"/g, "&quot;") + '">' + esc(o) + "</button>").join("");
@@ -238,7 +261,7 @@ const Kit = (function () {
 
 
   function run(cfg) {
-    const S = cfg.stages, N = S.length; window.__kit = cfg;
+    const S = cfg.stages, N = S.length; window.__kit = cfg; LESSON_PICS = cfg.pics || {};
     let off = 0;
     S.forEach((st, i) => { st.k = LET[i]; st.i = i; });
     /* ---------- DOM ---------- */
@@ -257,7 +280,7 @@ const Kit = (function () {
      off (first free scoring bit), stages (each with a unique key and a visible label), prev / next (visible labels of the
      neighboring stages, for the banners). Returns { keys, bits, open(s), reveal(), resize() } for the lesson's own Lesson.init. */
   function extra(opts) {
-    const S = opts.stages; let off = opts.off; S.forEach(st => { st.k = st.key || st.k; });
+    const S = opts.stages; let off = opts.off; S.forEach(st => { st.k = st.key || st.k; }); if (opts.pics) LESSON_PICS = opts.pics;
     (window.__kitExtras = window.__kitExtras || []).push(S);
     const before = $(opts.before), tocBefore = $("toc" + opts.before.slice(5));
     S.forEach((st, i) => {
@@ -270,5 +293,5 @@ const Kit = (function () {
       reveal: () => S.forEach(st => st.reveal && st.reveal()),
       resize: () => S.forEach(st => st.paint && st.paint()) };
   }
-  return { run, extra };
+  return { run, extra, ico, icoH };
 })();

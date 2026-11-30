@@ -23,6 +23,7 @@
   #A_m { font:16px ui-monospace,Menlo,monospace; letter-spacing:1px; text-transform:uppercase; padding:6px 8px; border:1px solid var(--rule); border-radius:4px; width:100%; }
   #A_wheel, #B_wheel { cursor:pointer; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 30</h1></header>
@@ -286,8 +287,10 @@ C_CARDS.push(
   { q: "One gene, several proteins, by joining different exons.", a: ["alternative splicing"] },
   { q: "A bacterial mRNA that carries several genes is…", a: ["polycistronic"] },
   { q: "A DNA site far from the gene that boosts its transcription.", a: ["enhancer", "an enhancer"] },
-  { q: "An RNA that acts as an enzyme.", a: ["ribozyme", "a ribozyme"] });
-C_BANK.push("Pol II", "5'", "introns", "exons", "spliceosome", "alternative splicing", "polycistronic", "enhancer", "ribozyme");
+  { q: "An RNA that acts as an enzyme.", a: ["ribozyme", "a ribozyme"] },
+  { q: "QT45, the smallest RNA known to copy itself (2026), is how many nucleotides long?", a: ["45", "45 nucleotides"] },
+  { q: "QT45 gets about 94% of letters right. In a 45-letter copy, about how many mistakes? (whole number)", a: ["3", "about 3", "~3"] });
+C_BANK.push("Pol II", "5'", "introns", "exons", "spliceosome", "alternative splicing", "polycistronic", "enhancer", "ribozyme", "45", "3");
 let C_D = null;
 function C_start() {
   if (C_D) return;
@@ -296,18 +299,18 @@ function C_start() {
   C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(13 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") });
 }
 
-const KX = Kit.extra({ before: "stageC", off: 13 + C_CARDS.length, prev: "B", next: "F", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Three RNA polymerases", tip: "Eukaryotes have three. Each makes one kind of RNA.",
+const KX = Kit.extra({ pics: { "Bacteria only": "e-coli", "Eukaryotes only": "stem-cell" }, before: "stageC", off: 13 + C_CARDS.length, prev: "B", next: "F", stages: [
+  { key: "X1", label: "C", type: "classify", title: "Three RNA polymerases", pic: "rna-polymerase", tip: "Eukaryotes have three. Each makes one kind of RNA.",
     voice: ["Pol I, Pol II, Pol III. Uracil in place of thymine."],
     solved: "Pol I makes rRNA, Pol II makes mRNA, Pol III makes tRNA: every protein-coding gene goes through Pol II.",
     bins: ["Pol I", "Pol II", "Pol III"],
-    items: [["Makes the RNA at the ribosome's core (rRNA)", 0], ["Transcribes the genes for ribosomal RNA in the nucleolus", 0], ["Makes the mRNA for insulin", 1], ["Transcribes every protein-coding gene", 1], ["Makes the adapters that carry amino acids (tRNA)", 2], ["Makes the small RNAs with an anticodon loop", 2]] },
+    items: [["Makes the RNA at the ribosome's core (rRNA)", 0], ["Transcribes the genes for ribosomal RNA in the nucleolus", 0], ["Makes the mRNA for insulin", 1, "pancreas"], ["Transcribes every protein-coding gene", 1], ["Makes the adapters that carry amino acids (tRNA)", 2], ["Makes the small RNAs with an anticodon loop", 2]] },
   { key: "X2", label: "D", type: "classify", title: "Bacteria or eukaryotes?", tip: "Bacteria: efficient, inflexible. Eukaryotes: slower, and every step is a place to regulate.",
     voice: ["No nucleus means the ribosome can start before the polymerase finishes. Cheap, fast, good: choose two."],
     solved: "Bacteria transcribe and translate at once, several genes to one mRNA. Eukaryotes cap, tail and splice first: slower, but each step is a dial.",
     bins: ["Bacteria only", "Eukaryotes only", "Both"],
-    items: [["Operons: several genes under one promoter", 0], ["Polycistronic mRNA: several proteins from one mRNA", 0], ["Translation starts before transcription ends", 0], ["A 5′ cap", 1], ["A poly-A tail", 1], ["Introns spliced out", 1], ["Alternative splicing", 1], ["Enhancers that loop DNA, sometimes inside introns", 1], ["A promoter where the polymerase starts", 2], ["Uracil in place of thymine", 2]] },
-  { key: "X3", label: "E", type: "pick", title: "Processing the message", tip: "A pre-mRNA has exons (kept, expressed) and introns (removed). The spliceosome cuts the introns out and joins the exons. Cap on the 5′ end, poly-A tail on the 3′ end.",
+    items: [["Operons: several genes under one promoter", 0], ["Polycistronic mRNA: several proteins from one mRNA", 0], ["Translation starts before transcription ends", 0], ["A 5′ cap", 1, "mrna-5-cap"], ["A poly-A tail", 1, "poly-a-tail"], ["Introns spliced out", 1, "spliced-mrna"], ["Alternative splicing", 1], ["Enhancers that loop DNA, sometimes inside introns", 1], ["A promoter where the polymerase starts", 2], ["Uracil in place of thymine", 2]] },
+  { key: "X3", label: "E", type: "pick", title: "Processing the message", pic: ["pre-mrna", "spliced-mrna"], tip: "A pre-mRNA has exons (kept, expressed) and introns (removed). The spliceosome cuts the introns out and joins the exons. Cap on the 5′ end, poly-A tail on the 3′ end.",
     voice: ["Exons are expressed; introns are in between. The naming is confusing; that is how to keep it straight.", "Promoters are a big target because the start codon is only three bases."],
     qs: [
       { q: "Exons 1 to 4 (colored) with introns between (gray). Which is the mature mRNA?", ok: "cap – E1 E2 E3 E4 – AAAA", no: ["cap – E1 i E2 i E3 i E4 – AAAA", "E1 E2 E3 E4 (no cap, no tail)", "cap – i i i – AAAA"], w: 380, h: 70,
@@ -315,10 +318,12 @@ const KX = Kit.extra({ before: "stageC", off: 13 + C_CARDS.length, prev: "B", ne
       { q: "Exons 1 and 4 are always kept; exons 2 and 3 can each be kept or skipped. How many different mature mRNAs can one gene make?", ok: "4", no: ["2", "3", "8"], why: "2 × 2: E1E2E3E4, E1E2E4, E1E3E4, E1E4." },
       { q: "Why is a promoter much bigger than a start codon?", ok: "A three-base target is too small to find; a large protein-covered promoter is easy to hit", no: ["The promoter codes for the first amino acids", "Ribosomes need the extra length", "It stores the poly-A tail"], why: "The small-target problem; the archery analogy." },
       { q: "An enhancer thousands of bases away still switches a gene on. How?", ok: "The DNA loops so proteins on the enhancer touch the promoter", no: ["The enhancer is copied into the mRNA", "RNA polymerase starts at the enhancer", "It works only in bacteria"], why: "Proteins binding proteins." },
-      { q: "A self-copying RNA enzyme 45 nucleotides long has been made in the lab. Why does that matter?", ok: "RNA can carry information and act as an enzyme, so early life may have used RNA alone", no: ["It proves DNA came first", "It shows RNA is more stable than DNA", "It means proteins are unnecessary today"], why: "The RNA world idea." }] }
+      { q: "In 2026 a lab found QT45, a 45-nucleotide ribozyme that can copy itself, by fishing it out of random RNA sequences. Why does that matter?", ok: "An RNA small enough to arise by chance can carry information and act as its own copying enzyme, so early life may have used RNA alone", no: ["It proves DNA came first", "It shows RNA is more stable than DNA", "It means proteins are unnecessary today"], why: "The RNA world: one molecule, both jobs. Earlier self-copying ribozymes were far too big to appear by chance; a 45-letter one makes it much more plausible." },
+      { q: "Where does RNA polymerase start and stop copying a gene?", ok: "Just past the promoter, and well past the stop codon", no: ["Exactly at the start codon and the stop codon", "At the enhancer, and at the poly-A tail", "Anywhere in the gene, at random"], why: "The mRNA carries untranslated ends on both sides of the code." },
+      { q: "Most of the work in a cell is done by RNA and protein. Which is made first from a gene?", ok: "RNA, by transcription", no: ["Protein, by translation", "Both at once, from the DNA", "Neither: the DNA does the work"], why: "DNA is the archive; RNA is the working copy." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson30", version: 2, stages: KEYS, required: "C", bits: 13 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson30", version: 4, stages: KEYS, required: "C", bits: 13 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); if (s === "B") wheelInto($("B_wheel")); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "4 of 4"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => { wheelInto($("A_wheel")); wheelInto($("B_wheel")); });

@@ -14,6 +14,7 @@
   .palette { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .palette .chip { font-size:13px; padding:5px 9px; touch-action:none; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 4</h1></header>
@@ -453,13 +454,13 @@ function C_start() {
     onFirst: (i, ok) => Lesson.record(14 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") });
 }
 
-const KX = Kit.extra({ before: "stageC", off: 14 + C_CARDS.length, prev: "B", next: "F", stages: [
+const KX = Kit.extra({ pics: { "Starch": "potato", "Glycogen": "liver", "Cellulose": "tree", "Chitin": "beetle", "Phospholipid": "lipid-bilayer" }, before: "stageC", off: 14 + C_CARDS.length, prev: "B", next: "F", stages: [
   { key: "X1", label: "C", type: "classify", title: "Starch, glycogen, cellulose, chitin (book, chapter 3)", solved: "Two stores (starch in plants, glycogen in animals) and two structures (cellulose, chitin). Starch and cellulose are both glucose; the turn of each ring decides which we can digest.", tip: "All four are long chains of sugar joined by glycosidic bonds. They differ in the monomer, the linkage (α or β) and the branching.",
-    voice: ["Polysaccharides: storage in plants (starch), storage in animals (glycogen), structure in plants (cellulose), structure in fungi and arthropods (chitin).", "Starch and cellulose are both chains of glucose. The difference is which way each ring is turned: α or β."],
+    voice: ["Polysaccharides: storage in plants (starch), storage in animals (glycogen), structure in plants (cellulose), structure in fungi and arthropods (chitin).", "Starch and cellulose are both chains of glucose. The difference is which way each ring is turned: α or β.", "What enzyme breaks down amylose? What's the sugar in milk, and what breaks it down? Glucosamine: what does the name tell you?"],
     bins: ["Starch", "Glycogen", "Cellulose", "Chitin"],
-    items: [["Energy store of plants (potatoes, grains)", 0], ["Helical chains of α-glucose; amylose and amylopectin", 0], ["Energy store of animals, kept in liver and muscle", 1], ["Very highly branched, so many ends can be cut at once", 1], ["Makes plant cell walls; the most abundant organic molecule on Earth", 2], ["β-glucose chains lie straight and bundle by hydrogen bonds", 2], ["Dietary fiber: humans cannot digest it", 2], ["Termites need gut microbes to digest it", 2], ["Cell walls of fungi and the exoskeletons of insects", 3], ["Monomer is a glucose with a nitrogen-containing group (N-acetylglucosamine)", 3]] },
+    items: [["Energy store of plants (potatoes, grains)", 0], ["Helical chains of α-glucose; amylose and amylopectin", 0], ["Energy store of animals, kept in liver and muscle", 1], ["Very highly branched, so many ends can be cut at once", 1], ["Makes plant cell walls; the most abundant organic molecule on Earth", 2], ["β-glucose chains lie straight and bundle by hydrogen bonds", 2], ["Dietary fiber: humans cannot digest it", 2], ["Termites need gut microbes to digest it", 2, "beetle"], ["Cell walls of fungi and the exoskeletons of insects", 3], ["Monomer is a glucose with a nitrogen-containing group (N-acetylglucosamine)", 3]] },
   { key: "X2", label: "D", type: "pick", title: "Sugars, sizes and linkages", solved: "One sugar, two, or many, joined by glycosidic bonds that each release a water.", tip: "Monosaccharides are single sugars; a disaccharide is two joined by a glycosidic bond (releasing water); a polysaccharide is many.",
-    voice: ["Glucose, fructose, galactose. Sucrose, lactose, maltose. Why we digest starch but not cellulose: our enzymes fit one linkage and not the other."],
+    voice: ["Does a ring feel like it should matter? What do we call cellulose when we eat it?", "Glucose, fructose, galactose. Sucrose, lactose, maltose. Why we digest starch but not cellulose: our enzymes fit one linkage and not the other."],
     qs: [
       { q: "Sucrose is glucose joined to fructose. It is a…", ok: "Disaccharide", no: ["Monosaccharide", "Polysaccharide", "Lipid"], why: "Table sugar." },
       { q: "Lactose, the sugar in milk, is glucose joined to…", ok: "Galactose", no: ["Fructose", "Another glucose", "Ribose"], why: "Maltose is two glucoses." },
@@ -469,10 +470,10 @@ const KX = Kit.extra({ before: "stageC", off: 14 + C_CARDS.length, prev: "B", ne
       { q: "After a meal, excess glucose is stored in the liver and muscles as…", ok: "Glycogen", no: ["Starch", "Cellulose", "Chitin"], why: "Plants store starch instead." },
       { q: "Which polysaccharide is the most highly branched?", ok: "Glycogen", no: ["Cellulose", "Chitin", "Amylose"], why: "More ends means faster release of glucose." }] },
   { key: "X3", label: "E", type: "classify", title: "Lipids: water-fearing", tip: "Lipids are defined by not mixing with water, not by a monomer. A fat (triglyceride) is glycerol with three fatty acids joined by ester bonds. Straight, saturated tails pack tight; kinked, unsaturated tails don't. A phospholipid swaps one tail for a charged phosphate head, so one end loves water and the other fears it.",
-    voice: ["Butter and lard are solid; plant oils run. Soap, bubbles, and every membrane: a polar head and nonpolar tails.", "HDL and LDL are two container trucks carrying fat through watery blood."],
+    voice: ["Does it matter how big the fatty acid is?", "Butter and lard are solid; plant oils run. Soap, bubbles, and every membrane: a polar head and nonpolar tails.", "HDL and LDL are two container trucks carrying fat through watery blood."],
     solved: "Straight tails stack and set solid; kinks keep oils liquid. A head that loves water on tails that fear it assembles itself into a bilayer, and lipids travel in blood only packed inside protein trucks.",
     bins: ["Saturated fat", "Unsaturated fat", "Phospholipid", "Lipoprotein (HDL, LDL)"],
-    items: [["Butter: solid at room temperature", 0], ["Lard", 0], ["Straight tails with only single C–C bonds", 0], ["Olive oil: liquid at room temperature", 1], ["Fish oil rich in omega-3 fatty acids", 1], ["Kinked tails with C=C double bonds", 1], ["A polar head and two nonpolar tails", 2], ["Assembles into a bilayer by itself in water", 2], ["Works like soap or detergent", 2], ["A protein shell carrying fat and cholesterol through the blood", 3]] }
+    items: [["Butter: solid at room temperature", 0, "cheese-wedge"], ["Lard", 0], ["Straight tails with only single C–C bonds", 0], ["Olive oil: liquid at room temperature", 1], ["Fish oil rich in omega-3 fatty acids", 1, "salmon"], ["Kinked tails with C=C double bonds", 1], ["A polar head and two nonpolar tails", 2], ["Assembles into a bilayer by itself in water", 2], ["Works like soap or detergent", 2], ["A protein shell carrying fat and cholesterol through the blood", 3]] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson4", version: 4, stages: KEYS, required: "C", bits: 14 + C_CARDS.length + KX.bits,

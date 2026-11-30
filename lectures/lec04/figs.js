@@ -135,17 +135,15 @@
     const amylopectin = run(520, 220, 9, 30, 0, 'k6s') + run(610, 194, 4, 22, -26, 'k6s') + run(730, 246, 4, 22, 26, 'k6s');
     const glycogen = run(1000, 220, 8, 30, 0, 'k4s') + run(1060, 194, 4, 22, -26, 'k4s') + run(1120, 246, 4, 22, 26, 'k4s') + run(1150, 194, 3, 26, -26, 'k4s') + run(1210, 246, 3, 26, 26, 'k4s') + run(1090, 140, 3, 28, -10, 'k4s') + run(1180, 300, 3, 28, 10, 'k4s');
     return svg(1480, 460,
-      st(0, txt(80, 70, 'plants: starch', 'f-tb') + amylose + txt(80, 390, 'amylose: a chain', 'f-t') + amylopectin + txt(520, 390, 'amylopectin: branched', 'f-t')) +
-      st(1, txt(1000, 70, 'animals and fungi', 'f-tb') + glycogen + txt(1000, 420, 'glycogen: more branched', 'f-t')));
+      st(0, D.ico('potato', 330, 22, 70, 62) + txt(80, 70, 'plants: starch', 'f-tb') + amylose + txt(80, 390, 'amylose: a chain', 'f-t') + amylopectin + txt(520, 390, 'amylopectin: branched', 'f-t')) +
+      st(1, D.ico('mouse', 1310, 10, 70, 60) + D.ico('mushroom', 1385, 12, 58, 58) + txt(1000, 70, 'animals and fungi', 'f-tb') + glycogen + txt(1000, 420, 'glycogen: more branched', 'f-t')));
   };
 
   /* a plant makes glucose from air and sunlight, then uses it as fuel (alpha, starch) or structure (beta, cellulose) */
   F.plantSugar = () => {
-    let rays = '';
-    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; rays += `<path class="f-ink k4l" style="stroke-width:4" d="M${(170 + 62 * Math.cos(a)).toFixed(1)} ${(150 + 62 * Math.sin(a)).toFixed(1)}l${(20 * Math.cos(a)).toFixed(1)} ${(20 * Math.sin(a)).toFixed(1)}"/>`; }
     return svg(1480, 520,
-      rays + `<circle class="k4" cx="170" cy="150" r="48"/>` + txt(170, 260, 'sunlight', 'f-t2 f-mid') + txt(170, 400, 'CO₂ from the air', 'f-t2 f-mid') + arrow(260, 390, 380, 330) + arrow(240, 190, 380, 270) +
-      `<path class="k3s" d="M420 300c40-90 160-90 200 0-40 90-160 90-200 0z"/>` + arrow(640, 300, 760, 300) + hex(830, 300, 46, 'k6s') + txt(830, 400, 'glucose', 'f-t2 f-mid') +
+      D.ico('sun', 100, 70, 140, 140) + txt(170, 260, 'sunlight', 'f-t2 f-mid') + txt(170, 400, 'CO₂ from the air', 'f-t2 f-mid') + arrow(260, 390, 380, 330) + arrow(240, 190, 380, 270) +
+      D.ico('leaf', 400, 200, 230, 200) + arrow(640, 300, 760, 300) + hex(830, 300, 46, 'k6s') + txt(830, 400, 'glucose', 'f-t2 f-mid') +
       arrow(900, 270, 1010, 180) + arrow(900, 330, 1010, 420) +
       txt(1030, 176, 'α → starch: fuel', 'f-tb') + txt(1030, 440, 'β → cellulose: structure', 'f-tb') + txt(1030, 480, 'wood, stalks', 'f-t2'));
   };
@@ -156,10 +154,10 @@
     const q = (y) => txt(760, y, '?', 'f-tb', 'font-size:52px;fill:var(--muted)');
     return svg(1480, 520,
       txt(120, 50, 'the sugar', 'f-t2') + txt(760, 50, 'the enzyme that breaks it', 'f-t2') +
-      st(0, w(120, 140, 'cellul', 'ose', 'k6') + arrow(560, 125, 700, 125) + w(760, 140, 'cellul', 'ase', 'k5') + txt(1200, 135, 'only microbes make it', 'f-t2')) +
-      st(1, w(120, 290, 'amyl', 'ose', 'k6') + arrow(560, 275, 700, 275)) + st(1, q(290), 2) +
+      st(0, D.ico('tree', 20, 82, 80, 70) + w(120, 140, 'cellul', 'ose', 'k6') + arrow(560, 125, 700, 125) + w(760, 140, 'cellul', 'ase', 'k5') + txt(1200, 135, 'only microbes make it', 'f-t2')) +
+      st(1, D.ico('bread-loaf', 20, 232, 80, 70) + w(120, 290, 'amyl', 'ose', 'k6') + arrow(560, 275, 700, 275)) + st(1, q(290), 2) +
       st(2, w(760, 290, 'amyl', 'ase', 'k5') + txt(1200, 285, 'in your saliva', 'f-t2')) +
-      st(3, w(120, 440, 'lact', 'ose', 'k6') + arrow(560, 425, 700, 425)) + st(3, q(440), 4) +
+      st(3, D.ico('milk-carton', 20, 382, 80, 70) + w(120, 440, 'lact', 'ose', 'k6') + arrow(560, 425, 700, 425)) + st(3, q(440), 4) +
       st(4, w(760, 440, 'lact', 'ase', 'k5') + txt(1200, 422, 'none as an adult:', 'f-t2') + txt(1200, 456, 'lactose intolerant', 'f-t2')));
   };
 

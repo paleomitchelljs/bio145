@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 24</h1></header>
@@ -25,44 +26,101 @@
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-Kit.run({ id: "b145_lesson24", num: 24, version: 2, stages: [
-  { type: "classify", title: "Make a gamete", solved: "Sperm: four small cells from one meiosis. Egg: one big cell and polar bodies, paused in prophase I until puberty.", tip: "Spermatogenesis makes four equal cells; oogenesis makes one big egg and polar bodies.",
-    voice: ["Why one big egg? Mitochondria and ATP are split four ways in sperm; all go to one egg.", "The oocyte stops in prophase I until puberty and finishes at fertilization."],
+/* Lecture 24 order (2026 recording): meiosis on the board, the egg's pause, four small vs one big, provisions, meiotic
+   drive, odd genomes, haploid bees, plants' gametophytes, Mendel's laws, Mendel's setting, height. */
+const SPP = [["human", 46], ["dog", 78], ["fruit fly", 8], ["pea plant", 14], ["corn plant", 20], ["cat", 38], ["chicken", 78], ["onion", 16]];
+const MEIO = [["a cell about to start meiosis, before S phase", 2, 2], ["a cell after S phase, ready for meiosis I", 2, 4], ["each cell after meiosis I", 1, 2], ["each cell after meiosis II", 1, 1]];
+const cc = (c, t) => c + " chromosomes, " + t + " chromatids";
+function meioQ() {
+  const [sp, d] = SPP[rint(0, SPP.length - 1)], n = d / 2, k = rint(0, 3), opts = MEIO.map(([, a, b]) => cc(a * n, b * n));
+  return { q: "A " + sp + " has 2n = " + d + ". Count the chromosomes and chromatids in <b>" + MEIO[k][0] + "</b>.", ok: opts[k], no: opts.filter((_, i) => i !== k),
+    why: ["Nothing copied yet: one chromatid each.", "Copied: every chromosome is two sister chromatids.", "The pairs went apart; the sisters are still joined.", "The sisters went apart: haploid, one chromatid each."][k] };
+}
+Kit.run({ pics: { "Spermatogenesis": "sperm", "Oogenesis": "oocyte", "A chicken egg": "egg", "An ostrich egg": "ostrich", "An ear of corn's kernels": "corn", "Cow's milk": "milk-carton", "A potato": "potato", "A steak": "hamburger", "A fern's little heart-shaped plant": "fern" },
+  id: "b145_lesson24", num: 24, version: 3, stages: [
+  { type: "pick", title: "Count through meiosis", pic: ["chromosome-pair", "chromosome"], solved: "Copy once, divide twice. Meiosis I splits the pairs; meiosis II splits the sisters. Four haploid cells, all different from each other and from the parent.",
+    tip: "Each question picks a species and a moment in meiosis. Count whole chromosomes (each centromere is one) and chromatids (each strand of DNA). The questions come back new each time.",
+    voice: ["Copy everything once: two from mom, two from dad. Then cross over at random, and split.", "Meiosis I: two cells, already different. Meiosis II: four haploid cells, all different, and different from the parent."],
+    qs: [{ make: meioQ }, { make: meioQ }, { make: meioQ }, { make: meioQ },
+      { q: "Which division pulls sister chromatids apart?", ok: "Meiosis II", no: ["Meiosis I", "S phase", "Crossing over"], why: "Meiosis I separates the pairs; II is like mitosis." },
+      { q: "Why are the four cells from one meiosis all different?", ok: "Each chromosome crosses over at its own random spot", no: ["Each cell mutates on its own", "Meiosis II copies the DNA again", "The pairs line up the same way every time"], why: "Every chromosome does it, and the pairs line up at random too." }] },
+  { type: "classify", title: "Make a gamete", solved: "Sperm: four small cells, a quarter of everything each. Egg: one cell gets everything, and three polar bodies get next to nothing. The egg waits in prophase I.",
+    tip: "Spermatogenesis makes four equal cells; oogenesis makes one big egg and polar bodies.",
+    voice: ["There's no growth phase between the divisions. So how much does each of the four get?", "In an egg, I divide and get one that's great and one that sucks. That's a polar body. Do it again: my egg, a polar body, a polar body, a polar body."],
     bins: ["Spermatogenesis", "Oogenesis"],
-    items: [["One meiosis makes four equal cells", 0], ["One meiosis makes one large cell and polar bodies", 1], ["The cytoplasm is divided unequally", 1], ["Arrested in prophase I until puberty", 1], ["Finishes meiosis II only at fertilization", 1], ["Produces vast numbers of small, motile cells", 0], ["An ostrich egg is a single cell", 1]] },
-  { type: "pick", title: "Bees and the arithmetic of relatedness", solved: "Haploid fathers make sisters 75% related, more than to their own offspring.", tip: "Haplodiploidy: queens and workers are diploid; drones are haploid, from unfertilized eggs.",
-    voice: ["Males haploid, females diploid. A worker is 75% related to her sister but only 50% to her own offspring. Workers feed the queen: a hive from meiotic math.", "Meiotic drive: genes in war; ploidy is a variable."],
+    items: [["One meiosis makes four equal cells", 0], ["Each of the four gets a quarter of everything", 0], ["One meiosis makes one large cell and polar bodies", 1], ["The cytoplasm is divided unequally", 1], ["Paused in prophase I from before birth", 1],
+      ["Finishes meiosis II only at fertilization", 1], ["Produces vast numbers of small, motile cells", 0], ["An ostrich egg is a single cell", 1, "ostrich"], ["Made throughout adult life", 0]] },
+  { type: "classify", title: "What did a parent pack?", solved: "Eggs, seeds and milk are the food a parent packed for its offspring. Most of the rest of what we eat is leaves, roots and muscle.",
+    tip: "Each card is a food. Is it an egg cell stocked with food, a seed (an embryo with its own stored food), food made for young after birth, or just a body part?",
+    voice: ["Name a high-nutrient food that isn't an egg or a seed.", "Eggs, grains, beans, nuts, milk: the food a parent packed for its offspring."],
+    bins: ["One cell, stocked", "Embryo with a lunch", "Fed after birth", "Just a body part"],
+    items: [["A chicken egg", 0], ["An ostrich egg", 0], ["Fish roe", 0], ["A grain of rice", 1], ["A peanut", 1], ["An ear of corn's kernels", 1], ["A sunflower seed", 1], ["Cow's milk", 2], ["Breast milk", 2],
+      ["Spinach", 3], ["A carrot", 3], ["A steak", 3], ["A potato", 3]] },
+  { type: "pick", title: "Be the gene that cheats", pic: ["oocyte", "frog", "salamander"], solved: "Meiosis is run by proteins, which genes make, so a gene can rig it. Evenly matched cheaters make it random; one that always wins is meiotic drive.",
+    tip: "Think like a chromatid in a cell entering oogenesis.",
+    voice: ["You're a gene. Which cell do you want to be in? Do you want to end up in the polar bodies?", "As long as the battle is equal, the chromatid going to the polar body is random. The DNA will cheat, lie and steal at every opportunity. The only thing that stops it is other DNA cheating at the same rate."],
     qs: [
-      { q: "A drone bee is…", ok: "Haploid, from an unfertilized egg", no: ["Diploid, from a fertilized egg", "Triploid", "Sterile and diploid"], why: "Fathers have no father." },
-      { q: "Two sister workers share what fraction of their genes by descent from the father?", ok: "All of them (the father is haploid)", no: ["Half", "A quarter", "None"], why: "Every sperm is identical." },
-      { q: "So two sister workers share, on average, how much of their genomes?", ok: "75%", no: ["50%", "25%", "100%"], why: "50% from the father's identical set (all of it) counted as half the genome, plus a quarter from the mother." },
-      { q: "A worker's relatedness to her own offspring would be…", ok: "50%", no: ["75%", "25%", "100%"], why: "So helping the queen raise sisters pays." },
-      { q: "A gene that gets into more than half of the gametes is showing…", ok: "Meiotic drive", no: ["Independent assortment", "Dominance", "Linkage"], why: "It violates Mendel's law of segregation." },
-      { q: "Parthenogenesis means…", ok: "Development from an egg without fertilization", no: ["Fusion of two sperm", "Budding", "Binary fission"], why: "Sometimes by an extra S phase." }] },
-  { type: "classify", title: "Find the law, and what breaks it", solved: "Drive breaks segregation; linkage breaks independent assortment; dominance was never a law.", tip: "Segregation, independent assortment, dominance, and what breaks each.",
-    voice: ["Segregation is violated by drive. Independent assortment fails for linked genes. Dominance is the most misleading idea."],
+      { q: "In oogenesis, what are one chromatid's odds of ending up in a polar body?", ok: "3 in 4", no: ["1 in 2", "1 in 4", "None: polar bodies get no DNA"], why: "Four products, one egg." },
+      { q: "Meiosis is run by…", ok: "Proteins, which genes encode", no: ["The nucleus, which decides fairly", "Chance alone, with no molecules involved", "The chromosomes choosing for themselves"], why: "Proteins are the only parts of cells that do anything, so genes can tilt it." },
+      { q: "Every chromatid fights equally hard to reach the egg. Which one gets in?", ok: "A random one: the fights cancel out", no: ["The strongest one, every time", "Always the mother's copy", "None: the egg makes new DNA"], why: "Stalemate looks like fairness." },
+      { q: "One allele always lands in the egg and the other always in a polar body. This is…", ok: "Meiotic drive", no: ["Crossing over", "Independent assortment", "Dominance"], why: "It breaks Mendel's segregation: not 50:50." },
+      { q: "In a male, a drive allele can win by…", ok: "Making sperm that kill their siblings", no: ["Hiding in a polar body", "Making the sperm bigger", "Skipping meiosis I"], why: "Four sperm, one fertilization." },
+      { q: "A frog genome always ends up in the egg, whatever frog it mates with. It is…", ok: "A parasitic genome, driving through meiosis", no: ["A dominant allele", "A polar body", "A mutation in one cell"], why: "Anything that copies can play: genomes, mitochondria, transposons." },
+      { q: "Parthenogenesis means…", ok: "Development from an egg without fertilization", no: ["Fusion of two sperm", "Budding off a piece of body", "Splitting in two like a bacterium"], why: "Virgin birth: an extra copy round before meiosis, no mate." }] },
+  { type: "pick", title: "Raise sisters", pic: "honeybee", solved: "A haploid father gives every daughter the same set, so sisters share 75%, more than a worker would share with her own daughter (50%). Raising sisters copies more of you.",
+    tip: "Honeybees: queens and workers are diploid females; drones are haploid males from unfertilized eggs.",
+    voice: ["A male bee is basically a sperm.", "Sister or daughter: which is the better copy of you? Having a brother is the same as having a kid, and having a sister is better."],
+    qs: [
+      { q: "A drone bee is…", ok: "Haploid, from an unfertilized egg", no: ["Diploid, from a fertilized egg", "Triploid", "Diploid and sterile"], why: "No father." },
+      { q: "Two sister workers got how much of their father's DNA in common?", ok: "All of it", no: ["Half", "A quarter", "None"], why: "A haploid father's sperm are all identical." },
+      { q: "And how much of their mother's, on average?", ok: "Half", no: ["All of it", "A quarter", "None"], why: "Mom is diploid: normal meiosis." },
+      { q: "So two sisters share, on average…", ok: "75%", no: ["50%", "25%", "100%"], why: "Dad's half of the genome, all shared (50%), plus half of mom's half (25%)." },
+      { q: "A worker's relatedness to her own daughter would be…", ok: "50%", no: ["75%", "25%", "100%"], why: "So raising sisters copies more of her than raising daughters." },
+      { q: "Your body is the same logic. Most of your cells…", ok: "Never reproduce, but share 100% of your DNA", no: ["Each reproduce on their own", "Share only half your DNA", "Compete to become sperm or eggs"], why: "Workers feed the queen; skin cells feed the gonads." }] },
+  { type: "pick", title: "Gonads that walk away", pic: ["fern", "tree"], solved: "In plants the haploid stage is a separate little plant, the gametophyte. A plant can't move, so it scatters them: lose one, and there's another by the next tree.",
+    tip: "A plant's life cycle has a separate haploid plant that makes the gametes.",
+    voice: ["Think of the gametophyte as the gonad, and the sporophyte as making it.", "A plant spreads its gonads around the forest floor, so if a deer steps on one, it's fine."],
+    qs: [
+      { q: "A fern's little heart-shaped plant is haploid and makes the eggs and sperm. It is the…", ok: "Gametophyte", no: ["Sporophyte", "Seed", "Polar body"], why: "Gamete-plant." },
+      { q: "The big leafy fern you'd recognize is the…", ok: "Sporophyte", no: ["Gametophyte", "Pollen", "Egg"], why: "Diploid; it makes spores by meiosis." },
+      { q: "Why scatter gametophytes widely?", ok: "A plant can't move, so many small ones spread the risk", no: ["Haploid cells need more light", "Spores are too heavy to drop nearby", "So the sporophyte can eat them"], why: "Lose one to a deer; there's another." }] },
+  { type: "classify", title: "Find the law, and what breaks it", solved: "Drive breaks segregation; linkage breaks independent assortment; dominance was never a law. Mostly they don't hold for traits.", tip: "Segregation, independent assortment, dominance, and what breaks each.",
+    voice: ["Mendel's laws. Anyone know them?", "Most phenotypes aren't going to follow Mendel's rules at all. Dominance is the one that misleads."],
     bins: ["Segregation", "Independent assortment", "Dominance"],
-    items: [["Two alleles separate into different gametes", 0], ["Meiotic drive breaks this law", 0], ["Genes on different chromosomes are inherited independently", 1], ["Fails for linked genes close together", 1], ["The heterozygote looks like one homozygote", 2], ["Not a rule: blending and codominance exist", 2]] },
-  { type: "classify", title: "Name it", tip: "Genotype is the alleles; phenotype is what you see.",
-    voice: ["Phenotype and genotype. Allele and locus. Homozygous and heterozygous."],
+    items: [["Two alleles separate into different gametes", 0], ["Meiotic drive breaks this law", 0], ["Each gamete gets one copy of each locus", 0], ["Genes on different chromosomes are inherited independently", 1], ["Fails for genes close together on a chromosome", 1], ["The heterozygote looks like one homozygote", 2], ["Not a rule: blending and codominance exist", 2]] },
+  { type: "pick", title: "Why Mendel, and not Knight", pic: ["flower", "ruler"], solved: "Thomas Andrew Knight did good science on unlucky traits. Mendel picked traits on one plant that sorted cleanly, either/or. Height, like most traits, doesn't.",
+    tip: "Two careful pea breeders, decades apart.",
+    voice: ["Knight looks at pea plants, studies them carefully, does a good job, and finds no patterns to inheritance.", "How many of you are between your parents in height? Are there any good rules we can make about how height works?"],
+    qs: [
+      { q: "Thomas Andrew Knight crossed peas carefully and found no pattern. Why?", ok: "His traits didn't sort into clean categories", no: ["He was careless with his crosses", "Peas don't follow rules of inheritance", "He crossed too few plants to see anything"], why: "Good science, unlucky traits." },
+      { q: "What did Mendel do differently?", ok: "Chose traits that came in two clear forms", no: ["Used a different plant from Knight", "Measured traits along a smooth scale", "Crossed wild plants he collected"], why: "Purple or white, round or wrinkled." },
+      { q: "Where did Mendel do this work?", ok: "A monastery run as a research center", no: ["A university physics lab", "A royal botanical garden", "A commercial seed farm"], why: "Brno, 1850s–60s; his abbot sent him to study physics first." },
+      { q: "You fall between your parents in height. Does height follow Mendel's rules?", ok: "No: many genes and the environment shade it smoothly", no: ["Yes: tall is dominant", "Yes, but only in sons", "No: height isn't inherited"], why: "His rules work for alleles; for traits, only sometimes." }] },
+  { type: "classify", title: "Name it", pic: ["flower", "chromosome-pair"], tip: "Genotype is the alleles; phenotype is what you see.",
+    voice: ["Phenotypes: traits, observable characteristics. Genotypes: the set of genes you have. Alleles: the variants you have."],
     bins: ["Genotype", "Phenotype", "Allele", "Locus"],
-    items: [["Pp", 0], ["pp", 0], ["Purple flowers", 1], ["Wrinkled seeds", 1], ["The P version of the flower-color gene", 2], ["The p version", 2], ["The position of the flower-color gene on its chromosome", 3]] },
-  { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
-    bank: ["polar body", "meiotic drive", "haplodiploidy", "parthenogenesis", "segregation", "independent assortment", "dominance", "genotype", "phenotype", "allele", "locus", "homozygous", "heterozygous", "75", "50"],
+    items: [["Pp", 0], ["pp", 0], ["Purple flowers", 1], ["Wrinkled seeds", 1], ["Five foot ten", 1], ["The P version of the flower-color gene", 2], ["The p version", 2], ["The place on a chromosome where the flower-color gene sits", 3]] },
+  { type: "drill", title: "Cards", voice: ["Type each answer. Two right in a row masters a card; a miss comes back a few cards later."],
+    bank: ["polar body", "prophase I", "fertilization", "meiotic drive", "haplodiploidy", "parthenogenesis", "gametophyte", "sporophyte", "segregation", "independent assortment", "dominance", "genotype", "phenotype", "allele", "locus", "Knight", "75", "50", "3/4", "1/4"],
     cards: [
-      C("The small cells discarded in oogenesis.", ["polar bodies", "polar body"]),
-      C("Oocytes arrest in which phase until puberty?", ["prophase i", "prophase 1", "prophase"]),
-      C("When does the oocyte finish meiosis?", ["fertilization", "at fertilization"]),
-      C("A gene that cheats to get into more than half the gametes shows meiotic…", ["drive"]),
-      C("Males haploid, females diploid: this is…", ["haplodiploidy"]), C("Development from an unfertilized egg.", ["parthenogenesis"]),
-      C("Relatedness (%) between worker sisters in a bee hive.", ["75", "75%"]), C("A worker's relatedness (%) to her own offspring.", ["50", "50%"]),
-      C("Mendel's first law: alleles separate into gametes. This is…", ["segregation", "the law of segregation"]),
-      C("Mendel's second law: genes on different chromosomes sort…", ["independently", "independent assortment"]),
-      C("The most misleading concept in Mendel.", ["dominance"]),
+      { make() { const [sp, d] = SPP[rint(0, SPP.length - 1)]; return { q: "A " + sp + " (2n = " + d + "): how many chromosomes in one of its gametes?", a: String(d / 2) }; } },
+      { make() { const [sp, d] = SPP[rint(0, SPP.length - 1)]; return { q: "A " + sp + " (2n = " + d + "): how many chromatids in one cell after meiosis I?", a: String(d) }; } },
+      C("The small cells left over from oogenesis.", ["polar bodies", "polar body"]),
+      C("An oocyte waits in which phase from before birth until ovulation?", ["prophase i", "prophase 1", "prophase"]),
+      C("The egg finishes meiosis II at…", ["fertilization"]),
+      C("What fraction of one meiosis's cytoplasm goes to each sperm? (a fraction)", ["1/4", "a quarter", "one quarter"]),
+      C("A chromatid's odds of landing in a polar body. (a fraction)", ["3/4", "3 in 4", "three quarters"]),
+      C("An allele that always gets into the egg, never a polar body, shows meiotic…", ["drive"]),
+      C("Development from an unfertilized egg.", ["parthenogenesis"]),
+      C("Males haploid, females diploid.", ["haplodiploidy"]),
+      C("Relatedness (%) between sister honeybee workers.", ["75", "75%"]), C("A worker's relatedness (%) to her own daughter.", ["50", "50%"]),
+      C("A plant's haploid generation, which makes the gametes.", ["gametophyte"]), C("A plant's diploid generation, which makes spores.", ["sporophyte"]),
+      C("Mendel's law that the two alleles part into different gametes.", ["segregation", "the law of segregation"]),
+      C("Mendel's law that genes on different chromosomes sort independently.", ["independent assortment"]),
+      C("The idea from Mendel that misleads the most.", ["dominance"]),
       C("The alleles an individual carries.", ["genotype"]), C("The observable traits.", ["phenotype"]),
-      C("One version of a gene.", ["allele", "an allele"]), C("The position of a gene on a chromosome.", ["locus"]),
-      C("Two copies of the same allele.", ["homozygous", "homozygote"]), C("Two different alleles.", ["heterozygous", "heterozygote"]),
-      C("Who bred peas before Mendel and found no patterns?", ["knight", "thomas knight", "a knight"])] }
+      C("One version of a gene.", ["allele"]), C("A gene's place on a chromosome.", ["locus"]),
+      C("The English pea breeder who found no pattern before Mendel.", ["knight", "thomas andrew knight", "thomas knight"])] }
 ] });
 
 </script>

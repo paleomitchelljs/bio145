@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" stroke-linejoin="round" stroke-linecap="round">
+<desc>Four-cell embryo: four blastomeres (fill), each with one nucleus (shade), inside the zona pellucida (wash ring), in the cross-shaped (tetrahedral) arrangement typical of mammalian embryos: one pair (top and bottom) lies in front of the other pair (left and right), which is partly hidden in projection; the front pair is flattened where its cells touch. The zona pellucida (wash ring) has the same size in every icon of the embryo series (zygote, embryo_2cell, embryo_4cell, embryo_8cell, morula, blastocyst), so they line up in a timeline; the space inside it (white) is the perivitelline space. Fact: mammalian preimplantation embryos cleave inside the zona pellucida without growing, so blastomeres halve in size at each division (2, 4, 8 cells); the 8-cell embryo compacts into a morula of about 16 cells with indistinct borders, which forms a blastocyst: a trophectoderm epithelium around a fluid-filled blastocoel with the inner cell mass at one pole (OpenStax A&amp;P, ch. 28; Gilbert &amp; Barresi, Developmental Biology). Labelable: blastomere, nucleus, zona pellucida.</desc>
+<circle cx="40" cy="40" r="37.5" fill="#E6F1F7" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="40" cy="40" r="31" fill="#FFFFFF" stroke="#003F62" stroke-width="1"/>
+<circle cx="27" cy="40" r="15.5" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="53" cy="40" r="15.5" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="21.5" cy="40" r="3.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="58.5" cy="40" r="3.8" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M31.56,40 A15.5,15.5 0 1 1 48.44,40 L31.56,40Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="40" cy="28" r="4.4" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M48.44,40 A15.5,15.5 0 1 1 31.56,40 L48.44,40Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="40" cy="52" r="4.4" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

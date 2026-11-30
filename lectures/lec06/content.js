@@ -1,77 +1,143 @@
-/* Lecture 6: Protein folding, nucleic acids, and exam 1 review. Pacing from refs/outlines/2026_lec06_outline.tex;
- * slide text from lec_chpt03.pptx slides 33-44, reworded toward the outline. */
+/* Lecture 6: protein folding and what holds it, denaturing, nucleic acids, then questions before Exam 1. Order from the
+ * 2026 recording (Courses/transcripts/145/transcripts/raw/2026_exam01_lec06_transcript.txt); pictures after
+ * lec_chpt03.pptx slides 32-44 and homework 6. The screen follows lecture 1's rules (see the top of lec01/content.js):
+ * the slide shows what JM would draw or point at, a prompt is only a question he puts to the room, words on a slide
+ * are labels.
+ *
+ * "CUT the PY" (C, U, T are the pyrimidines; a pie is one ring) came from a student after class; JM: "I'm going to use
+ * that." It is the last build of the bases figure. The questions at the end are the room's, so that segment is the
+ * bonds table with his prompt; the extra segment (X) holds figures for the questions students asked in 2026.
+ */
 (function (root) {
   'use strict';
-  const WIDE = [60, 110, 1480, 660];
+  const FULL = [40, 100, 1520, 680];
+  const none = (n) => Array.from({ length: n }, () => ({}));
+  const X = (n) => Array.from({ length: n }, () => ({ extra: true }));
+  const os = (fig, who) => `OpenStax Biology 2e, Fig. ${fig}${who ? ` (${who})` : ''}, CC BY 4.0`;
+  const motm = 'David S. Goodsell, RCSB PDB-101 Molecule of the Month, CC BY 4.0';
   const segments = [
     {
-      id: 'title', title: 'Folding, and nucleic acids', noHead: true, mins: [0, 1],
+      id: 'title', title: 'Folding, and nucleic acids', noHead: true, mins: [0, 0.5],
       builds: [{}],
-      items: [{ kind: 'title', box: [100, 180, 1400, 460], kick: 'BIO 145 · Lecture 6 · Chapter 3', text: 'Folding, and nucleic acids', sub: 'Shapes nobody assembles, and the molecule that stores the instructions' }]
+      items: [{ kind: 'title', box: [100, 180, 1400, 460], kick: 'BIO 145 · Lecture 6 · Chapter 3', text: 'Folding, and nucleic acids' }]
     },
     {
-      id: 'study', title: 'How memory works', mins: [1, 4],
-      builds: [{ prompt: 'You remember what you think matters' }, { prompt: 'Biology versus football' }],
-      items: [{ kind: 'points', box: WIDE, cls: 'big', lines: [{ t: 'Memory follows perceived importance', sub: 'the football fan who knows every stat' }, { t: 'So decide this matters', sub: 'then the details stick' }] }]
+      id: 'logistics', title: 'Before the exam', mins: [0.5, 3.3],
+      builds: [{}],
+      items: [{
+        kind: 'points', box: [60, 110, 1480, 660], cls: 'big', noLit: true,
+        lines: [{ t: 'This weekend: rewrite your notes onto the scaffold', at: 0 }, { t: 'Monday: hand it in, then take Exam 1', at: 0 }, { t: 'It counts as an active-learning assignment', at: 0 }]
+      }]
     },
     {
-      id: 'forces', title: 'What holds a fold', mins: [4, 12],
-      builds: [{ prompt: 'Disulfide bridges' }, { prompt: 'Ionic bonds' }, { prompt: 'Hydrogen bonds' }, { prompt: 'Hydrophobic interactions' }],
-      items: [{ kind: 'fig', box: [80, 110, 1440, 600], fig: 'forces' }]
+      id: 'chains', title: 'Building chains', mins: [3.3, 5.9],
+      builds: [{}],
+      items: [{ kind: 'fig', box: FULL, fig: 'slots' }]
     },
     {
-      id: 'fold', title: 'Self-assembly', mins: [12, 22],
-      builds: [
-        { prompt: 'A chain in water' },
-        { prompt: 'No origami master' },
-        { prompt: 'Energy is spent making the chain. The fold is free.' },
-        { prompt: 'Heat it: *denaturation*' },
-        { prompt: 'Sequence intact, shape lost. Frying an egg.' }
-      ],
+      id: 'levels', title: 'Four levels', mins: [5.9, 6.9],
+      builds: [{}],
+      items: [{ kind: 'fig', box: [40, 160, 1520, 440], fig: 'levelChain' }]
+    },
+    {
+      id: 'sequence', title: 'Sequence and shape', mins: [6.9, 7.9],
+      builds: none(2),
+      items: [{ kind: 'fig', box: FULL, fig: 'twoChains' }]
+    },
+    {
+      id: 'function', title: 'Shape and function', mins: [7.9, 9.6],
+      builds: none(3),
       items: [
-        { kind: 'fold', id: 'f1', box: [40, 110, 1520, 660] }
+        { kind: 'fig', box: FULL, fig: 'mirror', builds: [0] },
+        { kind: 'fig', box: FULL, fig: 'bindShape', builds: [1, 2] }
       ]
     },
     {
-      id: 'diversity', title: 'Shape is function', mins: [22, 26],
-      builds: [{ prompt: 'Binding changes charges, and shape' }, { prompt: 'Hemoglobin and collagen' }],
+      id: 'fold', title: 'Folding', mins: [9.6, 11.3],
+      builds: [{}],
+      items: [{ kind: 'fold', id: 'f1', box: [40, 110, 1520, 660] }]
+    },
+    {
+      id: 'holds', title: 'What holds a fold', mins: [11.3, 14.1],
+      builds: none(5),
+      items: [{ kind: 'fig', box: FULL, fig: 'holds' }]
+    },
+    {
+      id: 'complexes', title: 'Hemoglobin and collagen', mins: [14.1, 15.8],
+      builds: none(3),
       items: [
-        { kind: 'cmp', box: [80, 130, 1440, 520], together: true, cols: [{ h: 'Hemoglobin', lines: ['four chains', 'binds oxygen; changes shape as it does'] }, { h: 'Collagen', lines: ['three chains, wound into a rope', 'skin, tendon, bone'] }] }
+        { kind: 'fig', box: FULL, fig: 'hemoCollagen', builds: [0, 1] },
+        { kind: 'fig', box: FULL, fig: 'realHemoCollagen', builds: [2] }
       ]
     },
     {
-      id: 'nucleotides', title: 'Nucleotides', mins: [26, 37],
-      builds: [
-        { prompt: 'Phosphate' }, { prompt: 'Sugar' }, { prompt: 'Base' }, { prompt: 'One oxygen: RNA or DNA' },
-        { prompt: 'Purines: two rings' }, { prompt: 'Pyrimidines: one ring' },
-        { prompt: 'Try every pair' },
-        { prompt: 'Geometry, not chemistry' }
-      ],
+      id: 'denature', title: 'Denaturation', mins: [15.8, 18.6],
+      builds: [{}, { prompt: 'What color is the egg when you first crack it into a hot pan?' }, { prompt: 'Solid or liquid?' }, {}],
       items: [
-        { kind: 'fig', box: [40, 120, 1520, 600], fig: 'nucleotide', builds: [0, 1, 2, 3] },
-        { kind: 'fig', box: [80, 120, 1440, 600], fig: 'purPyr', builds: [4, 5] },
-        { kind: 'basePair', id: 'b1', box: [40, 110, 1520, 660], builds: [6, 7] }
+        { kind: 'fold', id: 'f2', box: [40, 110, 1520, 660], builds: [0], start: 1, heat: true },
+        { kind: 'fig', box: FULL, fig: 'egg', builds: [1, 2, 3] }
       ]
     },
     {
-      id: 'trna', title: 'tRNA and the code', mins: [37, 43],
-      builds: [{ prompt: 'A cloverleaf' }, { prompt: 'The anticodon reads the message' }, { prompt: 'DNA stores information only because the tRNAs never change' }],
-      items: [{ kind: 'fig', box: [80, 110, 1440, 640], fig: 'trna', builds: [0, 1, 2] }]
+      id: 'nucleotide', title: 'Nucleotides', mins: [18.6, 20.1],
+      builds: [{ prompt: 'Pentose: what does that mean?' }, {}],
+      items: [{ kind: 'fig', box: FULL, fig: 'nucleotide' }]
     },
     {
-      id: 'atp', title: 'Nucleotides with other jobs', mins: [43, 46],
-      builds: [{ prompt: 'ATP' }, { prompt: 'Cyclic AMP' }],
-      items: [{ kind: 'fig', box: [80, 140, 1440, 520], fig: 'atp', builds: [0, 1] }]
+      id: 'sugars', title: 'Ribose and deoxyribose', mins: [20.1, 21.1],
+      builds: [{}],
+      items: [{ kind: 'fig', box: FULL, fig: 'riboDeoxy' }]
     },
     {
-      id: 'review', title: 'Exam 1 questions', mins: [46, 56],
-      builds: [{ prompt: 'Bonds by macromolecule' }, { prompt: 'α and β glucose' }, { prompt: 'Bases and pairing' }, { prompt: 'Protein structure' }, { prompt: 'Cows and cellulose' }],
+      id: 'bases', title: 'Purines and pyrimidines', mins: [21.1, 23.5],
+      builds: none(4),
+      items: [{ kind: 'fig', box: FULL, fig: 'bases' }]
+    },
+    {
+      id: 'pairing', title: 'Base pairing', mins: [23.5, 30],
+      builds: [{}, {}, {}, {}, { prompt: 'Can I connect A to C?' }],
       items: [
-        { kind: 'vote', id: 'r1', box: [160, 110, 1280, 660], builds: [0], q: 'A phosphodiester bond joins…', opts: ['nucleotides', 'amino acids', 'sugars', 'fatty acids to glycerol'], ans: 0, why: 'Glycosidic: sugars. Peptide: amino acids. Ester: fats. Phosphodiester: nucleotides.' },
-        { kind: 'vote', id: 'r2', box: [160, 110, 1280, 660], builds: [1], q: 'Starch is built from ___ glucose; cellulose from ___ glucose.', opts: ['α; β', 'β; α', 'α; α', 'β; β'], ans: 0, why: 'One OH on carbon 1, turned the other way.' },
-        { kind: 'vote', id: 'r3', box: [160, 110, 1280, 660], builds: [2], q: 'G pairs with…', opts: ['C', 'A', 'T', 'U'], ans: 0, why: 'A purine with a pyrimidine: G–C, A–T (A–U in RNA).' },
-        { kind: 'vote', id: 'r4', box: [160, 110, 1280, 660], builds: [3], q: 'Heat unfolds a protein. What survives?', opts: ['primary structure', 'secondary structure', 'tertiary structure', 'nothing'], ans: 0, why: 'Peptide bonds are covalent; the fold is held by weaker bonds.' },
-        { kind: 'vote', id: 'r5', box: [160, 110, 1280, 660], builds: [4], q: 'A cow digests grass because…', opts: ['microbes in its stomach chambers make cellulase', 'cows make cellulase', 'grass is mostly starch', 'it chews longer'], ans: 0, why: 'One stomach, several chambers, full of fermenting microbes. The enzyme\'s active site fits β linkages.' }
+        { kind: 'fig', box: FULL, fig: 'twoBonds', builds: [0, 1] },
+        { kind: 'fig', box: FULL, fig: 'fingers', builds: [2, 3] },
+        { kind: 'basePair', id: 'b1', box: [40, 110, 1520, 660], builds: [4] }
+      ]
+    },
+    {
+      id: 'other', title: 'Other nucleotides', mins: [30, 32.7],
+      builds: [{ prompt: 'Cyclic adenosine monophosphate: what do you think it\'s related to?' }, {}],
+      items: [{ kind: 'fig', box: FULL, fig: 'otherNuc' }]
+    },
+    {
+      id: 'dnarna', title: 'DNA and RNA', mins: [32.7, 33.2],
+      builds: [{}],
+      items: [{ kind: 'fig', box: FULL, fig: 'dnaRna' }]
+    },
+    {
+      id: 'trna', title: 'tRNA', mins: [33.2, 34.9],
+      builds: none(2),
+      items: [{ kind: 'fig', box: FULL, fig: 'trnaLoops' }]
+    },
+    {
+      id: 'ribosome', title: 'The ribosome', mins: [34.9, 35.9],
+      builds: none(2),
+      items: [
+        { kind: 'fig', box: FULL, fig: 'ribosome', builds: [0] },
+        { kind: 'photo', box: [340, 110, 920, 670], builds: [1], img: 'motm-ribosome.png', size: [690, 595], credit: motm, alt: 'A real bacterial ribosome, every atom drawn: the small subunit in green over the large subunit in blue',
+          marks: [{ t: 'small subunit', p: [0.50, 0.40], l: [0.20, 0.10] }, { t: 'large subunit', p: [0.86, 0.62], l: [0.90, 0.90] }] }
+      ]
+    },
+    {
+      id: 'questions', title: 'Four macromolecules', mins: [35.9, 50],
+      builds: [{}, { prompt: 'What have we got?' }],
+      items: [{ kind: 'fig', box: FULL, fig: 'bondTable', opts: { all: true } }]
+    },
+    {
+      id: 'qfigs', title: 'Extra: for questions', extra: true, mins: [50, 51],
+      builds: X(3),
+      items: [
+        { kind: 'fig', box: FULL, fig: 'groups', builds: [0], all: true },
+        { kind: 'fig', box: FULL, fig: 'alphaBetaQ', builds: [1] },
+        { kind: 'photo', box: [300, 110, 1000, 660], builds: [2], img: 'os-34-08-ruminant-stomachs.jpg', credit: os('34.8'), alt: 'A ruminant\'s four stomach chambers: rumen, reticulum, omasum, abomasum', diagram: true }
       ]
     }
   ];

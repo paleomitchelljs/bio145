@@ -37,7 +37,7 @@
 
   /* the same sun on metal and on water: water warms slowly */
   F.heatCurve = () => svg(1400, 520,
-    `<path class="f-ink2" d="M160 60V440H1300"/>` + txt(170, 60, 'temperature', 'f-t2') + txt(1300, 480, 'time in the sun', 'f-t2 f-end') +
+    `<path class="f-ink2" d="M160 60V440H1300"/>` + txt(170, 60, 'temperature', 'f-t2') + txt(1300, 480, 'time in the sun', 'f-t2 f-end') + D.ico('sun', 1310, 380, 80, 80) +
     `<path class="f-ink k2l" style="stroke-width:6" d="M160 420C400 300 600 140 1200 100"/>` + txt(1220, 108, 'metal', 'f-tb', 'fill:var(--k2)') +
     `<path class="f-ink k1l" style="stroke-width:6" d="M160 420C500 400 900 360 1200 330"/>` + txt(1220, 338, 'water', 'f-tb', 'fill:var(--k1)'));
 

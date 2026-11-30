@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 19</h1></header>
@@ -32,8 +33,8 @@ const plant = S => {
   if (S.type === "c4") { const fix = (co2 * 4) / (co2 * 4 + 150); return { net: fix * 0.92, loss: 0.01, water: open }; }
   return { net: 0.38 - 0.0005 * S.hot, loss: 0.01, water: 0.15 };
 };
-Kit.run({ id: "b145_lesson19", num: 19, version: 2, stages: [
-  { type: "sim", title: "Keep fixing in a drought", solved: "Closed stomata starve RuBisCO of CO₂. C4 plants pump CO₂ to it; CAM plants take it in at night.", tip: "As the plant dries, stomata close: CO₂ falls and O₂ builds. RuBisCO binds O₂ instead (photorespiration). C4 plants concentrate CO₂ in bundle-sheath cells; CAM plants open stomata only at night. Rates are on a relative scale.",
+Kit.run({ id: "b145_lesson19", num: 19, version: 3, stages: [
+  { type: "sim", title: "Keep fixing in a drought", pic: ["sun", "cactus"], solved: "Closed stomata starve RuBisCO of CO₂. C4 plants pump CO₂ to it; CAM plants take it in at night.", tip: "As the plant dries, stomata close: CO₂ falls and O₂ builds. RuBisCO binds O₂ instead (photorespiration). C4 plants concentrate CO₂ in bundle-sheath cells; CAM plants open stomata only at night. Rates are on a relative scale.",
     voice: ["RuBisCO can't tell CO₂ from O₂. In a dry day with closed stomata it fixes oxygen instead and loses carbon, energy, and releases ammonia.", "C4 separates the steps in space (mesophyll to bundle sheath). CAM separates them in time (night to day)."],
     w: 620, h: 250,
     controls: [{ id: "type", label: "Plant", type: "select", opts: [["c3", "C3 (wheat, rice)"], ["c4", "C4 (corn, sugarcane)"], ["cam", "CAM (cactus, agave)"]], val: "c3" }, { id: "dry", label: "Water stress", min: 0, max: 100, step: 1, val: 0, fmt: v => v + "%" }, { id: "hot", label: "Heat", min: 0, max: 100, step: 1, val: 30, fmt: v => v + "%" }],
@@ -48,7 +49,7 @@ Kit.run({ id: "b145_lesson19", num: 19, version: 2, stages: [
       { text: "CAM plant in drought: loses under 20 of the water an open C3 plant would", test: S => S.type === "cam" && S.dry >= 70 && plant(S).water < 0.2 },
       { text: "Well-watered, cool C3: net fixation over 60", test: S => S.type === "c3" && S.dry <= 10 && S.hot <= 40 && plant(S).net > 0.6 }] },
   { type: "pick", title: "Counting carbons in the Calvin cycle", solved: "30 carbons in, 6 added, 6 out as sugar, 30 back to RuBP: the cycle keeps its own carbons.", tip: "Six turns, six CO₂ in. Each RuBP is 5 carbons; G3P is 3.",
-    voice: ["Fixation, reduction, regeneration. Six RuBP is 30 carbons; add 6 CO₂ to make 36; remove two G3P (6 carbons) for glucose; 30 carbons are rebuilt into RuBP.", "Not literally light-independent: it runs on ATP and NADPH from the light reactions. Per glucose: 18 ATP, 12 NADPH."],
+    voice: ["36 carbons, 6 taken out: how many left? How many to start again?", "Fixation, reduction, regeneration. Six RuBP is 30 carbons; add 6 CO₂ to make 36; remove two G3P (6 carbons) for glucose; 30 carbons are rebuilt into RuBP.", "Not literally light-independent: it runs on ATP and NADPH from the light reactions. Per glucose: 18 ATP, 12 NADPH."],
     qs: [
       { q: "Six RuBP molecules have how many carbons?", ok: "30", no: ["6", "15", "36"], why: "5 carbons each." },
       { q: "After six CO₂ are fixed, the pool holds…", ok: "36 carbons", no: ["30 carbons", "6 carbons", "12 carbons"], why: "30 + 6." },
@@ -57,20 +58,20 @@ Kit.run({ id: "b145_lesson19", num: 19, version: 2, stages: [
       { q: "The enzyme that attaches CO₂ to RuBP is…", ok: "RuBisCO", no: ["PEP carboxylase", "ATP synthase", "Catalase"], why: "Most abundant enzyme on Earth, slow and unable to tell CO₂ from O₂." },
       { q: "Cyclic electron flow makes…", ok: "ATP only", no: ["NADPH only", "ATP and NADPH and O₂", "Glucose"], why: "It balances the ATP to NADPH ratio." }] },
   { type: "classify", title: "Place each step in the cycle", solved: "Fix CO₂, spend ATP and NADPH to make G3P, spend more ATP to rebuild RuBP.", tip: "The three phases of the Calvin cycle.",
-    voice: ["Three phases, each with its own job."],
+    voice: ["How many ATP do we get back burning a glucose? Does losing that energy matter to the plant?", "Three phases, each with its own job."],
     bins: ["Fixation", "Reduction", "Regeneration"],
     items: [["RuBisCO attaches CO₂ to RuBP", 0], ["An unstable six-carbon intermediate splits", 0], ["ATP and NADPH are spent to make G3P", 1], ["Two G3P leave to build glucose", 1], ["Ten G3P are rebuilt into six RuBP", 2], ["ATP is spent to remake the acceptor", 2]] },
   { type: "classify", title: "C3, C4, or CAM", solved: "C4 separates the steps in space, CAM in time.", tip: "How the plant handles CO₂ and water.",
     voice: ["C3: the default. C4: spatial separation. CAM: temporal separation."],
     bins: ["C3", "C4", "CAM"],
-    items: [["Wheat and rice", 0], ["Fixes CO₂ directly with RuBisCO in mesophyll", 0], ["Corn and sugarcane", 1], ["PEP carboxylase makes a four-carbon acid in the mesophyll", 1], ["The bundle sheath runs the Calvin cycle", 1], ["Cacti and agave", 2], ["Stomata open at night, closed by day", 2], ["Stores acids overnight", 2]] },
-  { type: "order", title: "Put Earth's air in order", tip: "Plants rewrote the atmosphere.",
-    voice: ["Free oxygen needs plants. Land plants pulled CO₂ down and made lignin that nothing could digest. Angiosperms broke the stomata-water trade-off."],
+    items: [["Wheat and rice", 0, "leaf"], ["Fixes CO₂ directly with RuBisCO in mesophyll", 0], ["Corn and sugarcane", 1, "corn"], ["PEP carboxylase makes a four-carbon acid in the mesophyll", 1], ["The bundle sheath runs the Calvin cycle", 1], ["Cacti and agave", 2, "cactus"], ["Stomata open at night, closed by day", 2], ["Stores acids overnight", 2]] },
+  { type: "order", title: "Put Earth's air in order", pic: ["e-coli", "tree", "flower"], tip: "Plants rewrote the atmosphere.",
+    voice: ["Leave iron out in the room. What happens? Free oxygen needs photosynthesis. Land plants pulled CO₂ down and made lignin that nothing could digest. Angiosperms broke the stomata-water trade-off."],
     items: ["Cyanobacteria begin releasing oxygen", "Oxygen rusts the oceans' iron", "Land plants appear (about 400 million years ago)", "Lignin is buried; CO₂ falls; Earth cools", "Decomposers and herbivores evolve to use lignin", "Angiosperms appear (about 100 million years ago) with denser veins", "Rainforests, savannas and prairies spread"] },
   { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
-    bank: ["RuBisCO", "RuBP", "G3P", "fixation", "reduction", "regeneration", "photorespiration", "C4", "CAM", "PEP carboxylase", "bundle sheath", "cyclic", "starch", "glycogen", "lignin", "angiosperm", "18", "12"],
+    bank: ["dehydration", "RuBisCO", "RuBP", "G3P", "fixation", "reduction", "regeneration", "photorespiration", "C4", "CAM", "PEP carboxylase", "bundle sheath", "cyclic", "starch", "glycogen", "lignin", "angiosperm", "18", "12"],
     cards: [
-      C("The enzyme that fixes CO₂.", ["rubisco"]), C("The 5-carbon acceptor.", ["rubp", "ribulose bisphosphate"]), C("The 3-carbon sugar that leaves the cycle.", ["g3p", "glyceraldehyde 3-phosphate", "glyceraldehyde-3-phosphate"]),
+      C("The enzyme that fixes CO₂.", ["rubisco"]), { make() { const g = rint(1, 5); return { q: "To make " + g + " glucose" + (g > 1 ? "s" : "") + ", how many CO₂ must the Calvin cycle fix? (a number)", a: String(6 * g) }; } }, C("Two glucoses linked into starch: the reaction that gives off water.", ["dehydration", "dehydration synthesis", "condensation"]), C("The 5-carbon acceptor.", ["rubp", "ribulose bisphosphate"]), C("The 3-carbon sugar that leaves the cycle.", ["g3p", "glyceraldehyde 3-phosphate", "glyceraldehyde-3-phosphate"]),
       C("Where the Calvin cycle runs.", "stroma"),
       C("Calvin cycle phase: CO₂ attached.", ["fixation", "carbon fixation"]), C("Calvin cycle phase: ATP and NADPH spent.", "reduction"), C("Calvin cycle phase: RuBP rebuilt.", "regeneration"),
       C("ATP spent per glucose in the Calvin cycle.", ["18", "eighteen"]), C("NADPH spent per glucose.", ["12", "twelve"]),

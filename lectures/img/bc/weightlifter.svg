@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 103" width="64" height="103" stroke-linejoin="round" stroke-linecap="round">
+<desc>Weightlifter (man) pictogram, full figure, front view: man.svg body (trousers) in a singlet (shade) holding a barbell overhead on straight arms (gray bar, two shade plates at each end, the larger inside). Fact: a barbell locked out overhead on straight arms is the finish of the snatch and the clean and jerk. Gray by default; recolor to mark a group. Same head and outline weights as man.svg and woman.svg.</desc>
+<path d="M21.5,34 L42.5,34 C44.5,34 44.08,39.57 44.4,38.11 L50.8,9.51 C51.08,8.3 52.28,7.53 53.49,7.8 C54.7,8.08 55.47,9.28 55.2,10.49 L48.8,39.09 C48.47,40.56 42.5,45 42.5,47 L42.5,99 C42.5,101 41.5,102 40,102 L36,102 C34.5,102 33.5,101 33.5,99 L33.5,72 C33.5,69.5 30.5,69.5 30.5,72 L30.5,99 C30.5,101 29.5,102 28,102 L24,102 C22.5,102 21.5,101 21.5,99 L21.5,47 C21.5,45 15.53,40.56 15.2,39.09 L8.8,10.49 C8.53,9.28 9.3,8.08 10.51,7.8 C11.72,7.53 12.92,8.3 13.2,9.51 L19.6,38.11 C19.92,39.57 19.5,34 21.5,34 Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<circle cx="32" cy="23" r="8" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M21.5,63 L42.5,63 L42.5,74.5 C42.5,75.5 42,76 41,76 L35,76 C34,76 33.5,75.5 33.5,74.5 L33.5,72 C33.5,69.5 30.5,69.5 30.5,72 L30.5,74.5 C30.5,75.5 30,76 29,76 L23,76 C22,76 21.5,75.5 21.5,74.5 Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<path d="M27,34 L29.5,34 C29.5,37 34.5,37 34.5,34 L37,34 C37,39 42.5,40 42.5,43 L42.5,71 L21.5,71 L21.5,43 C21.5,40 27,39 27,34 Z" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="1" y="9" width="62" height="2" rx="1" fill="#7F7F7F" stroke="#464646" stroke-width="1"/>
+<rect x="2.5" y="1.5" width="3.5" height="17" rx="1.2" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="2.5" y="4" width="3" height="12" rx="1" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="58" y="1.5" width="3.5" height="17" rx="1.2" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<rect x="58.5" y="4" width="3" height="12" rx="1" fill="#B2B2B2" stroke="#464646" stroke-width="1.5"/>
+<circle cx="11" cy="10" r="2.5" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<circle cx="53" cy="10" r="2.5" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+</svg>

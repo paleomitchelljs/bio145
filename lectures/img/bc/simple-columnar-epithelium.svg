@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 58" width="80" height="58" stroke-linejoin="round" stroke-linecap="round">
+<desc>Simple columnar epithelium in section: one row of tall cells (fill) with elongated nuclei (shade) aligned near the base, resting on a basement membrane (dark gray line) over connective tissue (gray). Fact: a single layer of cells taller than wide, nuclei basal, all cells touching the basement membrane (Junqueira's Basic Histology, Epithelial Tissue). Label: apical surface (top), basement membrane, lamina propria.</desc>
+<rect x="2" y="44" width="76" height="12" rx="3" fill="#F2F2F2" stroke="#464646" stroke-width="1.5"/>
+<path d="M4,44 L4,11 C4,5.5 16,5.5 16,11 L16,44Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M16,44 L16,11 C16,5.5 28,5.5 28,11 L28,44Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M28,44 L28,11 C28,5.5 40,5.5 40,11 L40,44Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M40,44 L40,11 C40,5.5 52,5.5 52,11 L52,44Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M52,44 L52,11 C52,5.5 64,5.5 64,11 L64,44Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M64,44 L64,11 C64,5.5 76,5.5 76,11 L76,44Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<ellipse cx="10" cy="34" rx="3" ry="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="22" cy="34" rx="3" ry="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="34" cy="34" rx="3" ry="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="46" cy="34" rx="3" ry="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="58" cy="34" rx="3" ry="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<ellipse cx="70" cy="34" rx="3" ry="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M3,44.5 L77,44.5" fill="none" stroke="#464646" stroke-width="2"/>
+</svg>

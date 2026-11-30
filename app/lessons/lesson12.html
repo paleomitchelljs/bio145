@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 12</h1></header>
@@ -39,20 +40,16 @@ const hhDraw = (c, reveal) => (ctx, w, h) => {
   if (muts.length) { ctx.fillStyle = "#a8331a"; ctx.fillText("mutant: " + muts.join(", "), 20, 20); }
 };
 const ALLHH = []; for (const a of [true, false]) for (const b of [true, false]) for (const g of [true, false]) ALLHH.push(hhWord({ ptc: a, smo: b, genes: g }));
-Kit.run({ id: "b145_lesson12", num: 12, version: 3, stages: [
-  { type: "order", title: "Pass the message on", solved: "A signal is made, travels, binds, is relayed inside, changes something, and is switched off. Skip the last step and the cell can't hear the next signal.", tip: "The text-message analogy: write, send, read, act, finish.",
-    voice: ["Six steps: synthesis, transport, reception, transduction, response, termination.", "Why transduction? The receptor is stuck in the membrane; the intermediates are water-soluble and can reach the machinery. A work order to the physical plant."],
-    items: ["Synthesis: a cell makes the signal", "Transport: the signal travels to its target", "Reception: the signal binds its receptor", "Transduction: intermediate molecules pass the message inside", "Response: gene expression, enzyme activity, or membrane permeability changes", "Termination: the signal is removed and the pathway switches off"] },
+Kit.run({ pics: { "G protein-linked": "gpcr", "Enzyme-linked": "rtk" }, id: "b145_lesson12", num: 12, version: 4, stages: [
   { type: "classify", title: "How far does the signal go?", solved: "Self, neighbor by touch, neighbors by diffusion, the whole body by blood, or one cell across a synapse.", tip: "Autocrine, direct contact, paracrine, endocrine, or neurotransmitter.",
     voice: ["A text to one person, a group text, a reply-all. Range is the difference between a hormone and a neighbor's whisper."],
     bins: ["Autocrine", "Direct contact", "Paracrine", "Endocrine", "Neurotransmitter"],
-    items: [["The cell responds to its own signal", 0], ["A signal bound to the surface of one cell binds the receptor of a touching cell", 1], ["A growth factor diffuses to nearby cells", 2], ["Insulin travels in the blood to distant cells", 3], ["Acetylcholine crosses a synapse", 4], ["Glucocorticoids released by the adrenals", 3], ["Wnt acting on neighboring cells in an embryo", 2]] },
-  { type: "classify", title: "Find the receptor", solved: "Water-soluble signals stop at the membrane and act through ion channels, G proteins or kinases; lipid-soluble ones cross it and bind inside.", tip: "Where the receptor sits and what it does decide the type.",
-    voice: ["Ion-linked, G protein-linked (a GTP toggle), enzyme-linked (phosphorylation), and intracellular (lipid-soluble signals like steroids)."],
-    bins: ["Ion-linked (ligand-gated channel)", "G protein-linked", "Enzyme-linked", "Intracellular"],
-    items: [["The acetylcholine receptor opens a Na⁺ pore", 0], ["The β-adrenergic receptor for epinephrine", 1], ["A receptor that swaps GDP for GTP on its partner", 1], ["The insulin receptor, a kinase", 2], ["A receptor tyrosine kinase phosphorylates itself", 2], ["The estrogen receptor inside the nucleus", 3], ["A receptor for cortisol in the cytoplasm", 3]] },
+    items: [["The cell responds to its own signal", 0], ["A signal bound to the surface of one cell binds the receptor of a touching cell", 1], ["A growth factor diffuses to nearby cells", 2], ["Insulin travels in the blood to distant cells", 3, "pancreas"], ["Acetylcholine crosses a synapse", 4, "neuron"], ["Glucocorticoids released by the adrenals", 3, "adrenal-glands"], ["Wnt acting on neighboring cells in an embryo", 2, "four-cell-embryo"]] },
+  { type: "order", title: "Pass the message on", pic: ["light-bulb", "man", "group-3", "mechanic"], solved: "A signal is made, travels, binds, is relayed inside, changes something, and is switched off. Skip the last step and the cell can't hear the next signal.", tip: "The text-message analogy: write, send, read, act, finish.",
+    voice: ["Six steps: synthesis, transport, reception, transduction, response, termination.", "Why transduction? The receptor is stuck in the membrane; the intermediates are water-soluble and can reach the machinery. A work order to the physical plant.", "To sit across the membrane, what does part of the receptor have to be?"],
+    items: ["Synthesis: a cell makes the signal", "Transport: the signal travels to its target", "Reception: the signal binds its receptor", "Transduction: intermediate molecules pass the message inside", "Response: gene expression, enzyme activity, or membrane permeability changes", "Termination: the signal is removed and the pathway switches off"] },
   { type: "pick", title: "Context and extras (book, chapter 9)", solved: "The same signal reads differently in different cells, which is why pathways have many steps.", tip: "The book adds second messengers, apoptosis and quorum sensing.",
-    voice: ["The same signal can give opposite results in different cells, which is why pathways have many steps.", "The book adds: second messengers (cAMP, Ca²⁺, IP₃), apoptosis, and quorum sensing."],
+    voice: ["Does the circle signal on its own have one meaning?", "The same signal can give opposite results in different cells, which is why pathways have many steps.", "The book adds: second messengers (cAMP, Ca²⁺, IP₃), apoptosis, and quorum sensing."],
     qs: [
       { q: "A rising blood glucose triggers insulin, which lowers glucose. This is…", ok: "Negative feedback", no: ["Positive feedback", "Autocrine signaling", "Apoptosis"], why: "The response shuts off the stimulus." },
       { q: "A water-soluble hormone cannot cross the membrane. How does its message get inside?", ok: "A receptor and second messengers like cAMP", no: ["The hormone dissolves in the bilayer", "It is carried by a vesicle to the nucleus", "The hormone becomes a lipid"], why: "That is transduction." },
@@ -60,12 +57,16 @@ Kit.run({ id: "b145_lesson12", num: 12, version: 3, stages: [
       { q: "A cell with severe DNA damage activates a signal for orderly self-destruction. This is…", ok: "Apoptosis", no: ["Mitosis", "Phagocytosis", "Quorum sensing"], why: "Programmed cell death; it is also how webbing between fingers disappears." },
       { q: "Wnt in a wound, in an embryo and in a tumor can do different things. Why?", ok: "The response depends on the cell's context", no: ["Wnt is three different molecules", "Receptors do not matter", "Only the dose matters"], why: "Same signal, different cell, different outcome." }] },
   { type: "pick", title: "A chain of blocks", tip: "In the Hedgehog pathway, Patched blocks Smoothened. Hedgehog, when it arrives, blocks Patched. Smoothened, when free, switches on Gli, and Gli switches on the target genes.",
-    voice: ["Sequential inhibition: a block on a block. The signal works by switching off the thing that was switching something else off.", "Why so many steps? Every step is a place for a different cell to read the same signal differently."],
+    voice: ["Right arm, left arm: how do they stop growing at the same time?", "Sequential inhibition: a block on a block. The signal works by switching off the thing that was switching something else off.", "Why so many steps? Every step is a place for a different cell to read the same signal differently."],
     solved: "Two blocks in a row make a switch: Hedgehog on means genes on. Break Patched and the genes come on with no signal at all, which is how some skin cancers start.",
     qs: [
       [{ hh: false }, "No Hedgehog."], [{ hh: true }, "Hedgehog arrives."], [{ hh: false, ptcBroken: true }, "No Hedgehog, and Patched is broken."],
       [{ hh: true, smoBroken: true }, "Hedgehog arrives, but Smoothened is broken."], [{ hh: false, smoStuck: true }, "No Hedgehog, but Smoothened is stuck on."], [{ hh: true, gliBroken: true }, "Hedgehog arrives, but Gli is broken."]
     ].map(([c, txt]) => { const ok = hhWord(hh(c)); return { q: txt + " Which is on?", ok, no: shuffle(ALLHH.filter(x => x !== ok)).slice(0, 3), w: 600, h: 110, draw: hhDraw(c, false), after: hhDraw(c, true) }; }) },
+  { type: "classify", title: "Find the receptor", solved: "Water-soluble signals stop at the membrane and act through ion channels, G proteins or kinases; lipid-soluble ones cross it and bind inside.", tip: "Where the receptor sits and what it does decide the type.",
+    voice: ["Ion-linked, G protein-linked (a GTP toggle), enzyme-linked (phosphorylation), and intracellular (lipid-soluble signals like steroids)."],
+    bins: ["Ion-linked (ligand-gated channel)", "G protein-linked", "Enzyme-linked", "Intracellular"],
+    items: [["The acetylcholine receptor opens a Na⁺ pore", 0], ["The β-adrenergic receptor for epinephrine", 1], ["A receptor that swaps GDP for GTP on its partner", 1], ["The insulin receptor, a kinase", 2], ["A receptor tyrosine kinase phosphorylates itself", 2], ["The estrogen receptor inside the nucleus", 3], ["A receptor for cortisol in the cytoplasm", 3]] },
   { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
     bank: ["Patched", "Smoothened", "autocrine", "paracrine", "endocrine", "ligand", "receptor", "transduction", "second messenger", "cAMP", "G protein", "kinase", "phosphorylation", "negative feedback", "apoptosis", "quorum sensing", "Wnt", "Hedgehog", "ion channel", "GTP"],
     cards: [

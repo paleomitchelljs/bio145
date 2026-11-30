@@ -15,6 +15,7 @@
   .pickrow .chips { margin:0; }
   .rank .slot { min-height:34px; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 2</h1></header>
@@ -22,7 +23,7 @@
 <nav class="toc" id="toc">
   <a href="#stageA" id="tocA">A</a>
   <a href="#stageB" id="tocB" class="locked">B</a>
-  <a href="#stageC" id="tocC" class="locked">G</a>
+  <a href="#stageC" id="tocC" class="locked">H</a>
 </nav>
 
 <!-- ========== STAGE A — the tug of war over a shared pair (JM: "Electronegativity interactive to show how oxygen is greedy";
@@ -106,8 +107,8 @@
 
 <!-- ========== STAGE C — the drill ========== -->
 <section class="stage stage-locked" id="stageC">
-  <h2 class="stage-h">G</h2>
-  <div class="lock-banner">Finish Stage F to unlock this section.</div>
+  <h2 class="stage-h">H</h2>
+  <div class="lock-banner">Finish Stage G to unlock this section.</div>
   <div class="panel stage-intro">
     <div class="voice"><ul><li>Type each name until it is automatic. Two right in a row masters a card.</li></ul></div>
   </div>
@@ -396,7 +397,7 @@ function C_start() {
     onDone: () => Lesson.finish("C") });
 }
 
-const KX = Kit.extra({ before: "stageC", off: 21 + C_CARDS.length, prev: "B", next: "G", stages: [
+const KX = Kit.extra({ before: "stageC", off: 21 + C_CARDS.length, prev: "B", next: "H", stages: [
   { key: "X1", label: "C", type: "classify", title: "Inside the atom", solved: "Change the protons and you change the element; change the neutrons and you change the mass (an isotope); change the electrons and you change the charge (an ion).", tip: "Protons define the element. Neutrons add mass. Electrons make the chemistry.",
     voice: ["Protons set the element (the atomic number). Neutrons add mass and change from isotope to isotope. Electrons are what bonds are made of."],
     bins: ["Proton", "Neutron", "Electron"],
@@ -427,14 +428,18 @@ const KX = Kit.extra({ before: "stageC", off: 21 + C_CARDS.length, prev: "B", ne
       { text: "Find the age at which a quarter is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.23 && f < 0.27; } },
       { text: "Find the age at which about 5% is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.04 && f < 0.06; } },
       { text: "Go past the useful range: under 1% left", test: S => Math.pow(0.5, S.age / 5730) < 0.01 }] },
-  { key: "X4", label: "F", type: "classify", title: "Who lost the electrons?", tip: "OIL RIG: oxidation is loss, reduction is gain, of electrons. They always come in pairs: whatever loses electrons hands them to something that gains them.",
+  { key: "X4", label: "F", type: "classify", title: "Who lost the electrons?", pic: ["sun", "chloroplast", "mitochondrion"], tip: "OIL RIG: oxidation is loss, reduction is gain, of electrons. They always come in pairs: whatever loses electrons hands them to something that gains them.",
     voice: ["Oxidation is loss, reduction is gain. The names are backwards because early electricity assumed the positive charges moved; it is the electrons that move.", "Photosynthesis, respiration, every electron transport chain this term: electrons moving from one molecule to another."],
     solved: "Losing electrons (or hydrogens with their electrons) is oxidation; gaining them is reduction. Glucose is oxidized to CO₂ and oxygen is reduced to water: that is respiration.",
     bins: ["Oxidized (lost electrons)", "Reduced (gained electrons)"],
-    items: [["Na → Na⁺ + e⁻", 0], ["Cl + e⁻ → Cl⁻", 1], ["Fe²⁺ → Fe³⁺ + e⁻", 0], ["NAD⁺ + 2e⁻ + H⁺ → NADH", 1], ["Glucose → CO₂ (its hydrogens, and their electrons, are taken away)", 0], ["O₂ → H₂O (it picks up electrons and hydrogens)", 1], ["NADH → NAD⁺ at the electron transport chain", 0], ["CO₂ → sugar in photosynthesis", 1]] }
+    items: [["Na → Na⁺ + e⁻", 0], ["Cl + e⁻ → Cl⁻", 1], ["Fe²⁺ → Fe³⁺ + e⁻", 0], ["NAD⁺ + 2e⁻ + H⁺ → NADH", 1], ["Glucose → CO₂ (its hydrogens, and their electrons, are taken away)", 0], ["O₂ → H₂O (it picks up electrons and hydrogens)", 1], ["NADH → NAD⁺ at the electron transport chain", 0], ["CO₂ → sugar in photosynthesis", 1]] },
+{ key: "X5", label: "G", type: "order", title: "Rank the bonds", pic: ["dna", "snowflake"], tip: "Four kinds of attraction between atoms. Strongest at slot 1. Ionic means the bond as it is in a cell: surrounded by water.",
+    voice: ["On a scrap of paper, with your name: strongest to weakest.", "Dry, an ionic crystal like salt is very strong. Dropped in water, the ions come apart."],
+    solved: "Double covalent, single covalent, ionic in water, hydrogen. Covalent bonds share electrons; in water, ions are pulled apart; a hydrogen bond is only a partial charge meeting a partial charge.",
+    items: ["Double covalent bond", "Single covalent bond", "Ionic bond, in water", "Hydrogen bond"] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson2", version: 4, stages: KEYS, required: "C", bits: 21 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson2", version: 5, stages: KEYS, required: "C", bits: 21 + C_CARDS.length + KX.bits,
   onOpen: s => { if (s === "C") C_start(); if (s === "B") B_paint(); KX.open(s); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish);
     Lesson.tick("A", "rounds", true, "7 of 7"); Lesson.tick("B", "rounds", true, "4 of 4"); Lesson.tick("B", "sort", true, "10 of 10"); } });

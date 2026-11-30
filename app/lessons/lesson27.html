@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 27</h1></header>
@@ -27,7 +28,7 @@
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
     <div class="voice"><ul>
-      <li>Every ratio Mendel counted was set by what the parents carried.</li>
+      <li>What's the chance this parent passes on r? Every ratio Mendel counted was set by what the parents carried.</li>
       <li>Click the parents' alleles until the offspring bars fill the red boxes.</li>
     </ul></div>
   </div>
@@ -54,6 +55,7 @@
   <div class="panel stage-intro">
     <div class="voice"><ul>
       <li>Now genes that don't sort independently: fruit flies for one on the X, then sweet peas for two on the same chromosome.</li>
+      <li>Why can't this fly make all four gametes equally?</li>
       <li>Set the parents (and, for genes on one chromosome, how far apart they sit) to fill the red boxes.</li>
     </ul></div>
   </div>
@@ -207,7 +209,13 @@ C_CARDS.push(
   { q: "The percent recombinant you expect for two genes on different chromosomes.", a: ["50", "50%"] },
   { q: "A–B is 12 cM and B–C is 7 cM, with B in the middle. A–C is…", a: ["19", "19 cm", "19 cM"] },
   { q: "Of three genes on a line, the one in the middle is the one whose two distances add up to the ___ one.", a: ["largest", "longest", "biggest"] });
-C_BANK.push("17", "50", "19", "largest");
+C_CARDS.push(
+  { q: "Fly genes are named for what goes wrong when they break. A fly with no wings has a broken copy of the gene called…", a: ["wingless"] },
+  { q: "The ordinary allele found in the wild stock.", a: ["wild type", "wild-type"] },
+  { q: "A fruit-fly male's sex chromosomes.", a: ["xy"] },
+  { q: "Morgan's flies: 391 recombinants among 2,300 test-cross offspring. Map distance, to the nearest cM?", a: ["17", "17 cm"] },
+  { q: "Cyclins switch on kinases called cyclin-___ kinases.", a: ["dependent"] });
+C_BANK.push("17", "50", "19", "largest", "wingless", "wild type", "XY", "dependent");
 let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(9 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
@@ -216,7 +224,7 @@ const MAPS = { "1": { ab: 12, bc: 7, ac: 19 }, "2": { ab: 20, ac: 8, bc: 12 }, "
 const mapD = S => ({ ab: Math.abs(S.b), ac: Math.abs(S.c), bc: Math.abs(S.b - S.c) });
 const mapOK = S => { const d = MAPS[S.set], m = mapD(S); return ["ab", "ac", "bc"].every(k => Math.abs(m[k] - d[k]) <= 1); };
 const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", next: "E", stages: [
-  { key: "X1", label: "C", type: "sim", title: "Draw the map", tip: "Gene A sits at 0. Slide B and C to where they belong. Recombination between two genes (the percent of offspring with a new combination) is their distance in centimorgans. On a line, the two short distances add up to the long one.",
+  { key: "X1", label: "C", type: "sim", title: "Draw the map", pic: ["fly", "chromosome"], tip: "Gene A sits at 0. Slide B and C to where they belong. Recombination between two genes (the percent of offspring with a new combination) is their distance in centimorgans. On a line, the two short distances add up to the long one.",
     voice: ["Genetic mapping is geometry: three pairwise distances fix an order. Morgan's students mapped genes this way before anyone knew what DNA was.", "Pythagoras with your fingers."],
     solved: "The largest distance tells you which two genes sit at the ends; the gene in the middle is the one whose two distances add up to it.",
     w: 640, h: 200,
@@ -233,7 +241,7 @@ const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", nex
       { text: "Map set 1: all three distances within 1 cM", test: S => S.set === "1" && mapOK(S) },
       { text: "Map set 2", test: S => S.set === "2" && mapOK(S) },
       { text: "Map set 3", test: S => S.set === "3" && mapOK(S) }] },
-  { key: "X2", label: "D", type: "classify", title: "Count the recombinants", tip: "Morgan's cross. An F1 female got gray body and long wings (b⁺ vg⁺) from her mother and black body and vestigial wings (b vg) from her father. She is mated to a black, vestigial male, so each offspring shows exactly which combination her egg carried. Offspring with the combinations she inherited are parental; mixed ones are recombinant: a crossover between the two genes.",
+  { key: "X2", label: "D", type: "classify", title: "Count the recombinants", pic: "fly", tip: "Morgan's cross. An F1 female got gray body and long wings (b⁺ vg⁺) from her mother and black body and vestigial wings (b vg) from her father. She is mated to a black, vestigial male, so each offspring shows exactly which combination her egg carried. Offspring with the combinations she inherited are parental; mixed ones are recombinant: a crossover between the two genes.",
     voice: ["Linked genes are inherited together unless a crossover falls between them. Parental types are overrepresented.", "The centimorgan: the percent of offspring that are recombinant."],
     solved: "Recombinants came out near 17%: body color and wing shape sit about 17 cM apart. Unlinked genes would give 50%.",
     bins: ["Parental type", "Recombinant"], n: 40, ratio: 100,
@@ -241,7 +249,7 @@ const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", nex
       return { q: "Offspring: <b>" + body + " body, " + wing + " wings</b>", bin: rec ? 1 : 0 }; } }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson27", version: 4, stages: KEYS, required: "C", bits: 9 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson27", version: 5, stages: KEYS, required: "C", bits: 9 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); if (s === "B") RB.paint(); },
   onReveal: () => { RA.solved.fill(true); RB.solved.fill(true); RA.open(0); RB.open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "4 of 4"); } });
 window.addEventListener("resize", () => { RA.paint(); RB.paint(); });

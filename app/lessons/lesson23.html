@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../assets/b145.css">
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="../assets/paths.css">
 <style>
   :root { --bg:#fafaf7; --panel:#fff; --ink:#1d1d1b; --muted:#6b6b68; --accent:#b23a48; --accent-soft:#f4d3d7; --accent2:#2f6b8f; --accent2-soft:#d0e1ed; --rule:#e2e0d9; --code-bg:#1e1f22; --code-ink:#e6e6e6; --code-hi:#3b3f48; --stage-bar:#efeee8; --lock-bg:#f0ece0; --lock-ink:#6a5018; --lock-rule:#b4a06a; --good:#4a7a2a; --bad:#a8331a; }
@@ -243,6 +244,7 @@
   ul.setup { margin:0; padding-left:18px; font-size:13.5px; }
   ul.setup li { margin-bottom:5px; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header>
@@ -271,7 +273,7 @@
       <li>Your body makes new cells all the time, and each one needs the whole set of chromosomes.</li>
       <li><b>Replicate</b>, then drag each side of the cell into its new cell. Then answer under it.</li>
     </ul></div>
-  </div>
+  <div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cell-metaphase.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/chromosome.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/two-cell-embryo.svg" alt=""></div></div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
@@ -315,7 +317,7 @@
         <p>In the cell below I show you two made-up chromosomes, and we are going to highlight loci on them as little boxes. We are going to follow one locus for part A, and it is going to be labeled A. There is a big A allele and a little a allele. Neither is dominant, neither is recessive. They are just labeled big A and little a so we can keep track of them. They are two different alleles for the same locus, the same gene, within the cell.</p>
       </div>
     </div>
-  </div>
+  <div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/flower.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/flower.svg" alt=""></div></div>
 
   <div class="stage-body">
     <div class="lab" id="labA"></div>
@@ -345,7 +347,7 @@
         <p>We are going to essentially repeat part A, but now we are going to label every locus with two alleles.</p>
       </div>
     </div>
-  </div>
+  <div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/chromosome-pair.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/dna.svg" alt=""></div></div>
 
   <div class="stage-body">
     <div class="lab" id="labB"></div>
@@ -376,7 +378,7 @@
         <p>For the exercises below you will place recombination locations along the long and short chromosomes, and you can control how many recombinations to place — though for this exercise, unlike in reality, the long and short chromosome will have the exact same number of recombination locations. You will then proceed as you did in parts A and B.</p>
       </div>
     </div>
-  </div>
+  <div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/chromosome.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/chromosome-red.svg" alt=""></div></div>
 
   <div class="stage-body">
     <div class="lab" id="labC"></div>
@@ -409,7 +411,7 @@
         <p>Even with all of this information given, you are still going to have to take a moment to think about which of the three traits — outline shape, color, and distortion — each of the loci is controlling.</p>
       </div>
     </div>
-  </div>
+  <div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/flower.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/protein.svg" alt=""></div></div>
 
   <div class="stage-body">
     <div class="lab" id="labD"></div>
@@ -445,7 +447,7 @@
         <p>This will let you visualize the reality of how most continuous traits you might think of evolve, given what is called additive genetic variation.</p>
       </div>
     </div>
-  </div>
+  <div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/man.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/woman.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/child.svg" alt=""></div></div>
 
   <div class="stage-body">
     <div class="lab" id="labE"></div>
@@ -466,7 +468,7 @@
 <section class="stage stage-locked" id="stageF">
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Name the phase, the part, the count. Two right in a row masters a card; drawn cards come back as a new cell.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><ul><li>Name the phase, the part, the count. Two right in a row masters a card; drawn cards come back as a new cell.</li></ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cell-metaphase.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/sperm.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/oocyte.svg" alt=""></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="F_drill"></div></div></div>
     <div class="col">
@@ -3767,10 +3769,20 @@ const F_CARDS = [
   { q: "Homologs trading pieces in meiosis I (two words).", a: "crossing over" },
   { q: "Each pair of chromosomes lining up and splitting without regard to the others (two words).", a: "independent assortment" },
   { q: "In which division of meiosis do the homologs separate? (I or II)", a: ["i", "1", "meiosis i", "one"] },
-  { q: "In which division of meiosis do sister chromatids separate? (I or II)", a: ["ii", "2", "meiosis ii", "two"] }
+  { q: "In which division of meiosis do sister chromatids separate? (I or II)", a: ["ii", "2", "meiosis ii", "two"] },
+  /* lecture 23 (2026 recording): why sex, its cost, what a sex is, life cycles */
+  { q: "Half of a sexual mother's offspring are sons, who can't bear young. The ___ cost of sex. (one word)", a: ["twofold", "two-fold", "2-fold", "double"] },
+  { q: "Making offspring with no partner at all, as an aphid or a whiptail lizard can.", a: ["asexual reproduction", "asexual", "parthenogenesis"] },
+  { q: "Sex lets hosts keep pace with fast-evolving parasites: the Red ___ idea.", a: ["queen"] },
+  { q: "What defines a sex as female? She makes the ___ gamete.", a: ["bigger", "larger", "big", "large"] },
+  { q: "Gametes of two different sizes.", a: ["anisogamy", "anisogamous"] },
+  { q: "Gametes that are all the same size.", a: ["isogamy", "isogamous"] },
+  { q: "A fern's life cycle: a separate haploid plant and a separate diploid plant (three words).", a: ["alternation of generations"] },
+  { q: "The small haploid plant that makes a fern's eggs and sperm.", a: ["gametophyte"] },
+  { q: "Two gametes fuse. Was anything ever not alive along the way? (yes or no)", a: ["no"] }
 ];
 function pick1(a) { return a[Math.floor(Math.random() * a.length)]; }
-const F_BANK = F_PH.concat(["metaphase I", "anaphase I", "sister chromatids", "centromere", "homologous chromosomes", "diploid", "haploid", "zygote", "cytokinesis", "synthesis", "mitosis", "meiosis", "crossing over", "independent assortment"]);
+const F_BANK = F_PH.concat(["twofold", "asexual reproduction", "queen", "bigger", "anisogamy", "isogamy", "alternation of generations", "gametophyte", "metaphase I", "anaphase I", "sister chromatids", "centromere", "homologous chromosomes", "diploid", "haploid", "zygote", "cytokinesis", "synthesis", "mitosis", "meiosis", "crossing over", "independent assortment"]);
 let F_D = null;
 function F_start() {
   if (F_D) return;
@@ -3782,7 +3794,7 @@ function F_start() {
 
 Score.init({
   moduleId: "b145_lesson23",
-  version: 1,     /* copied from BIO 202 lesson 9 v11 (2026-10-31); M (mitosis) and F (drill) added */
+  version: 2,     /* copied from BIO 202 lesson 9 v11 (2026-10-31); M (mitosis) and F (drill) added; v2: lecture 23 cards */
   scaffold: 27 + F_CARDS.length,
   mountNamePrompt: "#score-name",
   mountFinalCode:  "#score-final",

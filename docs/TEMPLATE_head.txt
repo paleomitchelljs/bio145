@@ -18,6 +18,7 @@
   ... stages ...
 <div class="done-banner" id="done-banner"><h2>Good job!</h2><p>That is all of Lesson N. Your completion code is below: copy it and hand it in.</p></div>
 <div id="score-final" style="max-width:1300px; margin:0 auto; padding:0 24px 40px;"></div>
+<script src="../../lectures/shared/bc.js"></script>
 <script src="../assets/pips.js"></script>
 <script src="../assets/score.js"></script>
 <script src="../assets/hover.js"></script>

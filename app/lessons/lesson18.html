@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 18</h1></header>
@@ -25,7 +26,7 @@
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-Kit.run({ id: "b145_lesson18", num: 18, version: 3, stages: [
+Kit.run({ pics: { "Leaf": "leaf", "Mesophyll cell": "plant-cell", "Chloroplast": "chloroplast" }, id: "b145_lesson18", num: 18, version: 4, stages: [
   { type: "order", title: "Zoom in", tip: "Largest to smallest: the nested levels of a leaf.",
     voice: ["The leaf is a sandwich: cuticle, mesophyll, cuticle. Chloroplasts have a double membrane and their own DNA.", "Thylakoids stack into grana, like mitochondrial cristae: more membrane."],
     items: ["Leaf", "Mesophyll cell", "Chloroplast", "Granum (a stack)", "Thylakoid membrane", "Chlorophyll molecule"] },
@@ -33,8 +34,8 @@ Kit.run({ id: "b145_lesson18", num: 18, version: 3, stages: [
     voice: ["Palisade mesophyll catches light; spongy mesophyll exchanges gas. Stomata are mouths flanked by guard cells."],
     bins: ["Palisade mesophyll", "Spongy mesophyll", "Stomata and guard cells", "Stroma", "Thylakoid membrane"],
     items: [["Tightly packed cells under the upper surface, rich in chloroplasts", 0], ["Loose cells with air spaces for gas exchange", 1], ["Open and close to let CO₂ in and water out", 2], ["The fluid where the Calvin cycle runs", 3], ["Holds photosystems, the chain and ATP synthase", 4], ["Guard cells swell to open the pore", 2]] },
-  { type: "order", title: "Follow one electron", solved: "Water gives up an electron, light lifts it twice, and it ends on NADPH, pumping protons for ATP on the way.", tip: "Follow one electron from water to NADPH.",
-    voice: ["Photon strikes an antenna complex; the energy is passed to the reaction center. P680 in photosystem II, P700 in photosystem I: named in order of discovery, not use.", "Water splitting replaces the electron and releases oxygen."],
+  { type: "order", title: "Follow one electron", pic: ["sun", "chloroplast"], solved: "Water gives up an electron, light lifts it twice, and it ends on NADPH, pumping protons for ATP on the way.", tip: "Follow one electron from water to NADPH.",
+    voice: ["Gaining an electron is called what? No water: what happens?", "Photon strikes an antenna complex; the energy is passed to the reaction center. P680 in photosystem II, P700 in photosystem I: named in order of discovery, not use.", "Water splitting replaces the electron and releases oxygen."],
     items: ["A photon excites an electron in photosystem II (P680)", "The electron goes to the primary acceptor", "Water is split to replace the electron; O₂ is released", "The electron passes down the chain, pumping H⁺ into the lumen", "ATP synthase makes ATP as H⁺ flows back out", "Photosystem I (P700) re-excites the electron", "The electron reduces NADP⁺ to NADPH"] },
   { type: "classify", title: "Up or down the Z", tip: "Draw the electron's energy as it goes: light lifts it at each photosystem; between them it runs downhill through carriers, and the drop pays for pumping protons. Water is the start, NADPH the end.",
     voice: ["Small steps capture more energy: one big drop is one chance. Same trick as respiration."],
@@ -42,12 +43,15 @@ Kit.run({ id: "b145_lesson18", num: 18, version: 3, stages: [
     bins: ["Uphill: light lifts the electron", "Downhill: energy released"],
     items: [["P680 in photosystem II absorbs a photon", 0], ["P700 in photosystem I absorbs a photon", 0], ["Water hands an electron to photosystem II", 1], ["Plastoquinone carries the electron to the cytochrome complex, which pumps protons", 1], ["Plastocyanin carries the electron to photosystem I", 1], ["Ferredoxin hands the electron on to make NADPH", 1]] },
   { type: "pick", title: "Light-reaction logic", solved: "The oxygen you breathe came out of water, split to refill photosystem II.", tip: "Same machinery as the mitochondrion, run in a different direction.",
-    voice: ["The oxygen comes from water, not CO₂. Small steps capture more energy: one big drop gives one chance. Per glucose: 18 ATP, 12 NADPH, 6 O₂."],
+    voice: ["Where did the bacteria gather? Does the plant have to store all that as glucose?", "The oxygen comes from water, not CO₂. Small steps capture more energy: one big drop gives one chance. Per glucose: 18 ATP, 12 NADPH, 6 O₂."],
     qs: [
       { q: "The oxygen released by photosynthesis comes from…", ok: "Water", no: ["Carbon dioxide", "Glucose", "Chlorophyll"], why: "Photolysis of water." },
       { q: "Which product of the light reactions is carried to the Calvin cycle with ATP?", ok: "NADPH", no: ["NADH", "O₂", "Glucose"], why: "NADPH is the reducing power." },
       { q: "Why do plants look green?", ok: "Green is reflected, not absorbed", no: ["Chlorophyll absorbs green best", "Plants prefer green light", "Chlorophyll emits green"], why: "Engelmann's bacteria clustered at red and blue." },
       { q: "An excited electron can be lost as a glow or captured by a neighbor. Antenna complexes…", ok: "Funnel the energy to the reaction center, preventing fluorescence", no: ["Make ATP", "Split water", "Fix carbon"], why: "Energy passed along, not wasted." },
+      { q: "Engelmann spread a prism's spectrum along a strand of alga covered with oxygen-loving bacteria. Where did the bacteria gather?", ok: "Under the red and the blue light", no: ["Under the green light", "Evenly along the strand", "At the dark ends"], why: "Where the alga absorbed light, it made oxygen." },
+      { q: "Photosynthesis, written out, is…", ok: "Respiration run backward: CO₂ and water to sugar and O₂", no: ["The same as respiration", "Fermentation in the light", "Water split into hydrogen gas"], why: "Burning, backwards, paid for by light." },
+      { q: "Chlorophyll a and b absorb slightly different colors. What does that do for the plant?", ok: "Together they catch more of the spectrum", no: ["They make the leaf look green", "They store different sugars", "One works only at night"], why: "Red and blue mixed make purple; green is what's left." },
       { q: "Where is the proton gradient built?", ok: "In the thylakoid lumen", no: ["In the stroma", "In the cytoplasm", "In the cell wall"], why: "ATP synthase lets them out into the stroma." },
       { q: "A chloroplast and a mitochondrion both have…", ok: "A double membrane, their own DNA, and ATP synthase", no: ["Only a single membrane", "No DNA", "Photosystems"], why: "Endosymbiosis." }] },
   { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],

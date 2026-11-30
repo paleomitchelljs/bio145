@@ -64,3 +64,27 @@ From the review of 2026-10-31: all 35 lessons against their 2026 outlines and fo
 - [ ] Lesson 23 Stage E: cut, or end the lesson after D?
 - [ ] Simplifications: male flies recombine in 27; ΔG°′ values in 13; polarity by bond pulls only in 2; the four-event kinesin cycle in 9.
 - [ ] Spelling strictness in the drill: one free retry on a near miss. Too lenient or too strict?
+
+## Homework pass against the lecture decks (2026-11-30)
+
+JM: *"continue generating matching homeworks for each lecture following the same style: the goal is to build
+understanding in students through repetition and interaction, not assessing mastery."* Each lesson was checked against
+its transcript-first deck (`lectures/lecNN/`) and `lectures/HANDOFF.md`: stages put in the lecture's order where the
+kit allowed it, the questions JM put to the room added to the voice blocks, lecture topics with no stage given one,
+generated items (`make`) added wherever a fact can come back in a new form, and statements the decks corrected fixed
+here too. Every lesson whose bit count changed has its version bumped. All pass `scripts/check.js`.
+
+- New stages: 2 (rank the bonds), 13 (run the bakery; cash, savings and open doors), 24 (count through meiosis, what a
+  parent packed, be the gene that cheats, gonads that walk away, why Mendel and not Knight), 25 (paint, dose and
+  poison), 26 (two parents of the same height), 29 (change one letter, on the codon wheel), 31 (pair the anticodon,
+  where is it made, why RNA doesn't last), 33 (the intron motif and the odd letters), 34 (find the cut site, count the
+  copies), 35 (pick the primer, why is it associated, compare genomes), 36 (too much to look at, name the repeats).
+- Reordered to the lecture: 1, 3, 5, 8, 11, 12, 31, 32, 34, 35, 36.
+- Fixed to match the decks: 15 (insulin doesn't act through cAMP; Gila venom started Ozempic-type drugs), 17 (banded
+  iron isn't extinction cycles), 22 (CDKs phosphorylate; chemotherapy hits dividing cells), 28 (60–70 new mutations,
+  not hundreds), 30 (QT45, the 45-nucleotide self-copying ribozyme, verified against Gianni et al., Science 2026, and back in with two cards), 31 (eukaryotes have polysomes too; a stray plasmid
+  card), 32 (sperm stem cells divide for life), 34 (Edwin Southern), 36 (no antibody analogy).
+- 23 is a BIO 202 page with its own gating, so lecture 23's why-sex material went in as drill cards only. Its open
+  questions (cut Stage E, move D) still need JM.
+- `kit.js` now letters up to L (lesson 31 reached I before it was trimmed back to eight stages).
+- [ ] Still draft: most voice blocks are JM's questions plus paraphrase, not his dictated words.

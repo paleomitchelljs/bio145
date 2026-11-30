@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../assets/b145.css">
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
+<link rel="stylesheet" href="../assets/kit.css">
 <style>
   #A_land { touch-action:none; cursor:ns-resize; }
   .shelf { display:flex; flex-direction:column; gap:5px; }
@@ -15,6 +16,7 @@
   .shelf button:hover { border-color:var(--ink); }
   .shelf button b { font:12.5px ui-monospace,Menlo,monospace; float:right; margin-left:10px; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 13</h1></header>
@@ -22,7 +24,7 @@
 <nav class="toc" id="toc">
   <a href="#stageA" id="tocA">A</a>
   <a href="#stageB" id="tocB" class="locked">B</a>
-  <a href="#stageC" id="tocC" class="locked">C</a>
+  <a href="#stageC" id="tocC" class="locked">E</a>
 </nav>
 
 <!-- ========== STAGE A — where a reaction ends, and how fast it gets there (JM: "Something on Gibbs free energy & *gonic chemical
@@ -32,9 +34,10 @@
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
     <div class="voice"><ul>
+      <li>Downhill and uphill: a ball on the steps.</li>
       <li>Molecules hop back and forth over a hill. How far downhill the products sit, and how tall the hill is, are two different questions.</li>
       <li>Drag the products' level and the top of the hill, then <b>Go</b>. Hit each target.</li>
-    </ul></div>
+    </ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/glucose.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/protein.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/sucrose.svg" alt=""></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
@@ -72,9 +75,10 @@
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
     <div class="voice"><ul>
+      <li>Is negative 3.5 good?</li>
       <li>A cell has to make plenty of uphill reactions go. It pays for them by running a downhill one at the same time.</li>
       <li>Add reactions from the shelf to the one you need until the whole thing goes. Click a bar to take it off.</li>
-    </ul></div>
+    </ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/atp.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/adp.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/phosphate.svg" alt=""></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
@@ -102,9 +106,9 @@
 
 <!-- ========== STAGE C — the drill ========== -->
 <section class="stage stage-locked" id="stageC">
-  <h2 class="stage-h">C</h2>
-  <div class="lock-banner">Finish Stage B to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card. Drawn cards come back as new diagrams.</li></ul></div></div>
+  <h2 class="stage-h">E</h2>
+  <div class="lock-banner">Finish Stage D to unlock this section.</div>
+  <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card. Drawn cards come back as new diagrams.</li></ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cookie.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/atp.svg" alt=""></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -122,6 +126,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/kit.js"></script>
 <script>
 /* bits: A 0-4, B 5-8, C 9+ */
 /* ====== A: two valleys and a hill. Rates k = A exp(-barrier / RT), RT = 2.5 kJ/mol (about 25 °C); A = e^4, so a 10 kJ hill
@@ -297,16 +302,42 @@ const C_CARDS = [
   { q: "The point where forward and backward reactions happen at the same rate.", a: "equilibrium" },
   { q: "The molecule an enzyme acts on.", a: "substrate" },
   { q: "The spot on an enzyme where the substrate binds (two words).", a: "active site" },
+  { q: "Breaking big molecules down to release energy.", a: ["catabolic", "catabolism"] },
+  { q: "Building big molecules, at an energy cost.", a: ["anabolic", "anabolism"] },
+  { q: "In G = H − TS, the S stands for…", a: ["entropy"] },
+  { q: "ATP hydrolysis releases about how much free energy, in kJ/mol? (a number)", a: ["30.5", "-30.5", "−30.5", "30", "-30"] },
+  { q: "A system that exchanges energy with its surroundings, as every living thing does.", a: ["open", "open system", "an open system"] },
   { make() { const a = rint(12, 28) + 0.5, n = Math.ceil(a / 30.5) + (Math.random() < 0.4 ? 1 : 0), need = n * 30.5 - rint(2, 12); return { q: "A reaction needs +" + need.toFixed(1) + " kJ/mol. Each ATP gives −30.5. Fewest ATP that makes it go?", a: String(Math.ceil(need / 30.5)) }; } }
 ];
-const C_BANK = ["exergonic", "endergonic", "released", "absorbed", "enzyme", "catalyst", "activation energy", "energy coupling", "ATP", "ADP", "hydrolysis", "free energy", "equilibrium", "substrate", "active site", "yes", "no"];
+const C_BANK = ["exergonic", "endergonic", "released", "absorbed", "enzyme", "catalyst", "activation energy", "energy coupling", "ATP", "ADP", "hydrolysis", "free energy", "equilibrium", "substrate", "active site", "yes", "no", "catabolic", "anabolic", "entropy", "30.5", "open system"];
 let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(9 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
-Lesson.init({ id: "b145_lesson13", version: 1, stages: ["A", "B", "C"], required: "C", bits: 9 + C_CARDS.length,
-  onOpen: s => { if (s === "C") C_start(); if (s === "B") B_paint(); },
-  onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); ["A", "B", "C"].forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "4 of 4"); } });
-window.addEventListener("resize", () => { A_paint(); A_plot(); B_paint(); });
+/* Lecture 13 (2026 recording) is built on his bakery: what it spends on, cookies as stored value, the cell mapped onto it,
+   coupling, open systems, catabolic and anabolic, G = H − TS, ATP as cash, ATP turnover, dynamic equilibrium. */
+const KX = Kit.extra({ pics: { "Catabolic: break down, release": "cookie", "Anabolic: build up, cost": "bread-loaf" }, before: "stageC", off: 9 + C_CARDS.length, prev: "B", next: "E", stages: [
+  { key: "X1", label: "C", type: "classify", title: "Run the bakery", pic: ["chef", "cookie", "oven"], tip: "In the bakery, baking cookies spends money and stores value in the cookies; selling them turns the value back into money. In a cell, building big molecules costs energy (endergonic, anabolic); breaking bonds releases it (exergonic, catabolic).",
+    voice: ["How does a bakery work? Is buying more ingredients the only thing you spend money on?", "Can I pay my mortgage in cookies? Cats tear things up: catabolic. Anabolic steroids build muscle: anabolic."],
+    solved: "Breaking big molecules down releases energy (catabolic, exergonic); building them up costs it (anabolic, endergonic). ATP is the cash that carries value from one side to the other.",
+    bins: ["Catabolic: break down, release", "Anabolic: build up, cost"],
+    items: [["Digesting starch into glucose", 0], ["Burning glucose to CO₂ and water", 0], ["Linking amino acids into a protein", 1], ["Storing glucose as glycogen in the liver", 1], ["Copying DNA before a cell divides", 1], ["Breaking down muscle protein when starving", 0], ["Making ATP from ADP and phosphate", 1], ["Splitting ATP into ADP and phosphate", 0], ["Building fat from extra sugar", 1], ["The bakery bakes cookies to sell next week", 1], ["The bakery sells its cookies", 0]] },
+  { key: "X2", label: "D", type: "pick", title: "Cash, savings and open doors", pic: ["penguin-toboggan", "atp", "sun"], tip: "Free energy is energy available to do work: G = H − TS, total energy (H) minus what is locked up as disorder (temperature × entropy).",
+    voice: ["If you sit really still, can you live forever without eating?", "ATP is the cash. You hold very little of it, and you spend it constantly."],
+    solved: "Life is an open system: keeping order costs energy all the time, so energy has to keep flowing in (we eat the sun). ATP is cash, not savings, rebuilt hundreds of times a day. Coupling never captures it all; the rest is heat.",
+    qs: [
+      { q: "A reaction releases 10 units and is coupled to one that stores 8. Where are the other 2?", ok: "Lost as heat", no: ["Stored in the enzyme", "Destroyed", "Saved for the next reaction"], why: "No coupling is perfect." },
+      { q: "If you sit really still, can you live forever without eating?", ok: "No: holding off disorder costs energy every moment", no: ["Yes, if you don't move at all", "Yes, if it's warm enough", "No: but only because of growth"], why: "Homeostasis is paid for continuously." },
+      { q: "Why must a living thing be an open system?", ok: "It needs a steady flow of energy in and heat out", no: ["It must exchange DNA with others", "Closed systems can't hold water", "Its cells need to divide"], why: "We eat the sun, a few steps removed." },
+      { q: "In G = H − TS, the TS part is…", ok: "Energy tied up as disorder, not available for work", no: ["The total energy in the bonds", "The energy an enzyme adds", "The activation energy"], why: "Free energy is what's left: available, not free of charge." },
+      { q: "Why don't cells store energy as ATP?", ok: "ATP is unstable cash: savings go into fat and glycogen", no: ["ATP is too stable to break", "ATP can't leave the mitochondria", "ATP holds too much energy"], why: "Can I pay my mortgage in cookies? Money, not cookies, is for spending." },
+      { q: "You hold under a quarter of a kilogram of ATP but use roughly your body weight a day. How?", ok: "Each ATP is rebuilt hundreds of times a day", no: ["Most ATP comes from food", "The rest is stored in fat", "The numbers can't both be true"], why: "ATP is always turning over." },
+      { q: "CaCO₃ ⇌ CaO + CO₂ in an open dish. The CO₂ drifts away. Can it go back?", ok: "No: with the product gone, it keeps running forward", no: ["Yes, at the same rate", "Yes, faster than before", "It stops completely"], why: "Dynamic equilibrium needs both sides present; cells keep removing products." }] }
+] });
+const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
+Lesson.init({ id: "b145_lesson13", version: 2, stages: KEYS, required: "C", bits: 9 + C_CARDS.length + KX.bits,
+  onOpen: s => { KX.open(s); if (s === "C") C_start(); if (s === "B") B_paint(); },
+  onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "4 of 4"); } });
+window.addEventListener("resize", () => { A_paint(); A_plot(); B_paint(); KX.resize(); });
 </script>
 </body>
 </html>

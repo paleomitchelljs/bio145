@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50" width="80" height="50" stroke-linejoin="round" stroke-linecap="round">
+<desc>Nuclear envelope with one nuclear pore complex, cross-section; cytoplasm on top, nucleoplasm below. The envelope is two membranes enclosing the perinuclear space (fill sheets), which join at the pore margin; the pore complex scaffold (shade) lines a central channel, with cytoplasmic filaments above and a nuclear basket ending in a distal ring (shade) below. Fact: the nuclear envelope is a double membrane whose outer and inner membranes fuse at each pore; the eightfold-symmetric pore complex carries cytoplasmic filaments and a nuclear basket [Alberts].</desc>
+<path d="M33,15 C31,10 27,8 25,3 M36.5,14 C37,9 35,6 35.5,2.5 M47,15 C49,10 53,8 55,3 M43.5,14 C43,9 45,6 44.5,2.5" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M34,31 C33,37 35,41 37,44 M46,31 C47,37 45,41 43,44" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<rect x="34.5" y="43" width="11" height="4" rx="2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M5,27 L33,27 A4.5,4.5 0 0 0 33,18 L5,18 A4.5,4.5 0 0 0 5,27Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M47,27 L75,27 A4.5,4.5 0 0 0 75,18 L47,18 A4.5,4.5 0 0 0 47,27Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<rect x="30.5" y="14" width="7" height="17" rx="3.5" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="42.5" y="14" width="7" height="17" rx="3.5" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

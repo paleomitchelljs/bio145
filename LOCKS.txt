@@ -47,3 +47,29 @@ lec06           o   Folding, and nucleic acids
 lec07           o   Why cells are small
 lec08           o   The rooms of a cell
 lec09           o   Tracks, ropes, and walls
+lec10           o   Biological membranes
+lec11           o   Tonicity, transport, and junctions
+lec12           o   Cell communication
+lec13           o   Energy and metabolism
+lec14           o   Redox and enzymes
+lec15           o   Drugs, and starting respiration
+lec16           o   The cycle and the chain
+lec17           o   Other fuels, fermentation, and light
+lec18           o   Light reactions
+lec19           o   The Calvin cycle and beyond
+lec21           o   Packing and copying a cell
+lec22           o   Dividing, and when to divide
+lec23           o   Why sex, and meiosis
+lec24           o   Eggs, drive, bees, and Mendel
+lec25           o   Mendel's crosses
+lec26           o   Genotype to phenotype
+lec27           o   Morgan's flies
+lec28           o   Copying and fixing DNA
+lec29           o   From copying to recipes
+lec30           o   Transcription and editing
+lec31           o   Translation and RNA's lifespan
+lec32           o   Clocks, copies, and mutants
+lec33           o   Regulation and the RNA zoo
+lec34           o   Cutting, pasting, copying
+lec35           o   Reading genomes
+lec36           o   Omics and CRISPR

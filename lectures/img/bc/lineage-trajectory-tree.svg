@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 56" width="62" height="56" stroke-linejoin="round" stroke-linecap="round">
+<desc>Abstract lineage trajectory tree: a root state (left, fill) splits at branch points into terminal fates (right); nodes are shaded in stepped tones by depth (fill root, shade, base, ink terminal). Fact: trajectory inference orders cells on a tree (minimum spanning tree or principal graph) whose branch points are fate decisions (Trapnell et al. 2014, Nat Biotechnol 32:381; Saelens et al. 2019, Nat Biotechnol 37:547). Label: root, branch point, terminal states.</desc>
+<path d="M7,30 C8.3,30 12.3,30 15,30 C17.7,30 21.7,30 23,30" fill="none" stroke="#333333" stroke-width="2"/>
+<path d="M23,30 C24.3,28.2 28.3,21.8 31,19.5 C33.7,17.2 37.7,16.6 39,16" fill="none" stroke="#333333" stroke-width="2"/>
+<path d="M23,30 C24.3,31.8 28.3,38.2 31,40.5 C33.7,42.8 37.7,43.4 39,44" fill="none" stroke="#333333" stroke-width="2"/>
+<path d="M39,16 C40.3,14.9 44.3,10.8 47,9.2 C49.7,7.8 53.7,7.4 55,7" fill="none" stroke="#333333" stroke-width="2"/>
+<path d="M39,16 C40.3,17.1 44.3,21.2 47,22.8 C49.7,24.2 53.7,24.6 55,25" fill="none" stroke="#333333" stroke-width="2"/>
+<path d="M39,44 C40.3,44.6 44.3,46.9 47,47.8 C49.7,48.6 53.7,48.8 55,49" fill="none" stroke="#333333" stroke-width="2"/>
+<circle cx="7" cy="30" r="4.5" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="23" cy="30" r="4.5" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="39" cy="16" r="4.5" fill="#0072B2" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="39" cy="44" r="4.5" fill="#0072B2" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="55" cy="7" r="4.5" fill="#003F62" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="55" cy="25" r="4.5" fill="#003F62" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="55" cy="49" r="4.5" fill="#003F62" stroke="#003F62" stroke-width="1.5"/>
+</svg>

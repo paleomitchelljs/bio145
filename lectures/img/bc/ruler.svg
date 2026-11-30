@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 87" width="96" height="87" stroke-linejoin="round" stroke-linecap="round">
+<desc>Straight ruler laid diagonally. Body is fill, graduation ticks ink. Fact: evenly spaced ticks along one edge, with longer ticks at regular intervals.</desc>
+<path d="M2.8,65 L77,2.7 C77.9,1.9 79.2,2 80,2.9 L93.5,19.1 C94.3,20 94.1,21.3 93.2,22 L19,84.3 C18.1,85.1 16.8,85 16,84.1 L2.5,67.9 C1.7,67 1.9,65.7 2.8,65 Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M7.6,60.9 L12.5,66.7" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M14,55.5 L18.9,61.3" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M20.5,50.1 L25.4,55.9" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M27,44.7 L31.8,50.5" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M33.4,39.2 L42.1,49.6" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M39.9,33.8 L44.7,39.6" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M46.3,28.4 L51.2,34.2" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M52.8,23 L57.7,28.8" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M59.2,17.6 L64.1,23.4" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M65.7,12.1 L74.4,22.5" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M72.2,6.7 L77,12.5" fill="none" stroke="#003F62" stroke-width="1"/>
+</svg>

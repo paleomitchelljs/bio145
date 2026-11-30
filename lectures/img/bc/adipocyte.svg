@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" stroke-linejoin="round" stroke-linecap="round">
+<desc>White adipocyte: large round cell whose single large lipid droplet (wash) fills nearly all of it, leaving a thin rim of cytoplasm (fill) with a flattened, crescent nucleus (shade) squeezed against the cell edge (signet-ring look). Fact: unilocular fat cells, 50 to 150 um, one large lipid droplet compressing the nucleus to the periphery (Junqueira's Basic Histology).</desc>
+<circle cx="32" cy="32" r="29" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="34.4" cy="34.4" r="25" fill="#E6F1F7" stroke="#003F62" stroke-width="1"/>
+<path d="M6,23.6 C6.3,22 7.8,19.1 9.1,17.1 C10.4,15.2 12,13.3 13.7,11.7 C15.5,10.1 17.7,8.7 19.6,7.7 C21.5,6.6 23.9,5.6 25.4,5.5 C26.9,5.4 28.4,6.2 28.5,6.9 C28.5,7.7 27,9 25.7,9.9 C24.3,10.7 22.1,11.2 20.5,12.1 C18.9,13 17.4,14.2 16,15.5 C14.7,16.7 13.4,18.4 12.5,19.8 C11.6,21.3 11.3,23 10.4,24.1 C9.5,25.3 8,26.8 7.3,26.7 C6.5,26.6 5.7,25.2 6,23.6Z" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

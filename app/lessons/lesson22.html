@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 22</h1></header>
@@ -47,9 +48,9 @@ function spindle(ctx, w, h, t) {
   ctx.fillStyle = "#1d1d1b"; ctx.beginPath(); ctx.arc(pole, 60, 8, 0, 7); ctx.fill(); ctx.fillRect(k, 45, 10, 30);
   ctx.font = "12px sans-serif"; ctx.fillText("pole", pole - 12, 95); ctx.fillText("chromosome", k - 20, 95); ctx.fillText(t ? "later in anaphase" : "just after bleaching (gap = bleached band)", 10, 115);
 }
-Kit.run({ id: "b145_lesson22", num: 22, version: 3, stages: [
+Kit.run({ pics: { "Animals and fungi": "stem-cell", "Plants": "plant-cell", "Prokaryotes": "e-coli" }, id: "b145_lesson22", num: 22, version: 3, stages: [
   { type: "pick", title: "Where does it stop?", tip: "The default is stop. G1/S, G2/M and the spindle assembly checkpoint each need a green light; there is no checkpoint in S phase. A growth signal raises cyclins; tumor suppressors are brakes; an oncogene is an accelerator stuck on.",
-    voice: ["Checkpoint proteins block progress; CDKs degrade the blockers, but need their cyclin partner. Cyclin levels oscillate.", "Multicellularity requires restraint. Cancer needs several mutations."],
+    voice: ["Does the cell have a brain? How does it know it's ready? Checkpoint proteins block progress; CDKs, switched on by their cyclin partners, phosphorylate the targets that let it go on. Cyclin levels rise and fall.", "Multicellularity requires restraint. Cancer needs several mutations."],
     solved: "A healthy cell stops at G1/S without a growth signal or with damaged DNA, and at the spindle checkpoint with an unattached chromosome. Only with the brakes gone does a damaged cell divide.",
     qs: [
       [{ growth: true, damage: false, attached: true, suppress: true, onco: false }, "Growth signal, healthy DNA, every chromosome attached."],
@@ -60,8 +61,8 @@ Kit.run({ id: "b145_lesson22", num: 22, version: 3, stages: [
       [{ growth: false, damage: false, attached: true, suppress: false, onco: true }, "No growth signal, but an oncogene stuck on and the tumor suppressors broken."]
     ].map(([S, txt]) => { const f = fate(S), word = f.stop ? "Stops at the " + f.stop.replace(" (metaphase)", "") : "Divides";
       return { q: txt + " What does the cell do?", ok: word, no: ["Stops at the G1/S checkpoint", "Stops at the spindle checkpoint", "Divides"].filter(x => x !== word), w: 560, h: 130, draw: ckDraw(S, false), after: ckDraw(S, true), why: f.msg }; }) },
-  { type: "pick", title: "Watching the spindle", tip: "Tubulin tagged so it glows. A laser bleaches a dark band across the spindle fibers between a chromosome and its pole. Then anaphase: the chromosome moves toward the pole.",
-    voice: ["Microtubules grow at random and stop when they catch a kinetochore. The cell has no eyes or hands."],
+  { type: "pick", title: "Watching the spindle", pic: "cell-metaphase", tip: "Tubulin tagged so it glows. A laser bleaches a dark band across the spindle fibers between a chromosome and its pole. Then anaphase: the chromosome moves toward the pole.",
+    voice: ["During M phase, what can't the cell do? Microtubules grow at random and stop when they catch a kinetochore. The cell has no eyes or hands."],
     solved: "The dark band stays where it was while the chromosome closes in on it: the fiber is taken apart at the kinetochore end, and the kinetochore walks toward the pole.",
     qs: [
       { q: "As the chromosome moves toward the pole, the bleached band…", ok: "Stays put, and the chromosome closes in on it", no: ["Moves toward the pole with the chromosome", "Moves away from the pole", "Spreads evenly along the fiber"], w: 460, h: 120,
@@ -71,8 +72,8 @@ Kit.run({ id: "b145_lesson22", num: 22, version: 3, stages: [
     voice: ["Animals and fungi pinch with actin and myosin. Plants build a wall from the middle outward. Prokaryotes divide by binary fission with an FtsZ ring."],
     bins: ["Animals and fungi", "Plants", "Prokaryotes"],
     items: [["A contractile ring of actin and myosin pinches the cell", 0], ["Vesicles line up at the midline and fuse to build a new cell wall", 1], ["The cell wall is a box, so the new wall is built inside", 1], ["Binary fission", 2], ["An FtsZ ring", 2], ["A cleavage furrow", 0]] },
-  { type: "pick", title: "Control, cancer, and treatment", solved: "Cancer is several brakes failing; chemotherapy hits every cell that divides fast.", tip: "Cancer needs more than one mutation.",
-    voice: ["Growth hormone raises cyclins. Tumor suppressors are brakes. Chemotherapy poisons cells with cyclins: hair, stomach lining, blood.", "Asexual reproduction is mitosis that separates: hydra budding makes clones."],
+  { type: "pick", title: "Control, cancer, and treatment", pic: "tumor-cells", solved: "Cancer is several brakes failing; chemotherapy hits every cell that divides fast.", tip: "Cancer needs more than one mutation.",
+    voice: ["Faster cycling: what do we call that? Growth signals raise cyclins. Oncogenes are stuck accelerators; tumor suppressors are brakes. Chemotherapy hits dividing cells (DNA copying or the spindle): hair, stomach lining, blood.", "Asexual reproduction is mitosis that separates: hydra budding makes clones."],
     qs: [
       { q: "A CDK is active only when it has…", ok: "Its cyclin partner", no: ["ATP only", "A kinetochore", "A spindle"], why: "Cyclin levels oscillate, driving the cycle." },
       { q: "Which cells are non-dividing (G0) in an adult?", ok: "Neurons and cardiac muscle", no: ["Skin and gut lining", "Bone marrow", "Hair follicles"], why: "Tardigrades too." },

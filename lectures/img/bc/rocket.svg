@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 120" width="77" height="120" stroke-linejoin="round" stroke-linecap="round">
+<desc>Spacecraft launch rocket, upright. Body is fill, nose cone and fins shade, porthole white, exhaust flame gray. Fact: a slender cylinder with a pointed nose, stabilizing fins at the base and an exhaust flame below the nozzle; a crew porthole marks it as a spacecraft.</desc>
+<path d="M29.4,83.6 C32.8,81.4 44.2,81.4 47.6,83.6 C50.9,85.7 50.9,90.5 49.4,96.2 C47.9,102 42.1,118 38.5,118 C34.9,118 29.1,102 27.6,96.2 C26.1,90.5 26.1,85.7 29.4,83.6 Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M29,81.2 C29.2,80.5 30,79.9 30.8,79.9 L46.2,79.9 C47,79.9 47.8,80.5 48,81.2 L50.8,89.5 C51,90.2 50.6,90.8 49.8,90.8 L27.2,90.8 C26.4,90.8 26,90.2 26.2,89.5 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M20.4,54.6 L2.2,92.6 L20.4,83.6 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M56.6,54.6 L74.8,92.6 L56.6,83.6 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M21.3,31 L55.7,31 C57.2,31 58.4,32.2 58.4,33.7 L58.4,80.8 C58.4,82.3 57.2,83.6 55.7,83.6 L21.3,83.6 C19.8,83.6 18.6,82.3 18.6,80.8 L18.6,33.7 C18.6,32.2 19.8,31 21.3,31 Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M38.5,2 C49.4,10.5 56,21.3 58.4,34.6 L18.6,34.6 C21,21.3 27.6,10.5 38.5,2 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+<path d="M48.5,52.8 C48.5,58.3 44,62.7 38.5,62.7 C33,62.7 28.5,58.3 28.5,52.8 C28.5,47.2 33,42.8 38.5,42.8 C44,42.8 48.5,47.2 48.5,52.8 Z" fill="#FFFFFF" stroke="#003F62" stroke-width="1.5"/>
+<path d="M35.8,68.2 C35.8,67.7 36.2,67.2 36.7,67.2 L40.3,67.2 C40.8,67.2 41.2,67.7 41.2,68.2 L41.2,84.5 C41.2,85 40.8,85.4 40.3,85.4 L36.7,85.4 C36.2,85.4 35.8,85 35.8,84.5 Z" fill="#66AAD1" stroke="#003F62" stroke-width="1.5"/>
+</svg>

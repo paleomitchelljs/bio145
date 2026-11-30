@@ -10,6 +10,7 @@
        need: 2,
        cards: [ { q: "html", a: ["answer", "also ok"] },
                 { q: "html", a: "x", draw: (ctx, w, h) => {...}, w: 320, h: 140 },   a picture under the prompt
+                { q: "html", a: "x", pic: "mitochondrion" },                          a BioCartoon icon above it (kit.js)
                 { make: () => ({ q, a, draw }) } ],                                   a fresh instance each time it comes up
        onFirst: (i, ok) => Lesson.record(BIT0 + i, ok),
        onProgress: (mastered, total) => ...,
@@ -74,7 +75,7 @@ const Drill = (function () {
       let k = 0; if (queue[0] === last && queue.length > 1) k = 1;
       cur = queue.splice(k, 1)[0]; last = cur;
       const c = cards[cur]; inst = c.make ? c.make() : c;
-      q.innerHTML = inst.q || "";
+      q.innerHTML = (inst.pic && window.Kit && Kit.icoH ? '<div class="kit-qpics">' + [].concat(inst.pic).map(n => Kit.icoH(n, "kit-qpic")).join("") + "</div>" : "") + (inst.q || "");
       if (inst.draw) { const cv = document.createElement("canvas"); cv.width = inst.w || 340; cv.height = inst.h || 150; q.appendChild(cv); const g = hiDPI(cv); inst.draw(g.ctx, g.w, g.h); }
       mode = "ask"; spellTry = false; inp.value = ""; inp.disabled = go.disabled = false; go.textContent = "Check"; fb.innerHTML = "";
       paintDots(); inp.focus({ preventScroll: true });

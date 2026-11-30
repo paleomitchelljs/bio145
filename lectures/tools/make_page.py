@@ -54,6 +54,7 @@ page = f'''<!doctype html>
 <script src="../shared/deck.js"></script>
 <script src="../shared/parts.js"></script>
 <script src="../shared/chem.js"></script>
+<script src="../shared/bc.js"></script>
 <script src="../shared/figs-common.js"></script>
 <script src="figs.js"></script>
 <script src="content.js"></script>

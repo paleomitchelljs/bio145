@@ -1,7 +1,7 @@
 {
   "name": "bio145-lessons",
   "private": true,
-  "description": "BIO 145 lessons; the dev dependency is only for scripts/check.js",
-  "scripts": { "check": "node scripts/check.js" },
-  "devDependencies": { "jsdom": "^29.1.1" }
+  "description": "BIO 145 lessons; the dev dependencies are for scripts/check.js, the deck checks and the deck editor",
+  "scripts": { "check": "node scripts/check.js", "edit": "node lectures/tools/editor/server.js" },
+  "devDependencies": { "acorn": "^8.14.0", "jsdom": "^29.1.1" }
 }

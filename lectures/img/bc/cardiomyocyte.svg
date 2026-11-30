@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97 44" width="97" height="44" stroke-linejoin="round" stroke-linecap="round">
+<desc>Cardiomyocyte (cardiac muscle cell): short, branched, striated cell (fill, cross-striations in shade) with one central oval nucleus (shade); its ends join neighboring cells (gray) at step-like intercalated discs (thick ink lines). Fact: cardiac muscle cells are branched, striated, with one or two central nuclei, joined end to end by intercalated discs (Junqueira's Basic Histology). Labelable: nucleus, intercalated disc, branch.</desc>
+<rect x="2" y="22.7" width="14" height="17.2" rx="3" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<rect x="78" y="23.6" width="17" height="15.8" rx="3" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<rect x="78" y="3.8" width="16" height="11.6" rx="3" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M12,22.5 C15.2,20.9 24.7,21.9 30,21.5 C35.3,21.1 40,21.1 44,20 C48,18.9 50.7,17.1 54,15 C57.3,12.9 61,9.3 64,7.5 C67,5.7 69.2,4.7 72,4 C74.8,3.3 79.2,2.6 81,3.5 C82.8,4.4 82.3,7.5 82.5,9.5 C82.7,11.5 83.4,14.2 82,15.5 C80.6,16.8 76.7,16.5 74,17.5 C71.3,18.5 66,20.6 66,21.5 C66,22.4 71.3,22.7 74,23 C76.7,23.3 80.5,22.2 82,23.5 C83.5,24.8 83,28.3 83,31 C83,33.7 84.8,37.9 82,39.5 C79.2,41.1 72,40.2 66,40.5 C60,40.8 52.3,41 46,41 C39.7,41 33.7,40.7 28,40.5 C22.3,40.3 14.8,41.6 12,40 C9.2,38.4 11,33.9 11,31 C11,28.1 8.8,24.1 12,22.5Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M17,23.8 L17,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M22,23.8 L22,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M27,23.8 L27,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M32,23.8 L32,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M37,23.8 L37,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M42,23.8 L42,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M47,22 L47,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M52,22 L52,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M57,22 L57,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M62,25 L62,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M67,25 L67,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M72,25 L72,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M77,25 L77,39.6" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M56,17 L56,20.5" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M61,12 L61,17" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M66,8.3 L66,14" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M71,5.5 L71,13" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<path d="M76,4.6 L76,12.5" fill="none" stroke="#66AAD1" stroke-width="1"/>
+<ellipse cx="44" cy="31" rx="7.5" ry="4.2" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M10.9,22.8 C11.4,23.3 14.1,24.7 14.1,25.6 C14.1,26.6 10.9,27.5 10.9,28.4 C10.9,29.4 14.1,30.3 14.1,31.2 C14.1,32.2 10.9,33.1 10.9,34.1 C10.9,35 14.1,35.9 14.1,36.9 C14.1,37.8 11.4,39.2 10.9,39.7" fill="none" stroke="#003F62" stroke-width="2"/>
+<path d="M80.6,23.8 C81.1,24.2 83.8,25.5 83.8,26.4 C83.8,27.2 80.6,28.1 80.6,29 C80.6,29.8 83.8,30.7 83.8,31.5 C83.8,32.4 80.6,33.3 80.6,34.1 C80.6,35 83.8,35.9 83.8,36.7 C83.8,37.6 81.1,38.9 80.6,39.3" fill="none" stroke="#003F62" stroke-width="2"/>
+<path d="M80.2,4 C80.7,4.5 83.4,5.9 83.4,6.8 C83.4,7.8 80.2,8.7 80.2,9.7 C80.2,10.6 83.4,11.5 83.4,12.5 C83.4,13.4 80.7,14.8 80.2,15.3" fill="none" stroke="#003F62" stroke-width="2"/>
+</svg>

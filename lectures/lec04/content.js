@@ -102,11 +102,13 @@
     },
     {
       id: 'structural', title: 'Structural carbohydrates', mins: [38.5, 41.3],
-      builds: [{}, { prompt: 'Glucosamine: what does the name tell you?' }, {}, {}],
+      builds: [{}, {}, { prompt: 'Glucosamine: what does the name tell you?' }, {}, {}],
       items: [
         { kind: 'fig', box: FULL, fig: 'fibers', builds: [0] },
-        { kind: 'fig', box: FULL, fig: 'chitin', builds: [1, 2] },
-        { kind: 'photo', box: [260, 110, 1080, 640], builds: [3], img: 'os-3-11-chitin-bee.jpg', credit: os('3.11', 'Louise Docker'), alt: 'An insect: its exoskeleton is chitin' }
+        { kind: 'photo', box: [500, 110, 600, 680], builds: [1], img: 'gs-cellulose.jpg', size: [800, 1027], credit: 'David S. Goodsell, RCSB PDB-101, CC BY 4.0', alt: 'Painting of a plant cell wall at molecular scale: cellulose fibers spun out by enzymes in the cell membrane',
+          marks: [{ t: 'cell wall: cellulose fibers', p: [0.50, 0.20], l: [0.50, 0.06] }, { t: 'cell membrane', p: [0.30, 0.73], l: [0.35, 0.62] }, { t: 'inside the cell', p: [0.50, 0.90], l: [0.50, 0.95] }] },
+        { kind: 'fig', box: FULL, fig: 'chitin', builds: [2, 3] },
+        { kind: 'photo', box: [260, 110, 1080, 640], builds: [4], img: 'os-3-11-chitin-bee.jpg', credit: os('3.11', 'Louise Docker'), alt: 'An insect: its exoskeleton is chitin' }
       ]
     },
     {

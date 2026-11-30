@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 36" width="196" height="36" stroke-linejoin="round" stroke-linecap="round">
+<desc>Sperm (spermatozoon): flattened oval head (fill, the condensed nucleus) whose anterior two-thirds is capped by a thin acrosome (shade crescent), a short thicker midpiece (shade) and a long, thin, wavy flagellum (ink line). Fact: head (condensed nucleus with an acrosomal cap over its anterior two-thirds), midpiece with the mitochondrial sheath, then the principal piece and end piece of the flagellum; the tail is about 10x the head length (Alberts; Junqueira's Basic Histology). Lengths drawn roughly to scale (tail about 9x the head); widths and wave amplitude exaggerated.</desc>
+<path d="M43,18 C45.5,20.1 48,22 50.5,22 C53,22 55.5,20.1 58,18 C60.5,15.9 63,14 65.5,14 C68,14 70.5,15.9 73,18 C75.5,20.1 78,22 80.5,22 C83,22 85.5,20.1 88,18 C90.5,15.9 93,14 95.5,14 C98,14 100.5,15.9 103,18 C105.5,20.1 108,22 110.5,22 C113,22 115.5,20.1 118,18 C120.5,15.9 123,14 125.5,14 C128,14 130.5,15.9 133,18 C135.5,20.1 138,22 140.5,22 C143,22 145.5,20.1 148,18 C150.5,15.9 153,14 155.5,14 C158,14 160.5,15.9 163,18 C165.5,20.1 168,22 170.5,22 C173,22 175.5,20.1 178,18 C180.5,15.9 183,14 185.5,14 C187.7,14 189.8,15.4 192,17.2" fill="none" stroke="#003F62" stroke-width="1.5"/>
+<path d="M23.5,20 L43,20 A2,2 0 0 0 43,16 L23.5,16 A2,2 0 0 0 23.5,20Z" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<clipPath id="sperm_head"><ellipse cx="13" cy="18" rx="9.5" ry="6"/></clipPath>
+<ellipse cx="13" cy="18" rx="9.5" ry="6" fill="#66AAD1" stroke="none"/>
+<ellipse cx="16" cy="18" rx="8.2" ry="4.4" fill="#B8D8E9" stroke="#003F62" stroke-width="1" clip-path="url(#sperm_head)"/>
+<ellipse cx="13" cy="18" rx="9.5" ry="6" fill="none" stroke="#003F62" stroke-width="1.5"/>
+</svg>

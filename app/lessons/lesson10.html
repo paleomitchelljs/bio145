@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../assets/score.css">
 <link rel="stylesheet" href="../assets/hover.css">
 <link rel="stylesheet" href="../assets/kit.css">
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 10</h1></header>
@@ -321,7 +322,7 @@ function fluid(u, c, t) {
 }
 const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", next: "E", stages: [
   { key: "X1", label: "C", type: "sim", title: "Keep the bubble fluid", tip: "A membrane works only between too stiff (a gel: proteins stuck, nothing moves) and too runny (it leaks). Here that window is a fluidity of 0.4 to 0.7 on a relative scale. Kinked (unsaturated) tails pack loosely; straight (saturated) tails pack tight. Cholesterol sits between tails and damps the swing with temperature. The numbers are a made-up rule with the right shape.",
-    voice: ["A membrane is a soap bubble, not Saran wrap: a fluid layer in constant motion that heals itself.", "One membrane recipe will do for a warm-blooded animal. A lizard's temperature swings."],
+    voice: ["Saturated or unsaturated: which one is bent? Honey and water, turned upside down: which jar empties first?", "A membrane is a soap bubble, not Saran wrap: a fluid layer in constant motion that heals itself.", "One membrane recipe will do for a warm-blooded animal. A lizard's temperature swings."],
     solved: "Warmth and kinked tails loosen a membrane; cold and straight tails stiffen it. Cholesterol narrows the swing, so a membrane with it stays usable over a wider range of temperatures.",
     w: 640, h: 220,
     controls: [{ id: "u", label: "Kinked (unsaturated) tails", min: 0, max: 100, step: 1, val: 50, fmt: v => v + "%" }, { id: "c", label: "Cholesterol", min: 0, max: 40, step: 1, val: 0, fmt: v => v + "%" }, { id: "t", label: "Temperature", min: 0, max: 45, step: 1, val: 20, fmt: v => v + " °C" }],
@@ -338,8 +339,8 @@ const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", ne
       { text: "Let it break: a membrane of straight tails at 0 °C turns to gel (below 0.2)", test: S => S.u <= 10 && S.t === 0 && fluid(S.u, S.c, 0) < 0.2 },
       { text: "Rescue the cold: at 5 °C or below, keep it working by changing the tails", test: S => S.t <= 5 && fluid(S.u, S.c, S.t) >= 0.4 && fluid(S.u, S.c, S.t) <= 0.7 },
       { text: "A lizard's membrane: one recipe that works at both 10 °C and 35 °C", test: S => [10, 35].every(T => { const f = fluid(S.u, S.c, T); return f >= 0.4 && f <= 0.7; }) }] },
-  { key: "X2", label: "D", type: "classify", title: "Proteins in the mosaic", tip: "Integral proteins are built into the bilayer; peripheral proteins sit on its surface, held by other proteins or by lipid heads. Proteins drift sideways but don't flip.",
-    voice: ["Binding outside can change a protein's shape inside: nothing crosses the membrane, and still the message does."],
+  { key: "X2", label: "D", type: "classify", title: "Proteins in the mosaic", pic: ["lipid-bilayer", "gpcr"], tip: "Integral proteins are built into the bilayer; peripheral proteins sit on its surface, held by other proteins or by lipid heads. Proteins drift sideways but don't flip.",
+    voice: ["Can an integral protein float around freely in the cytoplasm? Bind something outside: does only that spot change?", "Binding outside can change a protein's shape inside: nothing crosses the membrane, and still the message does."],
     solved: "Single-pass, multi-pass and monotopic proteins are integral, built into the bilayer; peripheral ones sit on it and can be released or recruited to carry a signal on.",
     bins: ["Integral", "Peripheral"],
     items: [["Crosses the bilayer once (single-pass)", 0], ["Crosses the bilayer many times, like a channel", 0], ["Embedded in one leaflet only (monotopic)", 0], ["An aquaporin", 0], ["Sits on the inner surface, held by another protein", 1], ["Released from the membrane to act inside the cell when a receptor changes shape", 1]] }

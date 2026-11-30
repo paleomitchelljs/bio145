@@ -15,6 +15,7 @@
   .ladder .ends { font-size:12px; color:var(--muted); margin:4px 0; }
   #B_ruler { touch-action:none; cursor:ew-resize; }
 </style>
+<script src="../../lectures/shared/bc.js"></script>
 </head>
 <body>
 <header><h1>Lesson 7</h1></header>
@@ -192,9 +193,9 @@ function sav(S) {
   if (S.shape === "sheet") { const t = 2, W = S.size; return { sv: (2 * W * W + 4 * W * t) / (W * W * t) }; }
   return { sv: 6 / (S.size / S.k) };
 }
-const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "A", next: "E", stages: [
+const KX = Kit.extra({ pics: { "Prokaryotes only": "e-coli", "Eukaryotes only": "plant-cell", "Like a bacterium": "e-coli", "Like its host cell": "stem-cell" }, before: "stageC", off: 10 + C_CARDS.length, prev: "A", next: "E", stages: [
   { key: "X1", label: "B", type: "sim", title: "Surface and volume", tip: "Food and oxygen come in through the surface; every bit of volume needs them. A cell here is fed when it has at least 0.3 µm² of surface for every µm³ of volume (an illustrative threshold). A cube's surface grows with its side squared, its volume with the side cubed.",
-    voice: ["Area squared, volume cubed. Food enters by the surface; needs scale with the volume.", "A blue whale is not one giant cell. Crushed ice melts faster than one big cube."],
+    voice: ["At what size is the volume bigger than the surface area? Why are you made of cells, not one thing?", "Area squared, volume cubed. Food enters by the surface; needs scale with the volume.", "A blue whale is not one giant cell. Crushed ice melts faster than one big cube."],
     solved: "A cube's surface per volume is 6 ÷ its side, so big cells starve: split the same volume into many small cells, or stay long and thin, or flat.",
     w: 640, h: 230,
     controls: [{ id: "shape", label: "Cell shape", type: "select", opts: [["cube", "Cube"], ["rod", "Long and thin (2 µm across)"], ["sheet", "Flat (2 µm thick)"]], val: "cube" },
@@ -217,16 +218,16 @@ const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "A", ne
       { text: "Keep a 100 µm cube's volume but feed it, with as few cells as possible", test: S => S.shape === "cube" && sz(S) === 100 && S.k === 5 },
       { text: "Make a cell longer than 1 mm that is still fed (like a nerve cell)", test: S => S.shape === "rod" && sz(S) >= 1000 && sav(S).sv >= 0.3 },
       { text: "Make a cell wider than 1 mm that is still fed (like the alga Valonia)", test: S => S.shape === "sheet" && sz(S) >= 1000 && sav(S).sv >= 0.3 }] },
-  { key: "X2", label: "C", type: "classify", title: "Bacteria inside", tip: "Lynn Margulis: mitochondria and chloroplasts began as bacteria engulfed by another cell. Sort each feature of a mitochondrion: does it look like a bacterium, or like the cell it lives in?",
+  { key: "X2", label: "C", type: "classify", title: "Bacteria inside", pic: ["mitochondrion", "chloroplast"], tip: "Lynn Margulis: mitochondria and chloroplasts began as bacteria engulfed by another cell. Sort each feature of a mitochondrion: does it look like a bacterium, or like the cell it lives in?",
     voice: ["Dismissed as crazy, proven right. Prokaryotes with delusions of grandeur."],
     solved: "Own circular DNA, binary fission, bacterial ribosomes and membranes: a mitochondrion is a bacterium that moved in. Most of its genes have since moved to the host's nucleus.",
     bins: ["Like a bacterium", "Like its host cell"],
     items: [["Its own circular DNA", 0], ["Divides by binary fission", 0], ["Ribosomes like a bacterium's", 0], ["An inner membrane like a bacterium's", 0], ["About the size of a bacterium", 0], ["Most of the genes it needs now sit in the nucleus", 1], ["Many of its proteins are made outside it and imported", 1], ["Its outer membrane came from the host's engulfing membrane", 1]] },
   { key: "X3", label: "D", type: "classify", title: "Tent or house", tip: "Karyo: nucleus. Prokaryotes have no nucleus and no inner membranes: a tent. Eukaryotes have rooms: a house, with walls that cost something.",
-    voice: ["Small is not one thing. A virus to an animal cell is a person to a cruise ship; a bacterium to an animal cell is a person to a van."],
+    voice: ["Small is not one thing. A virus to an animal cell is a person to a cruise ship; a bacterium to an animal cell is a person to a van.", "Why is the vacuum a downside for electron microscopes?"],
     solved: "Both have a membrane, DNA and ribosomes. Only eukaryotes have a nucleus and membrane-bound organelles.",
     bins: ["Prokaryotes only", "Eukaryotes only", "Both"],
-    items: [["DNA in a nucleoid region, no nucleus", 0], ["No internal membranes", 0], ["A nucleus", 1], ["Membrane-bound organelles", 1], ["Mitochondria", 1], ["Ribosomes", 2], ["A plasma membrane", 2], ["DNA", 2]] }
+    items: [["DNA in a nucleoid region, no nucleus", 0], ["No internal membranes", 0], ["A nucleus", 1], ["Membrane-bound organelles", 1], ["Mitochondria", 1, "mitochondrion"], ["Ribosomes", 2, "ribosome"], ["A plasma membrane", 2, "lipid-bilayer"], ["DNA", 2, "dna"]] }
 ] });
 const KEYS = ["B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson7", version: 3, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,

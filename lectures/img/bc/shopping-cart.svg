@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 93" width="96" height="93" stroke-linejoin="round" stroke-linecap="round">
+<desc>Shopping cart, side view. Basket is wash with ink wires, frame ink, wheels gray. A wire basket wider at the top, a push handle at the rear, a chassis below it and wheels at the front and back.</desc>
+<path d="M20.6,18.3 C20.3,17.2 21,16.3 22.1,16.3 L92.5,16.3 C93.6,16.3 94.2,17.2 93.9,18.3 L83,54.6 C82.7,55.7 81.5,56.6 80.4,56.6 L32.2,56.6 C31.1,56.6 29.9,55.7 29.7,54.6 Z" fill="#E6F1F7" stroke="#003F62" stroke-width="1.5"/>
+<path d="M35,16.3 L40.6,56.6" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M49.9,16.3 L51.1,56.6" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M64.7,16.3 L61.5,56.6" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M79.6,16.3 L72,56.6" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M23.1,29.4 L90.5,29.4" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M27.1,43.5 L86.5,43.5" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M2,2.3 L12.1,2.3 L20.1,16.3 L32.2,70.6 L84.4,70.6" fill="none" stroke="#003F62" stroke-width="2"/>
+<path d="M48.2,82.7 C48.2,87.1 44.6,90.7 40.2,90.7 C35.8,90.7 32.2,87.1 32.2,82.7 C32.2,78.3 35.8,74.7 40.2,74.7 C44.6,74.7 48.2,78.3 48.2,82.7 Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+<path d="M84.4,82.7 C84.4,87.1 80.8,90.7 76.4,90.7 C72,90.7 68.4,87.1 68.4,82.7 C68.4,78.3 72,74.7 76.4,74.7 C80.8,74.7 84.4,78.3 84.4,82.7 Z" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+</svg>

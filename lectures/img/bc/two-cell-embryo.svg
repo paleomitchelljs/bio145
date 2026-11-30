@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" stroke-linejoin="round" stroke-linecap="round">
+<desc>Two-cell embryo: two equal blastomeres (fill), flattened against each other along a straight contact, each with one nucleus (shade), inside the zona pellucida (wash ring); a polar body (small fill circle) in the perivitelline space between them. The zona pellucida (wash ring) has the same size in every icon of the embryo series (zygote, embryo_2cell, embryo_4cell, embryo_8cell, morula, blastocyst), so they line up in a timeline; the space inside it (white) is the perivitelline space. Fact: mammalian preimplantation embryos cleave inside the zona pellucida without growing, so blastomeres halve in size at each division (2, 4, 8 cells); the 8-cell embryo compacts into a morula of about 16 cells with indistinct borders, which forms a blastocyst: a trophectoderm epithelium around a fluid-filled blastocoel with the inner cell mass at one pole (OpenStax A&amp;P, ch. 28; Gilbert &amp; Barresi, Developmental Biology). Labelable: blastomere, nucleus, zona pellucida, polar body.</desc>
+<circle cx="40" cy="40" r="37.5" fill="#E6F1F7" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="40" cy="40" r="31" fill="#FFFFFF" stroke="#003F62" stroke-width="1"/>
+<circle cx="40" cy="13.4" r="2.6" fill="#B8D8E9" stroke="#003F62" stroke-width="1"/>
+<path d="M39.25,27.69 A14.5,21 0 1 0 39.25,52.31Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<path d="M40.75,27.69 A14.5,21 0 1 1 40.75,52.31Z" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="28.5" cy="40" r="5" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<circle cx="51.5" cy="40" r="5" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>

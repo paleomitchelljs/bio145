@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60" stroke-linejoin="round" stroke-linecap="round">
+<desc>One cell isolated in its own droplet with one barcoded bead (single-cell partition): droplet is wash, cell fill, nucleus shade, bead gray with capture oligos (base). Fact: droplet methods load cells at limiting dilution so most occupied droplets hold exactly one cell (Poisson loading), and each droplet's single bead barcodes that one cell's transcripts (Klein et al. 2015, Cell 161:1187; Macosko et al. 2015). Use cell_round for a cell without the partition.</desc>
+<circle cx="30" cy="30" r="27" fill="#E6F1F7" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="23" cy="33" r="11.5" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<circle cx="24" cy="33.5" r="6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<path d="M48,22.5 L51,22.5" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M47.3,25.2 L49.9,26.8" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M45.2,27.3 L46.8,29.9" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M42.5,28 L42.5,31" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M39.8,27.3 L38.2,29.9" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M37.7,25.2 L35.1,26.8" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M37,22.5 L34,22.5" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M37.7,19.8 L35.1,18.2" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M39.8,17.7 L38.2,15.1" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M42.5,17 L42.5,14" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M45.2,17.7 L46.8,15.1" fill="none" stroke="#0072B2" stroke-width="1"/>
+<path d="M47.3,19.7 L49.9,18.2" fill="none" stroke="#0072B2" stroke-width="1"/>
+<circle cx="42.5" cy="22.5" r="5.5" fill="#DBDBDB" stroke="#464646" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 48" width="84" height="48" stroke-linejoin="round" stroke-linecap="round">
+<desc>Chloroplast: lens-shaped organelle with a double envelope (outer 1.5 px and inner 1 px outline) around the stroma (fill); thylakoid discs (shade) are stacked into grana joined by stroma lamellae (1 px lines). Fact: a chloroplast has outer and inner envelope membranes and a third internal thylakoid membrane system, stacked into grana that are interconnected by stroma thylakoids [Alberts].</desc>
+<ellipse cx="42" cy="24" rx="40" ry="21.5" fill="#B8D8E9" stroke="#003F62" stroke-width="1.5"/>
+<ellipse cx="42" cy="24" rx="36.5" ry="18" fill="none" stroke="#003F62" stroke-width="1"/>
+<path d="M17,19.6 C26,19.6 24,19.6 33,19.6 M17,27.6 C26,27.6 24,31.6 33,31.6 M33,23.6 C42,23.6 42,15.6 51,15.6 M33,31.6 C42,31.6 42,27.6 51,27.6 M51,19.6 C60,19.6 58,19.6 67,19.6 M51,31.6 C60,31.6 58,27.6 67,27.6" fill="none" stroke="#003F62" stroke-width="1"/>
+<rect x="11.5" y="18" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="11.5" y="22" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="11.5" y="26" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="27.5" y="14" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="27.5" y="18" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="27.5" y="22" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="27.5" y="26" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="27.5" y="30" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="45.5" y="14" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="45.5" y="18" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="45.5" y="22" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="45.5" y="26" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="45.5" y="30" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="61.5" y="18" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="61.5" y="22" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+<rect x="61.5" y="26" width="11" height="3.2" rx="1.6" fill="#66AAD1" stroke="#003F62" stroke-width="1"/>
+</svg>
