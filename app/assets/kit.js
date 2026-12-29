@@ -12,8 +12,17 @@
        { type: "classify", title, voice, bins: ["a","b"], items: [["text", 0], { q: "html", draw, w, h, bin: 1 }, ...] }
                         or make: () => ({ q, draw?, w?, h?, bin }), n: how many to place right; ratio: true shows the counts relative to the smallest,
                         a number (4, 16) scales them to that total
+       { type: "lab", title, voice, w, h, setup: [controls as in a sim; a select option may carry a third value, the step it appears at],
+                        go: "button text", ms, run(S) -> result r, draw(ctx,w,h,S,r,t) (r null before a run; t 0 to 1 while it plays),
+                        cols: [ [heading, (S,r) -> html], ... ], steps: [ { say?, claims: [ { text, test(S,r) -> true | "why not", done? } ] },
+                        { q, ok, no, why, needs?(rows) -> bool, wait? }, ... ] }
+                        the student sets up a run, runs it, and each run becomes a row in the notebook. A claim is backed by
+                        picking a row; a question can wait until the notebook holds what it takes to answer it. Steps go in order
        { type: "drill", title, voice, cards: [...], bank: [...] }                         cards as in drill.js
      ] });
+   voice: one string or an array of them, each a paragraph.
+   A classify item written as an object may carry `art`: html (an inline svg) drawn above its text, and `why`: a line shown
+   once it is placed, right or wrong.
    Any stage may carry `solved`: a sentence shown in its solved banner once it is beaten (the finding, held back until then).
 
    Pictures (BioCartoon icons in lectures/img/bc/, listed by lectures/shared/bc.js, which the page loads before kit.js):
@@ -23,15 +32,17 @@
                                              classify card object: a picture above its text
      Kit.ico(ctx, name, x, y, w, h)           draws an icon on a canvas (a sim's draw, a card's draw); repaints when it loads
 
-   Scoring: one first-try bit per sorted item / ordered slot / pick question / classified card / drill card; a sim goal
-   scores when first met.
+   Scoring: one first-try bit per sorted item / ordered slot / pick question / classified card / drill card / lab claim or
+   question; a sim goal scores when first met.
    Instructor bypass and Study Mode come from stage.js as in the other lessons. */
 const Kit = (function () {
   const LET = "ABCDEFGHIJKL";
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const dot = s => /[.?!]$/.test(s) ? s : s + ".";
   const tipH = (t, tip) => tip ? '<span class="info" tabindex="0">' + t + '<span class="tip"><span>' + tip + "</span></span></span>" : t;
   const BC = "../../lectures/img/bc/", bcf = n => { const m = window.Deck && window.Deck.bc && window.Deck.bc[n]; return m ? BC + m.f : null; };
   const icoH = (n, cls) => { const f = bcf(n); return f ? '<img class="' + (cls || "kit-ico") + '" src="' + f + '" alt="" draggable="false">' : ""; };
+  const DRILL_VOICE = "For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.";
   let LESSON_PICS = {};
   const picOf = (st, t) => (st.pics && st.pics[t]) || LESSON_PICS[t] || null;
   const withPic = (st, t, html) => { const n = picOf(st, t); return (n ? icoH(n) : "") + html; };
@@ -52,10 +63,11 @@ const Kit = (function () {
     const lab = st.label || st.k;
     return '<section class="stage stage-locked" id="stage' + st.k + '"><h2 class="stage-h">' + lab + "</h2>" +
       '<div class="lock-banner">' + (prev ? "Finish Stage " + prev + " to unlock this section." : "Enter your name above to start.") + "</div>" +
-      '<div class="panel stage-intro"><div class="voice"><ul>' + (st.voice || []).map(v => "<li>" + v + "</li>").join("") + "</ul></div>" +
+      '<div class="panel stage-intro"><div class="voice">' + [].concat(st.voice || (st.type === "drill" ? DRILL_VOICE : [])).map(v => "<p>" + v + "</p>").join("") + "</div>" +
       (st.pic ? '<div class="kit-pics">' + [].concat(st.pic).map(n => icoH(n, "kit-pic")).join("") + "</div>" : "") + "</div>" +
       '<div class="stage-body grid"><div class="col"><div class="panel"><h3>' + tipH(st.title || "", st.tip) + '</h3><div id="' + st.k + '_main"></div></div></div>' +
       '<div class="col">' + (st.type === "drill" ? '<div class="panel"><h3>Word bank</h3><div id="' + st.k + '_bank"></div></div>' : "") +
+      (st.type === "lab" ? '<div class="panel"><h3>' + tipH(st.askTitle || "What do your results show?", st.askTip) + '</h3><div id="' + st.k + '_ask"></div></div>' : "") +
       '<div class="panel"><h3>To finish</h3><ul class="tasks" id="tasks' + st.k + '"></ul><div class="solved-banner" id="solved' + st.k + '">' +
       (st.solved ? st.solved + " " : "") + (next ? "Stage " + next + " is open." : "Lesson " + num + " is done.") + "</div></div></div></div></section>";
   }
@@ -121,7 +133,7 @@ const Kit = (function () {
         if (done) return;
         if (fixed) { if (!queue.length) { finish(); return; } cur = { i: queue.shift() }; Object.assign(cur, items[cur.i]); }
         else { cur = Object.assign({ i: shown }, st.make()); }
-        card.innerHTML = (cur.pic ? icoH(cur.pic, "kit-cardpic") : "") + '<div class="kit-cq">' + (cur.q || "") + "</div>";
+        card.innerHTML = (cur.art ? '<div class="kit-art">' + cur.art + "</div>" : "") + (cur.pic ? icoH(cur.pic, "kit-cardpic") : "") + '<div class="kit-cq">' + (cur.q || "") + "</div>";
         if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 300; c.height = cur.h || 140; card.appendChild(c); const g = hiDPI(c); cur.draw(g.ctx, g.w, g.h); }
         card.classList.remove("gone"); paintCounts();
       }
@@ -133,7 +145,7 @@ const Kit = (function () {
         if (!tried.has(key) && key < n) { tried.add(key); Lesson.record(st.off + key, ok); }
         dots.push(ok); if (ok || !fixed) counts[cur.bin]++;
         if (ok) right++; else if (fixed) queue.push(cur.i);
-        $(st.k + "_v").innerHTML = ok ? '<span class="ok">✓ Correct.</span>' : '<span class="off">✗ Incorrect.</span> It goes in <b>' + st.bins[cur.bin] + "</b>" + (fixed ? "; it will come back." : ".");
+        $(st.k + "_v").innerHTML = ok ? '<span class="ok">✓ Correct.</span> ' + (cur.why || "") : '<span class="off">✗ Incorrect.</span> It goes in <b>' + st.bins[cur.bin] + "</b>" + (fixed ? "; it will come back. " : ". ") + (cur.why || "");
         const fb = binEls[cur.bin]; fb.classList.add("flash"); setTimeout(() => fb.classList.remove("flash"), 450);
         shown++;
         Lesson.tick(st.k, "m", false, right + " of " + n);
@@ -210,7 +222,7 @@ const Kit = (function () {
         b.classList.add("right"); answered++;
         if (cur.after) { const cv = $(st.k + "_cv"); cv.innerHTML = ""; const c = document.createElement("canvas"); c.width = cur.w || 380; c.height = cur.h || 150; cv.appendChild(c); const g = hiDPI(c); cur.after(g.ctx, g.w, g.h); }
         $(st.k + "_o").querySelectorAll("button").forEach(x => x.disabled = true);
-        $(st.k + "_v").innerHTML = '<span class="ok">✓ ' + esc(cur.ok) + ".</span> " + (cur.why || "");
+        $(st.k + "_v").innerHTML = '<span class="ok">✓ ' + dot(esc(cur.ok)) + "</span> " + (cur.why || "");
         Lesson.tick(st.k, "m", answered === n, answered + " of " + n);
         if (answered === n) { Lesson.finish(st.k); return; }
         $(st.k + "_nx").hidden = false;
@@ -249,6 +261,89 @@ const Kit = (function () {
       st.paint = () => paint(false);
       paint(false);
       st.reveal = () => goals.forEach((_, i) => Lesson.tick(st.k, "g" + i, true, "✓"));
+    };
+
+    /* ---------- lab: set up a run, run it, read the notebook, back up a claim with a row ---------- */
+    T.lab = function (st) {
+      let bit = 0; st.steps.forEach(x => { if (x.claims) x.claims.forEach(c => c.bit = bit++); else x.bit = bit++; }); st.bits = bit;
+      const m = $(st.k + "_main"), ask = $(st.k + "_ask"), rows = [], state = {}, tried = new Set();
+      let step = 0, sel = -1, busy = false, last = null, over = false; const met = new Set();
+      m.innerHTML = '<canvas id="' + st.k + '_cv" width="' + (st.w || 620) + '" height="' + (st.h || 280) + '"></canvas><div class="kit-ctl" id="' + st.k + '_c"></div>' +
+        '<div class="buttons"><button class="accent" id="' + st.k + '_go">' + (st.go || "Go") + '</button></div><div class="kit-book" id="' + st.k + '_b"></div>';
+      function controls() {
+        $(st.k + "_c").innerHTML = st.setup.map(c => {
+          const v = c.id in state ? state[c.id] : c.val;
+          if (c.type === "check") return '<label class="kit-row"><input type="checkbox" data-id="' + c.id + '"' + (v ? " checked" : "") + "> " + tipH(c.label, c.tip) + "</label>";
+          if (c.type === "select") return '<label class="kit-row"><span class="kit-lab">' + tipH(c.label, c.tip) + '</span> <select data-id="' + c.id + '">' + c.opts.filter(o => (o[2] || 0) <= step).map(o => '<option value="' + o[0] + '"' + (o[0] === v ? " selected" : "") + ">" + o[1] + "</option>").join("") + "</select></label>";
+          return '<label class="kit-row"><span class="kit-lab">' + tipH(c.label, c.tip) + '</span> <input type="range" data-id="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + v + '"> <span class="kit-val" data-v="' + c.id + '"></span></label>';
+        }).join("");
+      }
+      function read() {
+        st.setup.forEach(c => {
+          const el = m.querySelector('[data-id="' + c.id + '"]'); state[c.id] = c.type === "check" ? el.checked : c.type === "select" ? el.value : +el.value;
+          const v = m.querySelector('[data-v="' + c.id + '"]'); if (v) v.textContent = c.fmt ? c.fmt(state[c.id]) : state[c.id];
+        });
+      }
+      function draw(t) { const g = hiDPI($(st.k + "_cv")); st.draw(g.ctx, g.w, g.h, last ? last.S : state, last ? last.r : null, last ? t : 0); }
+      function book() {
+        $(st.k + "_b").innerHTML = !rows.length ? '<div class="kit-empty">Your notebook is empty. Each run adds a row.</div>'
+          : "<table><thead><tr><th></th>" + st.cols.map(c => "<th>" + c[0] + "</th>").join("") + "</tr></thead><tbody>" +
+            rows.map((q, i) => '<tr tabindex="0" data-r="' + i + '"' + (i === sel ? ' class="sel"' : "") + "><td>" + (i + 1) + "</td>" + st.cols.map(c => "<td>" + c[1](q.S, q.r) + "</td>").join("") + "</tr>").reverse().join("") + "</tbody></table>";
+      }
+      function say(html) { $(st.k + "_v").innerHTML = html; }
+      function first(b, ok) { if (!tried.has(b)) { tried.add(b); Lesson.record(st.off + b, ok); } }
+      function count() { let n = 0; st.steps.forEach((x, i) => { if (x.claims) n += x.claims.filter(c => met.has(c)).length; else if (i < step) n++; }); return n; }
+      function paintAsk() {
+        const x = st.steps[step]; let h = "";
+        st.steps.slice(0, step).forEach(y => { (y.claims || [y]).forEach(c => { h += '<div class="kit-claim done">✓ ' + (c.done || (c.q ? "<b>" + dot(c.ok) + "</b>" : c.text)) + "</div>"; }); });
+        if (x && x.claims) {
+          h += '<p class="kit-say">' + (x.say || "Click a row in your notebook, then click what it shows.") + "</p>" +
+            x.claims.map((c, i) => met.has(c) ? '<div class="kit-claim done">✓ ' + (c.done || c.text) + "</div>" : '<button class="kit-claim" data-c="' + i + '">' + c.text + "</button>").join("");
+        } else if (x) {
+          const open = !x.needs || x.needs(rows);
+          h += '<p class="kit-q">' + x.q + "</p>" + (open ? '<div class="kit-opts">' + (x.order = x.order || shuffle([x.ok].concat(x.no))).map((o, i) => '<button data-o="' + i + '">' + esc(o) + "</button>").join("") + "</div>" : '<p class="kit-say">' + (x.wait || "Your notebook can't answer this yet.") + "</p>");
+        }
+        ask.innerHTML = h + '<div class="verdict" id="' + st.k + '_v"></div>';
+      }
+      function advance(msg) {
+        step++; const v = Object.assign({}, state); controls(); Object.assign(state, v); read(); paintAsk(); say(msg);
+        if (step >= st.steps.length) { over = true; Lesson.finish(st.k); }
+      }
+      const tally = () => Lesson.tick(st.k, "m", count() === st.bits, count() + " of " + st.bits);
+      task(st, "m", st.task || "Back up every conclusion");
+      ask.addEventListener("click", e => {
+        const x = st.steps[step], b = e.target.closest("button"); if (!b || !x || busy) return;
+        if (x.claims) {
+          const c = x.claims[+b.dataset.c];
+          if (sel < 0) { say('<span class="off">Click a row in your notebook first.</span>'); return; }
+          const a = c.test(rows[sel].S, rows[sel].r); Lesson.bump(st.k); first(c.bit, a === true);
+          if (a !== true) { say('<span class="off">✗ Not that row.</span> ' + (a || "")); return; }
+          met.add(c); tally();
+          if (x.claims.every(y => met.has(y))) advance('<span class="ok">✓ Correct.</span>'); else { paintAsk(); say('<span class="ok">✓ Correct.</span>'); }
+        } else if (b.dataset.o != null) {
+          const ok = x.order[+b.dataset.o] === x.ok; Lesson.bump(st.k); first(x.bit, ok);
+          if (!ok) { b.classList.add("wrong"); b.disabled = true; say('<span class="off">✗ Not that one.</span> Try again.'); return; }
+          advance('<span class="ok">✓ Correct.</span> ' + (x.why || "")); tally();
+        }
+      });
+      const choose = e => { const tr = e.target.closest("tr[data-r]"); if (!tr) return; sel = +tr.dataset.r; book(); };
+      $(st.k + "_b").addEventListener("click", choose);
+      $(st.k + "_b").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e); } });
+      $(st.k + "_c").addEventListener("input", () => { Lesson.bump(st.k); last = null; read(); draw(0); });
+      $(st.k + "_go").onclick = () => {
+        if (busy) return; read(); const S = Object.assign({}, state), r = st.run(S); last = { S, r }; busy = true; Lesson.bump(st.k);
+        const lock = on => { $(st.k + "_go").disabled = on; m.querySelectorAll(".kit-ctl input, .kit-ctl select").forEach(el => el.disabled = on); };
+        lock(true);
+        const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, T0 = performance.now(), ms = calm ? 1 : st.ms || 1400;
+        (function tick(now) {
+          const t = Math.max(0, Math.min(1, (now - T0) / ms)); draw(t);
+          if (t < 1) { requestAnimationFrame(tick); return; }
+          busy = false; lock(false); rows.push(last); sel = rows.length - 1; book(); if (!over) { const v = $(st.k + "_v").innerHTML; paintAsk(); if (st.steps[step].claims) say(""); else say(v); }
+        })(T0);
+      };
+      controls(); read(); book(); paintAsk();
+      st.paint = () => { if (!busy) draw(1); };
+      st.reveal = () => Lesson.tick(st.k, "m", true, "done");
     };
 
     /* ---------- drill ---------- */

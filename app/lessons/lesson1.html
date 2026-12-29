@@ -24,58 +24,148 @@
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
 <script src="../assets/kit.js"></script>
+<script src="../assets/alive.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
 const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
-const pval = (d, n) => { const z = d / (6 * Math.sqrt(2 / n)); return Math.max(1e-12, 1 - erf(z / Math.SQRT2)); };
+const pval = (d, n) => { const z = Math.abs(d) / (6 * Math.sqrt(2 / n)); return Math.max(1e-12, 1 - erf(z / Math.SQRT2)); };
 const LEVELS = ["atom", "molecule", "organelle", "cell", "tissue", "organ", "organ system", "organism", "population", "community", "ecosystem", "biosphere"];
-Kit.run({ id: "b145_lesson1", num: 1, version: 4, stages: [
-  { type: "classify", title: "Is it alive?", solved: "Fire copies itself but passes nothing on; a photocopy passes features on but runs no chemistry of its own. Life needs both: heredity, paid for by metabolism.", tip: "Sort each thing by the test it passes or fails. Life as used here: reproduction that passes features on (heredity), plus a metabolism that keeps the thing going.",
-    voice: ["I start a fire with a match: how many fires do I have? I copy a piece of paper: what have I done? So why is the copy not life?", "Not 'made of cells' (circular) and not 'has DNA' (that describes Earth's life, it doesn't define it).", "Life is reproduction with heredity, paid for by metabolism. Take either away and you have fire or a photocopier."],
-    bins: ["Alive: heredity and metabolism", "Not alive: no heredity", "Not alive: no metabolism of its own"],
-    items: [["A bacterium dividing in broth", 0, "e-coli"], ["A sperm cell", 0, "sperm"], ["An oak tree", 0, "tree"], ["A tardigrade", 0], ["A fire spreading from match to paper", 1, "candle"], ["A flame passed from candle to candle", 1, "candle"], ["A photocopied page", 2], ["A virus particle outside a host cell", 2, "virus"], ["A computer virus copying itself", 2, "laptop"]] },
-  { type: "order", title: "Stack the levels of life (book, ch. 1)", tip: "Life is built in levels, each made of the one below it. Biggest at the top (slot 1), smallest at the bottom.",
-    voice: ["Each level is made of the one below it, and each has properties the one below doesn't. A cell is alive; its molecules aren't."],
-    solved: "Atom, molecule, organelle, cell, tissue, organ, organ system, organism, population, community, ecosystem, biosphere. The cell is the first level that is alive.",
+/* Stage A: [drawing, words, bin, what to notice] */
+const THINGS = [
+  ["bacterium", "A bacterium takes in sugar, grows, and splits in two.", 0, "It burns sugar, and both halves are the same kind of bacterium."],
+  ["sperm", "A sperm cell swims toward an egg.", 0, "It burns sugar to swim, and it carries its father's DNA. Half a genome is still a live cell."],
+  ["egg", "An egg cell waits to be fertilized.", 0, "It was made by a live cell, and it runs its own chemistry the whole time it waits."],
+  ["oak", "An oak drops an acorn, and the acorn sprouts.", 0, "Acorns grow into oaks, not maples."],
+  ["mushroom", "A mushroom sheds spores that grow into more mushrooms.", 0, "It eats whatever it is growing on, and its spores make the same kind of mushroom."],
+  ["tardigrade", "A tardigrade walks across a clump of moss.", 0, "It is tiny, but it eats, moves and lays eggs that hatch into tardigrades."],
+  ["bean", "A dry bean sits in a jar, then sprouts once it is watered.", 0, "Dry seeds run their chemistry very slowly, but they do run it. A dead bean doesn't sprout."],
+  ["yeast", "Yeast in bread dough eats sugar, gives off gas and buds.", 0, "The gas that makes bread rise is the yeast's metabolism."],
+  ["match", "A match touches a sheet of paper, and the paper burns.", 1, "Fire uses energy and makes more fires, but this fire takes after the paper, not the match."],
+  ["green", "A green flame lights a candle, and the candle burns orange.", 1, "The color comes from what is burning. The new flame inherited nothing from the green one."],
+  ["ember", "A spark from a campfire sets dry grass on fire.", 1, "How big and hot the grass fire gets depends on the grass, not on the campfire."],
+  ["truck", "A truck burns fuel and drives away.", 1, "It uses energy, but trucks don't make trucks, so there is nothing to inherit."],
+  ["storm", "A thunderstorm splits into two storms.", 1, "The new storms take after the air they are in, not the storm that they came from."],
+  ["sun", "The sun has been turning hydrogen into light for billions of years.", 1, "That is a huge amount of energy, but no baby suns that take after it."],
+  ["copier", "A page with an ink blot is photocopied, and every copy has the blot.", 2, "The copies take after the original, blot and all, but paper does nothing on its own."],
+  ["virus", "A virus particle drifts through the air.", 2, "Viruses pass on their features, but a virus outside a cell runs no chemistry. It borrows the metabolism of the cell it infects."],
+  ["laptop", "A computer virus copies itself onto more computers.", 2, "The copies match, but the computer does all of the work and pays for the electricity."],
+  ["prion", "A misfolded protein bends the proteins around it into its own shape.", 2, "This is a prion, the cause of mad cow disease. The shape gets passed on, but a prion takes in no energy."],
+  ["key", "A key is copied at the hardware store.", 2, "The new key has the same teeth. Neither one does anything on its own."],
+  ["dna", "A piece of DNA sits in a test tube.", 2, "DNA holds the information that gets passed on, but on its own it just sits there."],
+  ["letter", "A chain letter says to send ten copies to your friends.", 2, "The letters all match, but people do the work of copying them."]
+];
+/* Stage C: one normal pot and one the student changes. Weights are dry grams, rounded; the plant is about 60 g when it grows. */
+const same = (a, b) => ["soil", "water", "light", "air", "plant"].filter(k => a[k] !== b[k]);
+const NORMAL = { soil: "1", water: "1", light: "window", air: "room", plant: "yes" };
+const jig = n => Math.round((Math.random() * 2 - 1) * n);
+function growPot(S) {
+  const soil0 = S.soil === "none" ? 0 : +S.soil * 1000, r = { soil0, soil1: Math.max(0, soil0 - (soil0 ? rint(0, 1) : 0)), p0: 0, p1: 0, dead: false };
+  if (S.plant === "none") return r;
+  r.p0 = 5; r.dead = S.water === "none" || S.light === "dark" || !(S.air === "room" || S.air === "co2");
+  r.p1 = r.dead ? rint(3, 4) : 62 + jig(4); if (r.dead) r.soil1 = soil0; return r;
+}
+function drawPot(ctx, x, w, h, S, r, t, name) {
+  const cx = x + w / 2, base = h - 74, dark = S.light === "dark";
+  ctx.fillStyle = dark ? "#c9c5b8" : "#fff"; ctx.strokeStyle = "#e2e0d9"; ctx.lineWidth = 1; ctx.fillRect(x + 6, 24, w - 12, base - 8); ctx.strokeRect(x + 6, 24, w - 12, base - 8);
+  if (!dark) Kit.ico(ctx, "sun", x + 14, 30, 36, 36);
+  const tag = { none: "no air", n2: "nitrogen only", o2: "oxygen only", co2: "carbon dioxide only" }[S.air];
+  if (tag) { ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 62, base); ctx.lineTo(cx - 62, 92); ctx.bezierCurveTo(cx - 62, 34, cx + 62, 34, cx + 62, 92); ctx.lineTo(cx + 62, base); ctx.stroke(); }
+  ctx.textAlign = "center"; ctx.font = "600 13px sans-serif"; ctx.fillStyle = "#1d1d1b"; ctx.fillText(name, cx, 16);
+  if (tag) { ctx.font = "12px sans-serif"; ctx.fillStyle = "#2f6b8f"; ctx.fillText(tag, cx, 40); }
+  const clear = S.soil === "none", big = S.soil === "2", pw = big ? 46 : 34, ph = big ? 52 : 40, top = base - ph;
+  /* plant, drawn from its weight */
+  if (S.plant !== "none") {
+    const g = r ? 5 + (r.p1 - 5) * t : 5, k = Math.min(1, Math.sqrt(Math.max(2, g) / 64)), tall = 14 + 62 * k, limp = r && r.dead ? t : 0, leaf = limp ? "#b59a5a" : "#7fb069", edge = limp ? "#8a7a3a" : "#3e6b22";
+    ctx.strokeStyle = edge; ctx.lineWidth = 2 + 2 * k; ctx.beginPath(); ctx.moveTo(cx, top); ctx.quadraticCurveTo(cx, top - tall * .6, cx + limp * 16, top - tall * (1 - limp * .35)); ctx.stroke();
+    const pairs = 1 + Math.round(4 * k); ctx.lineWidth = 1.4;
+    for (let i = 0; i < pairs; i++) [-1, 1].forEach(sd => { const f = (i + 1) / pairs, y = top - tall * f * (1 - limp * .35), xx = cx + limp * 16 * f * f, L = (9 + 21 * k) * (1.15 - f * .45);
+      ctx.save(); ctx.translate(xx, y); ctx.rotate(sd * (limp * 1.2)); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(sd * L * .5, -L * .75, sd * L, -L * .3); ctx.quadraticCurveTo(sd * L * .55, L * .25, 0, 0); ctx.fillStyle = leaf; ctx.fill(); ctx.stroke(); ctx.restore(); });
+  }
+  ctx.beginPath(); ctx.moveTo(cx - pw, top); ctx.lineTo(cx + pw, top); ctx.lineTo(cx + pw * .74, base); ctx.lineTo(cx - pw * .74, base); ctx.closePath();
+  ctx.fillStyle = clear ? "#dcecf5" : "#b5785a"; ctx.fill(); ctx.strokeStyle = clear ? "#2f6b8f" : "#6e4632"; ctx.lineWidth = 2; ctx.stroke();
+  if (!clear) { ctx.fillStyle = "#4b3a2c"; ctx.fillRect(cx - pw + 2, top, pw * 2 - 4, 6); }
+  for (let i = 0; i < (S.water === "2" ? 2 : S.water === "1" ? 1 : 0); i++) { const dx = cx + pw + 14 + i * 16, dy = base - 14; ctx.beginPath(); ctx.moveTo(dx, dy - 12); ctx.bezierCurveTo(dx + 9, dy, dx + 6, dy + 8, dx, dy + 8); ctx.bezierCurveTo(dx - 6, dy + 8, dx - 9, dy, dx, dy - 12); ctx.fillStyle = "#64a5cf"; ctx.fill(); }
+  const line = (lab, a, b, y) => { ctx.textAlign = "right"; ctx.font = "13px sans-serif"; ctx.fillStyle = "#6b6b68"; ctx.fillText(lab, cx - 36, y); ctx.textAlign = "left"; ctx.fillStyle = "#1d1d1b"; ctx.font = "600 13px ui-monospace,Menlo,monospace"; ctx.fillText(a + " g" + (r && t >= 1 ? " → " + b + " g" : ""), cx - 28, y); };
+  line("soil", S.soil === "none" ? 0 : +S.soil * 1000, r && r.soil1, h - 42); line("plant", S.plant === "none" ? 0 : 5, r && r.p1, h - 22); ctx.textAlign = "left";
+}
+const grew = r => r.p1 > r.p0, NAMES = { soil: { none: "no soil", 2: "twice the soil" }, water: { none: "no water", 2: "twice the water" }, light: { dark: "in the dark" }, air: { none: "no air", n2: "nitrogen only", o2: "oxygen only", co2: "carbon dioxide only" }, plant: { none: "no plant" } };
+const DIED = "That plant died. It can tell you what a plant needs, but not where the weight of a growing plant comes from.", MANY = "More than one thing is different between the two pots, so you can't tell which one mattered. Change one thing at a time.";
+/* Stage E: lizards weigh 80 g on average on island 1, and vary by about 6 g either way */
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+Kit.run({ id: "b145_lesson1", num: 1, version: 5, stages: [
+  { type: "classify", title: "Is it alive?", tip: "One card at a time. Drag it to a box, or click the box. A card you miss will come back at the end.",
+    voice: ["If I start a fire with a match, how many fires do I have? If I touch that match to a piece of paper and pull it away, how many do I have now? The fire has reproduced. It uses energy and it makes more fires, and yet nobody thinks that a fire is alive. Now put a page in the copying machine. The copy looks just like the original, and nobody thinks that is alive either.",
+      "For this class, something has to do two things to be alive. It needs a metabolism: it runs its own chemistry to get energy and keep itself going. And it needs heredity: when it makes copies of itself, the copies take after it. Below, you'll get a set of cards. For each one, decide whether the thing on it is alive. If it isn't, decide which of the two it is missing."],
+    solved: "A fire uses energy and makes more fires, but a new fire takes after whatever it is burning. A photocopy takes after the original, but it just sits there. Living things do both.",
+    bins: ["Alive", "Not alive: no heredity", "Not alive: no metabolism"],
+    items: THINGS.map(([n, q, bin, why]) => ({ art: Alive.svg(n), q, bin, why })) },
+  { type: "order", title: "Stack the levels of life", tip: "Drag each level into a slot. The biggest goes at the top, in slot 1, and the smallest at the bottom. (Book, chapter 1.)",
+    voice: ["Living things are built in levels. Each level is made out of the one below it, and each one can do things that the one below can't. In this part, you're going to put those levels in order, from everything alive on Earth down to a single atom. While you do it, think about which level is the first one that you would call alive."],
+    solved: "The cell is the first level that is alive. The organelles and molecules inside a cell are not alive on their own, and everything above the cell is made of cells.",
     items: ["Biosphere", "Ecosystem", "Community", "Population", "Organism", "Organ system", "Organ", "Tissue", "Cell", "Organelle", "Molecule", "Atom"] },
-  { type: "pick", title: "A tree is made of air", pic: ["tree", "houseplant"], solved: "Weighing excluded the soil in one step. Air was left standing because every other option fell: most of a tree's mass is carbon taken from CO₂.", tip: "A pot, weighed soil, a seed. The plant gains mass. Where did it come from?",
-    voice: ["A tree is made of air. How would you test that? How do we rule out soil?", "Confirming is hard. Excluding is easy: weigh the soil before and after.", "A shrinking list of options, like Sherlock Holmes. Light has no mass."],
-    qs: [
-      { q: "The plant gained mass. The soil weighed the same before and after. What does that exclude?", ok: "The plant's mass came from the soil", no: ["The plant's mass came from the air", "The plant's mass came from water", "The plant did not grow"], why: "You only had to weigh. Soil is off the list." },
-      { q: "Why can't the unchanged soil confirm that the mass came from air?", ok: "It excludes soil but leaves water and air both on the list", no: ["Air has no mass", "Soil is too heavy to weigh", "Confirmation needs a bigger pot"], why: "Excluding is easy; confirming needs every other option gone." },
-      { q: "A pot sealed in a vacuum: the plant dies. What does that suggest?", ok: "Something in the air is needed", no: ["The plant's mass comes from the soil after all", "Water alone builds the plant", "Light builds the plant's mass"], why: "A hint, not a proof: it narrows the list." },
-      { q: "Which kind of evidence do scientists get more easily?", ok: "Evidence that excludes an explanation", no: ["Evidence that proves one beyond doubt", "Evidence that confirms and excludes equally", "Evidence from a single plant"], why: "That is why science is a shrinking pool of options." },
-      { q: "Where does most of a tree's dry mass come from?", ok: "Carbon dioxide in the air", no: ["The soil", "Sunlight", "Water it drinks"], why: "The elephant was grass, and the grass was air." }] },
-  { type: "classify", title: "Which way does the argument run? (book, ch. 1)", solved: "Induction builds a general rule from many cases; deduction takes a rule and predicts a case. A test of a hypothesis is deduction.", tip: "Inductive reasoning goes from many specific observations to a general rule. Deductive reasoning goes from a general rule to a specific prediction.",
-    voice: ["Two directions of argument. Induction builds the rule; deduction tests it."],
+  { type: "lab", title: "Two pots", tip: "The normal pot always gets soil, water, a sunny window and room air. Your pot starts out the same until you change it. Both grow for eight weeks. Everything is dried out before it is weighed, so the weights don't include water.",
+    voice: ["If you put a seedling in a pot and leave it by a window, in a couple of months you'll have a much bigger plant. All of that new plant had to come from somewhere. There are four things it could have been made from: the soil it's sitting in, the water you gave it, the light that shone on it, and the air around it.",
+      "Your job is to figure out which one. You're going to grow two pots at a time. One is always a normal pot. You control what the other one gets, and then you weigh the soil and the plant in both. Every pair you grow goes in your notebook. When a pot rules something out, click its row and then click what it rules out. Be careful with the plants that die. Needing something and being made of it are not the same thing."],
+    solved: "Where does a tree get its carbon? From the air. The soil barely lost any weight, more water didn't make a bigger plant, and light on its own weighs nothing. You never watched air turn into a leaf, but you crossed off everything else on the list, and that is how most of science works.",
+    w: 620, h: 300, go: "Grow both pots", ms: 2200, task: "Track down where the plant came from", askTitle: "What do your pots show?", askTip: "Pick the pot that makes the case. If it doesn't, you'll be told why, and you can grow another.",
+    setup: [
+      { id: "soil", label: "Soil", type: "select", val: "1", opts: [["1", "1 kg"], ["2", "2 kg"], ["none", "none (roots in water with minerals)"]] },
+      { id: "water", label: "Water", type: "select", val: "1", opts: [["1", "normal"], ["2", "twice as much"], ["none", "none"]] },
+      { id: "light", label: "Light", type: "select", val: "window", opts: [["window", "sunny window"], ["dark", "dark closet"]] },
+      { id: "air", label: "Air", type: "select", val: "room", opts: [["room", "room air"], ["none", "sealed jar, air pumped out"], ["n2", "sealed jar, nitrogen only", 1], ["o2", "sealed jar, oxygen only", 1], ["co2", "sealed jar, carbon dioxide only", 1]] },
+      { id: "plant", label: "Plant", type: "select", val: "yes", opts: [["yes", "5 g seedling"], ["none", "no plant"]] }],
+    run: S => ({ you: growPot(S), ctl: growPot(NORMAL) }),
+    draw(ctx, w, h, S, r, t) { drawPot(ctx, 0, w / 2, h, NORMAL, r && r.ctl, t, "Normal pot"); drawPot(ctx, w / 2, w / 2, h, S, r && r.you, t, "Your pot"); },
+    cols: [["Your pot", S => same(S, NORMAL).map(k => NAMES[k][S[k]]).join(", ") || "same as normal"], ["Soil", (S, r) => r.you.soil0 + " → " + r.you.soil1 + " g"], ["Plant", (S, r) => S.plant === "none" ? "none" : r.you.p0 + " → " + r.you.p1 + " g" + (r.you.dead ? " (died)" : "")], ["Normal plant", (S, r) => r.ctl.p0 + " → " + r.ctl.p1 + " g"]],
+    steps: [
+      { say: "Which pot rules it out? Click a row in your notebook, then click the claim.", claims: [
+        { text: "The plant is not made of soil", done: "Not soil: the plant grew, and the soil didn't shrink to match.", test: (S, r) => S.plant === "none" ? "There is no plant in that pot." : r.you.dead ? DIED : true },
+        { text: "The plant is not made of water", done: "Not water: twice the water made the same size plant.", test: (S, r) => { const d = same(S, NORMAL); return S.water === "none" ? "That shows that a plant needs water. It doesn't show whether the plant is made of water." : S.water === "1" ? "Both of those pots got the same water." : d.length > 1 ? MANY : true; } },
+        { text: "The plant is not made of light", done: "Not light: light shining on a pot with no plant adds no weight.", test: (S, r) => { const d = same(S, NORMAL); return S.light === "dark" ? "That shows that a plant needs light. It doesn't show whether light can turn into plant." : S.plant !== "none" ? "There is a plant in that pot, so you can't tell what the light added on its own. What would light do to a pot without one?" : d.length > 1 ? MANY : true; } }] },
+      { q: "Soil, water and light are crossed off. Have you proved that the plant is made of air?", ok: "Not directly. Air is the only thing left on the list.", no: ["Yes. You weighed the air as it went into the plant.", "Yes. Plants die without air, so they must be made of it.", "No. Air is too light to be part of a plant."], why: "Air is a mix of gases, though. Which one is it? You can now fill the jar with one gas at a time." },
+      { say: "Air is mostly nitrogen and oxygen, with a little carbon dioxide. Rule out two of them.", claims: [
+        { text: "It isn't the nitrogen", done: "Not nitrogen: surrounded by it, the plant gained nothing.", test: S => S.air !== "n2" ? "That jar wasn't filled with nitrogen." : same(S, NORMAL).length > 1 ? MANY : true },
+        { text: "It isn't the oxygen", done: "Not oxygen: surrounded by it, the plant gained nothing.", test: S => S.air !== "o2" ? "That jar wasn't filled with oxygen." : same(S, NORMAL).length > 1 ? MANY : true }] },
+      { q: "So what is most of a dried-out tree made from?", ok: "Carbon dioxide", no: ["Nitrogen", "Minerals from the soil", "Sunlight"], needs: rows => rows.some(q => q.S.air === "co2" && !same(q.S, NORMAL).filter(k => k !== "air").length), wait: "Check the last gas first: grow a pot in carbon dioxide only.", why: "The tree pulls carbon dioxide out of the air and builds itself out of the carbon." }] },
+  { type: "classify", title: "Which way does the argument run?", tip: "Inductive reasoning starts from many specific observations and ends at a general rule. Deductive reasoning starts from a general rule and ends at one specific case. (Book, chapter 1.)",
+    voice: ["There are two directions that you can run an argument. You can look at a lot of cases and come up with a rule that covers all of them. Or you can start with a rule, and use it to say what should happen in one particular case. Scientists go back and forth between the two all the time. For each card, decide which direction it is going."],
+    solved: "Induction gets you from a pile of observations to a rule. Deduction gets you from the rule to a prediction, and a prediction is something that you can go test.",
     bins: ["Inductive: specific to general", "Deductive: general to specific"],
-    items: [["Every lizard I have measured on this island is small, so the island's lizards are small.", 0], ["Twenty plants kept in the dark all yellowed, so plants need light.", 0], ["Many studies find larger males win fights, so size predicts winning.", 0], ["If plants need light, a plant in a closet will yellow. It did.", 1], ["All mammals have hair and a whale is a mammal, so a whale has hair.", 1], ["Cells come only from cells, so this new bacterium came from a bacterium.", 1]] },
-  { type: "sim", title: "Reject the null, or fail to", pic: ["gecko", "gecko"], solved: "With enough lizards any difference, however small, is 'significant'; with too few, a real difference isn't. And p = 0.049 and p = 0.051 are the same evidence.", tip: "Two lizard populations. The null hypothesis says their average body mass differs by exactly zero. Individuals vary by about 6 g.",
-    voice: ["Two populations of lizards. What's the null hypothesis? Do two real dice land on six at precisely the same rate?", "The null is always false: the true difference is never exactly zero. Large samples reject any null.", "The p value is the chance of data at least this extreme if the null were true. Low means clear; high means 'close enough', and we fail to reject. We never prove the null."],
-    w: 640, h: 300,
-    controls: [{ id: "d", label: "True difference in mean mass", min: 0, max: 3, step: 0.05, val: 0.5, fmt: v => v.toFixed(2) + " g" }, { id: "x", label: "Lizards per population", min: 0.7, max: 4.2, step: 0.05, val: 1.3, fmt: v => Math.round(Math.pow(10, v)).toLocaleString() }],
-    readout: S => { const n = Math.round(Math.pow(10, S.x)), p = pval(S.d, n); return "p = <b>" + (p < 0.0001 ? p.toExponential(1) : p.toFixed(4)) + "</b> · " + (p < 0.05 ? '<span class="ok">reject the null</span>' : '<span class="off">fail to reject the null</span> (not the same as proving it)'); },
-    draw(ctx, w, h, S) {
-      const n = Math.round(Math.pow(10, S.x)), p = pval(S.d, n), g = (x, m) => Math.exp(-0.5 * Math.pow((x - m) / 6, 2));
-      const base = 150, X = v => 20 + (v - 55) / 50 * (w - 40);
-      ctx.lineWidth = 2;
-      [[80, "#2f6b8f"], [80 + S.d, "#b5651d"]].forEach(([m, col]) => { ctx.beginPath(); for (let v = 55; v <= 105; v += 0.5) { const y = base - 110 * g(v, m); v === 55 ? ctx.moveTo(X(v), y) : ctx.lineTo(X(v), y); } ctx.strokeStyle = col; ctx.stroke(); });
-      ctx.fillStyle = "#6b6b68"; ctx.font = "12px sans-serif"; ctx.fillText("body mass (g): the two populations", 20, base + 18);
-      const PX = lp => 20 + (-lp) / 8 * (w - 40), by = 235;
-      ctx.fillStyle = "#e2e0d9"; ctx.fillRect(20, by, w - 40, 10);
-      ctx.fillStyle = "#6b6b68"; ctx.fillText("p = 1", 14, by + 28); ctx.fillText("1e-8", w - 40, by + 28);
-      ctx.strokeStyle = "#b23a48"; ctx.beginPath(); ctx.moveTo(PX(Math.log10(0.05)), by - 8); ctx.lineTo(PX(Math.log10(0.05)), by + 18); ctx.stroke(); ctx.fillStyle = "#b23a48"; ctx.fillText("0.05", PX(Math.log10(0.05)) - 12, by - 12);
-      ctx.fillStyle = p < 0.05 ? "#4a7a2a" : "#6b6b68"; ctx.beginPath(); ctx.arc(PX(Math.max(-8, Math.log10(p))), by + 5, 7, 0, 7); ctx.fill();
+    items: [["Every lizard I have measured on this island is small, so the island's lizards are small.", 0], ["Twenty plants kept in the dark all turned yellow, so plants need light.", 0], ["In study after study the bigger male wins the fight, so bigger males win fights.", 0], ["Plants need light, so the plant I left in the closet will turn yellow.", 1], ["All mammals have hair and a whale is a mammal, so a whale has hair.", 1], ["Cells only come from other cells, so this bacterium came from another bacterium.", 1]] },
+  { type: "lab", title: "Two islands of lizards", tip: "Each dot is one lizard that you caught, placed by its weight. The tall line is the average of the lizards you caught on that island. Lizards on the same island vary by about 6 g.",
+    voice: ["Do the lizards on two islands weigh the same? You can't catch every lizard, so you catch some on each island and weigh those. The two averages are never going to match perfectly. Even if the islands are identical, you might happen to catch a few big ones on one and a few small ones on the other. So the question is how big a difference has to be before you believe it.",
+      "We start with a boring guess, called the null hypothesis: there is no difference between the islands. Then we ask how often we would see a difference as big as ours if that guess were right. That number is the p value. When p is below 0.05, our lizards would be a surprise if the islands were the same, and we reject the null hypothesis. When p is above 0.05, we fail to reject it.",
+      "In this part, you control how different the islands really are and how many lizards you catch on each one. Try to get fooled in both directions."],
+    solved: "The more lizards you catch, the smaller the difference you can find. With a thousand lizards, even a tiny difference gives you a small p value. With five, you can miss a big one. That's why we say “fail to reject” instead of “the islands are the same.”",
+    w: 640, h: 230, go: "Catch lizards", ms: 900, task: "Fool yourself both ways, then answer the questions", askTitle: "What do your lizards show?",
+    setup: [{ id: "d", label: "Real difference", tip: "How much heavier the average lizard on island 2 really is. In real life you would never get to see this number.", min: 0, max: 5, step: 0.5, val: 2, fmt: v => v + " g" }, { id: "x", label: "Lizards caught per island", min: 0.7, max: 3, step: 0.05, val: 1.3, fmt: v => Math.round(Math.pow(10, v)).toLocaleString() }],
+    run(S) { const n = Math.round(Math.pow(10, S.x)), a = Array.from({ length: n }, () => 80 + 6 * gauss()), b = Array.from({ length: n }, () => 80 + S.d + 6 * gauss()); return { n, a, b, ma: mean(a), mb: mean(b), p: pval(mean(b) - mean(a), n) }; },
+    draw(ctx, w, h, S, r, t) {
+      const X = v => 96 + (v - 55) / 55 * (w - 116), rows = [["Island 1", 62, "#2f6b8f", r && r.a, r && r.ma], ["Island 2", 146, "#b5651d", r && r.b, r && r.mb]];
+      rows.forEach(([name, y, col, L, m]) => {
+        ctx.fillStyle = "#1d1d1b"; ctx.font = "600 13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(name, 42, y - 28); Kit.ico(ctx, "gecko-side", 8, y - 22, 68, 46);
+        ctx.strokeStyle = "#e2e0d9"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(55), y + 34); ctx.lineTo(X(110), y + 34); ctx.stroke();
+        if (L) { const k = Math.ceil(L.length * t); ctx.fillStyle = col; ctx.globalAlpha = L.length > 200 ? .28 : .6; for (let i = 0; i < k; i++) { ctx.beginPath(); ctx.arc(X(Math.max(56, Math.min(109, L[i]))), y + 28 - ((i * 37) % 53), L.length > 200 ? 2.2 : 3.6, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+          if (t >= 1) { ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X(m), y - 32); ctx.lineTo(X(m), y + 34); ctx.stroke(); } }
+      });
+      ctx.fillStyle = "#6b6b68"; ctx.font = "12px sans-serif"; ctx.textAlign = "center"; [60, 70, 80, 90, 100].forEach(v => ctx.fillText(v + " g", X(v), 200)); ctx.textAlign = "left";
+      if (r && t >= 1) { ctx.font = "600 14px sans-serif"; ctx.fillStyle = r.p < 0.05 ? "#4a7a2a" : "#a8331a"; ctx.fillText("p = " + (r.p < 0.001 ? "less than 0.001" : r.p.toFixed(3)) + (r.p < 0.05 ? ": reject the null hypothesis" : ": fail to reject the null hypothesis"), 96, 224); }
     },
-    goals: [
-      { text: "Reject the null even though the true difference is 1 g or less (raise the sample size)", test: S => S.d > 0 && S.d <= 1 && pval(S.d, Math.round(Math.pow(10, S.x))) < 0.05 },
-      { text: "Fail to reject the null although the true difference is 2.5 g or more (too few lizards)", test: S => S.d >= 2.5 && pval(S.d, Math.round(Math.pow(10, S.x))) > 0.05 },
-      { text: "Find a setup with p between 0.04 and 0.06: nearly the same evidence on either side of the line", test: S => { const p = pval(S.d, Math.round(Math.pow(10, S.x))); return p > 0.04 && p < 0.06; } }] },
-  { type: "classify", title: "Basic or applied?", solved: "Basic science asks how something works; applied science aims at a use. Same method, different question.", tip: "Basic science asks how something works. Applied science aims at a use.",
-    voice: ["Basic science asks how. Applied science asks what it can do for us. Both use the same method."],
+    cols: [["Real difference", S => S.d + " g"], ["Caught", (S, r) => r.n.toLocaleString() + " each"], ["Averages", (S, r) => r.ma.toFixed(1) + " and " + r.mb.toFixed(1) + " g"], ["p", (S, r) => r.p < 0.001 ? "&lt;0.001" : r.p.toFixed(3)], ["Null", (S, r) => r.p < 0.05 ? "reject" : "fail to reject"]],
+    steps: [
+      { say: "Find a catch that does each of these. Click its row, then click the claim.", claims: [
+        { text: "The islands are barely different (0.5 or 1 g), and you reject the null hypothesis", done: "A tiny difference, found by catching a lot of lizards.", test: (S, r) => S.d === 0 ? "Those two islands are exactly the same. Make them a little bit different." : S.d > 1 ? "Those islands are more than 1 g apart." : r.p >= 0.05 ? "You failed to reject the null hypothesis there. What would let you see a smaller difference?" : true },
+        { text: "The islands are really different (3 g or more), and you fail to reject the null hypothesis", done: "A big difference, missed by catching too few.", test: (S, r) => S.d < 3 ? "Those islands are less than 3 g apart." : r.p < 0.05 ? "You rejected the null hypothesis there. What would make a big difference easier to miss?" : true }] },
+      { q: "You catch 8 lizards on each island and get p = 0.40. What can you say?", ok: "You can't tell whether the islands are different", no: ["The islands are the same", "The islands are different", "The null hypothesis is true"], why: "Eight lizards isn't many. A real difference could easily be hiding." },
+      { q: "You catch 1,000 lizards on each island. They differ by half a gram, and p = 0.01. What can you say?", ok: "The islands are different, but not by much", no: ["The islands are very different, because p is so small", "The islands are the same, because half a gram is tiny", "You caught too many lizards to be able to tell"], why: "A small p value tells you that there is a difference. It doesn't tell you that the difference is big." },
+      { q: "When you catch more lizards, what changes?", ok: "How small a difference you are able to see", no: ["How different the islands really are", "How much the average lizard weighs", "What the null hypothesis says"], why: "The islands stay the same. Your view of them gets sharper." }] },
+  { type: "classify", title: "Basic or applied?", tip: "Read each card as somebody's reason for doing the work.",
+    voice: ["Some science gets done because someone wants to know how a thing works. That's basic science. Some gets done because someone has a problem to solve. That's applied science. They use the same methods, and a lot of basic science ends up being useful to somebody later on. For each card, decide which kind of question is being asked."],
+    solved: "Basic science asks how something works, and applied science asks how to use it. The method is the same for both.",
     bins: ["Basic science", "Applied science"],
-    items: [["Working out how a motor protein walks along a filament", 0], ["Sequencing a rare orchid's genome out of curiosity", 0], ["Why do cells divide at a particular size?", 0], ["Designing a drug that blocks a viral enzyme", 1], ["Breeding a drought-tolerant corn", 1], ["Developing a faster diagnostic test", 1]] },
-  { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
+    items: [["Working out how a motor protein walks along a filament", 0], ["Sequencing the genome of a rare orchid to see what's in it", 0], ["Asking why cells divide at a particular size", 0], ["Designing a drug that blocks a virus's enzyme", 1], ["Breeding corn that survives a drought", 1], ["Making a faster test for strep throat", 1]] },
+  { type: "drill", title: "Cards",
     bank: LEVELS.concat(["homeostasis", "metabolism", "heredity", "entropy", "null hypothesis", "p value", "0.05", "fail to reject", "no", "falsification", "inductive", "deductive", "basic science", "applied science", "control group", "carbon dioxide"]),
     cards: [
       C("The smallest unit that can be alive.", "cell"),

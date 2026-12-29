@@ -47,3 +47,20 @@
 .kit-qpics { display:flex; gap:14px; margin:0 0 8px; }
 .kit-qpic { height:88px; width:auto; }
 .tile .kit-ico { height:1.5em; }
+/* a drawn card (classify item `art`) */
+.kit-art svg { display:block; width:320px; max-width:100%; height:auto; margin:0 auto 6px; pointer-events:none; }
+/* lab: a run, a notebook of runs, and claims backed by a row */
+.kit-lab { min-width:150px; }
+.kit-row select { font:inherit; padding:3px 5px; border:1px solid var(--rule); border-radius:4px; background:#fff; }
+.kit-book { margin-top:12px; max-height:290px; overflow:auto; }
+.kit-book table { border-collapse:collapse; width:100%; font-size:13px; }
+.kit-book th { text-align:left; font-weight:600; color:var(--muted); padding:4px 8px; border-bottom:1px solid var(--rule); position:sticky; top:0; background:#fff; }
+.kit-book td { padding:5px 8px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+.kit-book tbody tr { cursor:pointer; }
+.kit-book tbody tr:hover { background:#f6f4ec; }
+.kit-book tbody tr.sel { background:#e6eff5; box-shadow:inset 3px 0 0 var(--accent2); }
+.kit-empty { font-size:13px; color:var(--muted); padding:6px 0; }
+.kit-say { font-size:13.5px; line-height:1.45; margin:0 0 8px; }
+.kit-claim { display:block; width:100%; text-align:left; font:inherit; font-size:13.5px; line-height:1.4; padding:7px 9px; margin:0 0 6px; border:1px solid var(--rule); border-radius:4px; background:#fff; color:var(--ink); }
+button.kit-claim { cursor:pointer; } button.kit-claim:hover { border-color:var(--ink); }
+.kit-claim.done { border:0; padding:2px 0; color:var(--good); }

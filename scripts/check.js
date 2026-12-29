@@ -4,8 +4,8 @@
 //   node scripts/check.js --labels 2   also print each stage's letter, lock banner and solved banner
 // For each lesson, twice: as a student (no script errors, stage A opens) and as the instructor bypass
 // (every stage opens, a completion code is minted). For kit stages (Kit.run and Kit.extra) it also checks content:
-// every pick question has one right answer among distinct options, and every sim goal is reachable on a sweep of
-// the controls. A sweep is a grid, so a narrow goal can be missed; check those by hand before believing a failure.
+// every pick question has one right answer among distinct options, every lab claim can be backed by some run, and every sim goal is
+// reachable on a sweep of the controls. A sweep is a grid, so a narrow goal can be missed; check those by hand before believing a failure.
 // Canvas is stubbed: nothing here sees a drawing. Drawing and dragging still need a real browser.
 const { JSDOM, VirtualConsole } = require("jsdom");
 const fs = require("fs"), path = require("path");
@@ -72,6 +72,20 @@ function checkStages(stages, out) {
       hit.forEach((h, gi) => { if (!h) out.push("sim " + st.k + " goal " + (gi + 1) + " not reached on the sweep: " + st.goals[gi].text); });
     }
     if (st.type === "classify" && st.make) for (let r = 0; r < 40; r++) { const g = st.make(); if (!(g.bin >= 0 && g.bin < st.bins.length)) { out.push("classify " + st.k + ": make() gave bin " + g.bin); break; } }
+    if (st.type === "lab") {
+      /* random runs: a claim that none of 4,000 of them can back is probably unreachable (check a narrow one by hand) */
+      st.steps.forEach((x, si) => {
+        if (x.q && (!x.ok || !x.no || x.no.includes(x.ok) || new Set(x.no).size !== x.no.length)) out.push("lab " + st.k + " step " + (si + 1) + ": answer and options clash");
+        const left = new Set(x.claims || []), rows = []; let need = x.needs;
+        for (let r = 0; r < 4000 && (left.size || need); r++) {
+          const S = {}; st.setup.forEach(c => { const o = c.type === "check" ? [false, true] : c.type === "select" ? c.opts.filter(o => (o[2] || 0) <= si).map(o => o[0]) : null; S[c.id] = o ? o[Math.floor(Math.random() * o.length)] : +(c.min + Math.floor(Math.random() * (Math.round((c.max - c.min) / c.step) + 1)) * c.step).toFixed(6); });
+          try { const R = st.run(S); st.cols.forEach(c => c[1](S, R)); left.forEach(c => { const v = c.test(S, R); if (v === true) left.delete(c); else if (typeof v !== "string") throw new Error("claim gave " + v + " instead of true or a reason"); });
+            if (need) { rows.push({ S, r: R }); if (rows.length > 400) rows.shift(); if (r % 50 === 49 && need(rows)) need = null; } }
+          catch (e) { out.push("lab " + st.k + " step " + (si + 1) + " throws: " + e.message); return; }
+        }
+        left.forEach(c => out.push("lab " + st.k + " step " + (si + 1) + ": no run backs the claim: " + c.text)); if (need) out.push("lab " + st.k + " step " + (si + 1) + ": its question never opens");
+      });
+    }
     if (st.type === "drill") st.cards.forEach((c, i) => { const g = c.make ? c.make() : c; if (!g.a || ![].concat(g.a).every(a => String(a).trim())) out.push("drill " + st.k + " card " + (i + 1) + " has an empty answer"); });
   }
 }

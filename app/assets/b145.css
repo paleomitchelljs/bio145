@@ -64,6 +64,7 @@ ul.tasks li.done .hint { color:#54703a; }
 .stage-intro { margin-bottom:16px; }
 /* JM's own words go here (dictated, as in lessons 16-19); for now a draft list of the part's goal and controls */
 .voice { margin:0; padding:0 0 0 13px; border-left:3px solid var(--accent); font-size:14.5px; line-height:1.5; }
+.voice p { margin:0 0 8px; } .voice p:last-child { margin-bottom:0; }
 .voice ul { margin:0; padding-left:18px; } .voice li { margin:0 0 4px; }
 .tcard .ttext { font-size:14px; margin:0 0 8px; }
 .tcard .ttext:empty { display:none; }
