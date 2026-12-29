@@ -25,6 +25,7 @@
 <script src="../assets/drill.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/alive.js"></script>
+<script src="../assets/levels.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
 const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
@@ -100,10 +101,11 @@ Kit.run({ id: "b145_lesson1", num: 1, version: 5, stages: [
     solved: "A fire uses energy and makes more fires, but a new fire takes after whatever it is burning. A photocopy takes after the original, but it just sits there. Living things do both.",
     bins: ["Alive", "Not alive: no heredity", "Not alive: no metabolism"],
     items: THINGS.map(([n, q, bin, why]) => ({ art: Alive.svg(n), q, bin, why })) },
-  { type: "order", title: "Stack the levels of life", tip: "Drag each level into a slot. The biggest goes at the top, in slot 1, and the smallest at the bottom. (Book, chapter 1.)",
-    voice: ["Living things are built in levels. Each level is made out of the one below it, and each one can do things that the one below can't. In this part, you're going to put those levels in order, from everything alive on Earth down to a single atom. While you do it, think about which level is the first one that you would call alive."],
+  { type: "build", title: "Build it from the bottom up", tip: "Drag a piece onto the bench, or click it. Each drag of an atom brings over a handful of them, not just one. Real molecules have exact numbers of each atom, and real cells have a lot more parts than this. You'll see almost everything in here again later on, so don't worry about memorizing any of it yet.",
+    voice: ["Living things are built in levels. Each level is made out of the one below it, and each one can do things that the one below can't. In this part, you're going to start with some atoms and see how far up you can get.",
+      "Drag pieces out of the box and onto the bench, and see what you get. When you've made everything that you can at one level, you'll say what that level is called, and then you'll use those things to build the next one. While you do it, think about which level is the first one that you would call alive."],
     solved: "The cell is the first level that is alive. The organelles and molecules inside a cell are not alive on their own, and everything above the cell is made of cells.",
-    items: ["Biosphere", "Ecosystem", "Community", "Population", "Organism", "Organ system", "Organ", "Tissue", "Cell", "Organelle", "Molecule", "Atom"] },
+    art: Levels.pic, levels: Levels.list },
   { type: "lab", title: "Two pots", tip: "The normal pot always gets soil, water, a sunny window and room air. Your pot starts out the same until you change it. Both grow for eight weeks. Everything is dried out before it is weighed, so the weights don't include water.",
     voice: ["If you put a seedling in a pot and leave it by a window, in a couple of months you'll have a much bigger plant. All of that new plant had to come from somewhere. There are four things it could have been made from: the soil it's sitting in, the water you gave it, the light that shone on it, and the air around it.",
       "Your job is to figure out which one. You're going to grow two pots at a time. One is always a normal pot. You control what the other one gets, and then you weigh the soil and the plant in both. Every pair you grow goes in your notebook. When a pot rules something out, click its row and then click what it rules out. Be careful with the plants that die. Needing something and being made of it are not the same thing."],

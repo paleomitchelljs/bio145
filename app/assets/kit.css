@@ -64,3 +64,32 @@
 .kit-claim { display:block; width:100%; text-align:left; font:inherit; font-size:13.5px; line-height:1.4; padding:7px 9px; margin:0 0 6px; border:1px solid var(--rule); border-radius:4px; background:#fff; color:var(--ink); }
 button.kit-claim { cursor:pointer; } button.kit-claim:hover { border-color:var(--ink); }
 .kit-claim.done { border:0; padding:2px 0; color:var(--good); }
+/* build: a box of pieces on the left, a bench, a slot for each thing still to make, and the stack of finished levels */
+.kit-build { display:grid; grid-template-columns:210px 1fr; gap:12px; }
+.kit-box { border:2px solid var(--ink); border-radius:6px; background:#f6f4ec; padding:8px; }
+.kit-boxh { font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-align:center; margin-bottom:8px; }
+.kit-pieces + .kit-boxh { margin-top:12px; }
+.kit-pieces { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+button.kit-piece, .kit-piece { display:flex; flex-direction:column; align-items:center; gap:2px; background:#fff; color:var(--ink); border:1px solid #c9c5b8; border-radius:5px; padding:5px 3px; font:12px/1.25 inherit; font-size:12px; line-height:1.25; text-align:center; cursor:grab; touch-action:none; user-select:none; }
+button.kit-piece:hover { border-color:var(--ink); background:#fff; }
+.kit-piece.still { cursor:default; }
+.kit-piece svg { width:72px; max-width:100%; height:auto; pointer-events:none; }
+.kit-bench { position:relative; border:2px dashed #c9c5b8; border-radius:6px; background:#fff; min-height:270px; padding:12px; display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; }
+.kit-bench.over { border-color:var(--ink); background:#f6f4ec; }
+.kit-bench > .kit-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.kit-on svg { display:block; width:66px; height:auto; pointer-events:none; }
+.kit-pop { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:rgba(255,255,255,.93); border-radius:6px; animation:kitpop .4s ease-out; pointer-events:none; }
+.kit-pop svg { width:210px; max-width:70%; height:auto; }
+@keyframes kitpop { from { transform:scale(.4); opacity:0; } 70% { transform:scale(1.06); } to { transform:none; opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .kit-pop { animation:none; } }
+.kit-name { width:100%; margin:auto 0; }
+.kit-name .kit-opts { grid-template-columns:1fr; }
+.kit-made { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.kit-slot { width:104px; min-height:88px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:12px; line-height:1.25; padding:4px; border:1px dashed #c9c5b8; border-radius:5px; color:var(--muted); }
+.kit-slot.full { border-style:solid; color:var(--ink); background:#fff; }
+.kit-slot svg { width:66px; height:auto; }
+.kit-lev { display:flex; align-items:center; gap:8px; border:1px solid var(--rule); border-radius:4px; background:#fff; padding:3px 8px; margin-bottom:3px; font-size:13px; }
+.kit-lev b { flex:0 0 104px; }
+.kit-lev div { display:flex; flex-wrap:wrap; gap:4px; }
+.kit-lev i svg { display:block; width:38px; height:auto; }
+@media (max-width:640px) { .kit-build { grid-template-columns:1fr; } .kit-pieces { grid-template-columns:repeat(3,1fr); } }

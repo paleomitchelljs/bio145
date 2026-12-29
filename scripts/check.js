@@ -86,6 +86,16 @@ function checkStages(stages, out) {
         left.forEach(c => out.push("lab " + st.k + " step " + (si + 1) + ": no run backs the claim: " + c.text)); if (need) out.push("lab " + st.k + " step " + (si + 1) + ": its question never opens");
       });
     }
+    if (st.type === "build") {
+      /* play each level at random: only pieces that exist are asked for, every recipe gets made, and the bench never jams */
+      st.levels.slice(0, -1).forEach((l, i) => {
+        const box = (i ? st.levels[i - 1].make : []).concat(l.have || []), ids = box.map(x => x.id);
+        l.make.forEach(r => r.use.forEach(u => { if (!ids.includes(u)) out.push("build " + st.k + " " + l.name + ": " + r.id + " needs " + u + ", which is not in the box"); }));
+        ids.concat(l.make.map(x => x.id)).forEach(id => { if (!st.art[id]) out.push("build " + st.k + ": no picture for " + id); });
+        ids.forEach(id => { if (!l.make.some(r => r.use.includes(id))) out.push("build " + st.k + " " + l.name + ": nothing uses " + id); });
+        for (let t = 0; t < 200; t++) { let bench = [], todo = l.make.slice(), n = 0; while (todo.length && n++ < 2000) { const r = st.add(todo, bench, ids[Math.floor(Math.random() * ids.length)]); if (r) { bench = r.bench; todo = todo.filter(x => x !== r.made); } } if (todo.length) { out.push("build " + st.k + " " + l.name + ": stuck without " + todo.map(x => x.id)); break; } }
+      });
+    }
     if (st.type === "drill") st.cards.forEach((c, i) => { const g = c.make ? c.make() : c; if (!g.a || ![].concat(g.a).every(a => String(a).trim())) out.push("drill " + st.k + " card " + (i + 1) + " has an empty answer"); });
   }
 }

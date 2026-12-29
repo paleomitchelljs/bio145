@@ -28,7 +28,7 @@ From the review of 2026-10-31: all 35 lessons against their 2026 outlines and fo
 - [x] 4: the lipid half (saturated, unsaturated, phospholipid, lipoprotein classify) and enzyme naming (cards).
 - [x] 6: the second half of lecture 6. Nucleotides, ribose versus deoxyribose, purines and pyrimidines ("Cut pie"), pairing geometry, tRNA's "Frozen accident", ATP and cAMP.
 - [x] 7: surface area to volume ("Area squared, volume cubed"), with a cube slider. Large-cell exceptions. Prokaryote versus eukaryote. Endosymbiosis evidence, as a classify.
-- [x] 7: the levels-of-life ladder moved to lesson 1 (a kit order stage, with its drill cards).
+- [x] 7: the levels-of-life ladder moved to lesson 1 (a kit order stage, with its drill cards). Now a `build` stage: students drag atoms into molecules, molecules into organelles, and so on up to the biosphere, naming each level. Pieces and recipes are in `app/assets/levels.js`.
 - [x] 9: the three filament types, tubulin and plus/minus ends, the 9+2 arrangement, intermediate filaments, extracellular matrix and integrins, plant cell walls. Consider trimming B's energy budget, which runs past the lecture.
 - [x] 10: membrane fluidity (saturation, temperature, cholesterol, warm-blooded versus cold-blooded) as a sim. Fluid-mosaic protein types.
 - [ ] 23 (needs JM): cut Stage E (polygenic trait under selection; already open in PLAN.md). Move or trim Stage D (dominance rules, lecture 25–26 material). Add cost of sex and when sex pays, ploidy and anisogamy, and alternation of generations.

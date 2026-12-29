@@ -18,6 +18,11 @@
                         { q, ok, no, why, needs?(rows) -> bool, wait? }, ... ] }
                         the student sets up a run, runs it, and each run becomes a row in the notebook. A claim is backed by
                         picking a row; a question can wait until the notebook holds what it takes to answer it. Steps go in order
+       { type: "build", title, voice, art: { id: svg }, levels: [ { name, have: [piece], also?, make: [piece] }, ..., { name } ] }
+                        bottom level first (assets/levels.js). Drag pieces from the box to the bench; when the bench holds a recipe
+                        (piece.use, a list of ids) the thing gets made. When a level's things are all made, the student names the
+                        level, and they become the next box. `have` pieces come ready-made; `also` heads them as a group of their own.
+                        One bit per level named
        { type: "drill", title, voice, cards: [...], bank: [...] }                         cards as in drill.js
      ] });
    voice: one string or an array of them, each a paragraph.
@@ -73,6 +78,7 @@ const Kit = (function () {
       (st.pic ? '<div class="kit-pics">' + [].concat(st.pic).map(n => icoH(n, "kit-pic")).join("") + "</div>" : "") + "</div>" +
       '<div class="stage-body grid"><div class="col"><div class="panel"><h3>' + tipH(st.title || "", st.tip) + '</h3><div id="' + st.k + '_main"></div></div></div>' +
       '<div class="col">' + (st.type === "drill" ? '<div class="panel"><h3>Word bank</h3><div id="' + st.k + '_bank"></div></div>' : "") +
+      (st.type === "build" ? '<div class="panel"><h3>What you\'ve built</h3><div class="kit-stack" id="' + st.k + '_stack"></div></div>' : "") +
       (st.type === "lab" ? '<div class="panel"><h3>' + tipH(st.askTitle || "What do your results show?", st.askTip) + '</h3><div id="' + st.k + '_ask"></div></div>' : "") +
       '<div class="panel"><h3>To finish</h3><ul class="tasks" id="tasks' + st.k + '"></ul><div class="solved-banner" id="solved' + st.k + '">' +
       (st.solved ? st.solved + " " : "") + (next ? "Stage " + next + " is open." : "Lesson " + num + " is done.") + "</div></div></div></div></section>";
@@ -350,6 +356,84 @@ const Kit = (function () {
       controls(); read(); book(); paintAsk();
       st.paint = () => { if (!busy) draw(1); };
       st.reveal = () => Lesson.tick(st.k, "m", true, "done");
+    };
+
+    /* ---------- build: drag pieces to a bench, make things, name the level, and build the next one out of them ---------- */
+    /* add a piece to the bench. Returns null if nothing left to make could use another one (so the bench can't jam), else the
+       new bench and the recipe it finished, if any. The biggest recipe that fits wins. */
+    const tallyOf = a => a.reduce((o, x) => (o[x] = (o[x] || 0) + 1, o), {});
+    function buildAdd(todo, bench, id) {
+      const want = Math.max(0, ...todo.map(r => tallyOf(r.use)[id] || 0)), next = bench.concat(id), have = tallyOf(next);
+      if (have[id] > want) return null;
+      const made = todo.filter(r => Object.entries(tallyOf(r.use)).every(([k, n]) => (have[k] || 0) >= n)).sort((a, b) => b.use.length - a.use.length)[0] || null;
+      if (made) made.use.forEach(k => next.splice(next.indexOf(k), 1));
+      return { bench: next, made };
+    }
+    T.build = function (st) {
+      const L = st.levels, top = L.length - 1; st.bits = top; st.add = buildAdd;
+      const m = $(st.k + "_main"), k = st.k; let lev = 0, bench = [], made = [], asking = false, done = false, timer = 0;
+      m.innerHTML = '<div class="kit-build"><div class="kit-box" id="' + k + '_box"></div><div class="kit-bench" id="' + k + '_bench"></div></div><div class="verdict" id="' + k + '_v" aria-live="polite"></div><div class="kit-made" id="' + k + '_made"></div>';
+      task(st, "m", "Build all the way to the top");
+      const box = $(k + "_box"), ben = $(k + "_bench"), say = h => { $(k + "_v").innerHTML = h; };
+      const mine = i => i ? L[i - 1].make : [], tile = (x, n) => '<button class="kit-piece" data-p="' + x.id + '">' + st.art[x.id] + "<span>" + (n || x.n) + "</span></button>";
+      const order = i => L[i].order = L[i].order || shuffle([L[i].name].concat(shuffle(L.map(x => x.name).filter((x, j) => j !== i && j !== i - 1 && (i > top - 2 ? j >= top - 3 : j > i))).slice(0, 2)));
+      function paintBox() {
+        const l = L[lev], h = l.have || [];
+        box.innerHTML = asking
+          ? '<div class="kit-boxh">?</div><div class="kit-pieces">' + L[lev].make.map(x => '<div class="kit-piece still">' + st.art[x.id] + "<span>" + x.pre + "</span></div>").join("") + "</div>"
+          : '<div class="kit-boxh">' + l.name + '</div><div class="kit-pieces">' + mine(lev).concat(l.also ? [] : h).map(x => tile(x)).join("") + "</div>" + (l.also ? '<div class="kit-boxh">' + l.also + '</div><div class="kit-pieces">' + h.map(x => tile(x)).join("") + "</div>" : "");
+      }
+      function paintBench(pop) {
+        const l = L[lev];
+        ben.innerHTML = asking
+          ? '<div class="kit-name"><p class="kit-q">You made ' + (l.make.length > 1 ? "all of these" : "this") + " out of " + l.name.toLowerCase() + (l.also ? " and things that aren't alive" : "") + '. What is this level called?</p><div class="kit-opts">' + order(lev + 1).map(o => '<button data-o="' + o + '">' + o + "</button>").join("") + "</div></div>"
+          : (bench.length || pop ? "" : '<div class="kit-empty">Drag pieces here</div>') + bench.map(id => '<div class="kit-on">' + st.art[id] + "</div>").join("") + (pop ? '<div class="kit-pop">' + st.art[pop.id] + "<b>" + pop.pre + "</b></div>" : "");
+        $(k + "_made").innerHTML = asking || !l.make ? "" : l.make.map(x => { const y = made.includes(x); return '<div class="kit-slot' + (y ? " full" : "") + '">' + (y ? st.art[x.id] + "<span>" + x.pre + "</span>" : "?") + "</div>"; }).join("");
+      }
+      function paintStack() {
+        const rows = []; for (let i = done ? top : lev; i >= 0; i--) rows.push('<div class="kit-lev"><b>' + L[i].name + "</b><div>" + (i ? mine(i) : L[0].have).map(x => '<i title="' + x.n + '">' + st.art[x.id] + "</i>").join("") + "</div></div>");
+        $(k + "_stack").innerHTML = rows.join("");
+      }
+      const paintAll = pop => { paintBox(); paintBench(pop); paintStack(); };
+      function drop(id) {
+        const l = L[lev];
+        if (done || asking || !Lesson.isOpen(k) || (timer && made.length === l.make.length)) return;
+        clearTimeout(timer); timer = 0;
+        const r = buildAdd(l.make.filter(x => !made.includes(x)), bench, id); Lesson.bump(k);
+        if (!r) { paintBench(); say("You have enough of that for now. Try adding something else."); return; }
+        bench = r.bench; say("");
+        if (!r.made) { paintBench(); return; }
+        made.push(r.made); paintBench(r.made); say('<span class="ok">You made something new: ' + r.made.pre + ".</span>");
+        /* the new thing sits on the bench for a moment, and then the bench is clear again */
+        timer = setTimeout(() => { timer = 0; if (done) return; if (made.length === l.make.length) { asking = true; bench = []; paintBox(); } paintBench(); }, 1100);
+      }
+      ben.addEventListener("click", e => {
+        const b = e.target.closest("button[data-o]"); if (!b || !asking || done) return;
+        const ok = b.dataset.o === L[lev + 1].name; Lesson.bump(k);
+        if (!L[lev].tried) { L[lev].tried = true; Lesson.record(st.off + lev, ok); }
+        if (!ok) { b.classList.add("wrong"); b.disabled = true; say('<span class="off">✗ Not that one.</span> Try again.'); return; }
+        lev++; asking = false; made = []; say('<span class="ok">✓ ' + L[lev].name + ".</span>" + (lev < top ? " Now build something out of those." : ""));
+        Lesson.tick(k, "m", lev === top, "level " + (lev + 1) + " of " + L.length);
+        if (lev === top) { finish(); Lesson.finish(k); } else paintAll();
+      });
+      function finish() {
+        done = true; clearTimeout(timer); timer = 0; asking = false; lev = top;
+        box.innerHTML = '<div class="kit-boxh">' + L[top].name + "</div>"; ben.innerHTML = '<div class="kit-pop still">' + st.art[mine(top)[0].id] + "<b>" + mine(top)[0].n + "</b></div>"; $(k + "_made").innerHTML = ""; paintStack();
+      }
+      /* drag, or click (a press that doesn't move), or Enter on a focused piece */
+      let g = null;
+      box.addEventListener("pointerdown", e => { const b = e.target.closest("button[data-p]"); if (!b || g || done || asking) return; e.preventDefault(); b.focus({ preventScroll: true }); g = { id: b.dataset.p, el: b, x: e.clientX, y: e.clientY, ghost: null }; });
+      window.addEventListener("pointermove", e => {
+        if (!g) return;
+        if (!g.ghost) { if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5) return; g.ghost = g.el.cloneNode(true); g.ghost.classList.add("kit-ghost"); Object.assign(g.ghost.style, { position: "fixed", pointerEvents: "none", zIndex: 60, width: g.el.offsetWidth + "px" }); document.body.appendChild(g.ghost); }
+        g.ghost.style.left = e.clientX - g.ghost.offsetWidth / 2 + "px"; g.ghost.style.top = e.clientY - g.ghost.offsetHeight / 2 + "px";
+        const u = document.elementFromPoint(e.clientX, e.clientY); g.over = !!(u && ben.contains(u)); ben.classList.toggle("over", g.over);
+      });
+      const let_go = ok => { if (!g) return; const x = g; g = null; if (x.ghost) x.ghost.remove(); ben.classList.remove("over"); if (ok && (!x.ghost || x.over)) drop(x.id); };
+      window.addEventListener("pointerup", () => let_go(true)); window.addEventListener("pointercancel", () => let_go(false));
+      box.addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b && e.detail === 0) drop(b.dataset.p); });
+      paintAll();
+      st.reveal = () => { finish(); Lesson.tick(k, "m", true, "done"); };
     };
 
     /* ---------- drill ---------- */
