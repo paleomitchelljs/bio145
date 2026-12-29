@@ -46,6 +46,12 @@ const Kit = (function () {
   let LESSON_PICS = {};
   const picOf = (st, t) => (st.pics && st.pics[t]) || LESSON_PICS[t] || null;
   const withPic = (st, t, html) => { const n = picOf(st, t); return (n ? icoH(n) : "") + html; };
+  /* hiDPI narrows a canvas to its panel; this also shrinks the drawing, so nothing is cut off on the right in a narrow window */
+  function fitCanvas(cv) {
+    const g = hiDPI(cv), W = +cv.dataset.w, H = +cv.dataset.h, k = g.w / W; if (k >= 1) return g;
+    const r = window.devicePixelRatio || 1; cv.height = Math.round(H * k * r); cv.style.height = H * k + "px"; g.ctx.setTransform(r * k, 0, 0, r * k, 0, 0);
+    return { ctx: g.ctx, w: W, h: H };
+  }
   /* icons drawn on canvases: cached images; when one finishes loading, everything repaints */
   const IMG = {};
   function ico(ctx, n, x, y, w, h) {
@@ -134,7 +140,7 @@ const Kit = (function () {
         if (fixed) { if (!queue.length) { finish(); return; } cur = { i: queue.shift() }; Object.assign(cur, items[cur.i]); }
         else { cur = Object.assign({ i: shown }, st.make()); }
         card.innerHTML = (cur.art ? '<div class="kit-art">' + cur.art + "</div>" : "") + (cur.pic ? icoH(cur.pic, "kit-cardpic") : "") + '<div class="kit-cq">' + (cur.q || "") + "</div>";
-        if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 300; c.height = cur.h || 140; card.appendChild(c); const g = hiDPI(c); cur.draw(g.ctx, g.w, g.h); }
+        if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 300; c.height = cur.h || 140; card.appendChild(c); const g = fitCanvas(c); cur.draw(g.ctx, g.w, g.h); }
         card.classList.remove("gone"); paintCounts();
       }
       function finish() { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; card.classList.add("gone"); paintCounts(); Lesson.tick(st.k, "m", true, fixed ? items.length + " of " + items.length : right + " of " + n); Lesson.finish(st.k); }
@@ -210,7 +216,7 @@ const Kit = (function () {
         const q = st.qs[qi]; cur = q.make ? q.make() : q; missed = false;
         $(st.k + "_q").innerHTML = (cur.pic ? '<div class="kit-qpics">' + [].concat(cur.pic).map(p => icoH(p, "kit-qpic")).join("") + "</div>" : "") + '<span class="kit-n">' + (qi + 1) + " of " + n + "</span> " + cur.q;
         const cv = $(st.k + "_cv"); cv.innerHTML = "";
-        if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 380; c.height = cur.h || 150; cv.appendChild(c); const g = hiDPI(c); cur.draw(g.ctx, g.w, g.h); }
+        if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 380; c.height = cur.h || 150; cv.appendChild(c); const g = fitCanvas(c); cur.draw(g.ctx, g.w, g.h); }
         $(st.k + "_o").innerHTML = shuffle([cur.ok].concat(cur.no)).map(o => '<button data-o="' + esc(o).replace(/"/g, "&quot;") + '">' + esc(o) + "</button>").join("");
         $(st.k + "_v").textContent = ""; $(st.k + "_nx").hidden = true;
       }
@@ -220,7 +226,7 @@ const Kit = (function () {
         if (!missed) Lesson.record(st.off + qi, ok);
         if (!ok) { missed = true; b.classList.add("wrong"); b.disabled = true; $(st.k + "_v").innerHTML = '<span class="off">✗ Not that one.</span> Try again.'; return; }
         b.classList.add("right"); answered++;
-        if (cur.after) { const cv = $(st.k + "_cv"); cv.innerHTML = ""; const c = document.createElement("canvas"); c.width = cur.w || 380; c.height = cur.h || 150; cv.appendChild(c); const g = hiDPI(c); cur.after(g.ctx, g.w, g.h); }
+        if (cur.after) { const cv = $(st.k + "_cv"); cv.innerHTML = ""; const c = document.createElement("canvas"); c.width = cur.w || 380; c.height = cur.h || 150; cv.appendChild(c); const g = fitCanvas(c); cur.after(g.ctx, g.w, g.h); }
         $(st.k + "_o").querySelectorAll("button").forEach(x => x.disabled = true);
         $(st.k + "_v").innerHTML = '<span class="ok">✓ ' + dot(esc(cur.ok)) + "</span> " + (cur.why || "");
         Lesson.tick(st.k, "m", answered === n, answered + " of " + n);
@@ -251,7 +257,7 @@ const Kit = (function () {
         });
       }
       function paint(user) {
-        read(); const g = hiDPI($(st.k + "_cv")); st.draw(g.ctx, g.w, g.h, state);
+        read(); const g = fitCanvas($(st.k + "_cv")); st.draw(g.ctx, g.w, g.h, state);
         if (st.readout) $(st.k + "_r").innerHTML = st.readout(state);
         if (!user || !Lesson.isOpen(st.k)) return;
         goals.forEach((go, i) => { if (!met[i] && go.test(state)) { met[i] = true; Lesson.record(st.off + i, true); Lesson.tick(st.k, "g" + i, true, "✓"); } });
@@ -284,7 +290,7 @@ const Kit = (function () {
           const v = m.querySelector('[data-v="' + c.id + '"]'); if (v) v.textContent = c.fmt ? c.fmt(state[c.id]) : state[c.id];
         });
       }
-      function draw(t) { const g = hiDPI($(st.k + "_cv")); st.draw(g.ctx, g.w, g.h, last ? last.S : state, last ? last.r : null, last ? t : 0); }
+      function draw(t) { const g = fitCanvas($(st.k + "_cv")); st.draw(g.ctx, g.w, g.h, last ? last.S : state, last ? last.r : null, last ? t : 0); }
       function book() {
         $(st.k + "_b").innerHTML = !rows.length ? '<div class="kit-empty">Your notebook is empty. Each run adds a row.</div>'
           : "<table><thead><tr><th></th>" + st.cols.map(c => "<th>" + c[0] + "</th>").join("") + "</tr></thead><tbody>" +

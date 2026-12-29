@@ -26,10 +26,13 @@
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-/* one tube of cells. Rounded numbers per glucose: 30 ATP with the chain running, 2 without it (glycolysis only), 8 when protons leak */
+/* one tube of cells. ATP per glucose, counted the way lecture 16 does (do not round these):
+   chain running: 2 glycolysis + 2 citric acid cycle + 10 NADH x 3 + 2 FADH2 x 2 = 38, the most a cell can get
+   chain stopped: 2, glycolysis only (NADH backs up, so the cycle stops too)
+   every proton leaking: 4, the glycolysis and cycle ATP; ATP synthase makes none */
 function etc(S) {
   const sick = { 1: "cn", 2: "dnp" }[S.cell], cn = S.drug === "cn" || sick === "cn", leak = S.drug === "dnp" || sick === "dnp", flow = S.o2 && !cn;
-  return { flow, cn, leak, atp: !flow ? 2 : leak ? 8 : 30, use: !flow ? "none" : leak ? "a lot" : "normal", heat: !flow ? "low" : leak ? "very high" : "normal" };
+  return { flow, cn, leak, atp: !flow ? 2 : leak ? 4 : 38, use: !flow ? "none" : leak ? "a lot" : "normal", heat: !flow ? "low" : leak ? "very high" : "normal" };
 }
 function drawChain(ctx, w, h, S, r, t) {
   const top = 112, bot = 150, dot = (x, y, R, c) => { ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fillStyle = c; ctx.fill(); }, tx = (s, x, y, c, f, a) => { ctx.fillStyle = c; ctx.font = f || "12px sans-serif"; ctx.textAlign = a || "center"; ctx.fillText(s, x, y); };
@@ -42,30 +45,30 @@ function drawChain(ctx, w, h, S, r, t) {
   const sx = 480; ctx.fillStyle = "#a9cf8b"; ctx.strokeStyle = "#3e6b22"; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(sx - 16, top - 4, 32, bot - top + 8); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(sx, bot + 26, 34, 22, 0, 0, 7); ctx.fill(); ctx.stroke(); tx("ATP synthase", sx, 62, "#1d1d1b", "600 13px sans-serif");
   if (leak) { ctx.fillStyle = "#fafaf7"; ctx.fillRect(576, top - 1, 20, bot - top + 2); ctx.strokeStyle = "#a8331a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(576, top); ctx.lineTo(576, bot); ctx.moveTo(596, top); ctx.lineTo(596, bot); ctx.stroke(); tx("leak", 586, 62, "#a8331a", "600 13px sans-serif"); }
   /* protons outside: many when the chain runs and nothing leaks, few when it leaks, none pumped without flow */
-  const n = r ? Math.round((flow ? (leak ? 12 : 34) : 4) * k + 4 * (1 - k)) : 4; for (let i = 0; i < n; i++) dot(24 + (i * 137) % (w - 48), 78 + (i * 53) % 26, 4, "#2f6b8f"); for (let i = 0; i < 6; i++) dot(40 + i * 97, 196 + (i * 31) % 30, 4, "#2f6b8f");
+  const n = r ? Math.round((flow ? (leak ? 6 : 34) : 4) * k + 4 * (1 - k)) : 4; for (let i = 0; i < n; i++) dot(24 + (i * 137) % (w - 48), 78 + (i * 53) % 26, 4, "#2f6b8f"); for (let i = 0; i < 6; i++) dot(40 + i * 97, 196 + (i * 31) % 30, 4, "#2f6b8f");
   if (r && t < 1) { const cyc = (t * 6) % 1;
-    if (flow) { P.slice(0, 1).concat(P.slice(2)).forEach(x => dot(x, bot + 20 - (bot - top + 46) * cyc, 4, "#2f6b8f")); if (!leak || cyc > .5) dot(sx, top - 10 + 60 * cyc, 4, "#2f6b8f"); if (leak) [0, .33, .66].forEach(o => dot(586, top - 12 + 70 * ((cyc + o) % 1), 4, "#2f6b8f")); }
+    if (flow) { P.slice(0, 1).concat(P.slice(2)).forEach(x => dot(x, bot + 20 - (bot - top + 46) * cyc, 4, "#2f6b8f")); if (!leak) dot(sx, top - 10 + 60 * cyc, 4, "#2f6b8f"); if (leak) [0, .33, .66].forEach(o => dot(586, top - 12 + 70 * ((cyc + o) % 1), 4, "#2f6b8f")); }
     const reach = flow ? 1 : .98; for (let i = 0; i < 4; i++) { const u = flow ? (t * 3 + i / 4) % 1 : Math.min(reach - i * .06, t * 3 + i / 4); dot(70 + 285 * Math.max(0, u), (top + bot) / 2 + 8 * Math.sin(u * 18), 5, "#d9822b"); } }
   else if (r && !flow) for (let i = 0; i < 6; i++) dot(355 - i * 16, (top + bot) / 2 + (i % 2 ? 6 : -6), 5, "#d9822b"); else for (let i = 0; i < 4; i++) dot(70 + i * 95, (top + bot) / 2, 5, "#d9822b");
   if (S.o2) { tx("O₂", 355, bot + 28, "#b23a48", "600 14px sans-serif"); if (r && flow) tx("→ water", 395, bot + 28, "#2f6b8f", "13px sans-serif"); } else tx("no O₂", 355, bot + 28, "#6b6b68", "13px sans-serif");
   tx("NADH", 70, bot + 28, "#1d1d1b", "13px sans-serif");
-  if (r && t >= 1) { tx("ATP per glucose", 150, 236, "#6b6b68", "12px sans-serif", "right"); ctx.fillStyle = "#4a7a2a"; ctx.fillRect(158, 226, r.atp * 6, 13); tx(String(r.atp), 164 + r.atp * 6, 237, "#1d1d1b", "600 13px sans-serif", "left"); const H = { low: 1, normal: 4, "very high": 16 }[r.heat]; tx("heat", 150, 256, "#6b6b68", "12px sans-serif", "right"); ctx.fillStyle = "#d9822b"; ctx.fillRect(158, 246, H * 10, 13); tx(r.heat, 164 + H * 10, 257, "#1d1d1b", "13px sans-serif", "left"); }
+  if (r && t >= 1) { tx("ATP, at most", 150, 236, "#6b6b68", "12px sans-serif", "right"); ctx.fillStyle = "#4a7a2a"; ctx.fillRect(158, 226, r.atp * 6, 13); tx(String(r.atp), 164 + r.atp * 6, 237, "#1d1d1b", "600 13px sans-serif", "left"); const H = { low: 1, normal: 4, "very high": 16 }[r.heat]; tx("heat", 150, 256, "#6b6b68", "12px sans-serif", "right"); ctx.fillStyle = "#d9822b"; ctx.fillRect(158, 246, H * 10, 13); tx(r.heat, 164 + H * 10, 257, "#1d1d1b", "13px sans-serif", "left"); }
   ctx.textAlign = "left";
 }
 Kit.run({ id: "b145_lesson16", num: 16, version: 5, stages: [
-  { type: "lab", title: "Shut down the chain", tip: "This is the inner membrane of a mitochondrion. The orange dots are electrons, moving down the chain. The blue dots are protons. ATP is made when protons fall back through the green protein. The tube is what the cells are living in.",
+  { type: "lab", title: "Shut down the chain", tip: "This is the inner membrane of a mitochondrion. The orange dots are electrons, moving down the chain. The blue dots are protons. ATP is made when protons fall back through the green protein. The tube is what the cells are living in. The ATP is the most that a cell could get from one glucose: up to 3 for each NADH and up to 2 for each FADH₂, plus 2 from glycolysis and 2 from the citric acid cycle.",
     voice: ["If you own a bakery, a cake is worth a lot, but you can't pay your electric bill with it. You have to sell it first. So far, your cells have been baking cakes. They're called NADH and FADH₂. This is the part where the cakes get sold and you finally get the cash, which is ATP.",
       "Here's how it works. Electrons from the NADH move down a chain of proteins, and the chain uses their energy to pump protons across a membrane. The protons fall back through ATP synthase, and it makes ATP, like water turning a turbine in a dam. Oxygen takes the electrons at the end. In this part, you have cells in a tube, and you get to mess with them. After that, two patients come into the emergency room, and you have to figure out what they took."],
     solved: "Oxygen is what clears the electrons off the end of the chain. Take it away, or block the last protein, and everything backs up. A leak is a different problem: the chain runs as fast as it can, but the energy comes out as heat.",
     w: 640, h: 290, go: "Feed them glucose", ms: 2600, task: "Find out what stopped each cell from making ATP", askTitle: "What do your cells show?",
     setup: [{ id: "cell", label: "Cells", type: "select", val: "n", opts: [["n", "healthy muscle"], ["1", "patient 1's muscle", 1], ["2", "patient 2's muscle", 1]] }, { id: "o2", label: "Oxygen", type: "check", val: true }, { id: "drug", label: "Add", type: "select", val: "0", opts: [["0", "nothing"], ["cn", "cyanide"], ["dnp", "DNP"]] }],
     run: etc, draw: drawChain,
-    cols: [["Cells", S => S.cell === "n" ? "healthy" : "patient " + S.cell], ["Oxygen", S => S.o2 ? "yes" : "no"], ["Added", S => ({ 0: "nothing", cn: "cyanide", dnp: "DNP" })[S.drug]], ["Oxygen used", (S, r) => r.use], ["ATP per glucose", (S, r) => r.atp], ["Heat", (S, r) => r.heat]],
+    cols: [["Cells", S => S.cell === "n" ? "healthy" : "patient " + S.cell], ["Oxygen", S => S.o2 ? "yes" : "no"], ["Added", S => ({ 0: "nothing", cn: "cyanide", dnp: "DNP" })[S.drug]], ["Oxygen used", (S, r) => r.use], ["ATP per glucose, at most", (S, r) => r.atp], ["Heat", (S, r) => r.heat]],
     steps: [
       { say: "Use the healthy cells first. Find a run that shows each of these, click its row, and then click the claim.", claims: [
         { text: "Without oxygen, a cell gets very little ATP out of its glucose", done: "Without oxygen, you're stuck with the 2 ATP from glycolysis.", test: S => S.o2 ? "Those cells had oxygen." : S.drug !== "0" ? "You added something else too, so you can't tell which one did it." : true },
         { text: "The chain can stop even when there's plenty of oxygen", done: "Cyanide stops the chain, even with oxygen all around.", test: (S, r) => !S.o2 ? "Those cells didn't have any oxygen." : r.flow ? "The chain is still running there. Look at how much oxygen they used." : true },
-        { text: "A cell can use a lot of oxygen and still not make much ATP", done: "With DNP, the protons leak back across the membrane, and the energy comes out as heat.", test: (S, r) => !r.flow ? "Those cells didn't use any oxygen." : r.atp > 10 ? "Those cells made plenty of ATP." : true }] },
+        { text: "A cell can use a lot of oxygen and still not make much ATP", done: "With DNP, the protons leak back across the membrane, and the energy comes out as heat. All that's left is 2 ATP from glycolysis and 2 from the citric acid cycle.", test: (S, r) => !r.flow ? "Those cells didn't use any oxygen." : r.atp > 10 ? "Those cells made plenty of ATP." : true }] },
       { q: "Patient 1 was breathing fine, but they passed out. What did they take?", ok: "Cyanide", no: ["DNP", "Nothing. They ran out of oxygen"], needs: rows => rows.some(q => q.S.cell === "1" && q.S.o2 && q.S.drug === "0"), wait: "You need to test them first. Put patient 1's cells in a tube with oxygen, and don't add anything.", why: "Their cells had plenty of oxygen, but they weren't using any of it. The chain is blocked at the end." },
       { q: "Patient 2 has a fever of 41 °C and is breathing very fast. What did they take?", ok: "DNP", no: ["Cyanide", "Nothing. They ran out of oxygen"], needs: rows => rows.some(q => q.S.cell === "2" && q.S.o2 && q.S.drug === "0"), wait: "You need to test them first. Put patient 2's cells in a tube with oxygen, and don't add anything.", why: "People used to sell DNP as a diet pill. It does burn off your fat, but it turns all of it into heat, and it killed people." },
       { q: "Babies have brown fat, and it leaks protons on purpose. Why would you want that?", ok: "To stay warm", no: ["To make more ATP", "To save oxygen", "To store more fat"], why: "Babies are small, so they lose heat quickly, and they can't shiver very well. Brown fat works like DNP, but the baby can turn it off." }] },
@@ -75,7 +78,7 @@ Kit.run({ id: "b145_lesson16", num: 16, version: 5, stages: [
       { q: "Citrate has six carbons. When the cycle has gone around once, you're back to four. How many carbons left as CO₂?", ok: "2", no: ["1", "4", "6"], why: "Two carbons came in, and two went out. Now it's ready for the next one." },
       { q: "How many times does the cycle go around for one glucose?", ok: "2", no: ["1", "3", "6"], why: "Glucose gets split into two halves, and each half goes around once." },
       { q: "What does the cell get each time the cycle goes around?", ok: "3 NADH, 1 FADH₂, 1 ATP", no: ["1 NADH, 3 FADH₂, 3 ATP", "6 NADH only", "Nothing but CO₂"], why: "Most of it is carriers. They still have to be cashed in at the chain." },
-      { q: "Where does most of the ATP from a glucose come from?", ok: "The electron transport chain and ATP synthase", no: ["Glycolysis", "The citric acid cycle", "Pyruvate oxidation"], why: "The chain makes about 26 of the 30 or so." },
+      { q: "Where does most of the ATP from a glucose come from?", ok: "The electron transport chain and ATP synthase", no: ["Glycolysis", "The citric acid cycle", "Pyruvate oxidation"], why: "The chain makes up to 34 of the 38. Glycolysis makes 2, and the citric acid cycle makes 2." },
       { q: "So when you lose weight, where does the carbon go?", ok: "You breathe it out as CO₂", no: ["You sweat it out", "It turns into heat", "You pee it out"], why: "Carbon can't turn into heat. It leaves as CO₂, one breath at a time." },
       { q: "How much of the energy in glucose ends up in ATP?", ok: "About 40%", no: ["About 5%", "About 100%", "About 80%"], why: "The rest comes out as heat. That's part of the reason that you have to keep eating." }] },
   { type: "pick", title: "What good is wasted heat?", pic: ["mouse", "elephant"], solved: "Small animals lose heat fast, so they have to keep making more. Big ones have the opposite problem. A leatherback turtle is so big that it stays warm in the Arctic just by swimming.", tip: "The pictures are a mouse and an elephant. The mouse has a lot more surface for its size. One question at a time. When you miss one, you can try again.",
@@ -87,12 +90,13 @@ Kit.run({ id: "b145_lesson16", num: 16, version: 5, stages: [
       { q: "How does a plant melt the snow above it?", ok: "It burns sugar and lets it all go as heat", no: ["It makes antifreeze", "It splits water", "It pulls heat out of the ground"], why: "It costs a lot of sugar, but the plant gets the sunlight and the bees all to itself." },
       { q: "If a cell runs out of oxygen, what does it run out of first?", ok: "ATP", no: ["DNA", "Water", "Glucose"], why: "You only have a few seconds' worth of ATP. The next lesson is about what a cell does when that happens." }] },
   { type: "drill", title: "Cards",
-    bank: ["matrix", "citrate", "oxaloacetate", "NADH", "FADH2", "electron transport chain", "ATP synthase", "chemiosmosis", "proton gradient", "oxygen", "cytochrome", "brown fat", "uncoupling protein", "40 percent", "heat", "30", "2"],
+    bank: ["matrix", "citrate", "oxaloacetate", "NADH", "FADH2", "electron transport chain", "ATP synthase", "chemiosmosis", "proton gradient", "oxygen", "cytochrome", "brown fat", "uncoupling protein", "40 percent", "heat", "38", "34", "2"],
     cards: [
       C("The 6-carbon molecule made when acetyl joins oxaloacetate.", "citrate"), C("The 4-carbon molecule the cycle regenerates.", "oxaloacetate"),
       C("Turns of the cycle per glucose.", ["2", "two"]), C("CO₂ released per turn.", ["2", "two"]),
       C("The electron carrier that donates to the first complex.", ["nadh"]), C("The other carrier made in the cycle.", ["fadh2", "fadh₂"]),
       C("Electrons passed along carriers pump what across the membrane?", ["protons", "h+", "hydrogen ions"]),
+      C("The most ATP a cell can get from one glucose, with oxygen.", ["38", "thirty-eight"]),
       C("The enzyme that makes ATP from the proton flow.", ["atp synthase"]),
       C("Making ATP with a proton gradient is called…", ["chemiosmosis"]),
       C("The last electron acceptor.", ["oxygen", "o2"]),

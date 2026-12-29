@@ -69,11 +69,11 @@
   /* fermentation: keep glycolysis going, throw away the NADH */
   F.ferment = () => svg(1480, 640,
     st(0, I('glucose', 60, 60, 120, 120) + arrow(200, 120, 330, 120) + txt(350, 135, '2 pyruvate', 'f-tb') + txt(350, 180, '+ 2 ATP, 2 NADH', 'f-t2')) +
-    st(1, arrow(580, 110, 760, 60, 'f-ink k3l') + txt(780, 70, 'with O₂: cycle and chain, 30+ ATP', 'f-t', 'fill:var(--k3)')) +
+    st(1, arrow(580, 110, 760, 60, 'f-ink k3l') + txt(780, 70, 'with O₂: cycle and chain, up to 38 ATP', 'f-t', 'fill:var(--k3)')) +
     st(2, arrow(580, 140, 760, 220, 'f-ink k2l') + txt(780, 230, 'without O₂: pyruvate has to go', 'f-t', 'fill:var(--k2)') +
       I('skeletal-muscle-fiber', 780, 270, 160, 90) + txt(960, 320, 'us: → lactate', 'f-tb') + I('budding-yeast', 780, 380, 120, 100) + txt(960, 440, 'yeast: → ethanol + CO₂', 'f-tb')) +
     st(3, txt(80, 300, 'why bother?', 'f-tb') + txt(80, 345, 'pyruvate piling up stalls glycolysis', 'f-t2') + txt(80, 385, 'NADH → NAD⁺ keeps it running', 'f-t2')) +
-    st(4, card(80, 520, 1320, 90, 'f-accsoft') + txt(740, 575, 'an NADH worth 3 ATP, pawned for nothing, to make rent: 2 ATP instead of 30+', 'f-t f-mid')));
+    st(4, card(80, 520, 1320, 90, 'f-accsoft') + txt(740, 575, 'an NADH worth 3 ATP, pawned for nothing, to make rent: 2 ATP instead of up to 38', 'f-t f-mid')));
 
   /* plants: air into sugar with star energy; animals: sugar back into air */
   F.airSugar = () => svg(1480, 560,
