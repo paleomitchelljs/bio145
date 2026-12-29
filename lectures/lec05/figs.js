@@ -102,7 +102,7 @@
     return svg(1480, 680,
       st(0, iso + txt(330, 130, 'isoprene: 5 carbons', 'f-t')) +
       st(1, left.g + right.g + mid + txt(520, 210, 'one isoprene unit', 'f-t2', 'fill:var(--k1)') + txt(1300, 470, 'β-carotene: named for carrots', 'f-t f-end')) +
-      st(2, `<path class="f-dash" d="M${n1((joinA[0] + joinB[0]) / 2)} 230V420"/>` + txt(n1((joinA[0] + joinB[0]) / 2), 216, 'cut', 'f-tacc f-mid') + va.g, 3) +
+      st(2, `<path class="f-dash" d="M${n1((joinA[0] + joinB[0]) / 2)} 230V420"/>` + txt(n1((joinA[0] + joinB[0]) / 2), 450, 'cut', 'f-tacc f-mid') + va.g, 3) +
       st(2, mol({ atoms: [['C', end[0], end[1], true], ['O', end[0] + 52, end[1] + 30]], bonds: [[0, 1, 2]] }) + txt(840, 590, 'vitamin A, two of them', 'f-t'), 3) +
       st(3, va.g + mol({ atoms: [['C', end[0], end[1], true], ['OH', end[0] + 56, end[1] + 32]], bonds: [[0, 1]] }) + txt(840, 570, `${hl('retin')}ol`, 'f-tb') + txt(840, 610, 'named for the retina', 'f-t2')));
   };
@@ -396,7 +396,7 @@
       for (let i = 0; i < seq.length; i++) {
         const row2 = Math.floor(i / 15), k = i % 15, x = 70 + (row2 % 2 ? 14 - k : k) * 97, y = 70 + row2 * 150;
         if (i) { const pk = (i - 1) % 15, pr = Math.floor((i - 1) / 15), px = 70 + (pr % 2 ? 14 - pk : pk) * 97, py = 70 + pr * 150; g = `<path class="ch-bond" style="stroke-width:6" d="M${px} ${py}L${x} ${y}"/>` + g; }
-        g += `<circle class="${cls[seq[i]]}" cx="${x}" cy="${y}" r="38"/>` + txt(x, y + 12, seq[i], 'f-tb f-mid');
+        g += `<circle cx="${x}" cy="${y}" r="38" style="fill:var(--board)"/><circle class="${cls[seq[i]]}" cx="${x}" cy="${y}" r="38"/>` + txt(x, y + 12, seq[i], 'f-tb f-mid');
       }
       pic.innerHTML = g;
       const n = seq.length;

@@ -29,7 +29,8 @@
     {
       id: 'stack', title: 'Each step on the last', mins: [16, 18],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Polymerase from a hot-spring bacterium · agarose from seaweed · restriction enzymes from bacteria', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'stackIcons' },
+        { kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Polymerase from a hot-spring bacterium · agarose from seaweed · restriction enzymes from bacteria', at: 0 },
         { t: 'Sanger added one thing: a dyed nucleotide that stops the copy', at: 0 }] }]
     },
     {

@@ -34,7 +34,8 @@
     {
       id: 'karyotype', title: 'Karyotype', mins: [18, 26],
       builds: [{ prompt: 'Karyo: where have we seen that before?' }, { prompt: 'How are they numbered?' }, {}, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], lines: [
+      items: [{ kind: 'photo', box: [210, 500, 1180, 280], img: 'os-13-5-karyotype.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 13.5 (Andreas Blozer et al.), CC BY 4.0', alt: 'A human female karyotype: 23 pairs of chromosomes lined up by size' },
+        { kind: 'points', box: [60, 120, 1480, 640], lines: [
         { t: 'karyo · type: nucleus type', sub: 'pro·karyote: before a nucleus · eu·karyote: true nucleus', at: 0 },
         { t: 'Numbered by size: 1 is the biggest', sub: 'chimpanzees have 24 pairs: their 2 and 3 fused into our 2', at: 1 },
         { t: 'Trisomy: three copies of one', sub: 'trisomy 21: Down syndrome', at: 2 },
@@ -59,7 +60,8 @@
     {
       id: 'stages', title: 'Stages of mitosis', mins: [42.5, 45],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-10-6-mitosis.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 10.6 (Rao, Hawkins and Fletcher, Texas A&M University), CC BY 4.0', alt: 'Six drawn cells: G2, prophase, prometaphase, metaphase, anaphase, telophase and cytokinesis' },
+        { kind: 'points', box: [60, 120, 700, 640], cls: 'big', noLit: true, lines: [
         { t: 'Prophase: condense', at: 0 }, { t: 'Prometaphase: hook to the cytoskeleton', at: 0 }, { t: 'Metaphase: line up in the middle', at: 0 },
         { t: 'Anaphase: pull apart', at: 0 }, { t: 'Telophase: two nuclei', at: 0 }, { t: 'Cytokinesis: two cells', at: 0 }] }]
     },

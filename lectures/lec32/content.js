@@ -43,7 +43,8 @@
     {
       id: 'review', title: 'Mutations, again', mins: [27, 30],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Silent · missense · nonsense · frameshift', at: 0 },
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-13-11-inversion.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 13.11, CC BY 4.0', alt: 'A chromosome A to F, and two inversions of it with a stretch flipped around' },
+        { kind: 'points', box: [60, 120, 700, 640], noLit: true, lines: [{ t: 'Silent · missense · nonsense · frameshift', at: 0 },
         { t: 'Inversion: no protein changes, but no crossing over inside it, so its genes travel together', at: 0 }] }]
     },
     {

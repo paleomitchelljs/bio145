@@ -19,7 +19,8 @@
     {
       id: 'g0', title: 'G1, and G0', mins: [0.3, 4],
       builds: [{ prompt: 'A cell divides. How much does each daughter get?' }, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'G1: born half-sized, so grow', at: 0 }, { t: 'G0: formed, then just hold', sub: 'heart muscle, neurons; tardigrades waiting out space', at: 1 }] }]
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'g0' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'G1: born half-sized, so grow', at: 0 }, { t: 'G0: formed, then just hold', sub: 'heart muscle, neurons; tardigrades waiting out space', at: 1 }] }]
     },
     {
       id: 'fly', title: 'A fly cell through S', mins: [4, 11],
@@ -34,14 +35,16 @@
     {
       id: 'search', title: 'Prometaphase: search and capture', mins: [17, 21],
       builds: [{}, { prompt: 'During M phase, what can\'t the cell do?' }],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], lines: [{ t: 'Microtubules grow and shrink at random until one hits a kinetochore', sub: 'then it holds', at: 0 },
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-10-7-kinetochore.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 10.7, CC BY 4.0', alt: 'A chromosome with a kinetochore on each sister chromatid, spindle fibers attached from both sides' },
+        { kind: 'points', box: [60, 120, 700, 640], lines: [{ t: 'Microtubules grow and shrink at random until one hits a kinetochore', sub: 'then it holds', at: 0 },
         { t: 'Two kinetochores per chromosome: one for each side', at: 0 },
         { t: 'No new proteins: the DNA is packed, the nucleolus gone', sub: 'so the cell has to be ready before it starts', at: 1 }] }]
     },
     {
       id: 'meta', title: 'Metaphase and anaphase', mins: [21, 24],
       builds: [{ prompt: 'Cohesin proteins: what do they do?' }, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], lines: [{ t: 'Equal pull from both poles: they line up in the middle', sub: 'the metaphase plate; karyotypes are made here', at: 0 },
+      items: [{ kind: 'fig', box: [60, 380, 1480, 390], fig: 'metaAna' },
+        { kind: 'points', box: [60, 120, 1480, 640], lines: [{ t: 'Equal pull from both poles: they line up in the middle', sub: 'the metaphase plate; karyotypes are made here', at: 0 },
         { t: 'Cohesin cut: the same pull now splits them', sub: 'ana: up the spindle', at: 1 }] }]
     },
     {
@@ -77,7 +80,8 @@
     {
       id: 'asexual', title: 'Asexual reproduction', mins: [49, 50],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Reproduction by mitosis: grow until you are in two places', sub: 'budding, fragmentation. Next: sexual reproduction', at: 0 }] }]
+      items: [{ kind: 'photo', box: [60, 330, 1480, 440], img: 'os-43-3-hydra-budding.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 43.3, CC BY 4.0', alt: 'A hydra with a small bud on its side; the bud comes off as a new hydra' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Reproduction by mitosis: grow until you are in two places', sub: 'budding, fragmentation. Next: sexual reproduction', at: 0 }] }]
     }
   ];
   root.LECTURE = { id: 'lec22', short: 'Lecture 22', title: 'Dividing, and when to divide', segments };

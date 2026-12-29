@@ -43,7 +43,7 @@
   /* his grapefruit arithmetic */
   F.grapefruit = () => {
     const bar = (y, kept, lost, lab) => `<rect class="k1s" x="300" y="${y}" width="${kept * 9}" height="70" rx="8"/><rect class="f-card" x="${300 + kept * 9}" y="${y}" width="${lost * 9}" height="70" rx="8" style="stroke:var(--muted);stroke-dasharray:8 6"/>` +
-      txt(280, y + 46, lab, 'f-t f-end') + txt(300 + kept * 9 + 12, y + 46, kept + ' reach the blood', 'f-t2', 'fill:var(--ink)');
+      txt(280, y + 46, lab, 'f-t f-end') + txt(lost > 30 ? 300 + kept * 9 + 12 : 300 + kept * 9 - 16, y + 46, kept + ' reach the blood', lost > 30 ? 'f-t2' : 'f-t2 f-end', 'fill:var(--ink)');
     return svg(1480, 460,
       txt(300, 60, 'a dose of 100', 'f-t2') +
       st(0, bar(100, 30, 70, 'usual: liver clears 70')) +
@@ -77,7 +77,7 @@
   /* glycolysis, the way he writes it on the board */
   F.glycolysis = () => {
     const ring = (x, y) => { let g = '', pts = []; for (let k = 0; k < 6; k++) { const a = (k * 60 - 90) * Math.PI / 180; pts.push([x + 60 * Math.cos(a), y + 60 * Math.sin(a)]); }
-      g += `<polygon class="k6s" points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}"/>` + pts.map(([px, py]) => txt(px.toFixed(1), (py + 8).toFixed(1), 'C', 'f-t2 f-mid', 'font-size:20px')).join(''); return g; };
+      g += `<polygon class="k6s" points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}"/>` + pts.map(([px, py]) => `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="15" style="fill:var(--board)"/><circle class="k6s" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="15"/>` + txt(px.toFixed(1), (py + 8).toFixed(1), 'C', 'f-t2 f-mid', 'font-size:20px')).join(''); return g; };
     return svg(1480, 680,
       st(0, ring(120, 140) + txt(120, 240, 'glucose: 6 C', 'f-t2 f-mid') + txt(240, 150, '+ 2 ATP', 'f-tb', 'fill:var(--k1)') + arrow(400, 140, 500, 140) +
         chain(540, 100, 3, { p: true }) + chain(540, 180, 3, { p: true }) + txt(760, 150, '2 G3P', 'f-tb') + txt(900, 150, '+ 2 ADP', 'f-t')) +
@@ -92,7 +92,7 @@
     st(0, `<rect class="k1s" x="560" y="200" width="360" height="140" rx="40"/>` + txt(740, 280, 'PFK', 'f-tb f-mid', 'font-size:56px') + txt(740, 380, 'phospho · fructo · kinase', 'f-t2 f-mid') +
       txt(740, 420, 'puts the second phosphate on', 'f-t2 f-mid')) +
     st(1, txt(250, 160, 'ATP', 'f-tb f-mid', 'font-size:48px;fill:var(--k2)') + `<path class="f-ink k2l" style="stroke-width:5" d="M320 200L540 250"/><path class="f-ink k2l" style="stroke-width:5" d="M534 228l12 44"/>` + txt(250, 100, 'plenty: slow down', 'f-t2 f-mid') +
-      txt(250, 470, 'also: citrate, acid (H⁺)', 'f-t2 f-mid')) +
+      txt(250, 320, 'also: citrate, acid (H⁺)', 'f-t2 f-mid')) +
     st(2, txt(1230, 160, 'AMP', 'f-tb f-mid', 'font-size:48px;fill:var(--k3)') + arrow(1160, 200, 940, 250, 'f-ink k3l') + txt(1230, 100, 'running low: speed up', 'f-t2 f-mid')) +
     st(3, card(200, 480, 1080, 100, 'f-accsoft') + txt(740, 525, 'insulin: cells take in glucose and burn it faster', 'f-t f-mid') + txt(740, 562, 'glucose inside falls, more diffuses in, blood glucose falls', 'f-t2 f-mid')));
 

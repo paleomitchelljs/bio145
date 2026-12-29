@@ -24,10 +24,10 @@
     box(560, 40, 300, 'glycolysis') + arrow(710, 104, 710, 160) + box(560, 160, 300, 'pyruvate') + arrow(710, 224, 710, 280) + box(560, 280, 300, 'acetyl CoA') + arrow(710, 344, 710, 400) +
       box(560, 400, 300, 'citric acid cycle') + arrow(710, 464, 710, 520) + box(560, 520, 300, 'electron chain') +
     st(0, I('bread-loaf', 220, 20, 120, 100) + txt(280, 150, 'carbohydrates', 'f-t f-mid') + arrow(360, 72, 550, 72, 'f-ink k6l')) +
-    st(1, I('protein', 70, 230, 120, 120) + txt(130, 380, 'proteins', 'f-t f-mid') + txt(260, 250, '− NH₂', 'f-tb', 'fill:var(--k2)') +
+    st(1, I('protein', 70, 230, 120, 120) + txt(130, 380, 'proteins', 'f-t f-mid') + txt(250, 215, '− NH₂', 'f-tb', 'fill:var(--k2)') +
       arrow(240, 270, 550, 192, 'f-ink k3l') + arrow(240, 290, 550, 312, 'f-ink k3l') + arrow(240, 310, 550, 432, 'f-ink k3l') + txt(130, 420, 'skip glycolysis', 'f-t2 f-mid')) +
     st(2, I('adipocyte', 1170, 200, 120, 120) + txt(1230, 350, 'fats', 'f-t f-mid') + arrow(1150, 230, 870, 72, 'f-ink k4l') + txt(1010, 120, 'glycerol → G3P', 'f-t2', 'fill:var(--k4)') +
-      arrow(1150, 280, 870, 312, 'f-ink k4l') + txt(960, 280, 'fatty acids → acetyl', 'f-t2', 'fill:var(--k4)')) +
+      arrow(1150, 280, 870, 312, 'f-ink k4l') + txt(915, 350, 'fatty acids → acetyl', 'f-t2', 'fill:var(--k4)')) +
     st(3, card(40, 470, 480, 140, 'k2s') + txt(280, 525, 'the price of protein: NH₃', 'f-tb f-mid', 'fill:var(--k2)') + txt(280, 570, 'toxic → urea (mammals), uric acid (birds, reptiles)', 'f-t2 f-mid', 'font-size:20px')));
 
   /* nitrogen: everywhere, and hard to get */
@@ -77,7 +77,7 @@
 
   /* plants: air into sugar with star energy; animals: sugar back into air */
   F.airSugar = () => svg(1480, 560,
-    st(0, I('sun', 60, 40, 140, 140) + arrow(200, 150, 300, 220, 'f-ink k6l') + I('tree', 300, 160, 260, 280) + txt(140, 300, 'CO₂ + H₂O', 'f-tb', 'fill:var(--k1)') + arrow(250, 290, 330, 290, 'f-ink k1l') +
+    st(0, I('sun', 60, 40, 140, 140) + arrow(200, 150, 300, 220, 'f-ink k6l') + I('tree', 300, 160, 260, 280) + txt(135, 300, 'CO₂ + H₂O', 'f-tb', 'fill:var(--k1)') + arrow(200, 322, 320, 322, 'f-ink k1l') +
       txt(430, 480, 'air into sugar, with star energy', 'f-tb f-mid') + txt(620, 260, 'O₂ out', 'f-t2', 'fill:var(--k3)')) +
     st(1, `<path class="f-thin" d="M760 40V520"/>` + I('man', 860, 120, 140, 300) + txt(1060, 230, 'sugar back into air', 'f-tb') + txt(1060, 275, 'every breath out: CO₂', 'f-t2') +
       txt(1060, 315, 'that was you', 'f-t2')) +

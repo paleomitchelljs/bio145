@@ -83,4 +83,10 @@
         txt(1160, 120, 'mom\'s', 'f-t2') + txt(1160, 170, 'new: part mom, part dad', 'f-t2') + txt(1160, 270, 'new: part dad, part mom', 'f-t2') + txt(1160, 320, 'dad\'s', 'f-t2')) +
       st(3, txt(740, 440, 'prophase I: one to a few crossovers per chromosome', 'f-tb f-mid', 'font-size:28px') + txt(740, 480, 'a chromosome that never existed before, made before any mate is found', 'f-t2 f-mid')));
   };
+
+  /* cell from cell from cell */
+  F.chain = () => svg(1480, 330,
+    Array.from({ length: 7 }, (_, k) => { const x = 170 + k * 130, r = 26 + k * 4; return `<circle class="${['k6s', 'k3s', 'k1s'][k % 3]}" cx="${x}" cy="130" r="${r}"/><circle class="k4" cx="${x}" cy="130" r="7"/>` + arrow(x + r + 6, 130, x + 130 - r - 12, 130, 'f-ink2'); }).join('') +
+    I('zygote', 1090, 70, 120, 120) + arrow(1225, 130, 1290, 130, 'f-ink2') + I('man', 1310, 20, 110, 220) +
+    txt(170, 250, 'the first cells', 'f-t f-mid') + txt(620, 250, 'every one of them alive', 'f-t f-mid') + txt(1150, 250, 'sperm + egg', 'f-t f-mid') + txt(1365, 285, 'you', 'f-t f-mid'));
 })();

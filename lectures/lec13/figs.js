@@ -24,12 +24,12 @@
       st(0, I('shopping-cart', 40, 60, 120, 100) + txt(100, 200, 'ingredients', 'f-t2 f-mid') + arrow(170, 110, 240, 110) +
         I('oven', 250, 50, 120, 120) + txt(310, 200, 'bake', 'f-t2 f-mid') + arrow(380, 110, 450, 110) +
         I('cookie', 460, 50, 120, 120) + txt(520, 200, 'sell', 'f-t2 f-mid') + arrow(590, 110, 650, 110) + txt(690, 128, '$', 'f-tb f-mid', 'font-size:72px;fill:var(--k3)') +
-        `<path class="f-ink2" style="fill:none" d="M690 160V250H100V170"/>` + arrow(100, 200, 100, 172, 'f-ink2') + txt(400, 238, 'more ingredients', 'f-t2 f-mid')) +
+        `<path class="f-ink2" style="fill:none" d="M690 160V262H100V216"/>` + arrow(100, 240, 100, 214, 'f-ink2') + txt(400, 250, 'more ingredients', 'f-t2 f-mid')) +
       st(1, spend(150, 'toolbox', 'bills, repairs', 'keep the building running')) +
       st(2, spend(290, 'chef', 'workers')) +
       st(3, spend(410, 'house', 'save, or open a second bakery')) +
       st(4, spend(540, 'trash-can', 'lost', 'card fees, taxes: gone, for this bakery')) +
-      st(5, `<path class="f-ink k1l" style="stroke-width:5;fill:none" d="M800 100h-20v240h20"/>` + txt(765, 228, 'maintain', 'f-tb f-end', 'fill:var(--k1);font-size:28px') +
+      st(5, `<path class="f-ink k1l" style="stroke-width:5;fill:none" d="M800 100h-20v240h20"/>` + txt(765, 296, 'maintain', 'f-tb f-end', 'fill:var(--k1);font-size:28px') +
         `<path class="f-ink k3l" style="stroke-width:5;fill:none" d="M800 370h-20v70h20"/>` + txt(765, 414, 'grow', 'f-tb f-end', 'fill:var(--k3);font-size:28px') +
         txt(765, 548, 'entropy', 'f-tb f-end', 'fill:var(--k2);font-size:28px')) +
       st(6, card(40, 300, 560, 160, 'f-accsoft') + txt(320, 365, 'earn exactly what you spend:', 'f-t f-mid') + txt(320, 420, 'out of business', 'f-tb f-mid')));
@@ -83,11 +83,11 @@
   };
 
   /* G = H − TS, with the bakery labels */
-  F.gibbs = () => svg(1480, 560,
+  F.gibbs = () => svg(1480, 580,
     st(0, txt(740, 140, 'G = H − TS', 'f-tb f-mid', 'font-size:96px')) +
     st(1, txt(560, 250, 'H: enthalpy', 'f-tb f-mid', 'fill:var(--k1)') + txt(560, 295, 'energy stored in bonds', 'f-t2 f-mid') + I('cookie', 500, 320, 120, 110) + txt(560, 470, 'cookies on the shelf', 'f-t2 f-mid')) +
     st(2, txt(980, 250, 'S: entropy', 'f-tb f-mid', 'fill:var(--k2)') + txt(980, 295, 'spread out, unusable', 'f-t2 f-mid') + I('trash-can', 930, 320, 100, 110) + txt(980, 470, 'lost', 'f-t2 f-mid')) +
-    st(3, card(400, 490, 680, 64, 'f-accsoft') + txt(740, 534, 'ΔG negative: energy available', 'f-tb f-mid', 'font-size:30px')));
+    st(3, card(400, 506, 680, 64, 'f-accsoft') + txt(740, 550, 'ΔG negative: energy available', 'f-tb f-mid', 'font-size:30px')));
 
   /* a ball at the top of the steps; carry it back up; a magnet inside makes a little generator */
   F.steps = () => {
@@ -120,7 +120,7 @@
       st(1, txt(60, 220, 'ATP', 'f-tb') + arrow(150, 210, 260, 210) + txt(280, 220, 'ADP + Pᵢ', 'f-tb') + txt(800, 220, 'ΔG = −30.5', 'f-tb', 'fill:var(--k3)') + txt(1010, 220, 'exergonic', 'f-t2')) +
       st(2, `<path class="f-thin" d="M40 270H1440"/>` + G(60, 300) + txt(170, 360, '+ ATP', 'f-t') + arrow(260, 345, 360, 345) + G(380, 300) + P(470, 290) + txt(550, 360, '+ ADP', 'f-t') + txt(800, 360, 'glucose-phosphate: the go-between', 'f-t2')) +
       st(3, G(380, 430) + P(470, 420) + txt(550, 490, '+', 'f-tb') + Fr(580, 430) + arrow(690, 475, 790, 475) + I('sucrose', 800, 420, 160, 110) + txt(980, 490, '+ Pᵢ', 'f-t')) +
-      st(4, card(560, 540, 880, 66, 'f-accsoft') + txt(1000, 585, '−30.5 + 27 = −3.5: net, it goes', 'f-tb f-mid')));
+      st(4, card(560, 560, 880, 66, 'f-accsoft') + txt(1000, 605, '−30.5 + 27 = −3.5: net, it goes', 'f-tb f-mid')));
   };
 
   /* how fast ATP turns over */
@@ -134,10 +134,10 @@
   };
 
   /* lime and CO2 back and forth; let the CO2 out and it can't come back */
-  F.equil = () => svg(1480, 560,
+  F.equil = () => svg(1480, 580,
     st(0, txt(740, 120, 'CaCO₃ ⇌ CaO + CO₂', 'f-tb f-mid', 'font-size:64px') + txt(740, 175, 'limestone · lime · carbon dioxide', 'f-t2 f-mid')) +
     st(1, card(120, 230, 560, 280) + txt(400, 290, 'closed', 'f-tb f-mid') + txt(400, 380, '⇄', 'f-tb f-mid', 'font-size:96px') + txt(400, 470, 'back and forth, always', 'f-t2 f-mid')) +
     st(2, `<rect class="f-card" x="800" y="230" width="560" height="280" rx="18" style="stroke-dasharray:14 10"/>` + txt(1080, 290, 'open', 'f-tb f-mid') +
       txt(1080, 380, '→', 'f-tb f-mid', 'font-size:96px') + arrow(1250, 260, 1340, 170, 'f-ink k5l') + txt(1350, 160, 'CO₂ escapes', 'f-t2', 'fill:var(--k5)')) +
-    st(3, txt(740, 545, 'at equilibrium: still moving, just balanced', 'f-tb f-mid', 'font-size:30px')));
+    st(3, txt(740, 560, 'at equilibrium: still moving, just balanced', 'f-tb f-mid', 'font-size:30px')));
 })();

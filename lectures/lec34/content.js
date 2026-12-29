@@ -30,7 +30,8 @@
     {
       id: 'build', title: 'Built on what came before', mins: [10, 11],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'New techniques add one step to the ones we have', at: 0 }, { t: 'So the gel is under almost everything that follows', at: 0 }] }]
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-14-9-gel.jpg', credit: 'OpenStax Biology 2e, Fig. 14.9 (James Jacob), CC BY 4.0', alt: 'A gel with glowing bands beside a hand loading a gel with a pipette' },
+        { kind: 'points', box: [60, 120, 700, 640], cls: 'big', noLit: true, lines: [{ t: 'New techniques add one step to the ones we have', at: 0 }, { t: 'So the gel is under almost everything that follows', at: 0 }] }]
     },
     {
       id: 'blot', title: 'Blotting', mins: [11, 15],

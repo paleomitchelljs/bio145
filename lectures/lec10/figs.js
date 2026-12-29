@@ -11,13 +11,13 @@
   /* slide 4 (the PowerPoint's own figure): cold packs a membrane, heat spreads it; cells answer by changing their tails */
   F.temp = () => {
     const box = (x, y, w, lab, cls) => `<rect class="${cls || 'f-card'}" x="${x}" y="${y}" width="${w}" height="220" rx="16"/>` + txt(x + w / 2, y - 14, lab, 'f-t f-mid');
-    return svg(1480, 640,
+    return svg(1480, 662,
       st(0, box(560, 60, 360, 'steady') + bilayer(590, 100, 8, 44, (i) => i % 3 === 1)) +
       st(1, `<circle cx="680" cy="168" r="30" style="fill:none;stroke:var(--accent-ink);stroke-width:4"/>` + txt(740, 340, 'kinked tail: unsaturated', 'f-t2 f-mid', 'fill:var(--accent-ink)')) +
       st(2, box(1040, 60, 360, 'hot', 'k2s') + bilayer(1062, 100, 6, 64, (i) => i % 3 === 1) + txt(1220, 320, 'gaps: leaky', 'f-t2 f-mid') + arrow(930, 170, 1030, 170, 'f-ink2')) +
       st(3, box(80, 60, 360, 'cold', 'k1s') + bilayer(115, 100, 9, 36, (i) => i % 3 === 1) + txt(260, 320, 'packed: too solid', 'f-t2 f-mid') + arrow(550, 170, 450, 170, 'f-ink2')) +
-      st(4, box(80, 400, 360, 'desaturate', 'k1s') + bilayer(105, 440, 7, 46, () => true) + arrow(260, 290, 260, 380, 'f-ink2') + txt(260, 660 - 20, 'more kinks: more liquid', 'f-t2 f-mid') +
-        box(1040, 400, 360, 'saturate', 'k2s') + bilayer(1070, 440, 8, 42, () => false) + arrow(1220, 290, 1220, 380, 'f-ink2') + txt(1220, 640, 'straight tails: more solid', 'f-t2 f-mid')));
+      st(4, box(80, 400, 360, 'desaturate', 'k1s') + bilayer(105, 440, 7, 46, () => true) + arrow(110, 290, 110, 388, 'f-ink2') + txt(260, 650, 'more kinks: more liquid', 'f-t2 f-mid') +
+        box(1040, 400, 360, 'saturate', 'k2s') + bilayer(1070, 440, 8, 42, () => false) + arrow(1370, 290, 1370, 388, 'f-ink2') + txt(1220, 650, 'straight tails: more solid', 'f-t2 f-mid')));
   };
 
   /* slide 5 / 7, his drawing: what was inside the vesicle ends up outside the cell */
@@ -37,10 +37,10 @@
     const ch = (x, y, s) => `<text class="ch-delta ${s === '+' ? 'pos' : 'neg'}" x="${x}" y="${y}" style="font-size:40px">${s === '+' ? 'δ+' : 'δ−'}</text>`;
     return svg(1480, 600,
       `<rect class="lips" x="40" y="250" width="1400" height="100" style="stroke:none;opacity:.5"/>` + txt(60, 300, 'membrane', 'f-tm') + txt(60, 120, 'outside', 'f-t2') + txt(60, 520, 'inside', 'f-t2') +
-      st(0, `<path class="f-ink k5l" style="stroke-width:12;fill:none" d="M520 60C620 60 640 160 600 200S560 260 600 300 640 400 600 440 520 520 620 560"/>` + ch(650, 70, '+') + ch(660, 210, '−') +
-        `<path class="f-hb" d="M630 80Q690 140 640 190"/>` + ch(580, 470, '+') + ch(650, 560, '−') + `<path class="f-hb" d="M600 470Q660 520 630 548"/>` + txt(760, 140, 'charges hold the bend', 'f-t2'), 1) +
-      st(1, `<path class="f-ink k5l" style="stroke-width:12;fill:none" d="M520 60C620 60 640 160 600 200S560 260 600 300 640 400 600 440 520 520 620 560"/>` + `<circle class="k3s" cx="690" cy="60" r="34"/>` + ch(650, 70, '+') + txt(740, 50, 'something binds the +', 'f-t2') +
-        ch(660, 210, '−') + ch(580, 470, '+') + ch(650, 560, '−') + `<path class="f-hb" d="M600 470Q660 520 630 548"/>`, 2) +
+      st(0, `<path class="f-ink k5l" style="stroke-width:12;fill:none" d="M520 60C620 60 640 160 600 200S560 260 600 300 640 400 600 440 520 520 620 560"/>` + ch(668, 74, '+') + ch(676, 216, '−') +
+        `<path class="f-hb" d="M684 88Q712 135 690 180"/>` + ch(642, 474, '+') + ch(672, 568, '−') + `<path class="f-hb" d="M660 488Q690 512 680 534"/>` + txt(760, 140, 'charges hold the bend', 'f-t2'), 1) +
+      st(1, `<path class="f-ink k5l" style="stroke-width:12;fill:none" d="M520 60C620 60 640 160 600 200S560 260 600 300 640 400 600 440 520 520 620 560"/>` + `<circle class="k3s" cx="722" cy="60" r="34"/>` + ch(668, 74, '+') + txt(772, 60, 'something binds the +', 'f-t2') +
+        ch(676, 216, '−') + ch(642, 474, '+') + ch(672, 568, '−') + `<path class="f-hb" d="M660 488Q690 512 680 534"/>`, 2) +
       st(2, `<path class="f-ink k5l" style="stroke-width:12;fill:none" d="M560 40C640 80 600 160 640 200S560 260 600 300 700 380 700 440 600 470 520 560"/>` + `<circle class="k3s" cx="690" cy="40" r="34"/>` +
         ch(720, 470, '+') + ch(560, 590, '−') + txt(760, 460, 'the far end changes shape', 'f-t2', 'fill:var(--accent-ink)') + txt(760, 500, 'inside the cell: nothing crossed', 'f-tm')));
   };
@@ -53,14 +53,14 @@
     return svg(1480, 600,
       `<path class="f-ink" d="M${X0} ${Y0 - H}V${Y0}H${X0 + W}"/>` + arrow(X0 + W - 20, Y0, X0 + W + 30, Y0, 'f-ink') + arrow(X0, Y0 - H + 20, X0, Y0 - H - 30, 'f-ink') +
       txt(X0 + W / 2, Y0 + 60, 'size →', 'f-t f-mid') + txt(X0 - 30, Y0 - H / 2, 'charge →', 'f-t f-end') +
-      `<path d="M${X0} ${Y0 - 0.55 * H}Q${X0 + 0.18 * W} ${Y0 - 0.2 * H} ${X0 + 0.42 * W} ${Y0}" style="fill:var(--k3-soft);stroke:var(--k3);stroke-width:3;stroke-dasharray:8 8"/>` + st(0, txt(X0 + 20, Y0 - 20, 'gets through', 'f-tm')) +
-      dot(0.04, 0.08, 'O₂', true, 1) + dot(0.22, 0.10, 'CO₂', true, 1) + dot(0.08, 0.34, 'H₂O', true, 2) + dot(0.04, 0.85, 'Na⁺', false, 3) + dot(0.62, 0.45, 'glucose', false, 4));
+      `<path d="M${X0} ${Y0 - 0.55 * H}Q${X0 + 0.18 * W} ${Y0 - 0.2 * H} ${X0 + 0.42 * W} ${Y0}" style="fill:var(--k3-soft);stroke:var(--k3);stroke-width:3;stroke-dasharray:8 8"/>` + st(0, txt(X0 + 250, Y0 - 122, 'small and uncharged: through', 'f-t2', 'fill:var(--k3)')) +
+      dot(0.04, 0.08, 'O₂', true, 1) + dot(0.24, 0.06, 'CO₂', true, 1) + dot(0.08, 0.34, 'H₂O', true, 2) + dot(0.04, 0.85, 'Na⁺', false, 3) + dot(0.62, 0.45, 'glucose', false, 4));
   };
 
   /* slide 9, his toddler toy: a hole of one shape lets one shape through */
   F.sorter = () => {
     const starPts = (x, y, R, r) => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r : R; return `${(x + q * Math.cos(a)).toFixed(1)},${(y + q * Math.sin(a)).toFixed(1)}`; }).join(' ');
-    const moon = (x, y, R) => `M${x} ${y - R}a${R} ${R} 0 1 0 0 ${2 * R}a${R * 0.75} ${R * 0.75} 0 1 1 0 -${2 * R}z`;
+    const moon = (x, y, R) => `M${x} ${y - R}a${R} ${R} 0 1 0 0 ${2 * R}a${R * 1.15} ${R * 1.15} 0 0 1 0 -${2 * R}z`;
     return svg(1480, 600,
       `<rect class="lips" x="40" y="250" width="1400" height="110" style="stroke:none;opacity:.6"/>` + txt(60, 230, 'outside', 'f-t2') + txt(60, 420, 'inside', 'f-t2') +
       `<polygon class="k1s" points="${starPts(500, 305, 50, 22)}" style="fill:var(--board)"/><path class="k1s" d="${moon(980, 305, 46)}" style="fill:var(--board)"/>` +

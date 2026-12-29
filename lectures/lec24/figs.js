@@ -67,4 +67,6 @@
       txt(1100, 240, 'good science, unlucky traits', 'f-t f-mid')) +
     st(2, card(40, 330, 1400, 230, 'k3s') + txt(740, 390, 'Mendel: same plant, different traits, and they sorted cleanly', 'f-tb f-mid', 'font-size:28px') +
       txt(740, 440, 'he didn\'t know about nuclei, chromosomes, or meiosis', 'f-t f-mid') + txt(740, 490, 'his rules work for alleles; for traits, only sometimes', 'f-t f-mid')));
+
+  F.weird = () => svg(1480, 300, I('frog', 120, 40, 260, 170) + txt(250, 270, 'frogs', 'f-t f-mid') + I('salamander', 600, 40, 300, 170) + txt(750, 270, 'salamanders', 'f-t f-mid') + I('zebrafish', 1090, 60, 300, 130) + txt(1240, 270, 'fish', 'f-t f-mid'));
 })();

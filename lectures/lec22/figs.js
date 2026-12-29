@@ -27,7 +27,7 @@
       st(2, cell(630, spindle(630, 190, 290) + [0, 1, 2].map((k) => `<g transform="rotate(90 630 ${190 + k * 50})">${sisters(630, 190 + k * 50, 50, k % 2 ? 'k2s' : 'k1s')}</g>`).join(''), 'metaphase', 'lined up: karyotype here')) +
       st(3, cell(880, spindle(880, 200, 280) + [0, 1, 2].map((k) => rod(830, 200 + k * 40, 44, k % 2 ? 'k2s' : 'k1s', 90) + rod(930, 200 + k * 40, 44, k % 2 ? 'k2s' : 'k1s', 90)).join(''), 'anaphase', 'cohesin gone: pulled apart')) +
       st(4, cell(1130, `<circle class="k1s" cx="1080" cy="240" r="40"/><circle class="k1s" cx="1180" cy="240" r="40"/>`, 'telophase', 'two nuclei')) +
-      st(5, `<path class="f-ink2" style="stroke-width:3;fill:none" d="M1300 160c40 40 40 120 0 160"/>` + txt(1380, 240, 'then', 'f-t2 f-mid') + txt(1380, 270, 'cytokinesis', 'f-t2 f-mid')));
+      st(5, arrow(1252, 240, 1306, 240) + txt(1390, 235, 'then', 'f-t2 f-mid') + txt(1390, 265, 'cytokinesis', 'f-t2 f-mid')));
   };
 
   /* bleach the pole end; the chromosome moves toward the bleached spot */
@@ -73,4 +73,19 @@
     st(2, card(760, 260, 680, 300, 'k6s') + txt(1100, 320, 'chemotherapy hits dividing cells', 'f-tb f-mid', 'font-size:28px') + txt(1100, 370, 'the tumor first, hopefully; also:', 'f-t2 f-mid') +
       I('red-blood-cell', 800, 400, 90, 90) + I('neutrophil', 920, 400, 90, 90) + I('hair-follicle', 1040, 400, 90, 90) + I('small-intestine', 1160, 400, 90, 90) +
       txt(1100, 535, 'anemia · fewer white cells · hair loss · gut lining', 'f-t2 f-mid')));
+
+  /* born small, grow; or stop and hold */
+  F.g0 = () => svg(1480, 340,
+    st(0, `<circle class="k1s" cx="120" cy="150" r="50"/>` + arrow(190, 150, 270, 150) + `<circle class="k1s" cx="360" cy="150" r="72"/>` + arrow(450, 150, 530, 150) + `<circle class="k1s" cx="640" cy="150" r="96"/>` + txt(120, 300, 'just divided', 'f-t2 f-mid') + txt(640, 300, 'big enough to copy', 'f-t2 f-mid')) +
+    st(1, `<path class="f-thin" d="M800 20V320"/>` + I('cardiomyocyte', 860, 70, 230, 150) + txt(975, 270, 'heart muscle', 'f-t f-mid') + I('neuron', 1160, 50, 240, 190) + txt(1280, 270, 'neuron', 'f-t f-mid') + txt(1125, 318, 'alive, working, not dividing', 'f-t2 f-mid')));
+
+  /* the same pull before and after cohesin is cut */
+  F.metaAna = () => {
+    const pole = (x, y) => `<circle class="k4" cx="${x}" cy="${y}" r="13"/>`, fib = (d) => `<path style="fill:none;stroke:var(--k3);stroke-width:3" d="${d}"/>`;
+    const ys = [70, 130, 190, 250];
+    return svg(1480, 356,
+      st(0, `<ellipse class="f-card" cx="360" cy="160" rx="320" ry="150" style="stroke:var(--ink-2);stroke-width:3"/>` + ys.map((y) => fib(`M90 160L338 ${y}M630 160L382 ${y}`)).join('') + pole(90, 160) + pole(630, 160) + ys.map((y, k) => sisters(360, y, 48, k % 2 ? 'k2s' : 'k1s')).join('') + txt(360, 346, 'pulled both ways: held in the middle', 'f-t2 f-mid')) +
+      st(1, `<ellipse class="f-card" cx="1110" cy="160" rx="340" ry="150" style="stroke:var(--ink-2);stroke-width:3"/>` + ys.map((y) => { const yy = 160 + (y - 160) * 0.7; return fib(`M810 160L950 ${yy}M1410 160L1270 ${yy}`); }).join('') + pole(810, 160) + pole(1410, 160) +
+        ys.map((y, k) => { const yy = 160 + (y - 160) * 0.7; return rod(960, yy, 42, k % 2 ? 'k2s' : 'k1s') + rod(1260, yy, 42, k % 2 ? 'k2s' : 'k1s'); }).join('') + txt(1110, 168, 'cohesin cut', 'f-t f-mid', 'fill:var(--k2)') + txt(1110, 346, 'nothing holding them: apart', 'f-t2 f-mid')));
+  };
 })();

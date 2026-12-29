@@ -28,7 +28,7 @@
     {
       id: 'pols', title: 'Polymerases I, II, III', mins: [4, 5],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'I: rRNA · II: mRNA · III: tRNA', at: 0 }] }]
+      items: [{ kind: 'fig', box: [60, 150, 1480, 560], fig: 'pols3' }]
     },
     {
       id: 'trna', title: 'tRNA', mins: [5, 13],
@@ -48,7 +48,8 @@
     {
       id: 'rrnaTree', title: 'A slow clock', mins: [22, 24],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Every living thing makes proteins on ribosomes', at: 0 },
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-1-17-woese-tree.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 1.17 (Eric Gaba; NASA Astrobiology Institute), CC BY 4.0', alt: 'The tree of life drawn from ribosomal RNA: Bacteria, Archaea, Eukarya' },
+        { kind: 'points', box: [60, 120, 700, 640], cls: 'big', noLit: true, lines: [{ t: 'Every living thing makes proteins on ribosomes', at: 0 },
         { t: 'Ribosomal RNA changes very slowly: compare it (16S) to tell old bacterial lineages apart', at: 0 }] }]
     },
     {
@@ -59,7 +60,8 @@
     {
       id: 'tradeoff', title: 'A costly choice', mins: [27, 31],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Like warm blood: burn energy for control', sub: 'stable temperature, enzymes tuned to it; at a steep cost', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 320], fig: 'insulinBug' },
+        { kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Like warm blood: burn energy for control', sub: 'stable temperature, enzymes tuned to it; at a steep cost', at: 0 },
         { t: 'Bacteria will make any protein you hand them: insulin from a plasmid', at: 0 }] }]
     },
     {
@@ -70,7 +72,8 @@
     {
       id: 'twopercent', title: 'Two percent', mins: [36, 37],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'About 2% of our genome codes for protein', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'twopercent' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'About 2% of our genome codes for protein', at: 0 },
         { t: 'Spliced-out introns just fall apart into nucleotides', at: 0 }] }]
     },
     {
@@ -86,7 +89,8 @@
     {
       id: 'notebook', title: 'Don\'t touch the notebook', mins: [45, 46],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'DNA is the lab notebook; mRNA is the copy you work on', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'notebook' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'DNA is the lab notebook; mRNA is the copy you work on', at: 0 },
         { t: 'Most regulation: how many copies, and how fast they break down', at: 0 }] }]
     },
     {
@@ -95,7 +99,7 @@
       items: [{ kind: 'fig', box: FULL, fig: 'halflife' }]
     },
     {
-      id: 'knobs', title: 'The knobs', mins: [49, 52],
+      id: 'knobs', title: 'Turning a finished mRNA up or down', mins: [49, 52],
       builds: none(5),
       items: [{ kind: 'fig', box: FULL, fig: 'knobs' }]
     }

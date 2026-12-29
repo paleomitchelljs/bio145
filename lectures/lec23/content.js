@@ -56,7 +56,8 @@
     {
       id: 'chain', title: 'Never not alive', mins: [32, 34],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Sperm and egg are alive; so was each cell before them', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'chain' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Sperm and egg are alive; so was each cell before them', at: 0 },
         { t: 'Every cell in you traces back, cell to cell, to the origin of life', sub: 'common ancestry with a raccoon: one cell, long ago, that divided', at: 0 }] }]
     },
     {

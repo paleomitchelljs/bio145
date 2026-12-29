@@ -34,7 +34,8 @@
     {
       id: 'repair', title: 'Repair, again', mins: [18, 21],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Many ways to break DNA, many ways to repair it; not all repairs are equal', at: 0 },
+      items: [{ kind: 'fig', box: [60, 380, 1480, 390], fig: 'mismatch' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Many ways to break DNA, many ways to repair it; not all repairs are equal', at: 0 },
         { t: 'Copy a mismatch and it isn\'t a mismatch anymore', at: 0 }] }]
     },
     {
@@ -60,7 +61,8 @@
     {
       id: 'universal', title: 'One language', mins: [43, 46],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Jellyfish DNA works in E. coli: same codons, same amino acids', at: 0 },
+      items: [{ kind: 'fig', box: [60, 480, 1480, 290], fig: 'universal' },
+        { kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Jellyfish DNA works in E. coli: same codons, same amino acids', at: 0 },
         { t: 'RNA shows up everywhere: DNA is long-term storage', at: 0 },
         { t: 'A eukaryote\'s gene has extra material between the codons that a bacterium can\'t read; the codons themselves translate fine', at: 0 }] }]
     },

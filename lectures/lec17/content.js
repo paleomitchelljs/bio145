@@ -60,7 +60,8 @@
     {
       id: 'chemo', title: 'Everything else', mins: [35, 37],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Chemosynthesis: energy from chemistry, not light', sub: 'hydrothermal vents, cold seeps: bacteria and archaea', at: 0 },
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-46-9-vent.jpg', credit: 'OpenStax Biology 2e, Fig. 46.9 (NOAA), CC BY 4.0', alt: 'Shrimp, squat lobsters and mussels crowded around a hydrothermal vent on the dark sea floor' },
+        { kind: 'points', box: [60, 120, 700, 640], cls: 'big', noLit: true, lines: [{ t: 'Chemosynthesis: energy from chemistry, not light', sub: 'hydrothermal vents, cold seeps: bacteria and archaea', at: 0 },
         { t: 'Most of how microbes make a living, we don\'t know yet', at: 0 }] }]
     },
     {

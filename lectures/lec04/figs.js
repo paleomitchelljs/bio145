@@ -133,7 +133,7 @@
     const run = (x, y, n, dx, dy, cls) => Array.from({ length: n }, (_, i) => bead(x + i * dx, y + i * dy, cls)).join('');
     const amylose = run(80, 220, 12, 30, 0, 'k6s');
     const amylopectin = run(520, 220, 9, 30, 0, 'k6s') + run(610, 194, 4, 22, -26, 'k6s') + run(730, 246, 4, 22, 26, 'k6s');
-    const glycogen = run(1000, 220, 8, 30, 0, 'k4s') + run(1060, 194, 4, 22, -26, 'k4s') + run(1120, 246, 4, 22, 26, 'k4s') + run(1150, 194, 3, 26, -26, 'k4s') + run(1210, 246, 3, 26, 26, 'k4s') + run(1090, 140, 3, 28, -10, 'k4s') + run(1180, 300, 3, 28, 10, 'k4s');
+    const glycogen = run(1000, 220, 8, 30, 0, 'k4s') + run(1015, 194, 3, 15, -26, 'k4s') + run(1075, 142, 3, 30, 0, 'k4s') + run(1165, 194, 2, 15, -26, 'k4s') + run(1210, 168, 2, 30, 0, 'k4s') + run(1045, 246, 4, 15, 26, 'k4s') + run(1105, 298, 2, 30, 0, 'k4s') + run(1165, 246, 2, 15, 26, 'k4s') + run(1210, 272, 2, 30, 0, 'k4s');
     return svg(1480, 460,
       st(0, D.ico('potato', 330, 22, 70, 62) + txt(80, 70, 'plants: starch', 'f-tb') + amylose + txt(80, 390, 'amylose: a chain', 'f-t') + amylopectin + txt(520, 390, 'amylopectin: branched', 'f-t')) +
       st(1, D.ico('mouse', 1310, 10, 70, 60) + D.ico('mushroom', 1385, 12, 58, 58) + txt(1000, 70, 'animals and fungi', 'f-tb') + glycogen + txt(1000, 420, 'glycogen: more branched', 'f-t')));

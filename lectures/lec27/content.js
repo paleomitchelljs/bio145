@@ -37,7 +37,8 @@
     {
       id: 'breeding', title: 'Then the hard part', mins: [15, 17],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'One odd fly: one gene or two? Dominant? Heterozygous?', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'breeding' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'One odd fly: one gene or two? Dominant? Heterozygous?', at: 0 },
         { t: 'Cross it with unrelated flies, then cross the hybrids, and count', at: 0 }] }]
     },
     {
@@ -73,7 +74,8 @@
     {
       id: 'cm', title: 'Why centimorgans', mins: [47, 49],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'They measure what matters for inheritance: how often genes get split up', at: 0 },
+      items: [{ kind: 'fig', box: [60, 440, 1480, 330], fig: 'cm' },
+        { kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'They measure what matters for inheritance: how often genes get split up', at: 0 },
         { t: 'Base pairs don\'t: recombination has hot spots and cold spots', at: 0 }, { t: '50 cM means the same thing in a fly and in you', at: 0 }] }]
     },
     {

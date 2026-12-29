@@ -36,7 +36,7 @@
       txt(1180, 100, 'stroma', 'f-tb') + txt(650, 210, 'lumen (inside)', 'f-tb f-mid') +
       st(0, [[380, 270], [460, 330], [540, 280], [620, 350], [700, 280], [780, 330], [860, 270], [940, 340], [420, 380], [740, 390]].map(([x, y]) => h(x, y)).join('') + txt(650, 420, 'packed in: low pH', 'f-t2 f-mid')) +
       st(1, txt(260, 100, 'from water splitting and the pumping chain', 'f-t2')) +
-      st(2, `<rect class="k3s" x="1040" y="230" width="120" height="120" rx="30"/>` + txt(1100, 300, 'ATP syn.', 'f-t2 f-mid', 'font-size:20px') + arrow(1080, 290, 1260, 290, 'f-ink k3l') +
+      st(2, `<rect class="k3s" x="1040" y="230" width="120" height="120" rx="30"/>` + txt(1180, 235, 'ATP synthase', 'f-t2') + arrow(1080, 290, 1260, 290, 'f-ink k3l') +
         txt(1280, 280, 'ADP + Pᵢ', 'f-t2') + txt(1280, 320, '→ ATP', 'f-tb', 'fill:var(--k3)')) +
       st(3, card(200, 490, 1080, 60, 'f-accsoft') + txt(740, 530, 'the same trick as the mitochondrion: a gradient running down pays for ATP', 'f-t f-mid')));
   };
@@ -72,7 +72,7 @@
   F.angio = () => svg(1480, 600,
     st(0, I('flower', 60, 60, 140, 150) + I('corn', 210, 70, 120, 140) + I('tree', 340, 60, 150, 150) + txt(280, 260, 'angiosperms: ~100 million years ago', 'f-tb f-mid', 'font-size:28px') +
       txt(280, 300, 'flowers, fruits, grasses: 90% of plant species', 'f-t2 f-mid')) +
-    st(1, txt(280, 380, 'more species on land than in the sea, for the first time', 'f-t2 f-mid')) +
+    st(1, txt(280, 400, 'more species on land than', 'f-t f-mid') + txt(280, 438, 'in the sea, for the first time', 'f-t f-mid')) +
     st(2, `<path class="f-thin" d="M560 40V560"/>` + txt(1000, 80, 'the stoma trade-off', 'f-tb f-mid') + I('leaf', 640, 110, 160, 150) + txt(880, 160, 'open: CO₂ in', 'f-t', 'fill:var(--k1)') + txt(880, 200, 'and water out', 'f-t', 'fill:var(--k2)') +
       txt(880, 260, 'water is for the light reactions; CO₂ is for the Calvin cycle', 'f-t2', 'font-size:20px')) +
     st(3, card(600, 320, 840, 230, 'k3s') + txt(1020, 370, 'angiosperms: far more veins per leaf', 'f-tb f-mid') + txt(1020, 415, 'more water in → stomata open more → more water out', 'f-t2 f-mid') +
@@ -95,4 +95,19 @@
     st(1, card(760, 40, 680, 520, 'k5s') + I('cactus', 1030, 60, 140, 170) + txt(1100, 270, 'CAM', 'f-tb f-mid', 'font-size:48px') +
       txt(1100, 330, 'stomata open at night: store CO₂ as acid', 'f-t2 f-mid') + txt(1100, 370, 'closed all day: run the Calvin cycle on it', 'f-t2 f-mid') +
       txt(1100, 440, 'different times', 'f-tb f-mid', 'fill:var(--k5)') + txt(1100, 490, 'cacti, pineapple, agave', 'f-t2 f-mid')));
+
+  /* the three phases as a loop, before the carbons are counted */
+  F.phases = () => {
+    const b = (x, n, t, cls) => `<rect class="${cls}" x="${x}" y="70" width="300" height="110" rx="20"/>` + txt(x + 150, 118, n, 'f-tb f-mid') + txt(x + 150, 156, t, 'f-t2 f-mid');
+    return svg(1480, 340,
+      txt(190, 55, 'CO₂ in', 'f-t f-mid', 'fill:var(--k1)') + b(140, 'fix', 'RuBisCO', 'k1s') + arrow(450, 125, 570, 125) +
+      txt(740, 55, 'ATP, NADPH in', 'f-t f-mid', 'fill:var(--k2)') + b(590, 'reduce', 'makes G3P', 'k6s') + arrow(900, 125, 1020, 125) +
+      txt(1190, 55, 'ATP in', 'f-t f-mid', 'fill:var(--k2)') + b(1040, 'regenerate', 'RuBP again', 'k3s') +
+      `<path class="f-ink2" style="fill:none;stroke-width:4" d="M1190 185V290H290V196"/>` + arrow(290, 220, 290, 192, 'f-ink2') + arrow(740, 185, 740, 240, 'f-ink k3l') + txt(770, 232, 'sugar out', 'f-t', 'fill:var(--k3)'));
+  };
+
+  /* one water out for every link */
+  F.starch = () => svg(1480, 300,
+    [0, 1, 2, 3, 4, 5].map((k) => { const x = 160 + k * 200; return `<polygon class="k6s" points="${[0, 1, 2, 3, 4, 5].map((j) => (x + 58 * Math.cos(j * Math.PI / 3)).toFixed(1) + ',' + (110 + 58 * Math.sin(j * Math.PI / 3)).toFixed(1)).join(' ')}"/>` + txt(x, 119, 'glucose', 'f-t2 f-mid', 'font-size:20px') +
+      (k ? `<path class="f-ink" style="stroke-width:5" d="M${x - 142} 110h84"/><circle cx="${x - 100}" cy="110" r="17" style="fill:var(--board)"/>` + txt(x - 100, 119, 'O', 'f-t f-mid', 'fill:var(--c-o)') + arrow(x - 100, 150, x - 100, 205, 'f-ink k1l') + txt(x - 100, 238, 'H₂O', 'f-t2 f-mid', 'fill:var(--k1)') : ''); }).join(''));
 })();

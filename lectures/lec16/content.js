@@ -36,7 +36,8 @@
     {
       id: 'sofar', title: 'Glucose is gone', mins: [15, 18],
       builds: [{ prompt: 'How many carbons have we gotten rid of?' }, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: '2 CO₂ (acetyl CoA) + 4 CO₂ (cycle) = 6', at: 0 }, { t: 'So far: 4 ATP · 10 NADH · 2 FADH₂', at: 1 }] }]
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'sofar' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: '2 CO₂ (acetyl CoA) + 4 CO₂ (cycle) = 6', at: 0 }, { t: 'So far: 4 ATP · 10 NADH · 2 FADH₂', at: 1 }] }]
     },
     {
       id: 'breath', title: 'Where the carbon goes', mins: [18, 20],
@@ -46,7 +47,8 @@
     {
       id: 'sell', title: 'Selling the cakes', mins: [20, 24],
       builds: [{ prompt: 'What is money for the cell?' }, {}, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'NADH and FADH₂: the cakes', sub: 'worth a lot, but not spendable', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'sell' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'NADH and FADH₂: the cakes', sub: 'worth a lot, but not spendable', at: 0 },
         { t: 'The electron transport chain: where they\'re sold for ATP', at: 1 }, { t: 'On the inner membrane of the mitochondrion', at: 2 }] }]
     },
     {

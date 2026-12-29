@@ -11,8 +11,8 @@
    * o.closed: the notch pinched shut (allosteric inhibitor bound); o.gap: a missing piece (no cofactor yet) */
   const enzyme = (x, y, o) => {
     o = o || {};
-    const notch = o.closed ? 'l40 0l12 -8l12 8l40 0' : 'l34 0l0 46l36 0l0 -46l34 0';
-    let g = `<path class="k1s" style="stroke-width:4" d="M${x - 110} ${y}q0 -40 40 -40l32 0${notch}l32 0q40 0 40 40v90q0 40 -40 40h-140q-40 0 -40 -40z"/>`;
+    const notch = o.closed ? 'l56 0l5 34l18 0l5 -34l56 0' : 'l34 0l0 46l72 0l0 -46l34 0';
+    let g = `<path class="k1s" style="stroke-width:4" d="M${x - 110} ${y}q0 -40 40 -40${notch}q40 0 40 40v90q0 40 -40 40h-140q-40 0 -40 -40z"/>`;
     if (o.side) g += `<path class="f-board2" style="stroke:var(--k1);stroke-width:4" d="M${x + 110} ${y + 30}h-26v40h26"/>`;
     if (o.gap) g += `<rect x="${x - 34}" y="${y + 60}" width="68" height="40" rx="8" style="fill:var(--board);stroke:var(--k1);stroke-width:3;stroke-dasharray:8 6"/>`;
     return g;
@@ -37,9 +37,9 @@
       st(0, `<path class="f-ink" style="stroke-width:5;fill:none" d="${base}"/>` + txt(220, 200, 'reactants', 'f-t f-mid') + txt(1180, 420, 'products', 'f-t f-mid') +
         `<path class="f-ink k3l" style="stroke-width:3;stroke-dasharray:8 8" d="M1260 220V440"/>` + arrow(1260, 380, 1260, 434, 'f-ink k3l') + txt(1275, 330, 'energy out', 'f-t2', 'fill:var(--k3)') +
         `<path class="f-thin" d="M360 220H1290"/>`) +
-      st(1, `<path class="f-ink k2l" style="stroke-width:4" d="M600 220V78"/>` + arrow(600, 120, 600, 76, 'f-ink k2l') + txt(620, 150, 'activation energy', 'f-tb', 'fill:var(--k2)')) +
-      (o.enz ? st(2, `<path class="f-ink k3l" style="stroke-width:6;fill:none;stroke-dasharray:14 10" d="${low}"/>` + txt(700, 260, 'with an enzyme: a lower hump', 'f-tb', 'fill:var(--k3)') +
-        txt(700, 300, 'same start, same finish', 'f-t2'))
+      st(1, `<path class="f-ink k2l" style="stroke-width:4" d="M600 220V78"/>` + arrow(600, 120, 600, 76, 'f-ink k2l') + txt(750, 130, 'activation energy', 'f-tb', 'fill:var(--k2)')) +
+      (o.enz ? st(2, `<path class="f-ink k3l" style="stroke-width:6;fill:none;stroke-dasharray:14 10" d="${low}"/>` + txt(830, 268, 'with an enzyme: a lower hump', 'f-t', 'fill:var(--k3)') +
+        txt(830, 306, 'same start, same finish', 'f-t2'))
         : st(2, `<circle class="k4s" cx="${380}" cy="${190}" r="28"/>` + arrow(330, 190, 360, 190, 'f-ink2') + txt(250, 140, 'a push to get going', 'f-t2 f-mid'))));
   };
 
@@ -75,8 +75,8 @@
     st(0, enzyme(330, 260, { gap: true }) + substrate(330, 100, 'k6s') + txt(330, 450, 'missing a piece: off', 'f-t f-mid', 'fill:var(--k2)')) +
     st(1, arrow(520, 320, 640, 320) + `<circle class="k5" cx="580" cy="250" r="22"/>` + txt(580, 210, 'Mg²⁺, Ca²⁺', 'f-t2 f-mid') +
       enzyme(880, 260) + `<rect class="k5s" x="846" y="320" width="68" height="40" rx="8"/>` + substrate(880, 220) + txt(880, 450, 'piece in: on, at once', 'f-t f-mid', 'fill:var(--k3)')) +
-    st(2, txt(1080, 160, 'cofactors: metal ions', 'f-t') + txt(1080, 200, 'coenzymes: NADH, FADH₂ (carry electrons)', 'f-t2') +
-      txt(1080, 260, 'stored, then let in fast', 'f-t2')));
+    st(2, txt(1080, 160, 'cofactors: metal ions', 'f-t') + txt(1080, 200, 'coenzymes: NADH, FADH₂', 'f-t') + txt(1080, 234, '(they carry electrons)', 'f-t2') +
+      txt(1080, 300, 'stored, then let in fast', 'f-t2')));
 
   /* working conditions: each enzyme has its own peak */
   F.conditions = () => {
@@ -97,14 +97,14 @@
     return svg(1480, 520,
       st(0, mol(130, 'A') + step(130, 1) + mol(420, 'B') + step(420, 2) + mol(710, 'C') + step(710, 3) + mol(1000, 'D')) +
       st(1, txt(420, 340, 'B never piles up', 'f-t2 f-mid') + txt(420, 376, 'used as fast as it\'s made', 'f-t2 f-mid')) +
-      st(2, `<rect x="160" y="110" width="760" height="180" rx="40" style="fill:none;stroke:var(--k5);stroke-width:4;stroke-dasharray:14 10"/>` +
+      st(2, `<rect x="196" y="110" width="728" height="180" rx="40" style="fill:none;stroke:var(--k5);stroke-width:4;stroke-dasharray:14 10"/>` +
         txt(540, 450, 'enzymes in one complex: several steps at once', 'f-t f-mid', 'fill:var(--k5)') + txt(540, 490, 'pyruvate dehydrogenase', 'f-t2 f-mid')));
   };
 
   /* allosteric control: a second site changes the first; the end product shuts off enzyme 1 */
   F.allo = () => svg(1480, 600,
     st(0, enzyme(260, 220, { side: true }) + substrate(260, 120) + txt(260, 420, 'active site on top', 'f-t2 f-mid') + txt(400, 270, 'second site', 'f-t2')) +
-    st(1, arrow(520, 280, 620, 280) + enzyme(820, 220, { side: true, closed: true }) + `<path class="k2s" d="M930 250h40v40h-40z"/>` + txt(820, 420, 'something binds the side: the top closes', 'f-t2 f-mid')) +
+    st(1, arrow(560, 280, 660, 280) + enzyme(820, 220, { side: true, closed: true }) + `<path class="k2s" d="M930 250h40v40h-40z"/>` + txt(820, 420, 'something binds the side: the top closes', 'f-t2 f-mid')) +
     st(2, `<path class="f-thin" d="M40 470H1440"/>` + txt(60, 530, 'A', 'f-tb') + arrow(100, 520, 220, 520) + txt(240, 530, 'B', 'f-tb') + arrow(280, 520, 400, 520) + txt(420, 530, 'C', 'f-tb') +
       arrow(460, 520, 580, 520) + txt(600, 530, 'D', 'f-tb', 'fill:var(--k2)') + txt(155, 505, '1', 'f-t2 f-mid', 'fill:var(--k1)') +
       `<path class="f-ink k2l" style="stroke-width:4;fill:none" d="M620 545C620 590 160 590 160 545"/>` + `<path class="f-ink k2l" style="stroke-width:5" d="M145 548h30"/>` +

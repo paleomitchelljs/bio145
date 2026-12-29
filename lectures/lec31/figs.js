@@ -8,7 +8,7 @@
   const card = (x, y, w, h, cls) => `<rect class="${cls || 'f-card'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/>`;
   const mono = (x, y, s, cls) => txt(x, y, s, cls || 'f-tb f-mid', 'font-family:var(--mono)');
   const line = (d, cls, w) => `<path class="${cls}" style="stroke-width:${w || 8};stroke-linecap:round;fill:none" d="${d}"/>`;
-  const seg = (x, y, w, cls, lab, h) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
+  const seg = (x, y, w, cls, lab, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8" style="fill:var(--board)"/><rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
   /* a T-shaped tRNA: anticodon at the bottom, amino acid on top */
   const trna = (x, y, anti, aa, s) => { s = s || 1;
     return `<g transform="translate(${x} ${y}) scale(${s})">` + `<rect class="k5s" x="-70" y="0" width="140" height="44" rx="14"/>` + `<rect class="k5s" x="-22" y="44" width="44" height="120" rx="10"/>` +
@@ -85,13 +85,25 @@
       st(3, card(40, 470, 1400, 80, 'f-accsoft') + txt(740, 520, 'slow to translate, so keep each copy longer; and tune it copy by copy', 'f-tb f-mid', 'font-size:26px')));
   };
 
-  /* knobs on the mature mRNA */
+  /* what can be tuned on the mature mRNA */
   F.knobs = () => svg(1480, 560,
     `<circle class="k6s" cx="110" cy="200" r="34"/>` + txt(110, 208, 'G', 'f-tb f-mid') + seg(160, 178, 220, 'f-card', '5′ UTR') + seg(380, 178, 460, 'k1s', 'coding') +
     seg(840, 178, 340, 'f-card', '3′ UTR') + seg(1180, 178, 240, 'k5s', 'AAAAAAAA') +
     st(1, card(1080, 280, 360, 130, 'k5s') + txt(1260, 330, 'longer tail:', 'f-tb f-mid') + txt(1260, 370, 'lasts longer', 'f-t2 f-mid')) +
-    st(2, [930, 990, 1050].map((x, k) => `<circle class="${['k1s', 'k3s', 'k6s'][k]}" cx="${x}" cy="150" r="24"/>`).join('') + card(600, 280, 460, 130, 'f-card') + txt(830, 330, '3′ UTR: a landing pad', 'f-tb f-mid') +
+    st(2, [930, 990, 1050].map((x, k) => `<circle class="${['k1s', 'k3s', 'k6s'][k]}" cx="${x}" cy="150" r="24"/>`).join('') + card(600, 280, 460, 130, 'f-card') + txt(830, 330, '3′ UTR: proteins bind here', 'f-tb f-mid', 'font-size:30px') +
       txt(830, 370, 'stability, where it goes, how often it\'s read', 'f-t2 f-mid', 'font-size:20px')) +
     st(3, card(60, 280, 500, 130, 'f-card') + txt(310, 330, '5′ end: mostly', 'f-tb f-mid') + txt(310, 370, 'how often it\'s translated', 'f-t2 f-mid')) +
     st(4, card(60, 450, 1380, 90, 'f-accsoft') + txt(750, 505, 'one protein that binds many mRNAs\' 3′ UTRs: a dial for a whole batch', 'f-tb f-mid', 'font-size:26px')));
+
+  F.pols3 = () => svg(1480, 400, [['I', 'rRNA', 'k5s', 'ribosome'], ['II', 'mRNA', 'k1s', 'spliced-mrna'], ['III', 'tRNA', 'k3s', 'trna']].map(([n, r, c, ic], k) => card(40 + k * 480, 30, 440, 330, c) + txt(260 + k * 480, 90, 'pol ' + n, 'f-tb f-mid') + I(ic, 160 + k * 480, 115, 200, 160) + txt(260 + k * 480, 330, r, 'f-tb f-mid')).join(''));
+
+  F.insulinBug = () => svg(1480, 300, card(60, 60, 280, 110, 'k1s') + txt(200, 125, 'insulin gene', 'f-tb f-mid', 'font-size:28px') + arrow(360, 115, 480, 115) + I('plasmid', 500, 20, 190, 190) + txt(595, 260, 'on a plasmid', 'f-t f-mid') + arrow(720, 115, 840, 115) + I('e-coli', 860, 50, 300, 120) + txt(1010, 260, 'into E. coli', 'f-t f-mid') + arrow(1170, 115, 1260, 115) + I('protein', 1280, 40, 150, 150) + txt(1355, 260, 'insulin', 'f-t f-mid'));
+
+  F.twopercent = () => svg(1480, 300, `<rect class="f-card" x="60" y="90" width="1360" height="90" rx="6" style="stroke:var(--ink-2);stroke-width:3"/><rect x="60" y="90" width="27" height="90" style="fill:var(--k1)"/>` + txt(60, 60, '2%: codes for protein', 'f-tb', 'fill:var(--k1)') + txt(740, 146, 'everything else', 'f-tb f-mid') + txt(740, 230, 'introns, switches, old transposons, RNAs that do other jobs', 'f-t f-mid'));
+
+  F.notebook = () => {
+    const page = (x, y) => `<rect class="f-card" x="${x}" y="${y}" width="120" height="150" rx="6" style="stroke:var(--k1);stroke-width:3"/>` + [0, 1, 2, 3].map((k) => `<path style="stroke:var(--k1);stroke-width:4" d="M${x + 18} ${y + 32 + k * 28}h84"/>`).join('');
+    return svg(1480, 330, `<rect class="k3s" x="120" y="30" width="230" height="230" rx="12" style="stroke-width:5"/><path style="stroke:var(--k3);stroke-width:8" d="M160 30v230"/>` + txt(255, 130, 'DNA', 'f-tb f-mid') + txt(255, 170, 'one, for life', 'f-t2 f-mid') + arrow(380, 145, 560, 145) + txt(470, 125, 'copy', 'f-t2 f-mid') +
+      page(600, 60) + page(760, 60) + page(920, 60) + `<g style="opacity:.35">` + page(1080, 60) + page(1240, 60) + `</g>` + txt(740, 260, 'mRNA: how many copies', 'f-t f-mid') + txt(1220, 260, 'how long they last', 'f-t f-mid'));
+  };
 })();

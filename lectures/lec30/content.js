@@ -27,7 +27,8 @@
     {
       id: 'recap', title: 'The code, again', mins: [3, 5],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Redundant: GGG and GGU are both glycine', at: 0 }, { t: 'Universal: the same anticodon carries the same amino acid in everything', at: 0 }] }]
+      items: [{ kind: 'photo', box: [800, 120, 740, 640], img: 'os-15-4-codon-table.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 15.4 (modification of work by NIH), CC BY 4.0', alt: 'The codon table: 64 codons, 20 amino acids and 3 stops' },
+        { kind: 'points', box: [60, 120, 700, 640], cls: 'big', noLit: true, lines: [{ t: 'Redundant: GGG and GGU are both glycine', at: 0 }, { t: 'Universal: the same anticodon carries the same amino acid in everything', at: 0 }] }]
     },
     {
       id: 'rnas', title: 'RNA does the work', mins: [5, 12],
@@ -82,7 +83,8 @@
     {
       id: 'ribosome', title: 'Out to the ribosome', mins: [47, 50],
       builds: [{}, { prompt: 'The light blue things: what kind of molecule, doing what?' }],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Through a nuclear pore, to a ribosome in the cytoplasm', at: 0 },
+      items: [{ kind: 'fig', box: [60, 440, 1480, 260], fig: 'toRibosome' },
+        { kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'Through a nuclear pore, to a ribosome in the cytoplasm', at: 0 },
         { t: 'Translation works the same in bacteria and in us: only where and when differ', at: 0 }, { t: 'tRNA: anticodon at one end, amino acid at the other', at: 0 },
         { t: 'Write down one question you have about RNA, with your name', at: 1 }] }]
     }

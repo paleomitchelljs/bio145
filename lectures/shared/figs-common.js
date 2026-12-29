@@ -59,8 +59,9 @@
     let g = `<path class="f-ink" style="stroke-width:5" d="M${P.map((p) => p.join(' ')).join('L')}Z"/>`;
     g += `<text class="ch-lab el-O" x="${P[4][0] + 18 * s}" y="${P[4][1] - 4 * s}" style="font-size:${30 * s}px">O</text>`;
     const tag = (p, up, txt, cls) => `<path class="ch-bond" d="M${p[0]} ${p[1]}v${up ? -50 * s : 50 * s}"/><text class="ch-lab ${cls || ''}" x="${p[0]}" y="${p[1] + (up ? -72 : 72) * s}" style="font-size:${26 * s}px">${txt}</text>`;
-    g += tag(P[0], beta, 'OH', 'el-O') + tag(P[0], !beta, 'H') + tag(P[1], false, 'OH', 'el-O') + tag(P[2], true, 'OH', 'el-O') + tag(P[3], false, 'OH', 'el-O') + tag(P[5], true, 'CH₂OH');
-    g += `<text class="f-tm" x="${P[0][0] - 46 * s}" y="${P[0][1] + 8}">1</text><text class="f-tm" x="${P[3][0] + 18 * s}" y="${P[3][1] + 8}">4</text>`;
+    /* carbon 1 is the right corner, next to the ring's O; carbon 4 is the left one */
+    g += tag(P[3], beta, 'OH', 'el-O') + tag(P[3], !beta, 'H') + tag(P[2], false, 'OH', 'el-O') + tag(P[1], true, 'OH', 'el-O') + tag(P[0], false, 'OH', 'el-O') + tag(P[5], true, 'CH₂OH');
+    g += `<text class="f-tm" x="${P[0][0] - 46 * s}" y="${P[0][1] + 8}">4</text><text class="f-tm" x="${P[3][0] + 18 * s}" y="${P[3][1] + 8}">1</text>`;
     return g;
   };
 
@@ -79,7 +80,7 @@
     return svg(1480, 600,
       st(0, `<circle class="k1s" cx="300" cy="300" r="210" style="fill:var(--water-soft)"/><path class="f-ink2" d="M180 200c40-50 110-70 160-60"/>` + txt(300, 560, 'a soap bubble', 'f-t f-mid')) +
       st(1, `<path class="f-dash" d="M470 160L660 60M470 440L660 540"/><rect class="wat" x="660" y="200" width="760" height="190" style="stroke:none"/>` + film +
-        txt(1440, 110, 'air', 'f-t2 f-end') + txt(1440, 300, 'water', 'f-t2 f-end') + txt(1440, 520, 'air', 'f-t2 f-end') +
+        txt(1040, 70, 'air', 'f-t f-mid') + txt(1040, 305, 'water', 'f-t f-mid') + txt(1040, 530, 'air', 'f-t f-mid') +
         txt(700, 580, 'soap: a charged head, one tail', 'f-t2')));
   };
 

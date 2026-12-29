@@ -86,4 +86,8 @@
         txt(1120, 260, 'as few as 2 of 8: shorter than both', 'f-tb f-mid', 'font-size:26px') + txt(1120, 330, 'real height: thousands of loci', 'f-t2 f-mid')) +
       st(3, txt(740, 510, 'many genes, one trait: polygenic. Most traits you measure with a ruler or a scale.', 'f-t f-mid') + txt(740, 555, 'and plasticity on top: North and South Korea split apart in height within a few generations', 'f-t2 f-mid')));
   };
+
+  F.phenotype = () => svg(1480, 330,
+    card(60, 20, 640, 270) + I('man', 110, 50, 110, 215) + txt(260, 90, 'phenotype', 'f-tb') + txt(260, 140, 'height, hair, blood type,', 'f-t2') + txt(260, 175, 'how fast you clear caffeine,', 'f-t2') + txt(260, 210, 'the scar on your knee', 'f-t2') +
+    card(780, 20, 640, 270, 'k5s') + I('dna', 830, 50, 110, 215) + txt(980, 90, 'genotype', 'f-tb') + txt(980, 140, 'Aa  Bb  cc  Dd …', 'f-t2') + txt(980, 175, 'you have to read the DNA', 'f-t2'));
 })();

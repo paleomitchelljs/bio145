@@ -22,7 +22,8 @@
     {
       id: 'dynamic', title: 'What changes', mins: [0.3, 3],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Your genome is fixed; hunger, pain, stress are changes in which proteins your cells make', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'dynamic' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Your genome is fixed; hunger, pain, stress are changes in which proteins your cells make', at: 0 },
         { t: 'Disease, at some level: cells failing to express the right genes', at: 0 }] }]
     },
     {

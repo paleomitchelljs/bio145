@@ -8,7 +8,7 @@
   const card = (x, y, w, h, cls) => `<rect class="${cls || 'f-card'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/>`;
   const line = (d, cls, w) => `<path class="${cls}" style="stroke-width:${w || 8};stroke-linecap:round;fill:none" d="${d}"/>`;
   const mono = (x, y, s, cls, extra) => txt(x, y, s, cls || 'f-tb f-mid', 'font-family:var(--mono)' + (extra ? ';' + extra : ''));
-  const seg = (x, y, w, cls, lab, h) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
+  const seg = (x, y, w, cls, lab, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8" style="fill:var(--board)"/><rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
 
   /* a gel */
   F.gel = () => {
@@ -17,7 +17,7 @@
     return svg(1480, 600,
       st(0, `<rect class="f-card" x="200" y="60" width="760" height="480" rx="12" style="stroke:var(--ink-2);stroke-width:3"/>` + [0, 1, 2, 3, 4, 5].map((k) => `<rect x="${240 + k * 120}" y="80" width="80" height="16" style="fill:var(--ink-2)"/>`).join('') +
         txt(150, 92, '−', 'f-tb f-mid', 'font-size:40px') + txt(150, 540, '+', 'f-tb f-mid', 'font-size:40px') + arrow(1000, 120, 1000, 500) + txt(1030, 300, 'DNA (negative) runs toward +', 'f-t')) +
-      st(1, ladder.map(([bp, y]) => `<rect x="240" y="${y}" width="80" height="10" rx="3" style="fill:var(--k1)"/>` + txt(230, y + 10, bp, 'f-t2', 'text-anchor:end;font-size:18px')).join('') + txt(280, 570, 'ladder', 'f-t2 f-mid', 'font-size:20px')) +
+      st(1, ladder.map(([bp, y]) => `<rect x="240" y="${y}" width="80" height="10" rx="3" style="fill:var(--k1)"/>` + txt(188, y + 11, bp, 'f-t2', 'text-anchor:end;font-size:18px')).join('') + txt(280, 570, 'ladder', 'f-t2 f-mid', 'font-size:20px')) +
       st(2, lanes.map((ys, k) => ys.map((y) => `<rect x="${360 + k * 120}" y="${y}" width="80" height="10" rx="3" style="fill:var(--k3)"/>`).join('')).join('') +
         txt(1030, 360, 'the mesh slows long pieces most:', 'f-t') + txt(1030, 400, 'short run far, long stay near the top', 'f-t2')) +
       st(3, card(1020, 430, 420, 120, 'f-accsoft') + txt(1230, 480, 'a band between the 750 and', 'f-t f-mid') + txt(1230, 515, '1,000 rungs: 750–1,000 bp', 'f-tb f-mid')));
@@ -29,7 +29,7 @@
     st(1, `<rect class="k5s" x="160" y="330" width="600" height="26" rx="4"/>` + txt(800, 350, 'membrane: DNA sticks here', 'f-t')) +
     st(2, [0, 1, 2, 3].map((k) => `<rect class="f-card" x="160" y="${250 - k * 30}" width="600" height="26" rx="4" style="stroke:var(--rule)"/>`).join('') + txt(800, 220, 'paper towels: wick the buffer up', 'f-t') +
       arrow(460, 450, 460, 120, 'f-ink2') + txt(470, 100, 'capillary action carries the DNA up, straight', 'f-t2')) +
-    st(3, card(60, 470, 1360, 70, 'f-accsoft') + txt(740, 515, 'the bands land on the membrane in the same places', 'f-tb f-mid', 'font-size:26px')));
+    st(3, card(60, 470, 1360, 70, 'f-accsoft') + txt(740, 515, 'the bands move onto the membrane, each in its own spot', 'f-tb f-mid', 'font-size:26px')));
 
   /* a probe */
   F.probe = () => svg(1480, 560,
@@ -53,12 +53,13 @@
       top.split('').forEach((b, k) => { g += `<rect x="${x + k * W}" y="${y}" width="${W - 4}" height="44" rx="6" class="k3s"/>` + mono(x + k * W + 25, y + 31, b, 'f-tb f-mid'); });
       bot.split('').forEach((b, k) => { g += `<rect x="${x + k * W}" y="${y + 50}" width="${W - 4}" height="44" rx="6" class="k3s"/>` + mono(x + k * W + 25, y + 81, b, 'f-tb f-mid'); });
       g += `<path class="k2l" style="stroke-width:5;fill:none" d="M${x + cutT * W - 2} ${y - 14}V${y + 47}H${x + cutB * W - 2}V${y + 108}"/>`; return g; };
+    const tiles = (x, y, s, cls) => s.split('').map((b, k) => `<rect x="${x + k * 40}" y="${y}" width="37" height="38" rx="6" class="${cls}"/>` + mono(x + k * 40 + 18.5, y + 28, b, 'f-tb f-mid', 'font-size:26px')).join('');
     return svg(1480, 620,
-      st(0, txt(400, 50, 'a palindrome, DNA-style: each strand reads the same 5′→3′', 'f-t f-mid') + ds(180, 80, 'GAATTC', 'CTTAAG', 1, 5) + txt(560, 230, 'EcoRI: staggered cut', 'f-tb f-mid') +
-        txt(560, 265, 'leaves single-stranded "sticky" ends', 'f-t2 f-mid', 'font-size:20px')) +
+      st(0, txt(440, 50, 'a palindrome, DNA-style: each strand reads the same 5′→3′', 'f-t f-mid') + ds(180, 80, 'GAATTC', 'CTTAAG', 1, 5) + txt(342, 230, 'EcoRI: staggered cut', 'f-tb f-mid') +
+        txt(342, 265, 'leaves single-stranded "sticky" ends', 'f-t2 f-mid', 'font-size:20px')) +
       st(1, ds(860, 80, 'CCCGGG', 'GGGCCC', 3, 3) + txt(1020, 230, 'SmaI: straight cut', 'f-tb f-mid') + txt(1020, 265, 'blunt ends', 'f-t2 f-mid', 'font-size:20px')) +
-      st(2, mono(330, 360, 'G      AATTC', 'f-t f-mid') + mono(330, 400, 'CTTAA      G', 'f-t f-mid') + arrow(500, 380, 640, 380) + txt(570, 350, 'any two', 'f-t2 f-mid', 'font-size:18px') +
-        mono(820, 360, 'G AATTC', 'f-tb f-mid') + mono(820, 400, 'CTTAA G', 'f-tb f-mid') + txt(1100, 380, 'the overhangs pair up;', 'f-t') + txt(1100, 420, 'ligase seals the backbone', 'f-t')) +
+      st(2, tiles(90, 325, 'G', 'k3s') + tiles(90, 369, 'CTTAA', 'k3s') + tiles(270, 325, 'AATTC', 'k1s') + tiles(270 + 160, 369, 'G', 'k1s') + arrow(500, 365, 640, 365) + txt(570, 345, 'any two', 'f-t2 f-mid', 'font-size:20px') +
+        tiles(680, 325, 'G', 'k3s') + tiles(720, 325, 'AATTC', 'k1s') + tiles(680, 369, 'CTTAA', 'k3s') + tiles(880, 369, 'G', 'k1s') + txt(980, 355, 'the overhangs pair up;', 'f-t') + txt(980, 397, 'ligase seals the backbone', 'f-t')) +
       st(3, card(60, 470, 1360, 120, 'f-accsoft') + txt(740, 520, 'it cuts that sequence wherever it occurs, in any DNA:', 'f-t f-mid') + txt(740, 560, 'so pieces from different sources fit together', 'f-tb f-mid', 'font-size:28px')));
   };
 

@@ -51,7 +51,8 @@
     {
       id: 'mutants', title: 'You are a mutant', mins: [39, 42],
       builds: [{ prompt: 'What do we call it when repair fails?' }, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'A failed repair is a mutation; cancer is one rare outcome', at: 0 },
+      items: [{ kind: 'fig', box: [60, 440, 1480, 330], fig: 'mutants' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'A failed repair is a mutation; cancer is one rare outcome', at: 0 },
         { t: 'Every allele began as a mutation', sub: 'you carry dozens that neither parent has, plus theirs, plus your grandparents\'…', at: 1 }] }]
     },
     {
@@ -67,7 +68,8 @@
     {
       id: 'next', title: 'Friday', mins: [51, 52],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'A bacterium\'s chromosome is a circle; ours are lines', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'ends' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'A bacterium\'s chromosome is a circle; ours are lines', at: 0 },
         { t: 'The ends of a line can\'t be fully copied: telomeres', at: 0 }] }]
     }
   ];

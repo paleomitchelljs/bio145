@@ -90,4 +90,14 @@
       st(3, row(340, 'amino acid', aa, 'k6s') + txt(1060, 378, 'from the codon chart, using mRNA', 'f-t2', 'font-size:20px')) +
       st(4, card(40, 440, 1400, 100, 'f-accsoft') + txt(740, 485, '64 codons, 20 amino acids: lots of redundancy', 'f-tb f-mid') + txt(740, 525, 'AUG starts (methionine); UAA, UAG, UGA stop', 'f-t2 f-mid')));
   };
+
+  /* fix it before the copy, or it stops being a mismatch */
+  F.mismatch = () => {
+    const p = (x, y, a, b, cls) => card(x, y, 170, 80, cls || 'f-card') + mono(x + 85, y + 53, a + '–' + b, 'f-tb f-mid');
+    return svg(1480, 360, p(60, 130, 'G', 'T', 'k2s') + txt(145, 250, 'a mismatch', 'f-t f-mid') + arrow(250, 150, 420, 80) + txt(300, 85, 'repaired', 'f-t2 f-mid', 'fill:var(--k3)') + p(440, 30, 'G', 'C', 'k3s') + txt(640, 82, 'back to normal', 'f-t') +
+      arrow(250, 190, 420, 260) + txt(300, 262, 'copied', 'f-t2 f-mid', 'fill:var(--k2)') + p(440, 220, 'G', 'C', 'k3s') + p(640, 220, 'A', 'T', 'k6s') + txt(840, 255, 'both pair perfectly:', 'f-t') + txt(840, 292, 'nothing left to spot. A mutation.', 'f-t', 'fill:var(--k2)'));
+  };
+
+  F.universal = () => svg(1480, 300, card(60, 60, 330, 120, 'k3s') + txt(225, 112, 'jellyfish gene', 'f-tb f-mid', 'font-size:28px') + txt(225, 150, 'for a glowing protein', 'f-t2 f-mid') + arrow(410, 120, 540, 120) + I('e-coli', 560, 50, 340, 130) + txt(730, 230, 'E. coli reads it', 'f-t f-mid') + arrow(920, 120, 1050, 120) +
+    `<ellipse cx="1240" cy="115" rx="160" ry="58" style="fill:#7be07b;stroke:var(--k3);stroke-width:4"/>` + txt(1240, 230, 'and glows green', 'f-t f-mid'));
 })();

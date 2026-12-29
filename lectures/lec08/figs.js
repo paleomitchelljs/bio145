@@ -136,7 +136,7 @@
   /* DNA codes for proteins; proteins make everything else */
   F.dnaOnly = () => svg(1480, 480,
     `<rect class="k1s" x="60" y="190" width="220" height="90" rx="16"/>` + txt(170, 245, 'DNA', 'f-tb f-mid') + arrow(290, 235, 420, 235) + txt(355, 210, 'codes for', 'f-tm f-mid') +
-    I('protein', 445, 180, 120, 120) + txt(510, 330, 'proteins', 'f-t f-mid') + arrow(600, 235, 760, 140) + arrow(600, 235, 760, 330) + txt(680, 160, 'which build', 'f-tm f-mid') +
+    I('protein', 445, 180, 120, 120) + txt(510, 330, 'proteins', 'f-t f-mid') + arrow(600, 235, 760, 140) + arrow(600, 235, 760, 330) + txt(610, 140, 'which build', 'f-t2 f-mid') +
     hexes(800, 130, 4, 20) + txt(980, 140, 'sugars', 'f-t') + `<path class="f-ink" style="stroke:var(--lipid);stroke-width:6;fill:none" d="M800 330l24-14 24 14 24-14 24 14 24-14 24 14"/>` + txt(980, 340, 'lipids', 'f-t') +
     txt(740, 440, 'no gene for a sugar, a fat, or a steroid', 'f-t2 f-mid'));
 
@@ -196,9 +196,9 @@
   /* gold and dollars: the mitochondrion exchanges, the chloroplast mines, light keeps it going */
   F.money = () => svg(1500, 600,
     st(0, `<circle class="k6s" cx="620" cy="240" r="70"/>` + txt(620, 252, 'glucose', 'f-tb f-mid') + txt(620, 350, 'gold', 'f-t2 f-mid')) +
-    st(1, arrow(700, 240, 860, 240) + I('mitochondrion', 880, 170, 260, 140) + txt(1010, 140, 'mitochondrion', 'f-tb f-mid') + txt(1010, 350, 'trades gold for cash', 'f-t2 f-mid') +
+    st(1, arrow(700, 240, 860, 240) + I('mitochondrion', 880, 170, 260, 140) + txt(1010, 150, 'mitochondrion', 'f-tb f-mid') + txt(1010, 110, 'trades gold for cash', 'f-t2 f-mid') +
       arrow(1160, 240, 1290, 240) + `<rect class="k1s" x="1300" y="190" width="160" height="100" rx="16"/>` + txt(1380, 252, 'ATP', 'f-tb f-mid') + txt(1380, 350, 'dollars', 'f-t2 f-mid') + txt(780, 220, '+ O₂', 'f-t2 f-mid')) +
-    st(2, I('chloroplast', 60, 170, 280, 150) + txt(200, 150, 'chloroplast', 'f-tb f-mid') + txt(200, 350, 'mines the gold', 'f-t2 f-mid') + arrow(360, 240, 540, 240) +
-      I('sun', 150, 20, 90, 90) + arrow(200, 110, 200, 150, 'f-ink k6l') + txt(260, 75, 'light', 'f-t')) +
+    st(2, I('chloroplast', 60, 190, 280, 135) + txt(200, 182, 'chloroplast', 'f-tb f-mid') + txt(60, 350, 'mines', 'f-t2') + txt(60, 380, 'the gold', 'f-t2') + arrow(360, 240, 540, 240) +
+      I('sun', 155, 0, 90, 90) + arrow(200, 96, 200, 144, 'f-ink k6l') + txt(260, 55, 'light', 'f-t')) +
     st(3, `<path class="f-ink2" style="fill:none" d="M1010 310C1010 520 200 520 200 330"/>` + arrow(206, 360, 200, 326, 'f-ink2') + txt(600, 500, 'CO₂ + H₂O back', 'f-t2 f-mid') + txt(450, 220, '+ O₂', 'f-t2 f-mid')));
 })();

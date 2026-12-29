@@ -68,6 +68,15 @@ chapter 1 PowerPoint used.
 | os-9-8-receptor-tyrosine-kinase.jpg | 9.8 | OpenStax | lecture 12 |
 | os-9-12-camp.jpg | 9.12 | OpenStax | lecture 12 |
 | os-9-15-mouse-foot.jpg | 9.15 | modification of work by Michal Mañas | lecture 12 |
+| os-10-6-mitosis.jpg | 10.6 | Rao, A., Hawkins, A. and Fletcher, S., Department of Biology, Texas A&M University (resized) | lecture 21 |
+| os-10-7-kinetochore.jpg | 10.7 | OpenStax | lecture 22 |
+| os-13-5-karyotype.jpg | 13.5 | Andreas Blozer et al. | lecture 21 |
+| os-13-11-inversion.jpg | 13.11 | OpenStax | lecture 32 |
+| os-14-9-gel.jpg | 14.9 | James Jacob, Tompkins Cortland Community College (resized) | lecture 34 |
+| os-15-4-codon-table.jpg | 15.4 | modification of work by NIH | lecture 30 |
+| os-25-23b-fern-gametophyte.jpg | 25.23 (panel b) | modification of work by "Vlmastra"/Wikimedia Commons (cropped) | lecture 24 |
+| os-43-3-hydra-budding.jpg | 43.3 | OpenStax | lecture 22 |
+| os-46-9-vent.jpg | 46.9 | National Oceanic and Atmospheric Administration (NOAA) | lecture 17 |
 
 Two figures are from OpenStax, _Anatomy and Physiology 2e_ (CC BY 4.0), and came already in JM's PowerPoints:
 `osap-12-voltage-gated-channel.jpg`, the voltage-gated channel figure in section 12.5, "The Action Potential" (lecture 11), and
@@ -148,7 +157,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | adipocyte.svg | Adipocyte (Fat Cell) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 16, lecture 17, homework 17 |
 | adp.svg | adp | Bioicons (Simon Dürr) | CC0-1.0 | lecture 13, homework 13 |
 | adrenal-glands.svg | Adrenal Glands | BioCartoon (Joseph Rich) | CC0-1.0 | homework 12 |
-| agarose-gel.svg | Agarose Gel | BioCartoon (Joseph Rich) | CC0-1.0 | homework 34 |
+| agarose-gel.svg | Agarose Gel | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 35, homework 34 |
 | apoptotic-cell.svg | Apoptotic Cell | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | artery.svg | Blood Vessel (Artery Cross-Section) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 15 |
 | atp.svg | atp | Bioicons (Simon Dürr) | CC0-1.0 | lecture 4, lecture 13, homework 9, homework 11, homework 13 |
@@ -169,13 +178,13 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | c-elegans.svg | C. elegans | BioCartoon (Joseph Rich) | CC0-1.0 | homework 32 |
 | cactus.svg | Cactus | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 17, lecture 19, homework 19 |
 | candle.svg | Candle | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 7, lecture 14, lecture 15, homework 1 |
-| cardiomyocyte.svg | Cardiomyocyte | BioCartoon (Joseph Rich) | CC0-1.0 | homework 11 |
+| cardiomyocyte.svg | Cardiomyocyte | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 22, homework 11 |
 | cat.svg | Cat | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13, homework 32 |
 | cell-metaphase.svg | Cell in Mitosis (Metaphase) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 21, homework 21, homework 22, homework 23 |
 | centrosome.svg | Centrosome | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 8, lecture 9, lecture 22, homework 8 |
 | cheese-wedge.svg | Cheese Wedge | BioCartoon (Joseph Rich) | CC0-1.0 | homework 4 |
 | chef.svg | Chef (Woman) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13, lecture 29 |
-| child.svg | Child | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, homework 23 |
+| child.svg | Child | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 28, homework 23 |
 | chimpanzee.svg | Chimpanzee | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | chloroplast.svg | Chloroplast | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7, lecture 8, lecture 9, lecture 13, lecture 18, homework 2, homework 7, homework 8, homework 18 |
 | chromosome.svg | chromosome blue | Bioicons (Servier) | CC-BY-3.0 | lecture 21, homework 21, homework 22, homework 23, homework 27, homework 28 |
@@ -188,9 +197,9 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | corn.svg | Corn | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 19, lecture 24, homework 19 |
 | dendritic-cell.svg | Dendritic Cell | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | die-dice.svg | Die (Dice) | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
-| dna.svg | DNA double helix | Bioicons (James-Lloyd) | CC0-1.0 | lecture 1, homework 6, homework 7, homework 14, homework 21, homework 23, homework 28, homework 29, homework 36 |
+| dna.svg | DNA double helix | Bioicons (James-Lloyd) | CC0-1.0 | lecture 1, lecture 26, homework 6, homework 7, homework 14, homework 21, homework 23, homework 28, homework 29, homework 36 |
 | dog.svg | Dog | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 26, homework 3, homework 26 |
-| e-coli.svg | Escherichia coli | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 7, lecture 15, lecture 17, lecture 21, lecture 23, lecture 29, lecture 31, shared figures, homework 1, homework 7, homework 14, homework 15, homework 17, homework 19, homework 22, homework 29, homework 30, homework 31, homework 33, homework 34, homework 36 |
+| e-coli.svg | Escherichia coli | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 7, lecture 15, lecture 17, lecture 21, lecture 23, lecture 29, lecture 31, lecture 35, shared figures, homework 1, homework 7, homework 14, homework 15, homework 17, homework 19, homework 22, homework 29, homework 30, homework 31, homework 33, homework 34, homework 36 |
 | earthworm.svg | Earthworm | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | egg.svg | Egg | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 6, lecture 7, lecture 24, lecture 32, homework 5 |
 | eight-cell-embryo.svg | Eight-Cell Embryo | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
@@ -207,7 +216,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | flower.svg | Flower | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 16, lecture 19, lecture 21, lecture 23, homework 19, homework 23, homework 24, homework 25 |
 | fly.svg | Fruit Fly (Drosophila) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 22, homework 27, homework 32 |
 | four-cell-embryo.svg | Four-Cell Embryo | BioCartoon (Joseph Rich) | CC0-1.0 | homework 12 |
-| frog.svg | Frog | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 17, lecture 32 |
+| frog.svg | Frog | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 17, lecture 24, lecture 32 |
 | fructose.svg | Fructose | Reactome Icon Library (Cristoffer Sevilla) | CC-BY-4.0 | lecture 4, lecture 13, homework 4 |
 | fruit-fly-drosophila.svg | Fruit Fly (Drosophila) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 27 |
 | gear.svg | Gear | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13 |
@@ -215,7 +224,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | gecko-side.svg | Gecko (Side) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 9 |
 | gila-monster.svg | Heloderma suspectum | PhyloPic (Nicolas Mongiardino Koch) | CC0-1.0 | lecture 15 |
 | giraffe.svg | Giraffe | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7 |
-| glucose.svg | Glucose | Reactome Icon Library (Cristoffer Sevilla) | CC-BY-4.0 | lecture 4, lecture 8, lecture 9, lecture 10, lecture 13, lecture 14, lecture 16, lecture 17, homework 4, homework 13 |
+| glucose.svg | Glucose | Reactome Icon Library (Cristoffer Sevilla) | CC-BY-4.0 | lecture 4, lecture 8, lecture 9, lecture 10, lecture 13, lecture 14, lecture 16, lecture 17, lecture 18, lecture 19, homework 4, homework 13 |
 | golgi-apparatus.svg | Golgi Apparatus | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 8, lecture 31, homework 8 |
 | gpcr.svg | G Protein-Coupled Receptor (GPCR) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 12, homework 10, homework 12 |
 | group-3.svg | Group of 3 People (Mixed) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 12, homework 12, homework 35 |
@@ -251,7 +260,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | macrophage.svg | Macrophage | BioCartoon (Joseph Rich) | CC0-1.0 | homework 11 |
 | magnet.svg | Magnet | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13, lecture 16 |
 | maize-corn.svg | Maize (Corn) | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
-| man.svg | Man | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 7, lecture 12, lecture 13, lecture 16, lecture 17, lecture 21, lecture 23, lecture 25, lecture 31, lecture 32, lecture 35, homework 12, homework 23 |
+| man.svg | Man | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 7, lecture 12, lecture 13, lecture 16, lecture 17, lecture 21, lecture 23, lecture 25, lecture 26, lecture 28, lecture 31, lecture 32, lecture 35, homework 12, homework 23 |
 | manhattan-plot.svg | Manhattan Plot | BioCartoon (Joseph Rich) | CC0-1.0 | homework 35 |
 | mass-spectrometer.svg | Mass Spectrometer | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 36, homework 36 |
 | mast-cell.svg | Mast Cell | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
@@ -260,7 +269,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | micropipette.svg | Micropipette | BioCartoon (Joseph Rich) | CC0-1.0 | homework 34 |
 | microtubule.svg | Microtubule | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 9, homework 5, homework 9 |
 | milk-carton.svg | Milk Carton | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 4, lecture 24, homework 3, homework 33 |
-| mitochondrion.svg | Mitochondrion | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7, lecture 8, lecture 9, lecture 13, lecture 15, homework 2, homework 7, homework 8, homework 15, homework 16, homework 17, homework 28 |
+| mitochondrion.svg | Mitochondrion | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7, lecture 8, lecture 9, lecture 13, lecture 15, lecture 16, homework 2, homework 7, homework 8, homework 15, homework 16, homework 17, homework 28 |
 | monocyte.svg | Monocyte | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | morula.svg | Morula | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | mouse.svg | Mouse (Sitting) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 4, lecture 32, lecture 35, homework 16, homework 32 |
@@ -269,9 +278,9 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | nadh.svg | NADH | Reactome Icon Library (Cristoffer Sevilla) | CC-BY-4.0 | lecture 14, homework 16 |
 | natural-killer-nk-cell.svg | Natural Killer (NK) Cell | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | nervous-tissue.svg | Nervous Tissue | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
-| neuron.svg | Neuron | BioCartoon (Joseph Rich) | CC0-1.0 | homework 5, homework 9, homework 12 |
+| neuron.svg | Neuron | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 22, homework 5, homework 9, homework 12 |
 | neutrophil.svg | Neutrophil | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 22 |
-| nuclear-pore.svg | Nuclear Envelope and Nuclear Pore | BioCartoon (Joseph Rich) | CC0-1.0 | homework 8, homework 32 |
+| nuclear-pore.svg | Nuclear Envelope and Nuclear Pore | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 30, homework 8, homework 32 |
 | nucleosome.png | single nucleosome | Bioicons (Xi-Chen) | CC0-1.0 | lecture 21, lecture 33, homework 21, homework 33, homework 36 |
 | onion.svg | Onion | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 21 |
 | oocyte.svg | Oocyte | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 23, lecture 24, homework 23, homework 24, homework 32 |
@@ -282,7 +291,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | oven.svg | Oven | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13 |
 | pancreas.svg | Pancreas | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 21, homework 5, homework 11, homework 12, homework 30 |
 | parrot.svg | Parrot | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1 |
-| pcr-thermocycler.svg | PCR Thermocycler | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 34, homework 34 |
+| pcr-thermocycler.svg | PCR Thermocycler | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 34, lecture 35, homework 34 |
 | penguin-toboggan.svg | Penguin (Tobogganing) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13 |
 | peroxisome.svg | Peroxisome | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 8, homework 8 |
 | phosphate.svg | inorganic phosphate | Bioicons (Simon Dürr) | CC0-1.0 | lecture 5, lecture 6, lecture 13, homework 3, homework 4, homework 13 |
@@ -293,13 +302,13 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | planarian.svg | Planarian | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 23 |
 | plant-cell.svg | Plant Cell | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7, lecture 18, shared figures, homework 7, homework 8, homework 9, homework 11, homework 18, homework 22 |
 | plasma-cell.svg | Plasma Cell | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
-| plasmid.svg | Plasmid | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 34, lecture 36, homework 31, homework 34 |
+| plasmid.svg | Plasmid | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 31, lecture 34, lecture 36, homework 31, homework 34 |
 | platelet.svg | Platelet | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | poly-a-tail.svg | Poly(A) Tail | BioCartoon (Joseph Rich) | CC0-1.0 | homework 30, homework 31 |
-| potato.svg | Potato | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 4, homework 4 |
+| potato.svg | Potato | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 4, lecture 18, homework 4 |
 | pre-mrna.svg | Pre-mRNA | BioCartoon (Joseph Rich) | CC0-1.0 | homework 30, homework 31, homework 36 |
 | prokaryote.svg | Average prokaryote cell unlabled | Bioicons (Mariana RuizVillareal) | CC0-1.0 | lecture 7, homework 7 |
-| protein.svg | Protein (Generic) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7, lecture 8, lecture 15, lecture 17, lecture 29, lecture 34, lecture 36, homework 4, homework 13, homework 17, homework 23, homework 36 |
+| protein.svg | Protein (Generic) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7, lecture 8, lecture 15, lecture 17, lecture 29, lecture 31, lecture 34, lecture 36, homework 4, homework 13, homework 17, homework 23, homework 36 |
 | red-blood-cell.svg | Red Blood Cell | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 2, lecture 18, lecture 22, lecture 26, lecture 36, homework 3, homework 5, homework 26, homework 36 |
 | replication-fork.svg | Replication Fork | BioCartoon (Joseph Rich) | CC0-1.0 | homework 29 |
 | ribosome.svg | Ribosome | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 6, lecture 8, lecture 29, lecture 30, lecture 31, homework 7, homework 8, homework 30, homework 31 |
@@ -310,7 +319,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | rough-er.svg | Rough Endoplasmic Reticulum | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 8, lecture 31, homework 8 |
 | rtk.svg | Receptor Tyrosine Kinase | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 12, homework 12 |
 | ruler.svg | Ruler | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7 |
-| salamander.svg | Salamander | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 9, lecture 17, lecture 21 |
+| salamander.svg | Salamander | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 9, lecture 17, lecture 21, lecture 24 |
 | salmon.svg | Salmon | BioCartoon (Joseph Rich) | CC0-1.0 | homework 3, homework 4 |
 | screwdriver.svg | Screwdriver | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 14 |
 | ship.svg | Ship | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7 |
@@ -330,7 +339,7 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | soap.svg | Soap | BioCartoon (Joseph Rich) | CC0-1.0 | homework 3 |
 | sperm.svg | Sperm Cell | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 23, lecture 24, homework 1, homework 23, homework 24, homework 32 |
 | spinal-cord-cross-section.svg | Spinal Cord (Cross-Section) | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
-| spliced-mrna.svg | Spliced mRNA and Intron Lariat | BioCartoon (Joseph Rich) | CC0-1.0 | homework 30 |
+| spliced-mrna.svg | Spliced mRNA and Intron Lariat | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 31, homework 30 |
 | squid.svg | Squid | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 7 |
 | stem-cell.svg | Stem Cell | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 2, lecture 7, homework 7, homework 8, homework 21, homework 22, homework 29, homework 30, homework 31 |
 | stomach.svg | Stomach | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 14 |
@@ -353,6 +362,6 @@ BioArt (public domain) and PhyloPic silhouettes (CC0). The full credit line for 
 | virus.svg | Coronavirus | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 7, lecture 32, homework 1, homework 32 |
 | volcano-plot.svg | Volcano Plot | BioCartoon (Joseph Rich) | CC0-1.0 | (not used yet) |
 | weightlifter.svg | Weightlifter (Man) | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 13, lecture 26 |
-| woman.svg | Woman | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 12, lecture 35, homework 23 |
-| zebrafish.svg | Zebrafish | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 32, lecture 35, homework 32 |
+| woman.svg | Woman | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 12, lecture 28, lecture 35, homework 23 |
+| zebrafish.svg | Zebrafish | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 24, lecture 32, lecture 35, homework 32 |
 | zygote.svg | Zygote | BioCartoon (Joseph Rich) | CC0-1.0 | lecture 1, lecture 23, lecture 25, lecture 32, homework 23 |

@@ -31,7 +31,8 @@
     {
       id: 'phenotype', title: 'Phenotype', mins: [10, 12],
       builds: [{ prompt: 'Anyone dye their hair? What\'s your hair phenotype?' }],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Phenotype: anything you can observe about an organism', sub: 'dyed hair, a lost leg: still phenotype, just not inherited', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'phenotype' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Phenotype: anything you can observe about an organism', sub: 'dyed hair, a lost leg: still phenotype, just not inherited', at: 0 },
         { t: 'Genotype: the alleles it carries', at: 0 }] }]
     },
     {

@@ -54,7 +54,7 @@
       st(0, `<path class="f-ink" style="stroke-width:3" d="M110 60V410H1340"/>` + txt(725, 450, 'position along the genome, chromosome by chromosome', 'f-t2 f-mid') +
         `<text class="f-t2" transform="translate(70 235) rotate(-90)" text-anchor="middle">−log₁₀ p (strength)</text>`) +
       st(1, dots + txt(130, 45, 'one trait, measured in thousands of sequenced people', 'f-t2', 'font-size:20px')) +
-      st(2, `<path class="k2l" style="stroke-width:3;stroke-dasharray:10 8" d="M110 ${Y(7.3)}H1340"/>` + txt(1340, Y(7.3) - 12, 'p &lt; 5 × 10⁻⁸: millions of tests, so a tiny cutoff', 'f-t2', 'text-anchor:end;font-size:20px')) +
+      st(2, `<path class="k2l" style="stroke-width:3;stroke-dasharray:10 8" d="M110 ${Y(7.3)}H1340"/>` + txt(1340, Y(7.3) - 12, 'p &lt; 5 × 10⁻⁸', 'f-tb f-end', 'font-size:26px') + txt(1340, Y(7.3) + 30, 'millions of tests, so a tiny cutoff', 'f-t2 f-end', 'font-size:20px')) +
       st(3, card(300, 490, 880, 80, 'f-accsoft') + txt(740, 540, 'peaks: loci associated with the trait. Only associated.', 'f-tb f-mid', 'font-size:26px')));
   };
 
@@ -80,10 +80,12 @@
     const prof = (k) => Array.from({ length: 60 }, (_, i) => { let v = 0.9 - k * 0.15 + 0.08 * Math.sin(i * 0.9 + k); if (i > 18 && i < 26) v = 0.97; if (i > 40 && i < 45) v = 0.15; return Math.max(0.05, Math.min(1, v)); });
     return svg(1480, 600,
       st(0, sp.map((s, k) => txt(200, 120 + k * 110, s, 'f-tb', 'text-anchor:end') + prof(k).map((v, i) => `<rect x="${230 + i * 19}" y="${130 + k * 110 - v * 80}" width="15" height="${v * 80}" class="k3s"/>`).join('')).join('') +
-        txt(800, 40, 'how similar each species is to the human genome, along one stretch', 'f-t2 f-mid')) +
-      st(1, `<rect x="${230 + 19 * 19 - 4}" y="40" width="${7 * 19 + 4}" height="470" rx="8" style="fill:none;stroke:var(--k1);stroke-width:4"/>` + txt(230 + 22.5 * 19, 540, 'the same even in fish:', 'f-t f-mid') +
+        txt(800, 24, 'how similar each species is to the human genome, along one stretch', 'f-t2 f-mid')) +
+      st(1, `<rect x="${230 + 19 * 19 - 4}" y="42" width="${7 * 19 + 4}" height="468" rx="8" style="fill:none;stroke:var(--k1);stroke-width:4"/>` + txt(230 + 22.5 * 19, 540, 'the same even in fish:', 'f-t f-mid') +
         txt(230 + 22.5 * 19, 575, 'barely changing: important', 'f-t2 f-mid')) +
-      st(2, `<rect x="${230 + 41 * 19 - 4}" y="40" width="${4 * 19 + 4}" height="470" rx="8" style="fill:none;stroke:var(--k2);stroke-width:4"/>` + txt(230 + 43 * 19, 540, 'human differs from everything:', 'f-t f-mid') +
+      st(2, `<rect x="${230 + 41 * 19 - 4}" y="42" width="${4 * 19 + 4}" height="468" rx="8" style="fill:none;stroke:var(--k2);stroke-width:4"/>` + txt(230 + 43 * 19, 540, 'human differs from everything:', 'f-t f-mid') +
         txt(230 + 43 * 19, 575, 'changing fast; worth a look', 'f-t2 f-mid')));
   };
+
+  F.stackIcons = () => svg(1480, 330, [['pcr-thermocycler', 'polymerase', 'a hot-spring bacterium'], ['agarose-gel', 'agarose', 'seaweed'], ['e-coli', 'restriction enzymes', 'bacteria']].map(([ic, a, b], k) => card(40 + k * 480, 20, 440, 290) + I(ic, 160 + k * 480, 40, 200, 140) + txt(260 + k * 480, 230, a, 'f-tb f-mid') + txt(260 + k * 480, 272, 'from ' + b, 'f-t2 f-mid')).join(''));
 })();

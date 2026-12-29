@@ -43,16 +43,16 @@
   F.dose = () => svg(1480, 560,
     st(0, flower(160, 160, 'R') + flower(360, 160, 'K') + flower(560, 160, 'W') + txt(160, 280, '2 copies', 'f-t2 f-mid') + txt(360, 280, '1 copy', 'f-t2 f-mid') + txt(560, 280, 'none', 'f-t2 f-mid') +
       txt(360, 340, 'dose-dependent: in between', 'f-tb f-mid', 'font-size:28px')) +
-    st(1, `<path class="f-thin" d="M740 40V520"/>` + I('human-brain', 820, 80, 180, 160) + txt(1160, 120, 'Huntington\'s', 'f-tb') + txt(1160, 170, 'one allele makes a poison', 'f-t2') +
+    st(1, `<path class="f-thin" d="M740 40V370"/>` + I('human-brain', 820, 80, 180, 160) + txt(1160, 120, 'Huntington\'s', 'f-tb') + txt(1160, 170, 'one allele makes a poison', 'f-t2') +
       txt(1160, 210, 'one copy is enough: dominant', 'f-t2') + txt(1160, 280, 'acts around 40,', 'f-t2') + txt(1160, 315, 'after most people have had kids', 'f-t2')) +
     st(2, card(40, 400, 1400, 120, 'f-accsoft') + txt(740, 450, 'a bad allele lasts if it\'s harmless in heterozygotes, mild, or late', 'f-t f-mid') + txt(740, 490, 'a carrier: one working copy, one broken', 'f-t2 f-mid')));
 
   /* one gene, two bodies */
-  F.mc1r = () => svg(1480, 480,
-    st(0, `<rect class="k1s" x="560" y="60" width="360" height="80" rx="16"/>` + txt(740, 112, 'MC1R, one sequence', 'f-tb f-mid') + txt(740, 190, 'in a test tube: no hair, no color', 'f-t2 f-mid')) +
+  F.mc1r = () => svg(1480, 510,
+    st(0, `<rect class="k1s" x="560" y="60" width="360" height="80" rx="16"/>` + txt(740, 112, 'MC1R, one sequence', 'f-tb f-mid') + txt(740, 40, 'in a test tube: no hair, no color', 'f-t2 f-mid')) +
     st(1, arrow(640, 150, 400, 250) + I('man', 250, 240, 120, 200) + txt(380, 340, 'a man: reddish hair', 'f-t')) +
     st(2, arrow(840, 150, 1080, 250) + I('gecko', 1060, 250, 180, 150) + txt(1080, 430, 'a lizard: white scales', 'f-t')) +
-    st(3, txt(740, 460, 'a gene makes a protein; the body around it decides what that does', 'f-tb f-mid', 'font-size:28px')));
+    st(3, txt(740, 495, 'a gene makes a protein; the body around it decides what that does', 'f-tb f-mid', 'font-size:28px')));
 
   /* many alleles: many ways to break one protein */
   F.alleles = () => svg(1480, 520,
@@ -67,4 +67,23 @@
     st(1, card(360, 100, 500, 240, 'k3s') + txt(610, 160, 'homozygous', 'f-tb f-mid') + txt(610, 210, 'the same allele from each parent', 'f-t2 f-mid') + `<rect class="k5s" x="470" y="250" width="280" height="22" rx="11"/><rect class="k5s" x="470" y="284" width="280" height="22" rx="11"/>`) +
     st(2, card(900, 100, 500, 240, 'k6s') + txt(1150, 160, 'heterozygous', 'f-tb f-mid') + txt(1150, 210, 'two different alleles', 'f-t2 f-mid') + `<rect class="k5s" x="1010" y="250" width="280" height="22" rx="11"/><rect class="f-card" x="1010" y="284" width="280" height="22" rx="11" style="stroke:var(--ink-2)"/>`) +
     st(3, txt(740, 420, 'not a kind of person: you are both, at different loci', 'f-tb f-mid', 'font-size:28px') + txt(740, 465, 'a person has at most two alleles at a locus; a population can have hundreds', 'f-t2 f-mid')));
+
+  /* the guess, and what he saw */
+  F.luck = () => svg(1480, 340,
+    st(0, txt(60, 50, 'the guess: blending', 'f-tb') + flower(120, 140, 'P') + txt(210, 160, '×', 'f-tb f-mid') + flower(300, 140, 'W') + arrow(370, 150, 450, 150) + `<g style="opacity:.55">` + flower(520, 140, 'P') + `</g>` + txt(350, 280, 'every trait would average out', 'f-t2 f-mid')) +
+    st(1, `<path class="f-thin" d="M700 20V320"/>` + txt(760, 50, 'his peas', 'f-tb') + [['P', 'W', 'flower color'], ['P', 'W', '']].slice(0, 1).map(() => flower(820, 140, 'P') + flower(920, 140, 'W')).join('') + txt(870, 280, 'one or the other,', 'f-t2 f-mid') + txt(870, 312, 'nothing in between', 'f-t2 f-mid') +
+      `<circle cx="1140" cy="160" r="40" style="fill:#e8c27a;stroke:var(--ink-2);stroke-width:2"/><circle cx="1240" cy="160" r="40" style="fill:#7fae5a;stroke:var(--ink-2);stroke-width:2"/>` + txt(1190, 280, 'yellow or green seeds,', 'f-t2 f-mid') + txt(1190, 312, 'on another chromosome', 'f-t2 f-mid')));
+
+  F.truebreed = () => svg(1480, 330,
+    txt(60, 60, 'true-breeding', 'f-tb') + flower(140, 150, 'P') + arrow(210, 160, 310, 160) + txt(260, 140, 'self', 'f-t2 f-mid') + [0, 1, 2, 3].map((k) => flower(380 + k * 80, 150, 'P', 0.8)).join('') + txt(480, 280, 'always purple', 'f-t2 f-mid') +
+    `<path class="f-thin" d="M740 20V310"/>` + txt(800, 60, 'not', 'f-tb') + flower(880, 150, 'P') + arrow(950, 160, 1050, 160) + txt(1000, 140, 'self', 'f-t2 f-mid') + ['P', 'P', 'W', 'P'].map((c, k) => flower(1120 + k * 80, 150, c, 0.8)).join('') + txt(1240, 280, 'a white one turns up', 'f-t2 f-mid'));
+
+  /* two factors, one passed on */
+  F.factors = () => {
+    const f = (x, y, c, r) => `<circle cx="${x}" cy="${y}" r="${r || 22}" style="fill:${COL[c]};stroke:var(--ink-2);stroke-width:3"/>`;
+    return svg(1480, 340,
+      st(0, flower(120, 90, 'P', 1.3) + `<rect class="f-card" x="200" y="60" width="150" height="80" rx="40"/>` + f(245, 100, 'P', 24) + f(305, 100, 'W', 24) + txt(240, 220, 'two factors', 'f-t f-mid')) +
+      st(1, txt(560, 70, 'P + W', 'f-tb f-mid') + txt(560, 115, 'looks purple', 'f-t f-mid', 'fill:#8a4fc8') + txt(560, 220, 'one counts more', 'f-t f-mid')) +
+      st(2, arrow(760, 80, 900, 50) + arrow(760, 120, 900, 150) + f(950, 45, 'P', 26) + f(950, 155, 'W', 26) + txt(1000, 55, 'half the time', 'f-t') + txt(1000, 165, 'half the time', 'f-t') + txt(1010, 240, 'one goes into each pollen grain or egg', 'f-t f-mid')));
+  };
 })();

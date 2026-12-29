@@ -24,7 +24,8 @@
     {
       id: 'uv', title: 'What light can do', mins: [1.5, 4],
       builds: [{}, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'X-rays, UV: enough energy to break bonds', sub: 'broken DNA gets repaired, and repairs make mistakes: mutations', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'uv' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'X-rays, UV: enough energy to break bonds', sub: 'broken DNA gets repaired, and repairs make mistakes: mutations', at: 0 },
         { t: 'Visible light: not enough to break bonds, enough to excite electrons', at: 1 }] }]
     },
     {
@@ -84,7 +85,8 @@
     {
       id: 'storage', title: 'Glucose is the savings', mins: [44, 45.5],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'ATP gets spent right away, in the leaf', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'storage' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'ATP gets spent right away, in the leaf', at: 0 },
         { t: 'Glucose: what\'s left over, stored and shipped', sub: 'for night, and for cells that don\'t photosynthesize; strung into starch', at: 0 }] }]
     },
     {

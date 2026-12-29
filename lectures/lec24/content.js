@@ -50,7 +50,8 @@
     {
       id: 'weird', title: 'Stranger still', mins: [30, 32],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'A frog genome that always lands in the egg, whatever species it mates with', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'weird' },
+        { kind: 'points', box: [60, 120, 1480, 640], noLit: true, lines: [{ t: 'A frog genome that always ends up in the egg, whatever species it mates with', at: 0 },
         { t: 'Salamanders carrying several species\' genomes at once, stealing sperm', at: 0 }, { t: 'Fish that copy themselves and patch damage from their own spare copy', at: 0 }] }]
     },
     {
@@ -61,7 +62,8 @@
     {
       id: 'plants', title: 'Gonads that walk away', mins: [37, 39],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Plants: the haploid generation is a separate small plant', at: 0 },
+      items: [{ kind: 'photo', box: [440, 330, 720, 440], img: 'os-25-23b-fern-gametophyte.jpg', credit: 'OpenStax Biology 2e, Fig. 25.23 ("Vlmastra", Wikimedia Commons), CC BY 4.0', alt: 'A tiny fern gametophyte on soil with a young sporophyte growing out of it' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Plants: the haploid generation is a separate small plant', at: 0 },
         { t: 'A plant can\'t move, so it scatters its "gonads" across the forest floor', at: 0 }] }]
     },
     {

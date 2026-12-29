@@ -92,4 +92,21 @@
     st(1, txt(740, 300, 'cyclin rises and falls; signals from outside push it up, neighbors hold it down', 'f-t f-mid')) +
     st(2, card(80, 360, 640, 130, 'k2s') + txt(400, 410, 'jam the gas', 'f-tb f-mid') + txt(400, 450, 'oncogene: always-on signal', 'f-t2 f-mid') +
       card(760, 360, 640, 130, 'k2s') + txt(1080, 410, 'cut the brake', 'f-tb f-mid') + txt(1080, 450, 'tumor suppressor, broken', 'f-t2 f-mid')));
+
+  F.breeding = () => {
+    const fl = (x, y, c) => I('fruit-fly-drosophila', x, y, 110, 110) + eye(x + 55, y + 140, c);
+    return svg(1480, 330,
+      fl(60, 40, 'w') + txt(210, 110, '×', 'f-tb f-mid', 'font-size:44px') + fl(250, 40, 'r') + txt(210, 250, 'the odd one × an unrelated fly', 'f-t2 f-mid') + arrow(400, 105, 520, 105) +
+      fl(560, 40, 'r') + txt(710, 110, '×', 'f-tb f-mid', 'font-size:44px') + fl(750, 40, 'r') + txt(710, 250, 'cross the hybrids', 'f-t2 f-mid') + arrow(900, 105, 1020, 105) +
+      Array.from({ length: 12 }, (_, k) => eye(1090 + (k % 6) * 58, 70 + Math.floor(k / 6) * 62, k === 3 || k === 7 || k === 10 ? 'w' : 'r')).join('') + txt(1235, 250, 'count', 'f-t f-mid'));
+  };
+
+  /* the same five genes on two maps */
+  F.cm = () => {
+    const bp = [120, 520, 600, 1100, 1180, 1360], g = [120, 230, 640, 760, 1240, 1360], n = ['a', 'b', 'c', 'd', 'e', 'f'];
+    const bar = (y, xs) => `<rect class="k1s" x="120" y="${y}" width="1240" height="26" rx="13"/>` + xs.map((x) => `<path class="f-ink" style="stroke-width:5" d="M${x} ${y - 6}v38"/>`).join('');
+    return svg(1480, 330, txt(120, 30, 'by base pairs', 'f-t') + bar(80, bp) + bp.map((x, k) => txt(x, 68, n[k], 'f-t f-mid', k ? '' : 'opacity:0')).join('') +
+      bp.map((x, k) => `<path class="f-dash" d="M${x} 116L${g[k]} 210"/>`).join('') + bar(220, g) + txt(120, 300, 'by how often they are split up (cM)', 'f-t') +
+      txt(560, 34, 'hot spot', 'f-t2 f-mid', 'fill:var(--k2)') + txt(330, 68, 'cold spot', 'f-t2 f-mid', 'fill:var(--k1)'));
+  };
 })();

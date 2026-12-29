@@ -46,7 +46,8 @@
     {
       id: 'phases', title: 'Three phases', mins: [20, 22],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Fix: bring CO₂ in', sub: 'RuBP: 5 carbons, 2 phosphates · RuBisCO: the enzyme that sticks CO₂ on', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'phases' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Fix: bring CO₂ in', sub: 'RuBP: 5 carbons, 2 phosphates · RuBisCO: the enzyme that sticks CO₂ on', at: 0 },
         { t: 'Reduce: spend energy to change the carbon', at: 0 }, { t: 'Regenerate: spend energy to reset', at: 0 }] }]
     },
     {
@@ -62,7 +63,8 @@
     {
       id: 'starch', title: 'Stored as starch', mins: [32, 33],
       builds: [{ prompt: 'Two glucoses linked: what reaction?' }],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Glucose after glucose, joined by dehydration', sub: 'amylose (starch) in plants; glycogen in animals', at: 0 }] }]
+      items: [{ kind: 'fig', box: [60, 330, 1480, 300], fig: 'starch' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Glucose after glucose, joined by dehydration', sub: 'amylose (starch) in plants; glycogen in animals', at: 0 }] }]
     },
     {
       id: 'angio', title: '100 million years ago, the world changed', mins: [33, 43],

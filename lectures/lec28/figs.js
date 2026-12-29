@@ -92,4 +92,13 @@
     st(1, arrow(440, 230, 560, 140) + arrow(440, 230, 560, 340) + txt(620, 100, 'T strand copies to T–A', 'f-t') + txt(620, 140, 'a clean pair', 'f-t2') + txt(620, 320, 'G strand copies to C–G', 'f-t') + txt(620, 360, 'a clean pair', 'f-t2')) +
     st(2, card(1000, 140, 440, 220, 'f-accsoft') + txt(1220, 200, 'nothing left to catch', 'f-tb f-mid') + txt(1220, 250, 'two daughter cells,', 'f-t f-mid') + txt(1220, 290, 'two different sequences', 'f-t f-mid') +
       txt(1220, 335, 'the error is now a variant', 'f-t2 f-mid')));
+
+  /* every generation adds its own */
+  F.mutants = () => {
+    const p = (x, ic, n, lab) => { let s = ''; for (let k = 0; k < n; k++) s += `<circle class="${k < n - 4 ? 'k1' : 'k2'}" cx="${x + 130 + (k % 6) * 26}" cy="${60 + Math.floor(k / 6) * 28}" r="9"/>`; return I(ic, x, 20, 110, 220) + s + txt(x + 90, 290, lab, 'f-t f-mid'); };
+    return svg(1480, 320, st(1, p(80, 'woman', 6, 'grandparent') + arrow(400, 130, 520, 130) + p(560, 'man', 13, 'parent') + arrow(880, 130, 1000, 130) + p(1040, 'child', 20, 'you') + txt(1300, 190, 'new in you', 'f-t2 f-mid', 'fill:var(--k2)') + txt(1300, 222, 'handed down', 'f-t2 f-mid', 'fill:var(--k1)')));
+  };
+
+  F.ends = () => svg(1480, 330, `<circle cx="280" cy="150" r="110" style="fill:none;stroke:var(--k3);stroke-width:14"/>` + txt(280, 160, 'no ends', 'f-t f-mid') + txt(280, 312, 'a bacterium', 'f-t f-mid') +
+    `<rect x="620" y="140" width="700" height="22" rx="4" style="fill:var(--k1)"/><rect x="560" y="140" width="70" height="22" style="fill:var(--k2)"/><rect x="1310" y="140" width="70" height="22" style="fill:var(--k2)"/>` + txt(595, 115, 'telomere', 'f-t f-mid', 'fill:var(--k2)') + txt(1345, 115, 'telomere', 'f-t f-mid', 'fill:var(--k2)') + txt(970, 312, 'one of our chromosomes: two ends', 'f-t f-mid'));
 })();

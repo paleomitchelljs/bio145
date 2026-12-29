@@ -12,7 +12,7 @@
     const out = [[980, 140], [1080, 220], [1000, 330], [1110, 410], [1180, 160], [1240, 300], [1060, 480], [1200, 470]];
     return svg(1480, 600,
       `<rect class="lips" x="760" y="40" width="120" height="520" style="stroke:none;opacity:.7"/>` + txt(380, 80, 'inside the cell', 'f-t2 f-mid') + txt(1180, 80, 'outside', 'f-t2 f-mid') +
-      `<ellipse class="k5s" cx="820" cy="300" rx="110" ry="80"/>` + txt(820, 310, 'pump', 'f-t f-mid') +
+      `<ellipse class="k5s" cx="820" cy="300" rx="110" ry="80"/>` + txt(820, 272, 'pump', 'f-t f-mid') +
       st(0, ion(420, 260, 'H⁺') + ion(500, 360, 'H⁺') + `<polygon class="f-acc" points="560,160 590,130 610,170 650,150 630,190 670,215 620,220 630,260 595,230 570,265 565,225 525,230 550,200 520,175"/>` + txt(597, 205, 'ATP', 'f-t f-mid', 'font-size:22px') +
         arrow(640, 300, 960, 300, 'f-ink k2l') + out.map(([x, y]) => ion(x, y, 'H⁺')).join('') + txt(1180, 535, 'against diffusion: costs ATP', 'f-t2 f-mid')) +
       st(1, `<path class="f-ink k3l" style="stroke-width:6;fill:none" d="M960 520C900 560 740 560 680 520"/>` + arrow(700, 534, 672, 514, 'f-ink k3l') + txt(820, 590, 'let them back through: the energy comes out', 'f-t2 f-mid', 'fill:var(--k3)')));

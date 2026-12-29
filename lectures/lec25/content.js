@@ -23,13 +23,15 @@
     {
       id: 'luck', title: 'Mendel got lucky', mins: [1.5, 6],
       builds: [{}, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'Nobody knew how inheritance worked: blending was the guess', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'luck' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'Nobody knew how inheritance worked: blending was the guess', at: 0 },
         { t: 'His traits happened to be one locus each, simply dominant, and far apart', sub: 'most traits are none of those', at: 1 }] }]
     },
     {
       id: 'truebreed', title: 'True-breeding lines', mins: [6, 10],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Bred with itself, always the same', sub: 'farmers knew some lines did this and some didn\'t; nobody knew why', at: 0 },
+      items: [{ kind: 'fig', box: [60, 420, 1480, 350], fig: 'truebreed' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'Bred with itself, always the same', sub: 'farmers knew some lines did this and some didn\'t; nobody knew why', at: 0 },
         { t: 'Mendel\'s question: can I make non-true-breeding plants from true-breeding ones? How often?', at: 0 }] }]
     },
     {
@@ -60,7 +62,8 @@
     {
       id: 'inferences', title: 'What Mendel inferred', mins: [33, 37],
       builds: [{}, {}, {}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'Each parent has two "factors" for a trait', at: 0 }, { t: 'They need not count equally', at: 1 },
+      items: [{ kind: 'fig', box: [60, 400, 1480, 370], fig: 'factors' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', lines: [{ t: 'Each parent has two "factors" for a trait', at: 0 }, { t: 'They need not count equally', at: 1 },
         { t: 'Each parent passes one, at random', sub: 'meiosis, worked out from flower ratios, before anyone saw a chromosome', at: 2 }] }]
     },
     {

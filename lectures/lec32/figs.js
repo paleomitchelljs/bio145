@@ -7,7 +7,7 @@
   const txt = (x, y, s, cls, style) => `<text class="${cls || 'f-t'}" x="${x}" y="${y}"${style ? ` style="${style}"` : ''}>${s}</text>`;
   const card = (x, y, w, h, cls) => `<rect class="${cls || 'f-card'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/>`;
   const line = (d, cls, w) => `<path class="${cls}" style="stroke-width:${w || 8};stroke-linecap:round;fill:none" d="${d}"/>`;
-  const seg = (x, y, w, cls, lab, h) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
+  const seg = (x, y, w, cls, lab, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8" style="fill:var(--board)"/><rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
 
   /* model organisms */
   F.models = () => {
@@ -26,13 +26,13 @@
     return svg(1480, 640,
       st(0, `<rect class="f-card" x="${x0}" y="230" width="${W}" height="120" rx="60" style="stroke:var(--ink-2);stroke-width:3"/>` + txt(x0 + 20, 215, 'head end', 'f-t2') + txt(x0 + W - 20, 215, 'growing tail', 'f-t2', 'text-anchor:end') +
         somites + txt(x0 + 310, 380, 'somites: future vertebrae, one at a time', 'f-t2 f-mid', 'font-size:20px') + arrow(x0 + W + 20, 290, x0 + W + 110, 290)) +
-      st(1, card(40, 40, 520, 150, 'k1s') + txt(300, 90, 'a timer: mRNA decay', 'f-tb f-mid') + txt(300, 130, 'made in a burst, diluted and decaying;', 'f-t2 f-mid', 'font-size:20px') + txt(300, 160, 'when it\'s gone, the next segment', 'f-t2 f-mid', 'font-size:20px')) +
+      st(1, '<g transform="translate(0 -24)">' + card(40, 40, 520, 150, 'k1s') + txt(300, 90, 'a timer: mRNA decay', 'f-tb f-mid') + txt(300, 130, 'made in a burst, diluted and decaying;', 'f-t2 f-mid', 'font-size:20px') + txt(300, 160, 'when it\'s gone, the next segment', 'f-t2 f-mid', 'font-size:20px') + '</g>') +
       st(2, `<defs><linearGradient id="gx" x1="0" x2="1"><stop offset="0" stop-color="var(--k6)" stop-opacity=".9"/><stop offset="1" stop-color="var(--k6)" stop-opacity="0"/></linearGradient>` +
         `<linearGradient id="gy" x1="0" x2="1"><stop offset="0" stop-color="var(--k2)" stop-opacity="0"/><stop offset="1" stop-color="var(--k2)" stop-opacity=".9"/></linearGradient></defs>` +
         `<rect x="${x0}" y="400" width="${W}" height="40" fill="url(#gx)"/>` + txt(x0 - 10, 428, 'X', 'f-tb', 'text-anchor:end') + `<rect x="${x0}" y="450" width="${W}" height="40" fill="url(#gy)"/>` + txt(x0 - 10, 478, 'Y', 'f-tb', 'text-anchor:end') +
         txt(x0 + W / 2, 530, 'two signals diffuse from opposite ends, each holding the other down', 'f-t2 f-mid')) +
-      st(3, `<path class="f-ink" style="stroke-width:3;stroke-dasharray:8 6" d="M${x0 + 600} 220V500"/>` + card(620, 40, 820, 150, 'f-accsoft') + txt(1030, 90, 'where X meets Y + the timer runs out:', 'f-t f-mid') +
-        txt(1030, 135, 'a new somite forms here', 'f-tb f-mid', 'font-size:28px') + txt(1030, 172, 'grow too long and X and Y no longer meet: stop', 'f-t2 f-mid', 'font-size:20px')) +
+      st(3, `<path class="f-ink" style="stroke-width:3;stroke-dasharray:8 6" d="M${x0 + 600} 220V500"/>` + '<g transform="translate(0 -24)">' + card(620, 40, 820, 150, 'f-accsoft') + txt(1030, 90, 'where X meets Y + the timer runs out:', 'f-t f-mid') +
+        txt(1030, 135, 'a new somite forms here', 'f-tb f-mid', 'font-size:28px') + txt(1030, 172, 'grow too long and X and Y no longer meet: stop', 'f-t2 f-mid', 'font-size:20px') + '</g>') +
       st(4, txt(740, 600, 'where (diffusion) and when (decay): no counting needed', 'f-tb f-mid', 'fill:var(--accent-ink)')));
   };
 
@@ -48,7 +48,7 @@
     line('M60 200H1420', 'k3l', 12) + st(0, seg(100, 178, 160, 'k2s', 'enhancer') + seg(360, 178, 160, 'k6s', 'promoter')) +
     st(1, seg(540, 178, 80, 'k3s', 'start') + seg(620, 178, 120, 'k1s', 'exon') + seg(740, 178, 100, 'f-card', 'intron') + seg(840, 178, 120, 'k1s', 'exon') + seg(960, 178, 100, 'f-card', 'intron') +
       seg(1060, 178, 120, 'k1s', 'exon') + seg(1180, 178, 80, 'k2s', 'stop')) +
-    st(2, txt(740, 300, 'splice signals, UTR landing pads, a release factor at the stop…', 'f-t f-mid') + txt(740, 360, 'mutate in a start codon and you don\'t get a gene', 'f-tb f-mid', 'fill:var(--k2)')));
+    st(2, txt(740, 300, 'splice signals, UTR binding sites, a release factor at the stop…', 'f-t f-mid') + txt(740, 360, 'mutate in a start codon and you don\'t get a gene', 'f-tb f-mid', 'fill:var(--k2)')));
 
   /* duplication: an heir and a spare */
   F.dup = () => {
@@ -87,7 +87,7 @@
     st(0, I('virus', 80, 60, 160, 160) + line('M300 120H560', 'k1l', 8) + txt(430, 100, 'viral RNA', 'f-t2 f-mid', 'font-size:20px') + arrow(580, 120, 680, 120) + `<rect class="k5s" x="700" y="80" width="200" height="80" rx="16"/>` +
       txt(800, 128, 'reverse', 'f-tb f-mid', 'font-size:22px') + txt(800, 152, 'transcriptase', 'f-t2 f-mid', 'font-size:18px') + arrow(920, 120, 1020, 120) + line('M1040 108H1300M1040 132H1300', 'k3l', 6) +
       txt(1170, 90, 'viral DNA', 'f-t2 f-mid', 'font-size:20px') + txt(740, 210, 'RNA → DNA: against the central dogma', 'f-tb f-mid', 'fill:var(--k2)')) +
-    st(1, line('M60 330H1420', 'k3l', 12) + seg(300, 308, 160, 'k6s', 'promoter') + seg(460, 308, 600, 'k1s', 'insulin gene, busy') + txt(740, 280, 'no promoter of its own: where should it land?', 'f-t f-mid')) +
+    st(1, line('M60 330H1420', 'k3l', 12) + seg(300, 308, 160, 'k6s', 'promoter') + seg(460, 308, 600, 'k1s') + txt(552, 338, 'insulin gene', 'f-tb f-mid', 'font-size:22px') + txt(950, 338, 'busy', 'f-tb f-mid', 'font-size:22px') + txt(740, 280, 'no promoter of its own: where should it go?', 'f-t f-mid')) +
     st(2, `<rect x="640" y="300" width="200" height="60" rx="8" style="fill:var(--k2)"/>` + txt(740, 340, 'virus', 'f-tb f-mid', 'fill:#fff') + txt(740, 410, 'in an open, busy gene: borrows its promoter and enhancers', 'f-t f-mid')) +
     st(3, card(60, 460, 1360, 110, 'f-accsoft') + txt(740, 505, 'the cell makes virus instead of insulin', 'f-tb f-mid', 'font-size:28px') + txt(740, 545, 'and the cell, watching that gene, may notice', 'f-t2 f-mid')));
 })();

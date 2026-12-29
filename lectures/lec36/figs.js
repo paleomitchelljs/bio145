@@ -6,12 +6,12 @@
   const txt = (x, y, s, cls, style) => `<text class="${cls || 'f-t'}" x="${x}" y="${y}"${style ? ` style="${style}"` : ''}>${s}</text>`;
   const card = (x, y, w, h, cls) => `<rect class="${cls || 'f-card'}" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/>`;
   const line = (d, cls, w) => `<path class="${cls}" style="stroke-width:${w || 8};stroke-linecap:round;fill:none" d="${d}"/>`;
-  const seg = (x, y, w, cls, lab, h) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
+  const seg = (x, y, w, cls, lab, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8" style="fill:var(--board)"/><rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h || 44}" rx="8"/>` + (lab ? txt(x + w / 2, y + (h || 44) / 2 + 8, lab, 'f-tb f-mid', 'font-size:20px') : '');
 
   /* the ladder */
   F.omics = () => {
     const L = [['genomics', 'the sequence: fixed, the same in every cell', 'k3s'], ['epigenomics', 'histone marks: which DNA is open', 'k5s'], ['transcriptomics', 'which mRNAs are being made', 'k1s'],
-      ['proteomics', 'which proteins are there', 'k6s'], ['metabolomics', 'what those proteins are doing: lipids, sugars, everything', 'k2s']];
+      ['proteomics', 'which proteins are there', 'k6s'], ['metabolomics', 'what they are doing: lipids, sugars', 'k2s']];
     return svg(1480, 600, L.map(([a, b, c], k) => st(k, card(80 + k * 50, 470 - k * 100, 860 - k * 50, 80, c) + txt(110 + k * 50, 520 - k * 100, a, 'f-tb') + txt(380 + k * 50, 520 - k * 100, b, 'f-t2', 'font-size:20px'))).join('') +
       st(5, arrow(1100, 520, 1100, 80) + txt(1130, 120, 'closer to what', 'f-t') + txt(1130, 155, 'a cell is doing,', 'f-t') + txt(1130, 220, 'harder to measure', 'f-tb') + txt(1130, 470, 'changes moment', 'f-t2') + txt(1130, 500, 'to moment above here', 'f-t2')));
   };
@@ -43,7 +43,7 @@
     let x = 120, g = '';
     for (let k = 0; k < 4; k++) { g += `<path d="M${x} 210l25 -40l25 40z" style="fill:var(--k2)"/><path d="M${x + 50} 210l25 -40l25 40z" style="fill:var(--k2)"/>`; x += 100; if (k < 3) { g += seg(x, 188, 160, sp[k], 'spacer'); x += 160; } }
     return svg(1480, 600,
-      st(0, line('M80 210H1240', 'k3l', 12) + g + txt(660, 120, 'repeats (palindromes, red) with spacers between: a CRISPR array', 'f-t f-mid') + txt(1280, 218, 'in the bacterial chromosome', 'f-t2', 'font-size:20px')) +
+      st(0, line('M80 210H1240', 'k3l', 12) + g + txt(660, 120, 'repeats (palindromes, red) with spacers between: a CRISPR array', 'f-t f-mid') + txt(1240, 248, 'in the bacterial chromosome', 'f-t2 f-end', 'font-size:20px')) +
       st(1, txt(660, 290, 'clustered regularly interspaced short palindromic repeats', 'f-tb f-mid', 'font-size:28px') + txt(660, 330, 'and the proteins found next to them: CRISPR-associated, Cas1 … Cas9', 'f-t2 f-mid')) +
       st(2, card(80, 380, 1320, 180, 'f-accsoft') + txt(740, 430, 'the spacers match viruses (phages) that attacked this bacterium\'s ancestors', 'f-tb f-mid', 'font-size:26px') +
         txt(740, 480, 'named by people studying microbes for their own sake, not for a biotech future', 'f-t2 f-mid')));
@@ -56,7 +56,7 @@
       arrow(990, 120, 1090, 120) + txt(1260, 110, 'a heritable memory', 'f-tb f-mid') + txt(1260, 150, 'of that virus', 'f-t2 f-mid')) +
     st(1, line('M120 300H500', 'k1l', 10) + `<path d="M500 300l25 -40l25 40z" style="fill:var(--k2)"/>` + txt(310, 280, 'spacer RNA', 'f-t2 f-mid', 'font-size:20px') + `<ellipse class="k6s" cx="330" cy="320" rx="240" ry="70" style="opacity:.4"/>` +
       txt(330, 420, 'Cas9 carries the spacer\'s RNA as a guide', 'f-t f-mid')) +
-    st(2, line('M700 300H1400', 'k3l', 12) + seg(940, 278, 200, 'k1s', 'match') + `<path class="k2l" style="stroke-width:6" d="M1040 240V360"/>` + txt(1050, 420, 'same virus again: Cas9 finds the match and cuts', 'f-t f-mid')) +
+    st(2, line('M700 300H1400', 'k3l', 12) + seg(940, 278, 200, 'k1s') + txt(988, 307, 'match', 'f-tb f-mid', 'font-size:22px') + `<path class="k2l" style="stroke-width:6" d="M1040 240V360"/>` + txt(1050, 420, 'same virus again: Cas9 finds the match and cuts', 'f-t f-mid')) +
     st(3, card(60, 470, 1360, 120, 'f-accsoft') + txt(740, 520, 'an arms race older than photosynthesis: phages evolve to dodge it', 'f-tb f-mid', 'font-size:26px') +
       txt(740, 560, 'too late if the virus DNA gets in unseen: then it\'s just DNA', 'f-t2 f-mid')));
 
@@ -79,4 +79,10 @@
       arrow(1220, 180, 1300, 180) + I('red-blood-cell', 1320, 120, 120, 120) + txt(1380, 290, 'edited cells back in', 'f-t2 f-mid', 'font-size:20px')) +
     st(3, card(60, 390, 1360, 120, 'f-accsoft') + txt(740, 437, 'approved in 2023 for sickle-cell disease: a genetic disease, treated by editing', 'f-tb f-mid', 'font-size:26px') +
       txt(740, 482, 'very expensive; more in trials', 'f-t2 f-mid')));
+
+  /* one genome; different genes on, minute to minute */
+  F.dynamic = () => {
+    const g = (x, on) => ['k1s', 'k3s', 'k6s', 'k5s', 'k2s'].map((c, k) => seg(x + k * 118, 60, 104, c) + (on[k] ? Array.from({ length: on[k] }, (_, j) => `<circle class="${c}" cx="${x + 52 + k * 118 + (j % 2 ? 16 : -16)}" cy="${140 + Math.floor(j / 2) * 34}" r="14"/>`).join('') : '')).join('');
+    return svg(1480, 330, txt(350, 35, 'an hour after lunch', 'f-t f-mid') + g(60, [4, 1, 0, 2, 0]) + `<path class="f-thin" d="M740 10V300"/>` + txt(1120, 35, 'hungry', 'f-t f-mid') + g(830, [0, 1, 5, 2, 3]) + txt(350, 290, 'same five genes', 'f-t2 f-mid') + txt(1120, 290, 'different proteins', 'f-t2 f-mid'));
+  };
 })();

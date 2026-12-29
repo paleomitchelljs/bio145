@@ -28,7 +28,8 @@
     {
       id: 'needs', title: 'A bacterium\'s problem', mins: [2, 5],
       builds: [{}],
-      items: [{ kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'No lactose: don\'t make lactase', at: 0 }, { t: 'Lactose and glucose: a little', at: 0 },
+      items: [{ kind: 'fig', box: [60, 400, 1480, 370], fig: 'lacNeeds' },
+        { kind: 'points', box: [60, 120, 1480, 640], cls: 'big', noLit: true, lines: [{ t: 'No lactose: don\'t make lactase', at: 0 }, { t: 'Lactose and glucose: a little', at: 0 },
         { t: 'Lactose, no glucose: a lot', sub: 'with no senses: only concentrations of chemicals', at: 0 }] }]
     },
     {
