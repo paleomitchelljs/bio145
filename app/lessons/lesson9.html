@@ -33,22 +33,19 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Kinesin carries cargo along a track, one step per ATP. Nothing in it decides to walk: each step is a grip changing because a molecule bound or left.</li>
-      <li>Pick what happens next, over and over, until the cargo arrives. Three trips: the first with hints.</li>
-    </ul></div>
+    <div class="voice"><p>Kinesin is a protein that walks. It has two feet, which biologists call heads, and it carries cargo down a track inside of your cells, one step at a time. It doesn't have a brain, so it can't decide to take a step. Every move happens because some molecule stuck to it or fell off of it.</p><p>In this part, you're going to walk it down the track. At each point, pick what happens next. There are three trips, and you'll get hints on the first one.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The walker<span class="tip"><span>Gray beads: the microtubule track, one bead every 8 nm. Two heads joined by a neck to the cargo (the box).</span><span>A head's color: what it is holding. Empty (white), ATP (blue), ADP + phosphate (purple), ADP (pale). A head drawn sitting on the track is gripping it.</span><span>As in Lessons 2 and 13: ATP's three phosphates each carry negative charge on their oxygens, crowded together; splitting one off releases free energy.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The walker<span class="tip"><span>The gray beads are the track. The box on top is the cargo. When a head is drawn sitting on the track, it's holding on.</span><span>The color of a head tells you what's stuck to it: white is nothing, blue is ATP, purple is ADP and a phosphate, and pale is ADP.</span></span></span></h3>
         <canvas id="A_walk" width="780" height="260"></canvas>
         <div class="readout" id="A_read"></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0"><span id="A_tripH">Trip 1</span><span class="tip"><span>Each trip is four steps along the track, four events a step. A wrong pick turns red and is recorded once; pick again.</span></span></span></h3>
+        <h3><span class="info" tabindex="0"><span id="A_tripH">Trip 1</span><span class="tip"><span>Each trip is four steps, and each step is the same four events in the same order. If you pick the wrong one, it turns red, and you can try again.</span></span></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="enz" id="A_opts"></div>
         <div class="verdict" id="A_verdict"></div>
@@ -60,7 +57,7 @@
           <li data-task="trips">Deliver the cargo three times <span class="hint" id="A_trips_now">0 of 3</span></li>
           <li data-task="clean">One trip without hints and with no wrong picks <span class="hint" id="A_clean_now"></span></li>
         </ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">Bind an ATP, swing forward, grab the track, split the ATP and let go. Every motor protein works something like this. It changes shape when something sticks to it, and that's how it moves. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -71,19 +68,16 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Each step costs one ATP and lifts the cargo against whatever is pulling back.</li>
-      <li>Set the load and the ATP, then <b>Go</b>. Hit each target.</li>
-    </ul></div>
+    <div class="voice"><p>Every step that kinesin takes costs one ATP. What if the cargo is heavy, or the cell is running low on ATP? In this part, you control both of those. Set the load and the ATP, click <b>Go</b>, and see how far it gets.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The trip<span class="tip"><span>The track runs 2 µm (250 steps of 8 nm). <b>Go</b> lets the kinesin walk for 3 seconds, shown slowed down. Each step happens at random; how often depends on the load and the ATP.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The trip<span class="tip"><span>The track is 2 µm long, which is 250 steps. <b>Go</b> lets the kinesin walk for 3 seconds, and it's shown slowed down.</span></span></span></h3>
         <canvas id="B_track" width="780" height="150"></canvas>
       </div>
       <div class="panel">
-        <h3><span class="info" tabindex="0">Energy per step<span class="tip"><span>Left bar: free energy from splitting one ATP in a cell (about 50 kJ/mol, more than the 30.5 in Lesson 13's table, because a cell keeps far more ATP than ADP). Right bar: the work of one 8 nm step against the load. A step needs the left bar to be taller.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">Energy per step<span class="tip"><span>The left bar is the energy you get from one ATP. The right bar is the work it takes to make one step with this load. If the right bar is taller than the left one, there isn't enough energy to take a step.</span></span></span></h3>
         <canvas id="B_bill" width="780" height="170"></canvas>
       </div>
     </div>
@@ -94,13 +88,13 @@
         <div class="tbar"><label>ATP (mM) <input type="range" id="B_atp" min="0" max="3" step="0.005" value="3"></label><b id="B_atp_v"></b></div>
       </div>
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Four targets in any order. A practice run is not scored.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are four targets, and you can do them in any order. Check <b>practice run</b> if you want to try something without it counting.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="practice-row"><input type="checkbox" id="B_prac"><label for="B_prac">practice run</label></div>
         <div class="buttons"><button id="B_go" class="accent">Go</button></div>
         <div class="verdict" id="B_verdict"></div>
       </div>
-      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksB"><li data-task="rounds">Hit four targets <span class="hint" id="B_rounds_now">0 of 4</span></li></ul><div class="solved-banner" id="solvedB">Stage C is open.</div></div>
+      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksB"><li data-task="rounds">Hit four targets <span class="hint" id="B_rounds_now">0 of 4</span></li></ul><div class="solved-banner" id="solvedB">Low ATP makes it slower. Too much weight stops it completely, because one ATP can only do so much work. Stage C is open.</div></div>
     </div>
   </div>
 </section>
@@ -110,15 +104,12 @@
   <h2 class="stage-h">C</h2>
   <div class="lock-banner">Finish Stage B to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Muscle is the same trick with a different motor: myosin heads grabbing, pulling and letting go of actin.</li>
-      <li>Toggle calcium and ATP and watch the sarcomere. Hit each target.</li>
-    </ul></div>
+    <div class="voice"><p>Your muscles use a different motor. Myosin grabs on to a filament of actin, pulls, and lets go, over and over. When a lot of them do it at once, the whole muscle gets shorter.</p><p>In this part, you control the calcium and the ATP. Watch what happens to the muscle, and see if you can figure out what each one is for.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The sarcomere<span class="tip"><span>Thin red lines: actin, anchored to the Z lines at each end. Thick blue bar: myosin, its heads reaching toward the actin.</span><span>Calcium uncovers the binding sites on actin. A head with a site open grabs, pulls (the power stroke) and then needs a new ATP to let go. No ATP: the heads stay stuck.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The sarcomere<span class="tip"><span>This is one small section of a muscle. The thin red lines are actin, and the thick blue bar is myosin. The heads sticking out of the myosin are what grab the actin.</span></span></span></h3>
         <canvas id="C_sarc" width="780" height="200"></canvas>
         <div class="readout">length: <b id="C_len">100%</b> · heads gripping: <b id="C_grip">0</b></div>
       </div>
@@ -130,12 +121,12 @@
         <label class="practice-row"><input type="checkbox" id="C_atp" checked> ATP</label>
       </div>
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Three targets, in order; each starts from the sarcomere as you left it. Lock in when it matches.</span></span></span> <span class="pips" id="C_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are three targets, and they go in order. Each one starts from wherever you left the muscle. When it matches the target, click <b>Lock in</b>.</span></span></span> <span class="pips" id="C_pips"></span></h3>
         <p class="ttext" id="C_ttext"></p>
         <div class="buttons"><button id="C_lock" class="accent">Lock in</button></div>
         <div class="verdict" id="C_verdict"></div>
       </div>
-      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksC"><li data-task="rounds">Hit three targets <span class="hint" id="C_rounds_now">0 of 3</span></li></ul><div class="solved-banner" id="solvedC">Stage D is open.</div></div>
+      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksC"><li data-task="rounds">Hit three targets <span class="hint" id="C_rounds_now">0 of 3</span></li></ul><div class="solved-banner" id="solvedC">Calcium uncovers the actin so that the myosin can grab it. ATP is what makes the myosin let go. When an animal dies, it runs out of ATP, so its muscles lock up. That's rigor mortis. Stage D is open.</div></div>
     </div>
   </div>
 </section>
@@ -144,7 +135,7 @@
 <section class="stage stage-locked" id="stageD">
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card. Walker cards come back at a new point in the cycle.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="D_drill"></div></div></div>
     <div class="col">
@@ -170,9 +161,9 @@
    where the heads sit on the track. Start of a step: the front head grips the track, empty; the rear head is free, holding ADP. ====== */
 const EV = [
   { key: "atp", name: "ATP binds the front head", hint: "The head gripping the track is empty. What has to arrive first?" },
-  { key: "swing", name: "the rear head swings forward", hint: "With ATP bound, the front head's neck snaps forward and flings the free head past it." },
-  { key: "bind", name: "the new front head grips the track and lets go of its ADP", hint: "The swung head lands one site ahead. Gripping makes it give up what it held." },
-  { key: "split", name: "the rear head splits its ATP; the phosphate leaves; it lets go of the track", hint: "Now the back head spends its ATP. Holding ADP alone, it grips weakly and comes off." }
+  { key: "swing", name: "the rear head swings forward", hint: "Now that ATP is on the front head, its neck snaps forward. What does that do to the other head?" },
+  { key: "bind", name: "the new front head grips the track and lets go of its ADP", hint: "The free head comes down one spot ahead. When it grabs on, it has to give up what it was holding." },
+  { key: "split", name: "the rear head splits its ATP; the phosphate leaves; it lets go of the track", hint: "The back head still has its ATP. What has to happen to it before the back head can let go?" }
 ];
 const DECOYS = ["ADP binds the front head", "both heads let go of the track", "the cargo pulls the heads forward", "the front head splits its ATP first"];
 const STEPS_PER_TRIP = 4;
@@ -209,7 +200,7 @@ function A_show() {
   $("A_tripH").textContent = "Trip " + Math.min(AX.trip, 3) + (AX.trip > 3 ? " (extra)" : "");
   if (AX.step >= STEPS_PER_TRIP) { $("A_ttext").innerHTML = "<b>Delivered.</b> Four steps, four ATP."; $("A_opts").innerHTML = ""; $("A_again").hidden = false; A_paint(); return; }
   const e = EV[AX.ev];
-  $("A_ttext").textContent = AX.trip === 1 ? e.hint + " What happens?" : "What happens next?";
+  $("A_ttext").textContent = AX.trip === 1 ? e.hint : "What happens next?";
   $("A_opts").innerHTML = shuffle(EV.map(x => x.name).concat(DECOYS.slice(0, 2))).map(n => '<button data-n="' + n + '">' + n + "</button>").join("");
   A_paint();
 }
@@ -368,14 +359,14 @@ let D_D = null;
 function D_start() { if (D_D) return; D_D = Drill.make({ mount: $("D_drill"), bankMount: $("D_bank"), bank: D_BANK, cards: D_CARDS, onFirst: (i, ok) => Lesson.record(13 + i, ok), onProgress: (k, n) => Lesson.tick("D", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("D") }); }
 
 const KX = Kit.extra({ pics: { "Microtubules": "microtubule", "Microfilaments (actin)": "actin-filament", "Intermediate filaments": "intermediate-filament" }, before: "stageD", off: 13 + D_CARDS.length, prev: "C", next: "F", stages: [
-  { key: "X1", label: "D", type: "classify", title: "Three kinds of filament", tip: "Microtubules: hollow tubes of tubulin, about 25 nm across, the biggest. Microfilaments: two twisted strands of actin, about 7 nm, the thinnest. Intermediate filaments: in between, and different in different cell types.",
-    voice: ["Something behind you: can you grow an arm out of your back? If you put salt on a slug, what happens?", "Dynamic, not a skeleton. The naming is backwards: microtubules are the big ones. A tubule is hollow; a filament is solid."],
-    solved: "Motors and cilia run on microtubules; crawling, streaming and muscle run on actin; intermediate filaments hold against tension and differ by cell type (keratin in skin).",
+  { key: "X1", label: "D", type: "classify", title: "Three kinds of filament", tip: "Microtubules are hollow tubes, and they're the biggest. Microfilaments are thin, solid strands of actin. Intermediate filaments are like ropes, and they're in between.",
+    voice: ["If you put salt on a slug, it shrivels up. If you put salt on a lizard, it runs away. The difference is a protein called keratin in the lizard's skin, and keratin is one kind of filament. Your cells are full of filaments. Some of them are tracks, some of them pull, and some of them are just tough.", "For each card, decide which kind of filament is doing the job. The names don't help much, because the microtubules are the big ones."],
+    solved: "Microtubules are the tracks and the oars. Actin does the pulling and the crawling. Intermediate filaments keep the cell from ripping, and different kinds of cells use different ones.",
     bins: ["Microtubules", "Microfilaments (actin)", "Intermediate filaments"],
-    items: [["Hollow, 13 protofilaments of α and β tubulin", 0], ["Kinesin and dynein walk on them", 0], ["The 9+2 core of cilia and flagella", 0], ["The spindle that moves chromosomes", 0], ["Myosin pulls on them in muscle", 1, "skeletal-muscle-fiber"], ["A crawling cell grows them at its leading edge", 1], ["Cytoplasmic streaming in plant cells", 1], ["The ring that pinches an animal cell in two", 1], ["Keratin in skin, hair and scales", 2, "hair-follicle"], ["Neurofilaments in nerve axons", 2, "neuron"], ["Different proteins in different cell types", 2]] },
-  { key: "X2", label: "E", type: "order", title: "A plant cell wall, from the inside out", pic: "plant-cell", tip: "The primary wall is laid down while the cell grows and stays flexible; the secondary wall goes on inside it once growth stops, stiffened with lignin. Pectin glues neighbors together.",
-    voice: ["A flexible wall: is that a very good wall? If the wall is rigid, can you grow? Have you ever made jelly?", "Like a growing bone: flexible while it grows, rigid once it stops. Plasmodesmata run through all of it."],
-    solved: "Membrane, then the rigid secondary wall laid down last on the inside, then the flexible primary wall, then the pectin of the middle lamella shared with the neighbor.",
+    items: [["Hollow tubes made of tubulin", 0], ["Kinesin and dynein walk on them", 0], ["The core of the tail that a sperm swims with", 0], ["The ropes that pull chromosomes apart when a cell divides", 0], ["Myosin pulls on them in muscle", 1, "skeletal-muscle-fiber"], ["A crawling cell grows them at its leading edge", 1], ["Pushes the cytoplasm around inside a plant cell", 1], ["The ring that pinches an animal cell in two", 1], ["Keratin in skin, hair and scales", 2, "hair-follicle"], ["Neurofilaments in nerve axons", 2, "neuron"], ["Different proteins in different cell types", 2]] },
+  { key: "X2", label: "E", type: "order", title: "A plant cell wall, from the inside out", pic: "plant-cell", tip: "Start at the inside of the cell and work your way out to the cell next door. Drag each layer into its slot.",
+    voice: ["Every plant cell has a wall around it. But a stiff wall is a problem if you're still growing. So a young cell makes a flexible wall first. Once it's done growing, it adds a second, stiffer wall. The cell can only build from where it is, so think about which side of the first wall the new one has to go on.", "Plant cells are also glued to their neighbors with pectin. If you've ever made jelly, that's the stuff that makes it set."],
+    solved: "The stiff wall goes on last, and the cell is inside, so it ends up closer to the cell than the flexible wall is. The oldest layer is the farthest out.",
     items: ["Cytoplasm", "Plasma membrane", "Secondary wall (rigid, with lignin)", "Primary wall (flexible, growing)", "Middle lamella (pectin, shared)", "The neighbor's primary wall"] }
 ] });
 const KEYS = ["A", "B", "C"].concat(KX.keys, ["D"]);

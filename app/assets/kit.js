@@ -295,7 +295,7 @@ const Kit = (function () {
       function count() { let n = 0; st.steps.forEach((x, i) => { if (x.claims) n += x.claims.filter(c => met.has(c)).length; else if (i < step) n++; }); return n; }
       function paintAsk() {
         const x = st.steps[step]; let h = "";
-        st.steps.slice(0, step).forEach(y => { (y.claims || [y]).forEach(c => { h += '<div class="kit-claim done">✓ ' + (c.done || (c.q ? "<b>" + dot(c.ok) + "</b>" : c.text)) + "</div>"; }); });
+        st.steps.slice(0, step).forEach(y => { (y.claims || [y]).forEach(c => { h += '<div class="kit-claim done">✓ ' + (c.done || (c.q ? "<b>" + dot(c.ok) + "</b> " + (c.why || "") : c.text)) + "</div>"; }); });
         if (x && x.claims) {
           h += '<p class="kit-say">' + (x.say || "Click a row in your notebook, then click what it shows.") + "</p>" +
             x.claims.map((c, i) => met.has(c) ? '<div class="kit-claim done">✓ ' + (c.done || c.text) + "</div>" : '<button class="kit-claim" data-c="' + i + '">' + c.text + "</button>").join("");
@@ -323,7 +323,7 @@ const Kit = (function () {
         } else if (b.dataset.o != null) {
           const ok = x.order[+b.dataset.o] === x.ok; Lesson.bump(st.k); first(x.bit, ok);
           if (!ok) { b.classList.add("wrong"); b.disabled = true; say('<span class="off">✗ Not that one.</span> Try again.'); return; }
-          advance('<span class="ok">✓ Correct.</span> ' + (x.why || "")); tally();
+          advance(""); tally();
         }
       });
       const choose = e => { const tr = e.target.closest("tr[data-r]"); if (!tr) return; sel = +tr.dataset.r; book(); };

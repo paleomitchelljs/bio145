@@ -32,15 +32,12 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Two atoms sharing a pair of electrons are in a tug of war. Some atoms are greedier than others.</li>
-      <li>Pick two atoms, watch where the pair sits, and build the bond each target asks for.</li>
-    </ul></div>
+    <div class="voice"><p>Two people share an apartment, and they split the grocery bill. One of them is big and hungry, and the other one is small. They share the food, but they don't eat the same amount of it. Atoms that share a pair of electrons work the same way. Some atoms are hungrier for electrons than others, and the pair spends more of its time with the hungry one.</p><p>In this part, you pick the two atoms. Watch where the pair of electrons ends up, and then build the bond that each target asks for.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The bond<span class="tip"><span>Two atoms and the pair of electrons they share (the two blue dots). The blue cloud is where the pair spends its time.</span><span>δ− (red): the end the pair is pulled toward. δ+ (blue): the end it is pulled away from. + and −: the pair has left one atom entirely.</span><span>The bars under each atom: how hard that atom pulls.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The bond<span class="tip"><span>The two blue dots are the pair of electrons that the atoms are sharing. The blue cloud shows where the pair spends its time.</span><span>The bar under each atom shows how hard that atom pulls. The end that gets more of the pair is a little bit negative (δ−), and the other end is a little bit positive (δ+). A full + and − means that one atom took the pair completely.</span></span></span></h3>
         <canvas id="A_bond" width="780" height="300"></canvas>
         <div class="pickrow">left: <div class="chips" id="A_left"></div></div>
         <div class="pickrow">right: <div class="chips" id="A_right"></div></div>
@@ -48,7 +45,7 @@
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Seven targets in any order; click a circle to move between them. Build the bond, then <b>Lock in</b>. The last one: drag the bonds into order.</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are seven targets, and you can do them in any order. Click a circle to move to another one. Build the bond, then click <b>Lock in</b>. For the last target, you drag the bonds into order.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="rank" id="A_rank" hidden>
           <div class="ends readout">▲ pair pulled hardest</div><div class="slots" id="A_rslots"></div><div class="ends readout">▼ shared most evenly</div>
@@ -60,7 +57,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Complete seven targets <span class="hint" id="A_rounds_now">0 of 7</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">The further apart two atoms are in how hard they pull, the more lopsided the bond is. If they're far enough apart, one of them just takes the electrons. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -72,22 +69,19 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Every polar bond pulls. Whether a whole molecule is lopsided depends on whether its pulls cancel.</li>
-      <li>Bend molecules, drag water around, then sort molecules as polar or nonpolar.</li>
-    </ul></div>
+    <div class="voice"><p>You already know that some bonds are lopsided. Does that mean that the whole molecule is? Not always. If two people pull on a rope equally hard in opposite directions, the rope doesn't go anywhere.</p><p>In this part, you're going to bend some molecules, and then drag water molecules around until they stick to each other. After that, you'll sort a set of molecules into polar and nonpolar.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The molecule<span class="tip"><span>Red arrows: each polar bond's pull, toward the greedy atom. Black arrow below: all the pulls added up. No black arrow: they cancel.</span><span>Bending targets: drag an outer atom to change the angle.</span><span>Water targets: drag a molecule to move it; drag one of its hydrogens to turn it. A dashed blue line is a hydrogen bond: a δ+ hydrogen on one molecule close to a δ− oxygen on another.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The molecule<span class="tip"><span>Each red arrow is one bond pulling electrons toward the hungry atom. The black arrow underneath is what you get when you add up all of the red ones. If there's no black arrow, the pulls cancel out.</span><span>To bend a molecule, drag one of its outer atoms. To move a water, drag it by the middle. To turn it, drag one of its hydrogens. A dashed blue line is a hydrogen bond.</span></span></span></h3>
         <canvas id="B_mol" width="780" height="380"></canvas>
         <div class="readout" id="B_read"></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Four targets in any order, then the sorting.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are four targets, and you can do them in any order. The sorting comes after that.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="chips" id="B_choices"></div>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
@@ -99,7 +93,7 @@
           <li data-task="rounds">Complete four targets <span class="hint" id="B_rounds_now">0 of 4</span></li>
           <li data-task="sort">Sort each molecule right twice in a row <span class="hint" id="B_sort_now">0 of 10</span></li>
         </ul>
-        <div class="solved-banner" id="solvedB">Stage C is open.</div>
+        <div class="solved-banner" id="solvedB">A molecule is polar when its pulls don't cancel. Water is bent, so its pulls add up, and that's why water sticks to itself. Stage C is open.</div>
       </div>
     </div>
   </div>
@@ -110,7 +104,7 @@
   <h2 class="stage-h">H</h2>
   <div class="lock-banner">Finish Stage G to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul><li>Type each name until it is automatic. Two right in a row masters a card.</li></ul></div>
+    <div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
@@ -146,8 +140,8 @@ const A_T = [
   ["Oxygen pulls the pair toward itself.", (a, b) => (a === "O") !== (b === "O")],
   ["Hydrogen ends up δ+.", (a, b) => (a === "H" || b === "H") && Atoms.kind(a, b) !== "nonpolar" && Atoms.EN[a === "H" ? b : a] > 2.2],
   ["The pair leaves one atom completely.", (a, b) => Atoms.kind(a, b) === "ionic"],
-  ["Carbon is the greedy one.", (a, b) => (a === "C" || b === "C") && Atoms.kind(a, b) !== "nonpolar" && Atoms.EN[a === "C" ? b : a] < 2.55],
-  ["Nitrogen loses the tug of war.", (a, b) => (a === "N" || b === "N") && Atoms.kind(a, b) !== "nonpolar" && Atoms.EN[a === "N" ? b : a] > 3.04],
+  ["Carbon gets the bigger share of the pair.", (a, b) => (a === "C" || b === "C") && Atoms.kind(a, b) !== "nonpolar" && Atoms.EN[a === "C" ? b : a] < 2.55],
+  ["Nitrogen gets the smaller share of the pair.", (a, b) => (a === "N" || b === "N") && Atoms.kind(a, b) !== "nonpolar" && Atoms.EN[a === "N" ? b : a] > 3.04],
   ["Order these bonds by how hard the pair is pulled. Build each one to check.", null]
 ];
 const RANK = [["Na", "Cl"], ["O", "H"], ["C", "O"], ["N", "H"], ["C", "H"]];   /* hardest pull first */
@@ -398,21 +392,21 @@ function C_start() {
 }
 
 const KX = Kit.extra({ before: "stageC", off: 21 + C_CARDS.length, prev: "B", next: "H", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Inside the atom", solved: "Change the protons and you change the element; change the neutrons and you change the mass (an isotope); change the electrons and you change the charge (an ion).", tip: "Protons define the element. Neutrons add mass. Electrons make the chemistry.",
-    voice: ["Protons set the element (the atomic number). Neutrons add mass and change from isotope to isotope. Electrons are what bonds are made of."],
+  { key: "X1", label: "C", type: "classify", title: "Inside the atom", solved: "Change the protons, and you have a different element. Change the neutrons, and you change the weight. Change the electrons, and you change the charge.", tip: "Each card says something about one part of an atom. Put it in the box for the part that it's describing.",
+    voice: ["There are three things you can change about an atom: which element it is, how much it weighs, and its charge. Each of those is controlled by a different particle. As you go through the cards, try to figure out which particle does which."],
     bins: ["Proton", "Neutron", "Electron"],
-    items: [["Charge +1, in the nucleus", 0], ["No charge, in the nucleus", 1], ["Charge −1, in shells around the nucleus", 2], ["Its number is the atomic number: change it and you change the element", 0], ["Its number differs between isotopes of one element", 1], ["Gaining or losing these makes an ion", 2], ["Valence ones decide how an atom bonds", 2], ["Mass number = protons plus these", 1]] },
-  { key: "X2", label: "D", type: "pick", title: "Isotopes (book, chapter 2)", solved: "Same protons, same electrons, same chemistry: isotopes differ only in mass, and the unstable ones decay at a fixed rate.", tip: "Isotopes are atoms of one element with different numbers of neutrons. Carbon-12 and carbon-14 both have 6 protons.",
-    voice: ["Same protons, different neutrons. Same electrons, so the same chemistry. Some isotopes are unstable and decay: that is how carbon dating and medical tracers work."],
+    items: [["Charge +1, in the nucleus", 0], ["No charge, in the nucleus", 1], ["Charge −1, in shells around the nucleus", 2], ["Change how many of these there are, and you have a different element", 0], ["Carbon-12 and carbon-14 have different numbers of these", 1], ["Gaining or losing these makes an ion", 2], ["Atoms share these when they form a bond", 2], ["Add these to the protons to get the mass number", 1]] },
+  { key: "X2", label: "D", type: "pick", title: "Isotopes", solved: "Isotopes of an element have the same protons and the same electrons, so they behave the same way in your body. Only the weight is different, and some of them fall apart.", tip: "The number after the name is the protons plus the neutrons. Carbon always has 6 protons, so carbon-12 has 6 neutrons. (Book, chapter 2.)",
+    voice: ["Every carbon atom has six protons. If it didn't, it wouldn't be carbon. But carbon atoms don't all have the same number of neutrons, so some of them weigh a little more than others. We call those isotopes.", "Some isotopes are unstable, and they fall apart over time. That turns out to be really useful. We use it to figure out how old things are, and to treat some diseases."],
     qs: [
-      { q: "An atom has 6 protons and 8 neutrons. It is…", ok: "Carbon-14", no: ["Carbon-12", "Carbon-13", "Nitrogen-14"], why: "6 + 8 = mass number 14; six protons makes it carbon." },
-      { q: "Carbon-12, carbon-13 and carbon-14 are…", ok: "Isotopes: same protons, different neutrons", no: ["Ions: different electrons", "Different elements", "Isomers: same atoms, different bonds"], why: "Not to be confused with isomers (lesson 3)." },
-      { q: "Why do isotopes of one element react the same way?", ok: "They have the same number of electrons", no: ["They have the same neutrons", "They have the same mass", "They are all radioactive"], why: "Chemistry is electrons." },
-      { q: "An atom of sodium loses an electron. It is now…", ok: "An ion with a +1 charge", no: ["A different element", "An isotope", "A neutron-rich atom"], why: "Protons are unchanged." },
-      { q: "Iodine-131 is used to treat thyroid disease because…", ok: "The thyroid takes up iodine, so the radioactive isotope goes where it is needed", no: ["It makes the thyroid heavier", "It has more electrons", "It is not radioactive"], why: "Radioactive tracers and treatments exploit the same chemistry as the stable isotope." },
-      { make: () => { const n = rint(2, 4), age = n * 5730; return { q: "A fossil has 1/" + Math.pow(2, n) + " of the carbon-14 of a living organism. The half-life of carbon-14 is 5,730 years. How old is the fossil?", ok: age.toLocaleString() + " years", no: [((n - 1) * 5730).toLocaleString() + " years", ((n + 1) * 5730).toLocaleString() + " years", (Math.pow(2, n) * 5730).toLocaleString() + " years"], why: n + " half-lives." }; } }] },
-  { key: "X3", label: "E", type: "sim", title: "Date the sample", solved: "Half is gone every 5,730 years: a quarter left means two half-lives, and after about ten nothing measurable is left.", tip: "Carbon-14 decays with a half-life of 5,730 years: half is left after 5,730 years, a quarter after 11,460, and so on.",
-    voice: ["Half-life: the time for half of the atoms to decay. After ten half-lives almost nothing is left, so the method runs out at about 50,000 years."],
+      { q: "An atom has 6 protons and 8 neutrons. It is…", ok: "Carbon-14", no: ["Carbon-12", "Carbon-13", "Nitrogen-14"], why: "Six protons makes it carbon, and 6 + 8 is 14." },
+      { q: "Carbon-12, carbon-13 and carbon-14 are…", ok: "Isotopes, with different numbers of neutrons", no: ["Ions, with different numbers of electrons", "Different elements", "Isomers, with their atoms hooked up differently"], why: "They all have six protons, so they're all carbon." },
+      { q: "Why do isotopes of one element react the same way?", ok: "They have the same number of electrons", no: ["They have the same neutrons", "They have the same mass", "They are all radioactive"], why: "Atoms react by sharing, losing or gaining electrons. The neutrons aren't involved." },
+      { q: "An atom of sodium loses an electron. It is now…", ok: "An ion with a +1 charge", no: ["A different element", "An isotope", "A neutron-rich atom"], why: "It still has all of its protons, so it's still sodium. It just has one less negative charge than before." },
+      { q: "Iodine-131 is radioactive, and doctors use it to kill overgrown thyroid tissue. Why does it work?", ok: "The thyroid takes up iodine, so the radiation goes to the thyroid", no: ["It makes the thyroid heavier", "It has more electrons", "The rest of the body can't be hurt by radiation"], why: "Your thyroid can't tell the difference between iodine-131 and normal iodine, because the chemistry is the same." },
+      { make: () => { const n = rint(2, 4), age = n * 5730; return { q: "A fossil has 1/" + Math.pow(2, n) + " of the carbon-14 of a living organism. The half-life of carbon-14 is 5,730 years. How old is the fossil?", ok: age.toLocaleString() + " years", no: [((n - 1) * 5730).toLocaleString() + " years", ((n + 1) * 5730).toLocaleString() + " years", (Math.pow(2, n) * 5730).toLocaleString() + " years"], why: "That's " + n + " half-lives." }; } }] },
+  { key: "X3", label: "E", type: "sim", title: "Date the sample", solved: "If half is left, the sample is one half-life old. If a quarter is left, it's two. After about 50,000 years there's so little left that you can't measure it, so nobody uses carbon-14 to date a dinosaur.", tip: "The curve shows how much of the original carbon-14 is left as a sample gets older. Slide the age, and the dot moves along the curve.",
+    voice: ["While you're alive, you keep eating carbon, so you always have a little bit of carbon-14 in you. When you die, you stop eating. From then on, the carbon-14 falls apart and nothing replaces it. Half of it is gone after 5,730 years. Then half of what was left is gone after another 5,730, and so on.", "In this part, you control how old the sample is. Find the age that goes with each amount."],
     w: 620, h: 230,
     controls: [{ id: "age", label: "Age of the sample", min: 0, max: 40000, step: 100, val: 0, fmt: v => v.toLocaleString() + " years" }],
     readout: S => "Carbon-14 left: <b>" + (100 * Math.pow(0.5, S.age / 5730)).toFixed(1) + "%</b> · " + (S.age / 5730).toFixed(2) + " half-lives",
@@ -424,18 +418,18 @@ const KX = Kit.extra({ before: "stageC", off: 21 + C_CARDS.length, prev: "B", ne
       ctx.fillStyle = "#c0392b"; ctx.beginPath(); ctx.arc(X(S.age), Y(Math.pow(0.5, S.age / 5730)), 6, 0, 7); ctx.fill();
     },
     goals: [
-      { text: "Find one half-life: half the carbon-14 is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.47 && f < 0.53; } },
-      { text: "Find the age at which a quarter is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.23 && f < 0.27; } },
-      { text: "Find the age at which about 5% is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.04 && f < 0.06; } },
-      { text: "Go past the useful range: under 1% left", test: S => Math.pow(0.5, S.age / 5730) < 0.01 }] },
-  { key: "X4", label: "F", type: "classify", title: "Who lost the electrons?", pic: ["sun", "chloroplast", "mitochondrion"], tip: "OIL RIG: oxidation is loss, reduction is gain, of electrons. They always come in pairs: whatever loses electrons hands them to something that gains them.",
-    voice: ["Oxidation is loss, reduction is gain. The names are backwards because early electricity assumed the positive charges moved; it is the electrons that move.", "Photosynthesis, respiration, every electron transport chain this term: electrons moving from one molecule to another."],
-    solved: "Losing electrons (or hydrogens with their electrons) is oxidation; gaining them is reduction. Glucose is oxidized to CO₂ and oxygen is reduced to water: that is respiration.",
+      { text: "Find the age where half of the carbon-14 is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.47 && f < 0.53; } },
+      { text: "Find the age where a quarter is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.23 && f < 0.27; } },
+      { text: "Find the age where about 5% is left", test: S => { const f = Math.pow(0.5, S.age / 5730); return f > 0.04 && f < 0.06; } },
+      { text: "Go so far back that less than 1% is left", test: S => Math.pow(0.5, S.age / 5730) < 0.01 }] },
+  { key: "X4", label: "F", type: "classify", title: "Who lost the electrons?", pic: ["sun", "chloroplast", "mitochondrion"], tip: "In the reactions, e⁻ is an electron. If the e⁻ is on the right side of the arrow, the atom lost it. If it's on the left, the atom gained it. When a molecule loses hydrogens, the electrons go with them.",
+    voice: ["When a molecule loses electrons, we say it was oxidized. When it gains them, we say it was reduced. Yes, that sounds backwards. When people were first working out electricity, they thought it was the positive charges that moved. They were wrong, but the names stuck, and now we all have to live with it.", "One way to remember it is OIL RIG: oxidation is loss, reduction is gain. For each card, decide whether the first thing on it lost electrons or gained them."],
+    solved: "Every time something loses electrons, something else gains them. When you burn sugar, the glucose is oxidized and the oxygen you breathe in is reduced to water.",
     bins: ["Oxidized (lost electrons)", "Reduced (gained electrons)"],
     items: [["Na → Na⁺ + e⁻", 0], ["Cl + e⁻ → Cl⁻", 1], ["Fe²⁺ → Fe³⁺ + e⁻", 0], ["NAD⁺ + 2e⁻ + H⁺ → NADH", 1], ["Glucose → CO₂ (its hydrogens, and their electrons, are taken away)", 0], ["O₂ → H₂O (it picks up electrons and hydrogens)", 1], ["NADH → NAD⁺ at the electron transport chain", 0], ["CO₂ → sugar in photosynthesis", 1]] },
-{ key: "X5", label: "G", type: "order", title: "Rank the bonds", pic: ["dna", "snowflake"], tip: "Four kinds of attraction between atoms. Strongest at slot 1. Ionic means the bond as it is in a cell: surrounded by water.",
-    voice: ["On a scrap of paper, with your name: strongest to weakest.", "Dry, an ionic crystal like salt is very strong. Dropped in water, the ions come apart."],
-    solved: "Double covalent, single covalent, ionic in water, hydrogen. Covalent bonds share electrons; in water, ions are pulled apart; a hydrogen bond is only a partial charge meeting a partial charge.",
+{ key: "X5", label: "G", type: "order", title: "Rank the bonds", pic: ["dna", "snowflake"], tip: "Drag each bond into a slot. The strongest one goes at the top. All four are the way you'd find them inside a cell, which is mostly water.",
+    voice: ["Rub a balloon on your hair and stick it on the wall. Is it firmly attached? Not really. That's an ionic bond: two opposite charges holding on to each other. A covalent bond is more like melting the balloon into the wallpaper. Now they share the same rubber, and you'd have to rip something to get them apart.", "Put these four in order from the strongest to the weakest. Keep in mind that everything in a cell is surrounded by water, and think about what water does to salt."],
+    solved: "Atoms that share electrons are the hardest to pull apart, and sharing two pairs is stronger than sharing one. A dry salt crystal is very strong, but water pulls the ions apart. A hydrogen bond is the weakest of the four, but there are a lot of them.",
     items: ["Double covalent bond", "Single covalent bond", "Ionic bond, in water", "Hydrogen bond"] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);

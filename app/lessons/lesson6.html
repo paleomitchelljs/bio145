@@ -27,22 +27,19 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>A protein is a chain floating in water. Water is polar, and some of the chain is not.</li>
-      <li>Trace the chain through the grid, one residue per square. Fold each chain as well as it can be folded.</li>
-    </ul></div>
+    <div class="voice"><p>There isn't a tiny origami master sitting inside of your cells, folding up proteins. A protein folds itself. It's a chain floating in water, and some of its amino acids like water and some of them don't. The ones that don't will end up wherever they can get away from it.</p><p>In this part, you're the chain. Lay it down one square at a time, and try to fold it so that the nonpolar amino acids are touching each other instead of the water.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The chain<span class="tip"><span>Tan: a nonpolar residue (its side chain is mostly C–H). Blue with δ±: a polar one. Squares around the chain: water.</span><span>Press on the last residue placed and drag through empty neighboring squares to lay down the next ones in order. Drag back over the previous one to take a residue off. <b>Start over</b> clears all but the first.</span><span>Dashed lines: two nonpolar residues side by side that are not neighbors on the chain. Every nonpolar edge left touching water is marked with a small red tick.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The chain<span class="tip"><span>Tan squares are nonpolar amino acids. Blue squares are polar ones. Everything around the chain is water. A dashed line shows two nonpolar amino acids that are touching, and a red tick shows a place where a nonpolar one is still touching water.</span><span>Start from the last amino acid you placed and drag through the empty squares next to it. To undo, drag back the way you came. <b>Start over</b> clears the board.</span></span></span></h3>
         <canvas id="A_grid" width="780" height="460"></canvas>
         <div class="readout">placed: <b id="A_n"></b> · nonpolar contacts: <b id="A_hh"></b> · nonpolar edges touching water: <b id="A_wet"></b></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Chain<span class="tip"><span>Six chains in any order. <b>Lock in</b> once every residue is placed. The best fold is the one with the most nonpolar contacts any fold of that chain can reach (found by trying every fold).</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Chain<span class="tip"><span>There are six chains, and you can do them in any order. When every amino acid is placed, click <b>Lock in</b>. The goal is to get as many nonpolar amino acids touching each other as that chain can manage.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="buttons"><button id="A_lock" class="accent">Lock in</button><button id="A_reset" class="ghost">Start over</button></div>
         <div class="verdict" id="A_verdict"></div>
@@ -50,7 +47,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Fold six chains as well as they fold <span class="hint" id="A_rounds_now">0 of 6</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">In the best folds, the nonpolar amino acids are packed in the middle and the polar ones face the water. Real proteins look like that too. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -60,7 +57,7 @@
 <section class="stage stage-locked" id="stageB">
   <h2 class="stage-h">D</h2>
   <div class="lock-banner">Finish Stage C to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Name the level, the bond, the side chain. Two right in a row masters a card.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="B_drill"></div></div></div>
     <div class="col">
@@ -86,12 +83,12 @@
    trying every fold: best contacts 3, 3, 4, 3, 5, 5. No single polar-to-nonpolar swap in chain 5 raises its best above 5 (the
    square grid only lets residues an odd number apart touch), so chain 6's point is the extra nonpolar surface, not more contacts. ====== */
 const CHAINS = [
-  { s: "HPPHHPPH", t: "Eight residues." },
-  { s: "HPHPPHPH", t: "Eight residues, spaced differently." },
-  { s: "HHPPHPHPHH", t: "Ten residues." },
-  { s: "PHPHHPHPPH", t: "Ten residues, starting polar." },
-  { s: "HPHHPPHPHPPH", t: "Twelve residues." },
-  { s: "HPHHPPHHHPPH", t: "Chain 5 again, with residue 8 swapped from polar to nonpolar. Watch the edges touching water." }
+  { s: "HPPHHPPH", t: "Eight amino acids." },
+  { s: "HPHPPHPH", t: "Eight amino acids, spaced differently." },
+  { s: "HHPPHPHPHH", t: "Ten amino acids." },
+  { s: "PHPHHPHPPH", t: "Ten amino acids, starting with a polar one." },
+  { s: "HPHHPPHPHPPH", t: "Twelve amino acids." },
+  { s: "HPHHPPHHHPPH", t: "This is chain 5 again, but amino acid 8 is nonpolar now. One change like this is what causes sickle-cell disease. Watch how many red ticks you end up with." }
 ];
 const COLS = 15, ROWS = 11, DIR4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 /* the most nonpolar contacts any fold reaches: every self-avoiding walk, first step fixed to the right */
@@ -139,7 +136,7 @@ function A_paint() {
   ctx.textBaseline = "alphabetic";
   /* what is still to place */
   const rest = seq.slice(P.length); ctx.textAlign = "left"; ctx.font = "12px -apple-system,sans-serif"; ctx.fillStyle = "#6b6b68";
-  ctx.fillText(rest.length ? "still to place: " : "every residue placed", ox, oy + ROWS * c + 15);
+  ctx.fillText(rest.length ? "still to place: " : "every amino acid placed", ox, oy + ROWS * c + 15);
   [...rest].forEach((ch, k) => { ctx.fillStyle = ch === "H" ? "#e2c48a" : "#5b8db0"; ctx.beginPath(); ctx.arc(ox + 96 + k * 16, oy + ROWS * c + 11, 6, 0, 7); ctx.fill(); });
   $("A_n").textContent = P.length + " of " + seq.length; $("A_hh").textContent = contacts(seq, P); $("A_wet").textContent = wetEdges(seq, P).length;
 }
@@ -167,7 +164,7 @@ function A_open(i) {
 }
 function A_lock() {
   const i = AX.cur, seq = CHAINS[i].s; if (AX.solved[i]) return;
-  if (AX.path.length < seq.length) { $("A_verdict").textContent = "Place every residue first."; return; }
+  if (AX.path.length < seq.length) { $("A_verdict").textContent = "Place every amino acid first."; return; }
   const n = contacts(seq, AX.path), ok = n === CHAINS[i].best;
   Lesson.record(i, ok); Lesson.bump("A");
   if (ok) {
@@ -218,7 +215,7 @@ const B_CARDS = [
   { q: "An attraction between a + side chain and a − side chain.", a: ["ionic bond", "ionic bonds", "ionic interaction"] },
   { q: "A protein losing its shape (from heat, pH or salt) and so its function.", a: ["denaturation", "denatured"] },
   { q: "A protein that helps another protein fold properly.", a: ["chaperonin", "chaperone", "chaperone protein"] },
-  { q: "In Part A, chain 6 had one polar residue swapped for a nonpolar one. In sickle-cell hemoglobin, which level is changed first?", a: ["primary structure", "primary"] }
+  { q: "In Stage A, chain 6 had one polar amino acid swapped for a nonpolar one. In sickle-cell hemoglobin, which level is changed first?", a: ["primary structure", "primary"] }
 ];
 const B_BANK = ["nonpolar", "polar", "charged", "inside", "surface", "primary structure", "secondary structure", "tertiary structure", "quaternary structure", "peptide bond", "hydrogen bond", "alpha helix", "beta pleated sheet", "hydrophobic interactions", "disulfide bridge", "ionic bond", "denaturation", "chaperonin"];
 B_CARDS.push(
@@ -233,23 +230,51 @@ B_BANK.push("purines", "pyrimidines", "deoxyribose", "ribose", "uracil", "phosph
 let B_D = null;
 function B_start() { if (B_D) return; B_D = Drill.make({ mount: $("B_drill"), bankMount: $("B_bank"), bank: B_BANK, cards: B_CARDS, onFirst: (i, ok) => Lesson.record(6 + i, ok), onProgress: (k, n) => Lesson.tick("B", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("B") }); }
 
+/* the bases as ring drawings: which atom sits at each corner, the double bonds, and what hangs off. Corners run clockwise from the top; 6 to 8 are the second ring */
+const BASES = {
+  Adenine: { at: "CCCNCNNCN", dbl: [[0, 5], [3, 4], [1, 2], [6, 7]], off: { 0: "NH₂" } },
+  Guanine: { at: "CCCNCNNCN", dbl: [[3, 4], [1, 2], [6, 7]], off: { 0: "=O", 4: "NH₂" } },
+  Caffeine: { at: "CCCNCNNCN", dbl: [[1, 2], [7, 8]], off: { 0: "=O", 4: "=O", 5: "CH₃", 3: "CH₃", 6: "CH₃" } },
+  Cytosine: { at: "CNCNCC", dbl: [[0, 1], [4, 5]], off: { 0: "NH₂", 2: "=O" } },
+  "Methylated cytosine": { at: "CNCNCC", dbl: [[0, 1], [4, 5]], off: { 0: "NH₂", 2: "=O", 5: "CH₃" } },
+  Thymine: { at: "CNCNCC", dbl: [[4, 5]], off: { 0: "=O", 2: "=O", 5: "CH₃" } },
+  Uracil: { at: "CNCNCC", dbl: [[4, 5]], off: { 0: "=O", 2: "=O" } }
+};
+function drawBase(name) {
+  const B = BASES[name];
+  return (ctx, w, h) => {
+    const r = 30, two = B.at.length > 6, cx = w / 2 - (two ? 20 : 0), cy = h / 2 + 4, P = [], C = [];
+    for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); C.push([cx, cy]); }
+    if (two) { const px = cx + r * 0.866 + r * 0.688, R = r * 0.8507; [-72, 0, 72].forEach(d => { const a = d * Math.PI / 180; P.push([px + R * Math.cos(a), cy + R * Math.sin(a)]); C.push([px, cy]); }); }
+    const E = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]].concat(two ? [[1, 6], [6, 7], [7, 8], [8, 2]] : []);
+    ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; ctx.lineCap = "round";
+    const seg = (a, b) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+    E.forEach(([a, b]) => seg(P[a], P[b]));
+    B.dbl.forEach(([a, b]) => { const c = C[Math.max(a, b)], k = .17, m = .1, u = [P[a][0] + (c[0] - P[a][0]) * k, P[a][1] + (c[1] - P[a][1]) * k], v = [P[b][0] + (c[0] - P[b][0]) * k, P[b][1] + (c[1] - P[b][1]) * k]; seg([u[0] + (v[0] - u[0]) * m, u[1] + (v[1] - u[1]) * m], [v[0] + (u[0] - v[0]) * m, v[1] + (u[1] - v[1]) * m]); });
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "600 14px sans-serif";
+    const word = (t, x, y, col) => { const tw = ctx.measureText(t).width; ctx.fillStyle = "#fff"; ctx.fillRect(x - tw / 2 - 2, y - 9, tw + 4, 18); ctx.fillStyle = col; ctx.fillText(t, x, y); };
+    Object.entries(B.off).forEach(([i, t]) => { const p = P[i], c = C[i], L = Math.hypot(p[0] - c[0], p[1] - c[1]), ux = (p[0] - c[0]) / L, uy = (p[1] - c[1]) / L, q = [p[0] + ux * 17, p[1] + uy * 17], O = t === "=O";
+      if (O) [-2.5, 2.5].forEach(d => seg([p[0] - uy * d, p[1] + ux * d], [q[0] - uy * d, q[1] + ux * d])); else seg(p, q);
+      const lab = O ? "O" : t; word(lab, p[0] + ux * (O ? 26 : 26) + (Math.abs(ux) > .3 && !O ? Math.sign(ux) * 9 : 0), p[1] + uy * 26, O ? "#b23a48" : t === "NH₂" ? "#2f6b8f" : "#1d1d1b"); });
+    B.at.split("").forEach((a, i) => { if (a === "N") word("N", P[i][0], P[i][1], "#2f6b8f"); });
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  };
+}
 const KX = Kit.extra({ before: "stageB", off: 6 + B_CARDS.length, prev: "A", next: "D", stages: [
-  { key: "X1", label: "B", type: "classify", title: "One ring or two", tip: "Every nucleotide is a phosphate, a sugar and a base. The bases come in two shapes: purines have two fused rings, pyrimidines one.",
-    voice: ["Pentose: what does that mean? Can I connect A to C?", "Purines are A and G, two rings. Pyrimidines are C, T and U, one ring: 'cut pie'.", "A pairs with T (U in RNA), G with C. That is geometry, not chemistry: a two-ring base across from a one-ring base keeps the helix the same width all the way along."],
-    solved: "A and G are purines (two rings); C, T and U are pyrimidines (one ring). Every pair is one of each, so the helix keeps one width.",
+  { key: "X1", label: "B", type: "classify", title: "One ring or two", tip: "Purines have two rings, and pyrimidines have one. Count the rings in the drawing. An N is a nitrogen, and a corner with no letter is a carbon.",
+    voice: ["DNA has four bases, and RNA swaps one of them for a different one. That makes five main ones, and they come in two sizes: big ones called purines, and small ones called pyrimidines. Look at the drawing on each card and decide which one it is. I threw in a couple of extras.", "A student once gave me a good way to remember which name is which. Pyrimidines are CUT PY. A pie that you cut is one circle, not two."],
+    solved: "A and G are the big ones. C, U and T are the small ones, and that spells CUT. A big one always pairs with a small one, so DNA is the same width the whole way down.",
     bins: ["Purine (two rings)", "Pyrimidine (one ring)"],
-    items: [["Adenine", 0], ["Guanine", 0], ["Cytosine", 1], ["Thymine", 1], ["Uracil", 1],
-      { q: "This base", bin: 0, w: 180, h: 90, draw(ctx, w, h) { const r = 20, cx = 70, cy = 46; ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; const poly = (x, y, n, rr, rot) => { ctx.beginPath(); for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n; i ? ctx.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)) : ctx.moveTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } ctx.closePath(); ctx.stroke(); }; poly(cx, cy, 6, r, 0); poly(cx + r * 1.62, cy, 5, r * 0.85, Math.PI); } },
-      { q: "This base", bin: 1, w: 180, h: 90, draw(ctx, w, h) { const r = 20, cx = 90, cy = 46; ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; i ? ctx.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)) : ctx.moveTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } ctx.closePath(); ctx.stroke(); } }] },
-  { key: "X2", label: "C", type: "pick", title: "Nucleotides and what they carry", pic: ["dna", "trna"], tip: "A nucleotide: phosphate, sugar, base. Joined phosphate to sugar by phosphodiester bonds, they make the backbone of DNA and RNA.",
-    voice: ["Cyclic adenosine monophosphate: what do you think it's related to?", "Ribose versus deoxyribose: one oxygen. That one oxygen is the difference between RNA and DNA.", "The tRNA is where the code lives: swap the amino acids on the anticodons and every protein changes. A frozen accident."],
+    items: [["Adenine", 0], ["Guanine", 0], ["Cytosine", 1], ["Thymine", 1], ["Uracil", 1], ["Caffeine", 0], ["Methylated cytosine", 1]].map(([n, b]) => ({ q: n, bin: b, w: 260, h: 150, draw: drawBase(n) })) },
+  { key: "X2", label: "C", type: "pick", title: "Nucleotides", solved: "The code only means something because the tRNAs always read it the same way. Every living thing got its tRNAs from the same ancestor, so nearly all of them still use the same code.", pic: ["dna", "trna"], tip: "The pictures are DNA and a tRNA. One question at a time. When you miss one, you can try again.",
+    voice: ["DNA and RNA are both long chains of nucleotides. Each nucleotide has three parts, and only one of those parts changes from one to the next. That's the part that spells out your genes.", "DNA can't do anything with those genes alone, though. Something has to read them. That's the job of a tRNA: one end of it matches the code, and the other end is holding an amino acid."],
     qs: [
-      { q: "The three parts of every nucleotide are…", ok: "A phosphate, a sugar and a base", no: ["An amino group, a carboxyl group and a side chain", "Glycerol and two fatty acids", "A sugar, a base and a hydroxyl group"], why: "Amino groups and side chains belong to amino acids (lesson 5)." },
-      { q: "Ribose and deoxyribose differ by…", ok: "One oxygen", no: ["One carbon", "A whole phosphate", "The base they carry"], why: "Deoxy-: an oxygen missing at the 2′ carbon. Ribose for RNA, deoxyribose for DNA." },
-      { q: "A two-ring base always pairs with a one-ring base. Why?", ok: "So the helix keeps one width all the way along", no: ["Two-ring bases repel each other chemically", "One-ring bases cannot form hydrogen bonds with each other", "It is a rule with no reason"], why: "Geometry, not chemistry." },
-      { q: "In RNA, adenine pairs with…", ok: "Uracil", no: ["Thymine", "Guanine", "Cytosine"], why: "RNA uses U where DNA uses T." },
-      { q: "If you swapped which amino acid each tRNA carries, what would happen?", ok: "Every protein would change: the code is set by the tRNAs", no: ["Nothing: the DNA would correct it", "Only one protein would change", "The ribosome would refuse the tRNAs"], why: "DNA stores information only because the tRNAs read it the same way every time." },
-      { q: "ATP and cyclic AMP are both…", ok: "Nucleotides", no: ["Amino acids", "Lipids", "Polysaccharides"], why: "ATP pays for reactions (lesson 13); cAMP carries signals (lesson 12)." }] }
+      { q: "What are the three parts of a nucleotide?", ok: "A phosphate, a sugar and a base", no: ["An amino group, a carboxyl group and a side chain", "Glycerol and two fatty acids", "A sugar, a base and a hydroxyl group"], why: "The phosphate and the sugar make the backbone. The base is the part that changes." },
+      { q: "What's the difference between the sugar in RNA (ribose) and the sugar in DNA (deoxyribose)?", ok: "One oxygen", no: ["One carbon", "A whole phosphate", "The base they carry"], why: "<i>Deoxy</i> means that it's missing an oxygen." },
+      { q: "A base with two rings always pairs with a base with one ring. What would happen to the helix if two big ones paired up?", ok: "It would bulge out at that spot", no: ["It would get narrower at that spot", "It would become RNA", "Nothing would happen"], why: "One big and one small is always the same width, so the two strands stay the same distance apart." },
+      { q: "What does adenine pair with in RNA?", ok: "Uracil", no: ["Thymine", "Guanine", "Cytosine"], why: "RNA uses U everywhere that DNA uses T." },
+      { q: "Suppose you swapped around which amino acid each tRNA carries, but left the DNA alone. What would happen?", ok: "Every protein in the cell would come out different", no: ["Nothing, because the DNA is the same", "Only one protein would change", "The ribosome would refuse the tRNAs"], why: "The same DNA would now spell different proteins, and the cell would probably die." },
+      { q: "ATP pays for reactions, and cyclic AMP carries signals. What kind of molecule are they?", ok: "Nucleotides", no: ["Amino acids", "Lipids", "Polysaccharides"], why: "They're both an adenine with a sugar and phosphate on it. The A in both names is adenosine." }] }
 ] });
 const KEYS = ["A"].concat(KX.keys, ["B"]);
 Lesson.init({ id: "b145_lesson6", version: 2, stages: KEYS, required: "B", bits: 6 + B_CARDS.length + KX.bits,

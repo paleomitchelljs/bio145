@@ -30,21 +30,18 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>An atom and a whale fit on one ruler only if every step is ten times the last.</li>
-      <li>Drag the marker to where the thing belongs, then <b>Lock in</b>. Within about three times its real size is a hit.</li>
-    </ul></div>
+    <div class="voice"><p>A virus next to one of your cells is like a person next to a cruise ship. If you were the size of a virus, then a person and a ship would both be unimaginably big. That's what makes this hard for us. Everything in a cell is small, but some of it is a thousand times smaller than the rest.</p><p>In this part, you're going to put ten things on a ruler. It's a strange ruler, because every step is ten times bigger than the last one.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The ruler<span class="tip"><span>Each tick is ten times the one to its left: 1 nm (a billionth of a meter), 1 µm (a millionth), 1 mm (a thousandth), 1 m.</span><span>Drag anywhere on the ruler to move the marker. Things you have placed stay on it.</span><span>Once every thing is placed, the bands show what the eye, a light microscope and an electron microscope can see.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The ruler<span class="tip"><span>Each mark is ten times the one to its left. A millimeter (mm) is a thousandth of a meter, a micrometer (µm) is a millionth, and a nanometer (nm) is a billionth.</span><span>Drag the marker to where you think it goes, and then click <b>Lock in</b>. You don't have to be exact. Anything within about three times the real size counts.</span></span></span></h3>
         <canvas id="B_ruler" width="780" height="260"></canvas>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Place<span class="tip"><span>Ten things, in any order; click a circle to move between them.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Place<span class="tip"><span>There are ten things, and you can do them in any order. Click a circle to move to another one. When you've placed all ten, you'll see what your eyes and each kind of microscope can pick up.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="readout">marker: <b id="B_at">—</b></div>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
@@ -53,7 +50,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB"><li data-task="rounds">Place all ten <span class="hint" id="B_rounds_now">0 of 10</span></li></ul>
-        <div class="solved-banner" id="solvedB">Stage B is open.</div>
+        <div class="solved-banner" id="solvedB">Your eyes stop at about a tenth of a millimeter. A light microscope gets you down to bacteria. For viruses and ribosomes, you need an electron microscope. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -64,10 +61,7 @@
   <h2 class="stage-h">E</h2>
   <div class="lock-banner">Finish Stage D to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>These names come back all term. Type each one until it is automatic.</li>
-      <li>The word bank shows the spellings. Each card needs two right in a row.</li>
-    </ul></div>
+    <div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
@@ -172,7 +166,7 @@ C_CARDS.push(
   { q: "Surface area grows with a cell's length squared. Volume grows with its length…", a: ["cubed", "to the third power", "3"] },
   { q: "A cube 2 µm on a side has surface per volume 3 per µm. A cube 20 µm on a side has…", a: ["0.3", ".3", "0.3 per µm"] },
   { q: "The idea that mitochondria and chloroplasts began as engulfed bacteria.", a: ["endosymbiosis", "endosymbiotic theory", "endosymbiont theory"] },
-  { q: "The scientist who argued for endosymbiosis.", a: ["margulis", "lynn margulis"] },
+  { q: "The scientist who argued that mitochondria used to be bacteria.", a: ["margulis", "lynn margulis"] },
   { q: "Cells with no nucleus.", a: ["prokaryotes", "prokaryotic", "prokaryote"] },
   { q: "Where a prokaryote keeps its DNA.", a: ["nucleoid", "nucleoid region"] });
 C_BANK.push("cubed", "0.3", "endosymbiosis", "Margulis", "prokaryotes", "nucleoid");
@@ -194,9 +188,9 @@ function sav(S) {
   return { sv: 6 / (S.size / S.k) };
 }
 const KX = Kit.extra({ pics: { "Prokaryotes only": "e-coli", "Eukaryotes only": "plant-cell", "Like a bacterium": "e-coli", "Like its host cell": "stem-cell" }, before: "stageC", off: 10 + C_CARDS.length, prev: "A", next: "E", stages: [
-  { key: "X1", label: "B", type: "sim", title: "Surface and volume", tip: "Food and oxygen come in through the surface; every bit of volume needs them. A cell here is fed when it has at least 0.3 µm² of surface for every µm³ of volume (an illustrative threshold). A cube's surface grows with its side squared, its volume with the side cubed.",
-    voice: ["At what size is the volume bigger than the surface area? Why are you made of cells, not one thing?", "Area squared, volume cubed. Food enters by the surface; needs scale with the volume.", "A blue whale is not one giant cell. Crushed ice melts faster than one big cube."],
-    solved: "A cube's surface per volume is 6 ÷ its side, so big cells starve: split the same volume into many small cells, or stay long and thin, or flat.",
+  { key: "X1", label: "B", type: "sim", title: "How big can a cell get?", tip: "The drawing shows your cell with its size marked. Everything a cell needs has to come in through the surface. Here, a cell gets enough food if it has at least 0.3 µm² of surface for every 1 µm³ of volume.",
+    voice: ["A blue whale's cells aren't any bigger than yours. There are just a lot more of them. Why isn't a whale one giant cell? Because food comes in through the surface, and every bit of the inside needs to be fed. When a cell gets bigger, the inside grows a lot faster than the surface does.", "In this part, you control the shape of a cell, its size, and how many pieces it's cut into. Find out how big one can get before it starves, and then find some ways around it."],
+    solved: "A big round cell can't feed its middle. You can get around that by splitting up into a lot of little cells, or by being long and thin, or by being flat. There's a nerve cell in a giraffe that is over 12 feet long, and it works because it's so skinny.",
     w: 640, h: 230,
     controls: [{ id: "shape", label: "Cell shape", type: "select", opts: [["cube", "Cube"], ["rod", "Long and thin (2 µm across)"], ["sheet", "Flat (2 µm thick)"]], val: "cube" },
       { id: "lx", label: "Size (cube side, or the long dimension)", min: 0, max: 3.3, step: 0.01, val: 1, fmt: v => Math.round(Math.pow(10, v)) + " µm" },
@@ -214,20 +208,20 @@ const KX = Kit.extra({ pics: { "Prokaryotes only": "e-coli", "Eukaryotes only": 
       ctx.fillStyle = "#1d1d1b"; ctx.fillText("supply", bx + 2, 218); ctx.fillText("need", bx + 96, 218);
     },
     goals: [
-      { text: "Find the biggest single cube that is still fed (side within 2 µm of the limit)", test: S => S.shape === "cube" && S.k === 1 && sz(S) >= 18 && sz(S) <= 20 },
-      { text: "Keep a 100 µm cube's volume but feed it, with as few cells as possible", test: S => S.shape === "cube" && sz(S) === 100 && S.k === 5 },
-      { text: "Make a cell longer than 1 mm that is still fed (like a nerve cell)", test: S => S.shape === "rod" && sz(S) >= 1000 && sav(S).sv >= 0.3 },
-      { text: "Make a cell wider than 1 mm that is still fed (like the alga Valonia)", test: S => S.shape === "sheet" && sz(S) >= 1000 && sav(S).sv >= 0.3 }] },
-  { key: "X2", label: "C", type: "classify", title: "Bacteria inside", pic: ["mitochondrion", "chloroplast"], tip: "Lynn Margulis: mitochondria and chloroplasts began as bacteria engulfed by another cell. Sort each feature of a mitochondrion: does it look like a bacterium, or like the cell it lives in?",
-    voice: ["Dismissed as crazy, proven right. Prokaryotes with delusions of grandeur."],
-    solved: "Own circular DNA, binary fission, bacterial ribosomes and membranes: a mitochondrion is a bacterium that moved in. Most of its genes have since moved to the host's nucleus.",
+      { text: "Find the biggest cube that still gets enough food (within 2 µm)", test: S => S.shape === "cube" && S.k === 1 && sz(S) >= 18 && sz(S) <= 20 },
+      { text: "Take a cube that is 100 µm on a side, and cut it into as few pieces as you can so that they all get enough food", test: S => S.shape === "cube" && sz(S) === 100 && S.k === 5 },
+      { text: "Make a cell longer than 1 mm that still gets enough food, like a nerve cell", test: S => S.shape === "rod" && sz(S) >= 1000 && sav(S).sv >= 0.3 },
+      { text: "Make a cell wider than 1 mm that still gets enough food, like a flat alga", test: S => S.shape === "sheet" && sz(S) >= 1000 && sav(S).sv >= 0.3 }] },
+  { key: "X2", label: "C", type: "classify", title: "Where did mitochondria come from?", pic: ["mitochondrion", "chloroplast"], tip: "Each card is a fact about mitochondria. Ask yourself whether you'd expect it from something that used to be a bacterium, or from something that belongs to the cell it's in.",
+    voice: ["Lynn Margulis had an idea that a lot of people thought was crazy. She said that mitochondria and chloroplasts used to be bacteria, and that a bigger cell swallowed them and never digested them. She turned out to be right.", "What made people come around? Look at each fact about mitochondria, and decide whether it looks like something from a bacterium or something that came from the host cell."],
+    solved: "Mitochondria still have their own DNA and ribosomes, and they still split in two like bacteria do. But most of the genes they need have moved into your nucleus, so they can't live without you anymore.",
     bins: ["Like a bacterium", "Like its host cell"],
-    items: [["Its own circular DNA", 0], ["Divides by binary fission", 0], ["Ribosomes like a bacterium's", 0], ["An inner membrane like a bacterium's", 0], ["About the size of a bacterium", 0], ["Most of the genes it needs now sit in the nucleus", 1], ["Many of its proteins are made outside it and imported", 1], ["Its outer membrane came from the host's engulfing membrane", 1]] },
-  { key: "X3", label: "D", type: "classify", title: "Tent or house", tip: "Karyo: nucleus. Prokaryotes have no nucleus and no inner membranes: a tent. Eukaryotes have rooms: a house, with walls that cost something.",
-    voice: ["Small is not one thing. A virus to an animal cell is a person to a cruise ship; a bacterium to an animal cell is a person to a van.", "Why is the vacuum a downside for electron microscopes?"],
-    solved: "Both have a membrane, DNA and ribosomes. Only eukaryotes have a nucleus and membrane-bound organelles.",
+    items: [["Its own circular DNA", 0], ["Makes more of itself by splitting in two", 0], ["Ribosomes like a bacterium's", 0], ["An inner membrane like a bacterium's", 0], ["About the size of a bacterium", 0], ["Most of the genes it needs are in the nucleus", 1], ["Many of its proteins are made outside it and imported", 1], ["Its outer membrane matches the membranes of the cell around it", 1]] },
+  { key: "X3", label: "D", type: "classify", title: "Tent or house", tip: "Bacteria are prokaryotes. Plants, animals and fungi are eukaryotes. Some of the cards are true of both.",
+    voice: ["A prokaryote is like a tent. There's inside the tent and outside the tent, and that's it. A eukaryote is like a house. It has rooms, with walls between them, so that you can do one thing in the kitchen and something else in the bathroom.", "For each card, decide whether it's true of the tent, the house, or both."],
+    solved: "Both kinds of cells have a membrane on the outside, DNA, and ribosomes. Only eukaryotes put their DNA in a room of its own.",
     bins: ["Prokaryotes only", "Eukaryotes only", "Both"],
-    items: [["DNA in a nucleoid region, no nucleus", 0], ["No internal membranes", 0], ["A nucleus", 1], ["Membrane-bound organelles", 1], ["Mitochondria", 1, "mitochondrion"], ["Ribosomes", 2, "ribosome"], ["A plasma membrane", 2, "lipid-bilayer"], ["DNA", 2, "dna"]] }
+    items: [["DNA floats in the middle of the cell with nothing around it", 0], ["No internal membranes", 0], ["A nucleus", 1], ["Membrane-bound organelles", 1], ["Mitochondria", 1, "mitochondrion"], ["Ribosomes", 2, "ribosome"], ["A plasma membrane", 2, "lipid-bilayer"], ["DNA", 2, "dna"]] }
 ] });
 const KEYS = ["B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson7", version: 3, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,

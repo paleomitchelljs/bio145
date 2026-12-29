@@ -22,7 +22,7 @@ function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
 /* a canvas drawn at the screen's pixel density, sized to its CSS box (or its width/height attributes) */
 function hiDPI(cv) {
   if (!cv.dataset.w) { cv.dataset.w = cv.getAttribute("width"); cv.dataset.h = cv.getAttribute("height"); }
-  const r = window.devicePixelRatio || 1, pw = cv.parentElement ? cv.parentElement.clientWidth : 0;
+  const r = window.devicePixelRatio || 1, pe = cv.parentElement, cs = pe && getComputedStyle(pe), pw = pe ? pe.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) : 0;
   const w = Math.min(+cv.dataset.w, pw > 50 ? pw : +cv.dataset.w), h = +cv.dataset.h;
   const W = Math.round(w * r), H = Math.round(h * r);
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }

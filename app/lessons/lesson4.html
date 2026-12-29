@@ -32,22 +32,19 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>A carbon skeleton does little on its own. The groups hung on it, and where, decide what a molecule is.</li>
-      <li>Drag groups onto the carbons and click carbon–carbon bonds to change them. Build each target.</li>
-    </ul></div>
+    <div class="voice"><p>A chain of carbons doesn't do much by itself. What makes one molecule an alcohol and another one an amino acid is the little groups that hang off of the chain. We call those functional groups, and there are only a handful that you need to know.</p><p>In this part, you're going to build some molecules. Drag groups onto the carbons, and click on the bonds between carbons to change them.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The molecule<span class="tip"><span>Every carbon makes four bonds. Hydrogens fill whatever bonds are left, on their own.</span><span>A red carbon has more than four bonds: take something off it.</span><span>Click a carbon–carbon bond: single, double, triple, back to single.</span><span>Drag a group from the palette onto a faint circle; drop or click a group on a filled spot to replace it; the eraser clears one. δ+ and δ−: the same pulls as Lesson 2.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The molecule<span class="tip"><span>Every carbon makes four bonds. Any bonds you haven't used are filled in with hydrogens. If a carbon turns red, it has more than four, so take something off of it.</span><span>Drag a group onto one of the faint circles. To swap a group for another one, drop the new one on top of it. To get rid of one, use the eraser. Click a bond between two carbons to make it single, double or triple.</span></span></span></h3>
         <canvas id="A_mol" width="780" height="360"></canvas>
         <div class="palette" id="A_pal"></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Eight targets in any order; click a circle to move between them. Each starts from a bare skeleton.</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are eight targets, and you can do them in any order. Click a circle to move to another one. Each one starts with a bare chain of carbons.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="buttons"><button id="A_lock" class="accent">Lock in</button><button id="A_clear" class="ghost">Bare skeleton</button></div>
         <div class="verdict" id="A_verdict"></div>
@@ -55,7 +52,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Build eight targets <span class="hint" id="A_rounds_now">0 of 8</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">The carbons are the frame, and the functional groups decide what the molecule does. You'll see these same groups all semester. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -67,15 +64,12 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Big molecules are small ones joined end to end. Each join costs the same small molecule.</li>
-      <li>Add pieces to the bench, drag one end onto another to join them, and build each target.</li>
-    </ul></div>
+    <div class="voice"><p>Starch, protein, DNA and fat are huge molecules, and they're all built the same way. You take small molecules and hook them together, one at a time. Every time you hook two of them together, a little molecule comes off. In this part, you're going to find out which one.</p><p>Add pieces to the bench, and then drag from the end of one piece to the end of another to join them. Not every pair of ends will join.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The bench<span class="tip"><span>Each piece shows its reactive ends (OH, COOH, H₂N, P). Drag a piece's body to move it; drag from one end to another piece's end to join them. Not every pair of ends joins.</span><span>With <b>Add water</b> on, click a join to split it.</span><span>The count under the bench: waters made by joins, minus waters used to split.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The bench<span class="tip"><span>Each piece is labeled with the ends that can react. To move a piece, drag it by its body. To join two pieces, drag from an end of one to an end of the other.</span><span>To break a join, turn on <b>Add water</b> and then click on the join. The count at the bottom is the number of waters that you've made, minus the ones you've used up.</span></span></span></h3>
         <canvas id="B_bench" width="780" height="420"></canvas>
         <div class="readout">water made: <b id="B_water">0</b> · <span id="B_msg"></span></div>
         <div class="buttons">
@@ -89,7 +83,7 @@
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Six targets in any order. <b>Lock in</b> checks the whole bench.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are six targets, and you can do them in any order. <b>Lock in</b> checks everything on the bench.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
         <div class="verdict" id="B_verdict"></div>
@@ -97,7 +91,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB"><li data-task="rounds">Build six targets <span class="hint" id="B_rounds_now">0 of 6</span></li></ul>
-        <div class="solved-banner" id="solvedB">Stage C is open.</div>
+        <div class="solved-banner" id="solvedB">Every join gives off one water, and breaking a join uses one up. That's why breaking things apart with water is called hydrolysis: <i>hydro</i> is water, and <i>lysis</i> is breaking. Stage C is open.</div>
       </div>
     </div>
   </div>
@@ -108,7 +102,7 @@
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul><li>Name the group, the join, the building block. Two right in a row masters a card; drawn cards come back with new molecules.</li></ul></div>
+    <div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
@@ -184,14 +178,14 @@ function classify(st) {
 }
 const only = (c, want) => !c.bad && Object.keys(c).every(k => k === "bad" || (want[k] ? (want[k] === true ? c[k] > 0 : c[k] === want[k]) : c[k] === 0));
 const A_T = [
-  { t: "Build an alcohol: three carbons, one –OH, nothing else.", n: 3, ok: c => only(c, { alcohol: 1 }) },
-  { t: "Build an aldehyde, three carbons.", n: 3, ok: c => only(c, { aldehyde: 1 }) },
-  { t: "Build a ketone, three carbons.", n: 3, ok: c => only(c, { ketone: 1 }) },
-  { t: "Build a carboxylic acid (a carboxyl group), three carbons.", n: 3, ok: c => only(c, { carboxyl: 1 }) },
-  { t: "Build an amino acid: an amino group on the carbon next to a carboxyl group.", n: 3, ok: (c, st) => only(c, { carboxyl: 1, amino: 1 }) && aminoNextToCarboxyl(st) },
-  { t: "Four carbons: one carbon–carbon double bond and one hydroxyl.", n: 4, ok: c => only(c, { double: 1, alcohol: 1 }) },
-  { t: "Three carbons: one sulfhydryl and one phosphate.", n: 3, ok: c => only(c, { sulfhydryl: 1, phosphate: 1 }) },
-  { t: "Four carbons: a ketone and an alcohol in the same molecule.", n: 4, ok: c => only(c, { ketone: 1, alcohol: 1 }) }
+  { t: "Build an alcohol. Use three carbons and one –OH, and nothing else.", n: 3, ok: c => only(c, { alcohol: 1 }) },
+  { t: "Build an aldehyde with three carbons.", n: 3, ok: c => only(c, { aldehyde: 1 }) },
+  { t: "Build a ketone with three carbons.", n: 3, ok: c => only(c, { ketone: 1 }) },
+  { t: "Build a carboxylic acid with three carbons.", n: 3, ok: c => only(c, { carboxyl: 1 }) },
+  { t: "Build an amino acid. The amino group goes on the carbon next to the carboxyl group.", n: 3, ok: (c, st) => only(c, { carboxyl: 1, amino: 1 }) && aminoNextToCarboxyl(st) },
+  { t: "Use four carbons, with one double bond between carbons and one hydroxyl.", n: 4, ok: c => only(c, { double: 1, alcohol: 1 }) },
+  { t: "Use three carbons, with one sulfhydryl and one phosphate.", n: 3, ok: c => only(c, { sulfhydryl: 1, phosphate: 1 }) },
+  { t: "Use four carbons, and put a ketone and an alcohol in the same molecule.", n: 4, ok: c => only(c, { ketone: 1, alcohol: 1 }) }
 ];
 function aminoNextToCarboxyl(st) {
   for (let i = 0; i < st.n; i++) { const gs = Object.values(st.g[i]); if (gs.includes("O2") && gs.includes("OH")) { for (const j of [i - 1, i + 1]) if (j >= 0 && j < st.n && Object.values(st.g[j]).includes("NH2")) return true; } }
@@ -455,25 +449,25 @@ function C_start() {
 }
 
 const KX = Kit.extra({ pics: { "Starch": "potato", "Glycogen": "liver", "Cellulose": "tree", "Chitin": "beetle", "Phospholipid": "lipid-bilayer" }, before: "stageC", off: 14 + C_CARDS.length, prev: "B", next: "F", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Starch, glycogen, cellulose, chitin (book, chapter 3)", solved: "Two stores (starch in plants, glycogen in animals) and two structures (cellulose, chitin). Starch and cellulose are both glucose; the turn of each ring decides which we can digest.", tip: "All four are long chains of sugar joined by glycosidic bonds. They differ in the monomer, the linkage (α or β) and the branching.",
-    voice: ["Polysaccharides: storage in plants (starch), storage in animals (glycogen), structure in plants (cellulose), structure in fungi and arthropods (chitin).", "Starch and cellulose are both chains of glucose. The difference is which way each ring is turned: α or β.", "What enzyme breaks down amylose? What's the sugar in milk, and what breaks it down? Glucosamine: what does the name tell you?"],
+  { key: "X1", label: "C", type: "classify", title: "Four big sugars", solved: "Starch and glycogen store energy, in plants and in animals. Cellulose and chitin hold things up. If you've ever found the shell that a cicada left behind, that was chitin.", tip: "All four of these are long chains of sugars. Each card describes one of them. (Book, chapter 3.)",
+    voice: ["Starch is delicious. It's what makes pasta taste good, and it's what makes sticky rice sticky. Cellulose is the rest of the plant, the part you can't digest. The funny thing is that they're both made of nothing but glucose. The only difference is which way the glucose is turned when it gets hooked on.", "Animals have their own versions. We store sugar in one form, and insects and crabs build skeletons out of another. For each card, decide which of the four it's describing."],
     bins: ["Starch", "Glycogen", "Cellulose", "Chitin"],
-    items: [["Energy store of plants (potatoes, grains)", 0], ["Helical chains of α-glucose; amylose and amylopectin", 0], ["Energy store of animals, kept in liver and muscle", 1], ["Very highly branched, so many ends can be cut at once", 1], ["Makes plant cell walls; the most abundant organic molecule on Earth", 2], ["β-glucose chains lie straight and bundle by hydrogen bonds", 2], ["Dietary fiber: humans cannot digest it", 2], ["Termites need gut microbes to digest it", 2, "beetle"], ["Cell walls of fungi and the exoskeletons of insects", 3], ["Monomer is a glucose with a nitrogen-containing group (N-acetylglucosamine)", 3]] },
-  { key: "X2", label: "D", type: "pick", title: "Sugars, sizes and linkages", solved: "One sugar, two, or many, joined by glycosidic bonds that each release a water.", tip: "Monosaccharides are single sugars; a disaccharide is two joined by a glycosidic bond (releasing water); a polysaccharide is many.",
-    voice: ["Does a ring feel like it should matter? What do we call cellulose when we eat it?", "Glucose, fructose, galactose. Sucrose, lactose, maltose. Why we digest starch but not cellulose: our enzymes fit one linkage and not the other."],
+    items: [["How a potato stores its energy", 0], ["Chains of α-glucose that coil up", 0], ["How your liver and muscles store energy", 1], ["It has so many branches that enzymes can work on lots of ends at once", 1], ["What plant cell walls are made of", 2], ["Chains of β-glucose that lie straight and stick together in bundles", 2], ["The fiber on a cereal box", 2], ["Termites need the microbes in their guts to digest it for them", 2, "beetle"], ["What mushrooms and insect skeletons are made of", 3], ["Its sugar has nitrogen in it", 3]] },
+  { key: "X2", label: "D", type: "pick", title: "Putting sugars together", solved: "Your enzymes fit one way of hooking glucose together and not the other. That's the whole reason you can live on potatoes and not on grass.", tip: "<i>Mono</i> means one, <i>di</i> means two, and <i>poly</i> means many. <i>Saccharide</i> means sugar.",
+    voice: ["If you're lactose intolerant, your body doesn't make enough lactase. Lactose is the sugar, and lactase is the enzyme that breaks it down. That works for a lot of names. When you see a word that ends in -ase, it's an enzyme, and the front part tells you what it works on.", "These questions are about how sugars get hooked together, and why you can only break some of them apart."],
     qs: [
-      { q: "Sucrose is glucose joined to fructose. It is a…", ok: "Disaccharide", no: ["Monosaccharide", "Polysaccharide", "Lipid"], why: "Table sugar." },
-      { q: "Lactose, the sugar in milk, is glucose joined to…", ok: "Galactose", no: ["Fructose", "Another glucose", "Ribose"], why: "Maltose is two glucoses." },
-      { q: "Joining two sugars into a disaccharide releases…", ok: "A molecule of water", no: ["A molecule of CO₂", "ATP", "Nothing"], why: "Dehydration synthesis; hydrolysis reverses it." },
-      { q: "Starch and cellulose are both polymers of glucose. They differ in…", ok: "The orientation of the linkage between glucoses (α or β)", no: ["The element in the monomer", "Whether they contain nitrogen", "The number of rings per glucose"], why: "Same monomer, different join." },
-      { q: "Humans digest starch but not cellulose because…", ok: "Our enzymes fit the α linkage, not the β linkage", no: ["Cellulose is made of a different sugar", "Cellulose has no bonds to break", "Starch is hydrophobic"], why: "Cows and termites rely on microbes that make the right enzyme." },
-      { q: "After a meal, excess glucose is stored in the liver and muscles as…", ok: "Glycogen", no: ["Starch", "Cellulose", "Chitin"], why: "Plants store starch instead." },
-      { q: "Which polysaccharide is the most highly branched?", ok: "Glycogen", no: ["Cellulose", "Chitin", "Amylose"], why: "More ends means faster release of glucose." }] },
-  { key: "X3", label: "E", type: "classify", title: "Lipids: water-fearing", tip: "Lipids are defined by not mixing with water, not by a monomer. A fat (triglyceride) is glycerol with three fatty acids joined by ester bonds. Straight, saturated tails pack tight; kinked, unsaturated tails don't. A phospholipid swaps one tail for a charged phosphate head, so one end loves water and the other fears it.",
-    voice: ["Does it matter how big the fatty acid is?", "Butter and lard are solid; plant oils run. Soap, bubbles, and every membrane: a polar head and nonpolar tails.", "HDL and LDL are two container trucks carrying fat through watery blood."],
-    solved: "Straight tails stack and set solid; kinks keep oils liquid. A head that loves water on tails that fear it assembles itself into a bilayer, and lipids travel in blood only packed inside protein trucks.",
+      { q: "Table sugar is one glucose hooked to one fructose. What do we call a sugar like that?", ok: "Disaccharide", no: ["Monosaccharide", "Polysaccharide", "Lipid"], why: "<i>Di</i> means two. The name for table sugar is sucrose." },
+      { q: "Lactose, the sugar in milk, is glucose hooked to what?", ok: "Galactose", no: ["Fructose", "Another glucose", "Ribose"], why: "Lactase splits it into glucose and galactose." },
+      { q: "What comes off when you hook two sugars together?", ok: "A molecule of water", no: ["A molecule of CO₂", "ATP", "Nothing"], why: "That's why it's called dehydration. Adding the water back breaks them apart again." },
+      { q: "Starch and cellulose are both long chains of glucose. What's different about them?", ok: "Which way each glucose is turned (α or β)", no: ["Which elements the glucose is made of", "Cellulose has nitrogen in it", "How many rings each glucose has"], why: "In cellulose, every other glucose is flipped over." },
+      { q: "Why can you digest starch but not cellulose?", ok: "Your enzymes only fit the α kind", no: ["Cellulose is made of a different sugar", "Cellulose has no bonds to break", "Starch is hydrophobic"], why: "Cows can't do it either. They keep bacteria in their stomachs that make the right enzyme." },
+      { q: "After a big meal, you have extra glucose in your blood. What do your liver and muscles turn it into?", ok: "Glycogen", no: ["Starch", "Cellulose", "Chitin"], why: "Plants do the same thing with starch." },
+      { q: "Which of these has the most branches?", ok: "Glycogen", no: ["Cellulose", "Chitin", "Amylose"], why: "More branches means more ends to cut glucose off of, so you can get it back quickly." }] },
+  { key: "X3", label: "E", type: "classify", title: "Fats, soaps and trucks", tip: "A saturated tail is straight, because all of its bonds are single. An unsaturated tail has a double bond that puts a bend in it. A phospholipid has a head that likes water and two tails that don't.",
+    voice: ["Lipids are all of the greasy things. What they have in common is that they don't mix with water. Butter, olive oil, soap and the membrane around every cell in your body are all made of lipids, but they behave differently because their tails are shaped differently. Straight tails can stack up neatly, like boards. Bent ones can't.", "Your blood is mostly water, so fat needs a ride if it's going to get anywhere. That's what a lipoprotein is for. For each card, decide which kind of lipid it's about."],
+    solved: "Straight tails pack together and make a solid. Bent tails can't pack, so you get an oil. And if you put a head that likes water on the end, they'll line up and make a membrane without any help.",
     bins: ["Saturated fat", "Unsaturated fat", "Phospholipid", "Lipoprotein (HDL, LDL)"],
-    items: [["Butter: solid at room temperature", 0, "cheese-wedge"], ["Lard", 0], ["Straight tails with only single C–C bonds", 0], ["Olive oil: liquid at room temperature", 1], ["Fish oil rich in omega-3 fatty acids", 1, "salmon"], ["Kinked tails with C=C double bonds", 1], ["A polar head and two nonpolar tails", 2], ["Assembles into a bilayer by itself in water", 2], ["Works like soap or detergent", 2], ["A protein shell carrying fat and cholesterol through the blood", 3]] }
+    items: [["Butter, which is solid on the counter", 0, "cheese-wedge"], ["Lard", 0], ["Its tails are straight", 0], ["Olive oil, which is a liquid on the counter", 1], ["Fish oil", 1, "salmon"], ["Its tails have double bonds that bend them", 1], ["One end likes water and the other end doesn't", 2], ["Put it in water and it makes a membrane by itself", 2], ["Works like soap or detergent", 2], ["Carries fat and cholesterol through your blood", 3]] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson4", version: 4, stages: KEYS, required: "C", bits: 14 + C_CARDS.length + KX.bits,

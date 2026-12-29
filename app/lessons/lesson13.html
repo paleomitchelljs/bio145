@@ -33,28 +33,24 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Downhill and uphill: a ball on the steps.</li>
-      <li>Molecules hop back and forth over a hill. How far downhill the products sit, and how tall the hill is, are two different questions.</li>
-      <li>Drag the products' level and the top of the hill, then <b>Go</b>. Hit each target.</li>
-    </ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/glucose.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/protein.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/sucrose.svg" alt=""></div>
+    <div class="voice"><p>Think of a ball at the top of the stairs. It would be happy to roll down, but if there's a little wall in front of it, somebody has to give it a push first. Chemical reactions are the same. How far down the products are tells you which way things want to go. How high the wall is tells you how long it's going to take. Those are two different questions.</p><p>In this part, you control both. Drag the products up or down, and drag the top of the hill. Then click <b>Go</b> and see where the molecules end up.</p></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/glucose.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/protein.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/sucrose.svg" alt=""></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The hill<span class="tip"><span>Left valley: reactants. Right valley: products. Up: free energy (kJ/mol). Each dot is a molecule.</span><span>Drag near the right valley to move the products up or down; drag near the top to raise or lower the hill. ΔG: products minus reactants. The hill's height is measured from the reactants.</span><span>Molecules hop both ways, uphill hops more rarely. The enzyme toggle lowers the hill (dashed); it moves neither valley.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The hill<span class="tip"><span>The left valley is what you start with, and the right valley is the products. Each dot is a molecule. ΔG is how much higher or lower the products are than where you started.</span><span>Drag near the right valley to move the products, or near the top to move the hill. The molecules can go over the hill in both directions.</span></span></span></h3>
         <canvas id="A_land" width="780" height="300"></canvas>
         <div class="readout">ΔG: <b id="A_dg"></b> · hill: <b id="A_ea"></b></div>
         <label class="practice-row"><input type="checkbox" id="A_enz"> enzyme</label>
       </div>
       <div class="panel">
-        <h3><span class="info" tabindex="0">Share that is product<span class="tip"><span>Across: seconds since <b>Go</b> (every molecule starts as reactant). Up: the share of the 60 molecules that are product. The red box: the target.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">Share that is product<span class="tip"><span>This graph shows how much of it has turned into product over time. The red box is where the target wants you to end up.</span></span></span></h3>
         <canvas id="A_time" width="780" height="200"></canvas>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Five targets in any order. <b>Go</b> runs 30 seconds; the share at the end is what counts. A practice run is not scored.</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are five targets, and you can do them in any order. <b>Go</b> runs for 30 seconds, and what counts is where you end up. Check <b>practice run</b> if you want to try something without it counting.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="practice-row"><input type="checkbox" id="A_prac"><label for="A_prac">practice run</label></div>
         <div class="buttons"><button id="A_go" class="accent">Go</button></div>
@@ -63,7 +59,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Hit five targets <span class="hint" id="A_rounds_now">0 of 5</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">The drop decides how much product you end up with. The hill only decides how fast you get there. An enzyme makes the hill shorter, and it doesn't touch anything else. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -74,22 +70,18 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Is negative 3.5 good?</li>
-      <li>A cell has to make plenty of uphill reactions go. It pays for them by running a downhill one at the same time.</li>
-      <li>Add reactions from the shelf to the one you need until the whole thing goes. Click a bar to take it off.</li>
-    </ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/atp.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/adp.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/phosphate.svg" alt=""></div>
+    <div class="voice"><p>Is a ΔG of negative 3.5 good or bad? It's good. Negative means that the reaction will go without any help. Positive means that you have to pay for it. A cell has to run a lot of reactions that are positive, so it pays for them by running a negative one at the same time.</p><p>Start with the reaction that you need. Then add reactions from the shelf until the total is below zero.</p></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/atp.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/adp.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/phosphate.svg" alt=""></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The bill<span class="tip"><span>First bar: the reaction you need, its ΔG (kJ/mol). Each bar after it: a reaction run at the same time. The black line: the running total. The coupled reaction goes if the total ends below zero.</span><span>Click a bar (not the first) to remove it.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The bill<span class="tip"><span>The first bar is the reaction that you need. Every bar after that is one that you added. The black line is the total. If it ends up below zero, the whole thing goes.</span><span>Click on a bar to take it back off.</span></span></span></h3>
         <canvas id="B_bill" width="780" height="320"></canvas>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Four targets in any order. Use as few shelf reactions as will do the job.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are four targets, and you can do them in any order. Use as few reactions as you can.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="shelf" id="B_shelf"></div>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
@@ -98,7 +90,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB"><li data-task="rounds">Pay for four reactions <span class="hint" id="B_rounds_now">0 of 4</span></li></ul>
-        <div class="solved-banner" id="solvedB">Stage C is open.</div>
+        <div class="solved-banner" id="solvedB">The cell doesn't break the rules. It just makes sure that the whole bill comes out negative, and ATP is usually what covers it. Stage C is open.</div>
       </div>
     </div>
   </div>
@@ -108,7 +100,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">E</h2>
   <div class="lock-banner">Finish Stage D to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card. Drawn cards come back as new diagrams.</li></ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cookie.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/atp.svg" alt=""></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cookie.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/atp.svg" alt=""></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -223,7 +215,7 @@ const RX = {
   mkatp:{ n: "ADP + phosphate → ATP", g: 30.5 }
 };
 const B_T = [
-  { t: "Make glutamine: glutamate + ammonia → glutamine (+14.2).", need: 14.2, shelf: ["atp", "g6p", "mkatp"], best: 1 },
+  { t: "Make glutamine: glutamate + ammonia → glutamine (+14.2)", need: 14.2, shelf: ["atp", "g6p", "mkatp"], best: 1 },
   { t: "Make sucrose: glucose + fructose → sucrose (+27.6).", need: 27.6, shelf: ["atp", "g6p", "mkatp"], best: 1 },
   { t: "Make ATP: ADP + phosphate → ATP (+30.5).", need: 30.5, shelf: ["atp", "pep", "g6p"], best: 1, noATP: true },
   { t: "A reaction needs +48. Pay for it with ATP only.", need: 48, shelf: ["atp", "g6p"], best: 2, onlyATP: true }
@@ -316,22 +308,22 @@ function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), ba
 /* Lecture 13 (2026 recording) is built on his bakery: what it spends on, cookies as stored value, the cell mapped onto it,
    coupling, open systems, catabolic and anabolic, G = H − TS, ATP as cash, ATP turnover, dynamic equilibrium. */
 const KX = Kit.extra({ pics: { "Catabolic: break down, release": "cookie", "Anabolic: build up, cost": "bread-loaf" }, before: "stageC", off: 9 + C_CARDS.length, prev: "B", next: "E", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Run the bakery", pic: ["chef", "cookie", "oven"], tip: "In the bakery, baking cookies spends money and stores value in the cookies; selling them turns the value back into money. In a cell, building big molecules costs energy (endergonic, anabolic); breaking bonds releases it (exergonic, catabolic).",
-    voice: ["How does a bakery work? Is buying more ingredients the only thing you spend money on?", "Can I pay my mortgage in cookies? Cats tear things up: catabolic. Anabolic steroids build muscle: anabolic."],
-    solved: "Breaking big molecules down releases energy (catabolic, exergonic); building them up costs it (anabolic, endergonic). ATP is the cash that carries value from one side to the other.",
+  { key: "X1", label: "C", type: "classify", title: "Run the bakery", pic: ["chef", "cookie", "oven"], tip: "Catabolic reactions break things down and release energy. Anabolic reactions build things up and cost energy. In the bakery, baking cookies costs money, and selling cookies brings it in.",
+    voice: ["Think of a cell as a bakery. A bakery spends money to turn ingredients into cookies. Then it sells the cookies and gets money back. A cell spends ATP to build big molecules, and it gets ATP back when it breaks them apart. The cookies hold the value, but you can't pay the electric bill with cookies. You need money for that.", "Here's how I remember the names. Cats tear things up, so catabolic is tearing things apart. Anabolic steroids build muscle, so anabolic is building things."],
+    solved: "Breaking things down releases energy, and building them up costs energy. ATP is the cash that moves between the two.",
     bins: ["Catabolic: break down, release", "Anabolic: build up, cost"],
-    items: [["Digesting starch into glucose", 0], ["Burning glucose to CO₂ and water", 0], ["Linking amino acids into a protein", 1], ["Storing glucose as glycogen in the liver", 1], ["Copying DNA before a cell divides", 1], ["Breaking down muscle protein when starving", 0], ["Making ATP from ADP and phosphate", 1], ["Splitting ATP into ADP and phosphate", 0], ["Building fat from extra sugar", 1], ["The bakery bakes cookies to sell next week", 1], ["The bakery sells its cookies", 0]] },
-  { key: "X2", label: "D", type: "pick", title: "Cash, savings and open doors", pic: ["penguin-toboggan", "atp", "sun"], tip: "Free energy is energy available to do work: G = H − TS, total energy (H) minus what is locked up as disorder (temperature × entropy).",
-    voice: ["If you sit really still, can you live forever without eating?", "ATP is the cash. You hold very little of it, and you spend it constantly."],
-    solved: "Life is an open system: keeping order costs energy all the time, so energy has to keep flowing in (we eat the sun). ATP is cash, not savings, rebuilt hundreds of times a day. Coupling never captures it all; the rest is heat.",
+    items: [["Digesting starch into glucose", 0], ["Breaking glucose all the way down to CO₂ and water", 0], ["Linking amino acids into a protein", 1], ["Hooking glucose together into glycogen in your liver", 1], ["Copying DNA before a cell divides", 1], ["Breaking down your own muscle when you're starving", 0], ["Making ATP from ADP and phosphate", 1], ["Splitting ATP into ADP and phosphate", 0], ["Building fat from extra sugar", 1], ["The bakery bakes a batch of cookies", 1], ["The bakery sells its cookies", 0]] },
+  { key: "X2", label: "D", type: "pick", title: "Paying the bills", pic: ["penguin-toboggan", "atp", "sun"], tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["If you sit really still, can you live forever without eating? You can't, and it isn't because you moved too much. Just staying alive costs energy, every second of the day. We bring that energy in by opening our mouths. And if you follow it back far enough, all of it came from the sun.", "These questions are about where the energy goes once you have it."],
+    solved: "You use up about your own weight in ATP every day, but you only have a few ounces of it. Every ATP gets broken and rebuilt hundreds of times a day.",
     qs: [
-      { q: "A reaction releases 10 units and is coupled to one that stores 8. Where are the other 2?", ok: "Lost as heat", no: ["Stored in the enzyme", "Destroyed", "Saved for the next reaction"], why: "No coupling is perfect." },
-      { q: "If you sit really still, can you live forever without eating?", ok: "No: holding off disorder costs energy every moment", no: ["Yes, if you don't move at all", "Yes, if it's warm enough", "No: but only because of growth"], why: "Homeostasis is paid for continuously." },
-      { q: "Why must a living thing be an open system?", ok: "It needs a steady flow of energy in and heat out", no: ["It must exchange DNA with others", "Closed systems can't hold water", "Its cells need to divide"], why: "We eat the sun, a few steps removed." },
-      { q: "In G = H − TS, the TS part is…", ok: "Energy tied up as disorder, not available for work", no: ["The total energy in the bonds", "The energy an enzyme adds", "The activation energy"], why: "Free energy is what's left: available, not free of charge." },
-      { q: "Why don't cells store energy as ATP?", ok: "ATP is unstable cash: savings go into fat and glycogen", no: ["ATP is too stable to break", "ATP can't leave the mitochondria", "ATP holds too much energy"], why: "Can I pay my mortgage in cookies? Money, not cookies, is for spending." },
-      { q: "You hold under a quarter of a kilogram of ATP but use roughly your body weight a day. How?", ok: "Each ATP is rebuilt hundreds of times a day", no: ["Most ATP comes from food", "The rest is stored in fat", "The numbers can't both be true"], why: "ATP is always turning over." },
-      { q: "CaCO₃ ⇌ CaO + CO₂ in an open dish. The CO₂ drifts away. Can it go back?", ok: "No: with the product gone, it keeps running forward", no: ["Yes, at the same rate", "Yes, faster than before", "It stops completely"], why: "Dynamic equilibrium needs both sides present; cells keep removing products." }] }
+      { q: "One reaction releases 10 units of energy, and the cell uses it to store 8. Where did the other 2 go?", ok: "Lost as heat", no: ["Stored in the enzyme", "Destroyed", "Saved for the next reaction"], why: "You never get all of it. That's why you're warm." },
+      { q: "If you sit really still, can you live forever without eating?", ok: "No, because staying organized costs energy all the time", no: ["Yes, if you don't move at all", "Yes, if it's warm enough", "No, but only because you're still growing"], why: "Your cells are always pumping ions and fixing things, even when you're asleep." },
+      { q: "Why must a living thing be an open system?", ok: "It has to keep bringing energy in", no: ["It has to trade DNA with others", "Closed systems can't hold water", "Its cells need to divide"], why: "A plant gets energy from the sun, and we get it by eating the plant, or by eating something that ate the plant." },
+      { q: "The book writes G = H − TS. H is all of the energy, and G is the part you can use. What is TS?", ok: "The part that you can't use, because it's tied up in disorder", no: ["The energy that an enzyme adds", "The height of the hill", "The energy that comes from the sun"], why: "People call G free energy. It doesn't mean that you got it for free. It means that you're free to use it." },
+      { q: "Why don't cells store energy as ATP?", ok: "ATP falls apart too easily, so savings go into fat and glycogen", no: ["ATP is too stable to break", "ATP can't leave the mitochondria", "ATP holds too much energy"], why: "ATP is cash. You spend it right away, and you put your savings somewhere else." },
+      { q: "You only have a few ounces of ATP in you, but you use about your whole body weight in ATP every day. How is that possible?", ok: "Each ATP is rebuilt hundreds of times a day", no: ["Most ATP comes from food", "The rest is stored in fat", "The numbers can't both be true"], why: "The phosphate gets snapped off and put back on, over and over." },
+      { q: "A reaction in an open dish gives off CO₂, and the CO₂ drifts away. Can the reaction go backwards?", ok: "No, because one of the products is gone", no: ["Yes, at the same rate", "Yes, faster than before", "It stops completely"], why: "Cells use this trick all the time. If you keep taking away the product, the reaction keeps going forward." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson13", version: 2, stages: KEYS, required: "C", bits: 9 + C_CARDS.length + KX.bits,
