@@ -26,21 +26,32 @@
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-/* where does a cell stop? */
-const fate = S => {
-  if (!S.suppress && S.onco) return { stop: null, msg: "No brakes and the accelerator stuck on: it divides regardless" };
-  if (!S.growth) return { stop: "G1/S checkpoint", msg: "No growth signal: held at the G1/S checkpoint (or G0)" };
-  if (S.damage && S.suppress) return { stop: "G1/S checkpoint", msg: "DNA damage: tumor suppressors hold the cell at G1/S" };
-  if (!S.attached && S.suppress) return { stop: "spindle checkpoint (metaphase)", msg: "An unattached chromosome: held at the spindle checkpoint" };
-  if (S.damage || !S.attached) return { stop: null, msg: "Checkpoints gone: damaged or unbalanced cell divides anyway" };
-  return { stop: null, msg: "All clear: the cell completes mitosis" };
-};
-const ckDraw = (S, reveal) => (ctx, w, h) => {
-  const f = fate(S), stops = ["G1/S checkpoint", "G2/M checkpoint", "spindle checkpoint (metaphase)"], xs = [90, 250, 410]; ctx.font = "12px sans-serif";
-  ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(30, 60); ctx.lineTo(w - 30, 60); ctx.stroke(); ctx.lineWidth = 1;
-  stops.forEach((s, i) => { ctx.fillStyle = !reveal ? "#e2e0d9" : f.stop === s ? "#a8331a" : "#4a7a2a"; ctx.beginPath(); ctx.arc(xs[i], 60, 13, 0, 7); ctx.fill(); ctx.fillStyle = "#1d1d1b"; ctx.fillText(s.replace(" (metaphase)", ""), xs[i] - 40, 96); });
-  ctx.fillStyle = "#1d1d1b"; ctx.fillText("G1 → S → G2 → M", 30, 28); if (reveal) { ctx.fillStyle = "#6b6b68"; ctx.fillText(f.msg, 30, 122); }
-};
+/* where a cell stops. Two checkpoints are drawn: before S (needs a go signal and undamaged DNA) and in the middle of M (every chromosome attached).
+   "Go" comes from the growth signal or from a stuck growth gene; working brakes catch the stuck gene and the damaged DNA. One working copy is enough. */
+function fate(S) {
+  const brakes = S.ts !== "0", stuck = S.onco === "on", go = S.growth || (stuck && !brakes);
+  if (!go || (S.damage && brakes)) return { stop: "before S" };
+  if (S.loose) return { stop: "in M" };
+  return { stop: null, bad: S.damage };
+}
+const healthy = S => S.ts === "2" && S.onco === "ok", SICK = "That cell had a broken gene. Use a healthy one for this.", MORE = "More than one thing was wrong with that cell, so you can't tell which one stopped it.";
+function drawCycle(ctx, w, h, S, r, t) {
+  const cx = 160, cy = 138, R = 92, A = f => -Math.PI / 2 + f * 2 * Math.PI, seg = [["G1", 0, .42, "#d0e1ed"], ["S", .42, .7, "#e9d9b6"], ["G2", .7, .82, "#d0e1ed"], ["M", .82, 1, "#e7b9b0"]];
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  seg.forEach(([n, a, b, c]) => { ctx.beginPath(); ctx.arc(cx, cy, R, A(a) + .015, A(b) - .015); ctx.strokeStyle = c; ctx.lineWidth = 30; ctx.stroke(); const m = A(n === "M" ? .87 : (a + b) / 2); ctx.fillStyle = "#1d1d1b"; ctx.font = "600 14px sans-serif"; ctx.fillText(n, cx + R * Math.cos(m), cy + R * Math.sin(m)); });
+  const end = !r ? .02 : r.stop === "before S" ? .4 : r.stop === "in M" ? .925 : 1, at = r ? .02 + (end - .02) * t : .02;
+  [[.42, r && r.stop === "before S"], [.945, r && r.stop === "in M"]].forEach(([f, shut]) => { const a = A(f); ctx.strokeStyle = shut && t >= 1 ? "#a8331a" : "#d9a79a"; ctx.lineWidth = shut && t >= 1 ? 7 : 4; ctx.beginPath(); ctx.moveTo(cx + (R - 22) * Math.cos(a), cy + (R - 22) * Math.sin(a)); ctx.lineTo(cx + (R + 22) * Math.cos(a), cy + (R + 22) * Math.sin(a)); ctx.stroke(); });
+  const a = A(at); ctx.beginPath(); ctx.arc(cx + (R + 30) * Math.cos(a), cy + (R + 30) * Math.sin(a), 9, 0, 7); ctx.fillStyle = "#2f6b8f"; ctx.fill(); ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1.5; ctx.stroke();
+  /* the cell itself: grows, copies its chromosomes in S, lines them up in M, splits */
+  const x = 440, y = 130, split = r && !r.stop && t >= 1, sz = 46 + 22 * Math.min(1, at / .87), copied = at > .56, lined = at > .88;
+  const cell = (X, rad) => { ctx.beginPath(); ctx.arc(X, y, rad, 0, 7); ctx.fillStyle = "#e8f0f5"; ctx.fill(); ctx.strokeStyle = "#1d3a5a"; ctx.lineWidth = 2; ctx.stroke(); };
+  const chrom = (X, Y, two, col, hurt) => { ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = "round"; (two ? [-4, 4] : [0]).forEach(d => { ctx.beginPath(); ctx.moveTo(X + d, Y - 12); ctx.quadraticCurveTo(X + d * .2, Y, X + d, Y + 12); ctx.stroke(); }); if (hurt) { ctx.fillStyle = "#d9a441"; ctx.strokeStyle = "#a8331a"; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i < 10; i++) { const q = i * Math.PI / 5, k = i % 2 ? 4 : 9; ctx.lineTo(X + k * Math.cos(q), Y - 8 + k * Math.sin(q)); } ctx.closePath(); ctx.fill(); ctx.stroke(); } ctx.lineCap = "butt"; };
+  if (split) [-54, 54].forEach(d => { cell(x + d, 48); chrom(x + d - 14, y, false, "#b23a48", S.damage); chrom(x + d + 14, y, false, "#2f6b8f"); });
+  else { cell(x, sz); if (lined) { ctx.strokeStyle = "#9cc08a"; ctx.lineWidth = 1.5; [-22, 22].forEach((d, i) => { if (!(S.loose && i)) [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(x + s * (sz - 6), y); ctx.lineTo(x + s * 4, y + d); ctx.stroke(); }); }); chrom(x, y - 22, true, "#b23a48", S.damage); chrom(x + (S.loose ? 30 : 0), y + (S.loose ? 30 : 22), true, "#2f6b8f"); } else { chrom(x - 16, y, copied, "#b23a48", S.damage); chrom(x + 16, y, copied, "#2f6b8f"); } }
+  ctx.font = "600 14px sans-serif"; ctx.fillStyle = !r || t < 1 ? "#6b6b68" : r.stop ? "#1d1d1b" : r.bad ? "#a8331a" : "#4a7a2a";
+  ctx.fillText(!r ? "waiting in G1" : t < 1 ? "" : r.stop === "before S" ? "It stops at the end of G1" : r.stop ? "It stops in the middle of mitosis" : r.bad ? "It divides, and both new cells have the damage" : "It divides", x, 226);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+}
 function spindle(ctx, w, h, t) {
   const pole = 40, k0 = 360, k = k0 - 170 * t, band = 230; ctx.strokeStyle = "#4a7a2a"; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.moveTo(pole, 60); ctx.lineTo(k, 60); ctx.stroke(); ctx.lineWidth = 1;
@@ -48,39 +59,46 @@ function spindle(ctx, w, h, t) {
   ctx.fillStyle = "#1d1d1b"; ctx.beginPath(); ctx.arc(pole, 60, 8, 0, 7); ctx.fill(); ctx.fillRect(k, 45, 10, 30);
   ctx.font = "12px sans-serif"; ctx.fillText("pole", pole - 12, 95); ctx.fillText("chromosome", k - 20, 95); ctx.fillText(t ? "later in anaphase" : "just after bleaching (gap = bleached band)", 10, 115);
 }
-Kit.run({ pics: { "Animals and fungi": "stem-cell", "Plants": "plant-cell", "Prokaryotes": "e-coli" }, id: "b145_lesson22", num: 22, version: 3, stages: [
-  { type: "pick", title: "Where does it stop?", tip: "The default is stop. G1/S, G2/M and the spindle assembly checkpoint each need a green light; there is no checkpoint in S phase. A growth signal raises cyclins; tumor suppressors are brakes; an oncogene is an accelerator stuck on.",
-    voice: ["Does the cell have a brain? How does it know it's ready? Checkpoint proteins block progress; CDKs, switched on by their cyclin partners, phosphorylate the targets that let it go on. Cyclin levels rise and fall.", "Multicellularity requires restraint. Cancer needs several mutations."],
-    solved: "A healthy cell stops at G1/S without a growth signal or with damaged DNA, and at the spindle checkpoint with an unattached chromosome. Only with the brakes gone does a damaged cell divide.",
+Kit.run({ pics: { "Animals and fungi": "stem-cell", "Plants": "plant-cell", "Prokaryotes": "e-coli" }, id: "b145_lesson22", num: 22, version: 4, stages: [
+  { type: "lab", title: "Will it divide?", tip: "The cell goes around the circle, starting in G1. The two red bars are checkpoints, where the cell stops if something isn't right. If it makes it all the way around, it divides.",
+    voice: ["A big part of being you is that most of your cells aren't dividing. If one of them started making as many copies of itself as it could, that would be great for the cell and terrible for you. So a cell doesn't divide unless it gets the go-ahead. It has to be told to, its DNA has to be in good shape, and its chromosomes have to be hooked up properly.",
+      "In this part, you control all of that. First, find out what a healthy cell does when something is wrong. After that, you'll get to break some of its genes, and see how many it takes before nothing can stop it."],
+    solved: "It takes more than one broken gene. A stuck accelerator gets caught by the brakes, and a cell with no brakes still waits to be told to go. When both of them break in the same cell, you have the start of a cancer.",
+    w: 620, h: 270, go: "Start the cell", ms: 2200, task: "Find out what stops a cell, and what it takes to get past that", askTitle: "What do your cells show?",
+    setup: [{ id: "growth", label: "Signal to divide", type: "check", val: true }, { id: "damage", label: "Damaged DNA", type: "check", val: false }, { id: "loose", label: "One chromosome not attached to the spindle", type: "check", val: false },
+      { id: "ts", label: "Tumor suppressor gene (the brakes)", type: "select", val: "2", opts: [["2", "both copies work"], ["1", "one copy broken", 1], ["0", "both copies broken", 1]] }, { id: "onco", label: "Growth gene (the accelerator)", type: "select", val: "ok", opts: [["ok", "normal"], ["on", "stuck on", 1]] }],
+    run: fate, draw: drawCycle,
+    cols: [["Signal", S => S.growth ? "yes" : "no"], ["DNA", S => S.damage ? "damaged" : "fine"], ["Attached", S => S.loose ? "all but one" : "all"], ["Brakes", S => ({ 2: "both work", 1: "one broken", 0: "both broken" })[S.ts]], ["Accelerator", S => S.onco === "on" ? "stuck on" : "normal"], ["The cell", (S, r) => r.stop ? "stops: " + r.stop : "<b>divides</b>"]],
+    steps: [
+      { say: "Start with a healthy cell. Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "A cell waits until it's told to divide", done: "With no signal, it stays in G1.", test: S => !healthy(S) ? SICK : S.growth ? "That cell got the signal." : S.damage || S.loose ? MORE : true },
+        { text: "A cell won't copy damaged DNA", done: "With damaged DNA, it stops before it copies anything.", test: S => !healthy(S) ? SICK : !S.damage ? "That cell's DNA was fine." : !S.growth || S.loose ? MORE : true },
+        { text: "A cell won't pull its chromosomes apart until all of them are attached", done: "With one chromosome loose, it stops in the middle of mitosis.", test: S => !healthy(S) ? SICK : !S.loose ? "All of that cell's chromosomes were attached." : !S.growth || S.damage ? MORE : true }] },
+      { say: "Now you can break the cell's genes. Find a run that shows each of these.", claims: [
+        { text: "A cell with no brakes will copy damaged DNA", done: "With both copies of the brakes broken, damaged DNA gets copied anyway.", test: (S, r) => !S.damage ? "That cell's DNA was fine." : S.ts !== "0" ? "That cell still has brakes." : r.stop === "before S" ? "That cell never got started. Did anything tell it to go?" : true },
+        { text: "One broken gene isn't enough to make a cell divide without a signal", done: "With one gene broken, it still waits for the signal.", test: (S, r) => S.growth ? "That cell got the signal, so of course it went." : (S.ts === "2") === (S.onco === "ok") ? "You need exactly one of the two genes to be broken." : true },
+        { text: "With the right two genes broken, a cell divides without being told to", done: "No brakes and a stuck accelerator: it divides, and it never stops.", test: (S, r) => S.growth ? "That cell got the signal, so you can't tell." : r.stop ? "That cell didn't divide." : true }] },
+      { q: "Most cancers show up later in life. Why does it take so long?", ok: "Several genes have to break in the same cell, and that takes time", no: ["Old cells divide faster than young ones do", "Young people don't have the genes for cancer", "Your DNA doesn't get damaged until you're old"], why: "Any one cell is very unlikely to lose all of its safeties. But you have trillions of cells, and a lot of years." }] },
+  { type: "pick", title: "Who's pulling?", pic: "cell-metaphase", tip: "The green line is one fiber of the spindle. The gap is the part that was bleached. The fiber connects the end of the cell, on the left, to a chromosome, on the right.",
+    voice: ["A cell doesn't have any eyes. So how does it find its chromosomes? The fibers of the spindle just grow out at random, and when one of them happens to bump into a chromosome, it sticks. Eventually they've all been caught, and then they get pulled apart.", "How does the pulling work, though? Somebody made the fibers glow, and then used a laser to bleach out a small gap in one of them. If the whole fiber is being reeled in like a fishing line, the gap will move. If it isn't, the gap will stay where it is."],
+    solved: "The fiber isn't being reeled in. The chromosome is walking down it, and the fiber gets taken apart as it goes.",
     qs: [
-      [{ growth: true, damage: false, attached: true, suppress: true, onco: false }, "Growth signal, healthy DNA, every chromosome attached."],
-      [{ growth: false, damage: false, attached: true, suppress: true, onco: false }, "No growth signal. Everything else healthy."],
-      [{ growth: true, damage: true, attached: true, suppress: true, onco: false }, "Growth signal, but the DNA is damaged."],
-      [{ growth: true, damage: false, attached: false, suppress: true, onco: false }, "Growth signal and healthy DNA, but one chromosome has no spindle fiber on its kinetochore."],
-      [{ growth: true, damage: true, attached: true, suppress: false, onco: false }, "Damaged DNA, and both copies of a tumor suppressor gene broken."],
-      [{ growth: false, damage: false, attached: true, suppress: false, onco: true }, "No growth signal, but an oncogene stuck on and the tumor suppressors broken."]
-    ].map(([S, txt]) => { const f = fate(S), word = f.stop ? "Stops at the " + f.stop.replace(" (metaphase)", "") : "Divides";
-      return { q: txt + " What does the cell do?", ok: word, no: ["Stops at the G1/S checkpoint", "Stops at the spindle checkpoint", "Divides"].filter(x => x !== word), w: 560, h: 130, draw: ckDraw(S, false), after: ckDraw(S, true), why: f.msg }; }) },
-  { type: "pick", title: "Watching the spindle", pic: "cell-metaphase", tip: "Tubulin tagged so it glows. A laser bleaches a dark band across the spindle fibers between a chromosome and its pole. Then anaphase: the chromosome moves toward the pole.",
-    voice: ["During M phase, what can't the cell do? Microtubules grow at random and stop when they catch a kinetochore. The cell has no eyes or hands."],
-    solved: "The dark band stays where it was while the chromosome closes in on it: the fiber is taken apart at the kinetochore end, and the kinetochore walks toward the pole.",
-    qs: [
-      { q: "As the chromosome moves toward the pole, the bleached band…", ok: "Stays put, and the chromosome closes in on it", no: ["Moves toward the pole with the chromosome", "Moves away from the pole", "Spreads evenly along the fiber"], w: 460, h: 120,
-        draw: (ctx, w, h) => spindle(ctx, w, h, 0), after: (ctx, w, h) => spindle(ctx, w, h, 1), why: "So the fiber shortens at the kinetochore end: the kinetochore eats its way along." },
-      { q: "A cell's M cyclin can't be broken down. What happens?", ok: "It stays stuck in mitosis", no: ["It skips mitosis", "It divides faster forever", "Nothing: cyclins don't matter in M"], why: "CDK stays active; cyclin levels have to fall to finish." }] },
-  { type: "classify", title: "Split the cell", solved: "Animals pinch, plants build a wall from the middle out, bacteria split with an FtsZ ring.", tip: "Three ways to make two cells.",
-    voice: ["Animals and fungi pinch with actin and myosin. Plants build a wall from the middle outward. Prokaryotes divide by binary fission with an FtsZ ring."],
+      { q: "The chromosome gets pulled toward the end of the cell. What happens to the gap?", ok: "It stays where it is, and the chromosome gets closer to it", no: ["It moves along with the chromosome", "It moves the other way", "It spreads out over the whole fiber"], w: 460, h: 120,
+        draw: (ctx, w, h) => spindle(ctx, w, h, 0), after: (ctx, w, h) => spindle(ctx, w, h, 1), why: "The fiber gets shorter at the chromosome's end. The part that's holding on, called the kinetochore, walks along it." },
+      { q: "A cell can't get rid of the cyclin that starts mitosis. What happens to it?", ok: "It gets stuck in mitosis", no: ["It skips mitosis", "It divides faster and faster", "Nothing, because the cyclin has already done its job"], why: "As long as the cyclin is there, the cell is being told to do mitosis. It has to go away before the cell can finish." }] },
+  { type: "classify", title: "Split the cell", solved: "Animals pinch, and plants build a wall across the middle. The plant wall is made by a lot of little bubbles that line up and fuse, just like any other bubbles.", tip: "A plant cell has a stiff wall around it. Bacteria don't have a nucleus or a spindle. Animal and fungal cells are soft enough to squeeze.",
+    voice: ["Once the chromosomes have been split up, the cell has to split too. An animal cell is soft, so that isn't too hard. But a plant cell is sitting inside of a box. If you try to pinch a box in half, all you do is crush it. So plants had to find another way.", "For each card, decide which kind of cell it's about."],
     bins: ["Animals and fungi", "Plants", "Prokaryotes"],
-    items: [["A contractile ring of actin and myosin pinches the cell", 0], ["Vesicles line up at the midline and fuse to build a new cell wall", 1], ["The cell wall is a box, so the new wall is built inside", 1], ["Binary fission", 2], ["An FtsZ ring", 2], ["A cleavage furrow", 0]] },
-  { type: "pick", title: "Control, cancer, and treatment", pic: "tumor-cells", solved: "Cancer is several brakes failing; chemotherapy hits every cell that divides fast.", tip: "Cancer needs more than one mutation.",
-    voice: ["Faster cycling: what do we call that? Growth signals raise cyclins. Oncogenes are stuck accelerators; tumor suppressors are brakes. Chemotherapy hits dividing cells (DNA copying or the spindle): hair, stomach lining, blood.", "Asexual reproduction is mitosis that separates: hydra budding makes clones."],
+    items: [["A ring of actin and myosin squeezes the cell in half", 0], ["Bubbles full of wall material line up in the middle and fuse", 1], ["A new wall gets built across the middle, from the inside out", 1], ["It splits without a spindle, because it never had a nucleus", 2], ["A ring of a protein called FtsZ squeezes it in half", 2], ["A groove forms around the outside and gets deeper", 0]] },
+  { type: "pick", title: "When the brakes fail", pic: "tumor-cells", solved: "Chemotherapy can't tell a tumor from any other cell that divides a lot. That's why people lose their hair, and why they feel so sick.", tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["The proteins that push a cell through the cycle are called CDKs. A CDK doesn't do anything unless it has a partner called a cyclin, and the cell makes and destroys its cyclins over and over. Signals that tell a cell to grow work by raising them.", "That's also how we treat cancer. Chemotherapy poisons any cell that's dividing. The hope is that the tumor is dividing the fastest, so it dies first. But it isn't the only thing in you that divides."],
     qs: [
-      { q: "A CDK is active only when it has…", ok: "Its cyclin partner", no: ["ATP only", "A kinetochore", "A spindle"], why: "Cyclin levels oscillate, driving the cycle." },
-      { q: "Which cells are non-dividing (G0) in an adult?", ok: "Neurons and cardiac muscle", no: ["Skin and gut lining", "Bone marrow", "Hair follicles"], why: "Tardigrades too." },
-      { q: "Chemotherapy causes hair loss and anemia because…", ok: "It poisons all rapidly dividing cells", no: ["It targets only tumors", "It targets neurons", "It cuts DNA at the telomere"], why: "Narrow therapeutic window." },
-      { q: "Losing a tumor suppressor is like…", ok: "Cutting the brake line", no: ["Pressing the accelerator", "Adding fuel", "Turning the steering wheel"], why: "An oncogene is a stuck accelerator." },
-      { q: "Why does a single mutation rarely cause cancer?", ok: "Several checkpoints must fail before uncontrolled division", no: ["Mutations are rare in the tumor suppressors", "Cells repair mutations perfectly", "Cancer is caused by viruses only"], why: "Needs multiple mutations." }] },
-  { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
+      { q: "What does a CDK need before it can do anything?", ok: "Its partner, a cyclin", no: ["A spindle", "A kinetochore", "A broken gene"], why: "Cyclins go up and down, and that's what moves a cell from one part of the cycle to the next." },
+      { q: "Which of these cells have mostly stopped dividing by the time you're an adult?", ok: "Brain and heart cells", no: ["Skin cells", "The cells in your bone marrow", "The cells that make your hair"], why: "That's part of the reason that a heart attack or a stroke is so hard to come back from." },
+      { q: "Why does chemotherapy make your hair fall out?", ok: "It poisons every cell that divides a lot, and hair cells do", no: ["It goes after hair cells on purpose", "The tumor steals nutrients from your hair", "It poisons the nerves in your scalp"], why: "Your stomach lining and your blood cells divide a lot too, so people feel sick and get anemia." },
+      { q: "If a cell is a car, what is losing a tumor suppressor like?", ok: "Cutting the brake line", no: ["Pressing the accelerator", "Adding fuel", "Turning the steering wheel"], why: "An oncogene is the opposite problem. That's a stuck accelerator." },
+      { q: "You probably have a mutation in some tumor suppressor in some cell right now. Why don't you have cancer?", ok: "That cell still has its other safeties", no: ["Tumor suppressors can't mutate", "Cells fix every mutation", "Only viruses can cause cancer"], why: "You also have two copies of each gene, so losing one copy usually isn't enough." }] },
+  { type: "drill", title: "Cards",
     bank: ["G0", "checkpoint", "cyclin", "CDK", "tumor suppressor", "oncogene", "p53", "apoptosis", "cytokinesis", "cleavage furrow", "cell plate", "binary fission", "FtsZ", "chemotherapy", "spindle assembly checkpoint", "mitosis"],
     cards: [
       C("The non-dividing state.", ["g0"]), C("A control point where the cycle can halt.", ["checkpoint", "a checkpoint"]),
