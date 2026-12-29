@@ -40,22 +40,19 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>You can't see alleles. You can only breed things and look at what comes out.</li>
-      <li>Pick two stocks (and a look within each), <b>Cross</b>, and keep crossing what you get until you can say how the trait is inherited.</li>
-    </ul></div>
+    <div class="voice"><p>You can't look at a plant and see its genes. All you can do is breed it, and look at what comes out. That's all that Mendel had, and he figured it out anyway.</p><p>Here are six animals and plants that nobody has studied. Your job is to work out how one trait is inherited in each of them. Put two individuals in the boxes, cross them, and keep going until you're sure.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0"><span id="A_title">Stocks</span><span class="tip"><span>Lines 1 and 2: true-breeding, so all of each line look alike and breed true. Every cross you make becomes a new stock below them.</span><span>Click a look in a stock to put an individual with that look in the next empty parent box; click a filled box to empty it. Then <b>Cross</b>: 40 offspring.</span></span></span></h3>
+        <h3><span class="info" tabindex="0"><span id="A_title">Stocks</span><span class="tip"><span>Lines 1 and 2 are true-breeding, which means that if you breed one of them with itself, all of the offspring look just like it. Every cross that you do adds a new stock below them.</span><span>Click on a look to put one of those in an empty parent box. Click on the box to empty it. Each cross gives you 40 offspring.</span></span></span></h3>
         <div id="A_stocks"></div>
         <div class="crossrow"><span class="slotp" id="A_p1">parent 1</span> × <span class="slotp" id="A_p2">parent 2</span><button id="A_cross" class="accent" style="background:var(--accent); color:#fff; border:0; border-radius:4px; padding:6px 10px; cursor:pointer;">Cross</button></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Mystery<span class="tip"><span>Six traits, in any order. Cross at least once, pick how the trait is inherited, then <b>Lock in</b>. A wrong answer is recorded once; keep crossing and try again.</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Mystery<span class="tip"><span>You can do these six in any order. You have to do at least one cross before you can answer. If you miss one, do some more crosses and try again.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="answers" id="A_ans"></div>
         <div class="buttons"><button id="A_lock" class="accent">Lock in</button></div>
@@ -64,7 +61,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Solve six mysteries <span class="hint" id="A_rounds_now">0 of 6</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">The first cross usually tells you if the two versions blend, if they both show up, or if one of them hides the other. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -75,22 +72,19 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>A purple flower might be hiding a white allele. Its own look can't tell you.</li>
-      <li>Cross the mystery plant with whatever will tell you most, then say what it carries.</li>
-    </ul></div>
+    <div class="voice"><p>A purple flower could be hiding something. It might have two purple copies, or it might have one purple and one white, and it's going to look the same either way. You could stare at it all day and not find out.</p><p>So cross it with something. What would you want to cross it with, if you wanted a hidden white copy to show up?</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">Stocks<span class="tip"><span>Purple is dominant over white. The mystery plant is purple. Crosses work as in Stage A; the mystery plant can be crossed with itself.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">Stocks<span class="tip"><span>Purple hides white here. The mystery plant is purple. You can cross it with the purple line, with the white line, or with itself.</span></span></span></h3>
         <div id="B_stocks"></div>
         <div class="crossrow"><span class="slotp" id="B_p1">parent 1</span> × <span class="slotp" id="B_p2">parent 2</span><button id="B_cross" style="background:var(--accent); color:#fff; border:0; border-radius:4px; padding:6px 10px; cursor:pointer;">Cross</button></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Mystery plant<span class="tip"><span>Five plants in any order.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Mystery plant<span class="tip"><span>There are five plants, and you can do them in any order.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext">Is the mystery plant PP or Pp?</p>
         <div class="answers" id="B_ans"><button data-a="PP">PP: no white allele</button><button data-a="Pp">Pp: carries a white allele</button></div>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
@@ -99,7 +93,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB"><li data-task="rounds">Call five mystery plants <span class="hint" id="B_rounds_now">0 of 5</span></li></ul>
-        <div class="solved-banner" id="solvedB">Stage C is open.</div>
+        <div class="solved-banner" id="solvedB">Cross it with a white plant. A white plant can't hide anything, so whatever the mystery plant gives to its offspring is what you're going to see. Stage C is open.</div>
       </div>
     </div>
   </div>
@@ -109,7 +103,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">G</h2>
   <div class="lock-banner">Finish Stage F to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -183,7 +177,7 @@ AX.bench = Bench({ mount: "A_stocks", slots: ["A_p1", "A_p2"], look: lookA });
 function A_answers() {
   const t = TRAITS[AX.cur];
   /* the three rules in Lesson 23 Stage D's words (copied from BIO 202 lesson 9): one masks the other, both show side by side, they blend */
-  const opts = [["domA", "one masks the other: " + t.a[0] + " masks " + t.b[0]], ["domB", "one masks the other: " + t.b[0] + " masks " + t.a[0]], ["incomplete", "they blend (incomplete dominance)"], ["codominant", "both show, side by side (codominance)"]];
+  const opts = [["domA", "one of them hides the other, and " + t.a[0] + " is the one that shows"], ["domB", "one of them hides the other, and " + t.b[0] + " is the one that shows"], ["incomplete", "they come out in between (incomplete dominance)"], ["codominant", "they both show up, side by side (codominance)"]];
   $("A_ans").innerHTML = opts.map(([k, l]) => '<button data-a="' + k + '"' + (AX.ans === k ? ' class="on"' : "") + ">" + l + "</button>").join("");
 }
 function A_open(i) {
@@ -239,7 +233,7 @@ const C_CARDS = [
       return { q: ex[0] + " × " + ex[1] + " (both true-breeding) gives all " + ex[2] + " offspring. Name the pattern.", a: k === "complete" ? ["complete dominance", "dominance"] : k === "incomplete" ? "incomplete dominance" : ["codominance", "codominant"] }; } },
   { q: "The two alleles blend: a heterozygote looks in between.", a: "incomplete dominance" },
   { q: "Both alleles show, side by side, in a heterozygote.", a: ["codominance", "codominant"] },
-  { q: "One allele masks the other: a heterozygote looks just like one homozygous parent.", a: ["complete dominance", "dominance"] },
+  { q: "One allele hides the other: a heterozygote looks just like one homozygous parent.", a: ["complete dominance", "dominance"] },
   { q: "Crossing an individual with the recessive homozygote to reveal its genotype (two words).", a: ["test cross", "testcross"] },
   { q: "Crossing an F1 back to one of its parents' lines.", a: ["backcross", "back cross"] },
   { q: "A heterozygote that shows the dominant trait but passes on a recessive allele.", a: "carrier" },
@@ -268,26 +262,26 @@ let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(11 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
 const KX = Kit.extra({ before: "stageC", off: 11 + C_CARDS.length, prev: "B", next: "G", stages: [
-  { key: "X1", label: "C", type: "classify", title: "How much does the environment move it?", tip: "Every trait is genes in an environment. Some barely move whatever the environment does; some are mostly environment.",
-    voice: ["Genes in an environment. Raise a baby in a cage on white rice and LeBron James is not LeBron James.", "North and South Korea share their genes and differ in height."],
-    solved: "Plasticity is a property of the trait, not the gene: the count of eyes barely moves, height moves some, a learned skill moves a lot.",
-    bins: ["Low plasticity", "Moderate plasticity", "High plasticity"],
-    items: [["Number of eyes", 0], ["Number of limbs", 0], ["Adult height (compare North and South Korea)", 1], ["Body weight", 1], ["Skill at basketball", 2], ["A learned language", 2], ["Which infections your immune system remembers", 2]] },
-  { key: "X2", label: "D", type: "classify", title: "Blood types", pic: "red-blood-cell", tip: "Three alleles at one gene: Iᴬ puts the A sugar on red cells, Iᴮ the B sugar, i neither. Each person carries two.",
-    voice: ["Three alleles, and AB shows both: codominance. Type O carries neither sugar, so it can be given to anyone."],
-    solved: "Iᴬ and Iᴮ are codominant: both sugars show. i adds nothing, so Iᴬi is type A and only ii is type O.",
+  { key: "X1", label: "C", type: "classify", title: "Genes in an environment", tip: "Think about identical twins who grew up in very different places. Would they be the same for this trait, a little bit different, or a lot different?",
+    voice: ["Get a time machine and go find baby LeBron James. Lock him in a cage and feed him nothing but white rice until he's 37. Then play him one-on-one. I would win. He has exactly the same genes as the real one, but he isn't LeBron James anymore.", "Some traits barely change no matter what you do to somebody. Others are almost all about what happened to them. For each card, decide how much it can change."],
+    solved: "No gene does anything by itself. North Koreans and South Koreans have nearly the same genes, but they aren't the same height, because they haven't been eating the same food.",
+    bins: ["Barely changes", "Changes some", "Changes a lot"],
+    items: [["How many eyes you have", 0], ["How many arms and legs you have", 0], ["How tall you are as an adult", 1], ["How much you weigh", 1], ["How good you are at basketball", 2], ["Which languages you can speak", 2], ["Which diseases you're immune to", 2]] },
+  { key: "X2", label: "D", type: "classify", title: "Blood types", pic: "red-blood-cell", tip: "Iᴬ puts the A sugar on your red blood cells, and Iᴮ puts on the B sugar. A copy of i doesn't put on anything. Everybody has two copies.",
+    voice: ["The letters in your blood type are the names of sugars that stick out of your red blood cells. If you have the A sugar, you're type A. If you have neither one, we call it type O, which really ought to be a zero.", "Each card is one person's two copies of the gene. Work out which sugars they make."],
+    solved: "A and B both show up when you have both, so neither one hides the other. That's called codominance. Type O blood doesn't have either sugar, so there's nothing on it for somebody's immune system to attack.",
     bins: ["Type A", "Type B", "Type AB", "Type O"], n: 12,
     make: () => { const al = () => pick(["Iᴬ", "Iᴬ", "Iᴮ", "i", "i", "i"]), g = [al(), al()].sort((a, b) => (a === "i") - (b === "i") || a.localeCompare(b)), A = g.includes("Iᴬ"), B = g.includes("Iᴮ");
       return { q: "Genotype <b class='mono'>" + g.join("") + "</b>", bin: A && B ? 2 : A ? 0 : B ? 1 : 3 }; } },
-  { key: "X3", label: "E", type: "classify", title: "Labrador coats", pic: "dog", tip: "Two genes, one pathway. B makes black pigment; bb makes brown (chocolate) instead. E deposits the pigment in the hair; an ee dog deposits none and is yellow, whatever it carries at B. The puppies here come from two black parents, both BbEe.",
-    voice: ["Gene interaction: one gene makes the pigment, another puts it in the hair.", "Sort the puppies. Watch the counts."],
-    solved: "ee hides whatever B says, so two BbEe parents give about 9 black : 3 chocolate : 4 yellow, not the 9:3:3:1 of two independent traits. That is epistasis.",
+  { key: "X3", label: "E", type: "classify", title: "Labrador coats", pic: "dog", tip: "The first gene makes black pigment (B) or brown pigment (bb). The second gene puts the pigment into the hair (E). A dog with ee can't do that, so it's yellow. Both of the parents are BbEe.",
+    voice: ["Making a black dog takes two steps. You have to make the pigment, and then you have to get it into the hair. If you have a factory that makes black paint, but the trucks are broken, nothing is getting painted black.", "These puppies all have the same two parents. Decide what color each one is, and keep an eye on the counts."],
+    solved: "A yellow dog could be carrying genes for black or for brown, and you'd never know. When one gene hides another one like this, it's called epistasis. The litter comes out close to 9 black, 3 chocolate and 4 yellow.",
     bins: ["Black", "Chocolate", "Yellow"], n: 32, ratio: 16,
     make: () => { const loc = (x, X) => [pick([X, x]), pick([X, x])].sort().reverse().join(""), b = loc("b", "B"), e = loc("e", "E");
       return { q: "Puppy <b class='mono'>" + b + " " + e + "</b>", bin: e === "ee" ? 2 : b === "bb" ? 1 : 0 }; } }
-  ,{ key: "X4", label: "F", type: "classify", title: "Two parents of the same height", pic: ["man", "woman", "ruler"], tip: "Height here is four genes. Each capital letter is a tall allele, and every tall allele adds the same amount. Both parents carry 4 tall alleles of 8, but not the same ones: mom is <b class='mono'>AA Bb Cc dd</b>, dad is <b class='mono'>aa Bb Cc DD</b>. Each card is one of their kids. Count its tall alleles and compare.",
-    voice: ["Name a protein that matters for height.", "Same height, different alleles. Each kid gets one of each pair."],
-    solved: "A kid can carry as many as 6 tall alleles (taller than both parents) or as few as 2 (shorter than both); most land near the parents. Real height is thousands of loci, plus plasticity on top.",
+  ,{ key: "X4", label: "F", type: "classify", title: "More than one way to be tall", pic: ["man", "woman", "ruler"], tip: "Pretend that there are only four genes for height. Each capital letter makes you a little bit taller, no matter which gene it's in. Mom is <b class='mono'>AA Bb Cc dd</b> and dad is <b class='mono'>aa Bb Cc DD</b>, so they each have 4 capital letters. Count the capital letters for each kid.",
+    voice: ["There isn't a gene for being tall. There are thousands of genes that each do a little bit. So two people can be exactly the same height for completely different reasons.", "That makes it hard to predict what their kids will be like. These two parents are the same height, and these are their kids. Is each one taller than the parents, shorter, or the same?"],
+    solved: "Two parents of the same height can have a kid who is taller than both of them, and another who is shorter than both. Most of the kids end up near the middle.",
     bins: ["Taller than the parents", "Same as the parents", "Shorter than the parents"], n: 24, ratio: 16,
     make: () => { const two = (x, X) => [pick([X, x]), pick([X, x])].sort().join(""), b = two("b", "B"), c = two("c", "C"), g = ["Aa", b, c, "Dd"], t = g.join("").replace(/[a-z]/g, "").length;
       return { q: "Kid <b class='mono'>" + g.join(" ") + "</b>", bin: t > 4 ? 0 : t === 4 ? 1 : 2 }; } }

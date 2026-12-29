@@ -31,27 +31,23 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>True-breeding purple × true-breeding white: what do the kids look like?</li>
-      <li>Each parent hands each offspring one of its two copies, at random. That is all meiosis does to a family.</li>
-      <li>Click the parents' alleles to set them, then <b>Go</b> to raise 48 offspring. Hit each target.</li>
-    </ul></div>
+    <div class="voice"><p>You have two copies of every gene, and you give each of your kids one of them. Which one? It's random. That's all that meiosis does to a family. So if you know what the parents have, you can make a pretty good guess about their kids.</p><p>In this part, you control what the two pea plants are carrying. When you press Go, they'll have 48 offspring. Your job is to find the parents that give you each kind of family.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The parents<span class="tip"><span>Pea plants, one gene for flower color. P: the purple allele. p: the white allele. Each plant carries two copies, one on each chromosome of the pair. Click a copy to switch it.</span><span>Under each parent: the eggs or pollen it makes, and their shares. Each one comes from a meiosis like Lesson 23's.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The parents<span class="tip"><span>These are pea plants, and the gene is for flower color. The plant's color is written below its two copies. Click a copy to switch it between purple (P) and white (p). Under each parent, you can see what goes into its eggs or its pollen.</span></span></span></h3>
         <div class="parents" id="A_par"></div>
       </div>
       <div class="panel">
-        <h3><span class="info" tabindex="0">The offspring<span class="tip"><span>Each circle: one offspring, colored by its flowers, labeled with its two copies. Each one gets a random egg from one parent and a random pollen grain from the other.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The offspring<span class="tip"><span>Each circle is one offspring. The color is the color of its flowers, and the letters are the two copies it got.</span></span></span></h3>
         <div class="kids" id="A_kids"></div>
         <div class="readout" id="A_count"></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Five targets in any order. A practice run is not scored. "About" allows for the luck of 48 draws.</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>You can do these five in any order. The numbers won't come out perfectly, because every offspring is a coin flip.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="practice-row"><input type="checkbox" id="A_prac"><label for="A_prac">practice run</label></div>
         <div class="buttons"><button id="A_go" class="accent">Go</button></div>
@@ -60,7 +56,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Hit five targets <span class="hint" id="A_rounds_now">0 of 5</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">Two purple plants can have white offspring, if both of them are carrying a white copy that you can't see. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -72,40 +68,37 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Offspring become parents. Which ones you breed decides what comes next.</li>
-      <li><b>Make F1</b> raises twelve. Click two of them and <b>Breed</b>, or breed them all at random.</li>
-    </ul></div>
+    <div class="voice"><p>Now the offspring get to be parents. If all of the kids are purple, does that mean the white copy is gone? You can find out by breeding them.</p><p>Press Make F1 to get twelve plants. Click two of them and breed them, or let the whole bunch of them breed at random.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">P generation<span class="tip"><span>The two original parents. Editable only in the first target.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">P generation<span class="tip"><span>These are the two plants that you start with. You can only change them for the first target.</span></span></span></h3>
         <div class="parents" id="B_par"></div>
         <div class="buttons"><button id="B_f1" class="accent">Make F1</button></div>
       </div>
       <div class="panel">
-        <h3><span class="info" tabindex="0">F1<span class="tip"><span>Twelve offspring of the P generation. Click two to pick them as parents (click one twice to self-pollinate it). Click again to unpick.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">F1<span class="tip"><span>These are the twelve offspring of the first two plants. Click two of them to choose the next parents. If you click the same one twice, it will pollinate itself.</span></span></span></h3>
         <div class="kids" id="B_f1kids"></div>
       </div>
       <div class="panel">
-        <h3><span class="info" tabindex="0">F2<span class="tip"><span>48 offspring of the F1 parents you bred.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">F2<span class="tip"><span>These are the 48 offspring of the F1 plants that you bred.</span></span></span></h3>
         <div class="kids" id="B_f2kids"></div>
         <div class="readout" id="B_count"></div>
       </div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Five targets in any order. A new <b>Make F1</b> deals a new twelve.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>You can do these five in any order. If you don't like the twelve plants that you got, press Make F1 again.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
-        <div class="tbar" id="B_predrow" hidden><label>your prediction: share purple <input type="range" id="B_pred" min="0" max="100" value="50"></label><b id="B_pred_v">50%</b></div>
+        <div class="tbar" id="B_predrow" hidden><label>your prediction: percent purple <input type="range" id="B_pred" min="0" max="100" value="50"></label><b id="B_pred_v">50%</b></div>
         <div class="buttons"><button id="B_breed" class="accent">Breed the two</button><button id="B_rand" class="ghost">Breed all F1 at random</button></div>
         <div class="verdict" id="B_verdict"></div>
       </div>
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB"><li data-task="rounds">Hit five targets <span class="hint" id="B_rounds_now">0 of 5</span></li></ul>
-        <div class="solved-banner" id="solvedB">Stage C is open.</div>
+        <div class="solved-banner" id="solvedB">White can disappear for a whole generation and then come right back. It never blended in, and it never went away. Stage C is open.</div>
       </div>
     </div>
   </div>
@@ -115,7 +108,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">E</h2>
   <div class="lock-banner">Finish Stage D to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Cross cards come back with new parents; answer as a fraction like 3/4. Two right in a row masters a card.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -152,11 +145,11 @@ function breed(m, d, n) { return Cross.breed(SPEC, m, d, n); }   /* every gamete
    Pp x Pp runs. PP x Pp's carriers land in 0.25-0.75 in >99.9%. ====== */
 const AX = { mom: ind("F", "P", "p"), dad: ind("M", "P", "p"), cur: 0, solved: Array(5).fill(false), kids: [], run: null };
 const A_T = [
-  { t: "Every offspring purple, and every one carrying a white allele.", ok: t => t.purple === t.n && t.Pp === t.n },
-  { t: "About three quarters purple (between 60% and 90%).", ok: t => t.purple / t.n >= 0.6 && t.purple / t.n <= 0.9 },
-  { t: "About half purple (between 35% and 65%).", ok: t => t.purple / t.n >= 0.35 && t.purple / t.n <= 0.65 },
-  { t: "Every offspring purple, and about half carrying a white allele (between 25% and 75%).", ok: t => t.purple === t.n && t.Pp / t.n >= 0.25 && t.Pp / t.n <= 0.75 },
-  { t: "About one PP to two Pp to one pp (PP and pp each 12-38%, Pp 32-68%).", ok: t => t.PP / t.n >= 0.12 && t.PP / t.n <= 0.38 && t.pp / t.n >= 0.12 && t.pp / t.n <= 0.38 && t.Pp / t.n >= 0.32 && t.Pp / t.n <= 0.68 }
+  { t: "Every offspring is purple, and every one of them is carrying a white copy", ok: t => t.purple === t.n && t.Pp === t.n },
+  { t: "About three quarters are purple (60 to 90%)", ok: t => t.purple / t.n >= 0.6 && t.purple / t.n <= 0.9 },
+  { t: "About half are purple (35 to 65%)", ok: t => t.purple / t.n >= 0.35 && t.purple / t.n <= 0.65 },
+  { t: "Every offspring is purple, and about half of them are carrying a white copy (25 to 75%)", ok: t => t.purple === t.n && t.Pp / t.n >= 0.25 && t.Pp / t.n <= 0.75 },
+  { t: "About a quarter are PP, half are Pp, and a quarter are pp (within 18 points)", ok: t => t.PP / t.n >= 0.12 && t.PP / t.n <= 0.38 && t.pp / t.n >= 0.12 && t.pp / t.n <= 0.38 && t.Pp / t.n >= 0.32 && t.Pp / t.n <= 0.68 }
 ];
 function A_par() {
   $("A_par").innerHTML = '<div class="pcol" id="A_mom">' + Cross.card(SPEC, AX.mom, { edit: !AX.run }) + gamHtml(AX.mom) + '</div><div class="x">×</div><div class="pcol" id="A_dad">' + Cross.card(SPEC, AX.dad, { edit: !AX.run }) + gamHtml(AX.dad) + "</div>";
@@ -188,11 +181,11 @@ A_par(); A_open(0);
 /* ====== B ====== */
 const BX = { cur: 0, solved: Array(5).fill(false), mom: ind("F", "P", "P"), dad: ind("M", "p", "p"), f1: [], sel: [], f2: [] };
 const B_T = [
-  { t: "Set the P generation so the F1 are all purple, then breed two F1 to get an F2 about three quarters purple (60-90%).", edit: true, rand: false, ok: t => t.purple / t.n >= 0.6 && t.purple / t.n <= 0.9 },
-  { t: "The P generation is Pp × pp. Breed two F1 so the F2 is all white.", fix: ["P", "p", "p", "p"], ok: t => t.white === t.n },
-  { t: "Same P generation. Breed two F1 so the F2 is about half purple (35-65%).", fix: ["P", "p", "p", "p"], ok: t => t.purple / t.n >= 0.35 && t.purple / t.n <= 0.65 },
-  { t: "Same P generation. Breed two F1 so the F2 is about three quarters purple (60-90%).", fix: ["P", "p", "p", "p"], ok: t => t.purple / t.n >= 0.6 && t.purple / t.n <= 0.9 },
-  { t: "Same P generation. Set your prediction of the share purple, then breed all F1 at random. Within 12 points is a hit.", fix: ["P", "p", "p", "p"], rand: true, ok: (t, pred) => Math.abs(t.purple / t.n - pred) <= 0.12 }
+  { t: "Set up the P generation so that every F1 is purple. Then breed two F1 plants and get about three quarters purple (60 to 90%)", edit: true, rand: false, ok: t => t.purple / t.n >= 0.6 && t.purple / t.n <= 0.9 },
+  { t: "This time the P generation is Pp × pp. Breed two F1 plants that only have white offspring", fix: ["P", "p", "p", "p"], ok: t => t.white === t.n },
+  { t: "Same P generation. Breed two F1 plants and get about half purple (35 to 65%)", fix: ["P", "p", "p", "p"], ok: t => t.purple / t.n >= 0.35 && t.purple / t.n <= 0.65 },
+  { t: "Same P generation. Breed two F1 plants and get about three quarters purple (60 to 90%)", fix: ["P", "p", "p", "p"], ok: t => t.purple / t.n >= 0.6 && t.purple / t.n <= 0.9 },
+  { t: "Same P generation, but now all of the F1 breed at random. Predict how many will be purple first. You need to be within 12 points", fix: ["P", "p", "p", "p"], rand: true, ok: (t, pred) => Math.abs(t.purple / t.n - pred) <= 0.12 }
 ];
 function B_par() { $("B_par").innerHTML = '<div class="pcol" id="B_mom">' + Cross.card(SPEC, BX.mom, { edit: !!B_T[BX.cur].edit }) + '</div><div class="x">×</div><div class="pcol" id="B_dad">' + Cross.card(SPEC, BX.dad, { edit: !!B_T[BX.cur].edit }) + "</div>"; }
 function B_kids() { $("B_f1kids").innerHTML = BX.f1.map((k, i) => kidHtml(k, i, BX.sel.includes(i))).join(""); $("B_f2kids").innerHTML = BX.f2.map((k, i) => kidHtml(k, i)).join(""); $("B_count").textContent = BX.f2.length ? tallyText(tally(BX.f2)) : ""; }
@@ -263,23 +256,23 @@ let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(10 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
 const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", next: "E", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Count an F2", pic: ["flower", "flower"], tip: "The F1 plants were all Pp. Selfed, they give these offspring, one at a time. Each card is one offspring's genotype; sort it by the flower it will have. Purple pigment shows whenever at least one P is present.",
-    voice: ["Mendel counted: F2 about 3:1. His real counts ran from 2.82:1 to 3.15:1.", "Count them yourself, and watch the ratio settle."],
-    solved: "About 3 purple to 1 white, and rarely exactly: forty plants can easily give 2.5:1 or 3.5:1. One Pp in four selfings is pp.",
+  { key: "X1", label: "C", type: "classify", title: "Count like Mendel", pic: ["flower", "flower"], tip: "Each card is one offspring, and it shows you the two copies it got. A plant with at least one working P makes purple pigment.",
+    voice: ["Mendel bred thousands of pea plants and counted them. When he crossed two plants that were carrying both versions, he kept getting about three purple ones for every white one. But it was never exactly three.", "Here are forty of them. Decide what color each one will be, and watch what happens to the counts as you go."],
+    solved: "You probably got something close to three to one, but not exactly. Mendel's own numbers were anywhere from 2.8 to 3.2. The more plants you count, the closer it gets.",
     bins: ["Purple", "White"], n: 40, ratio: 4,
     make: () => { const a = pick(["P", "p"]), b = pick(["P", "p"]), g = [a, b].sort().join(""); return { q: "Offspring <b class='mono'>" + g + "</b>", bin: g === "pp" ? 1 : 0 }; } }
-  ,{ key: "X2", label: "D", type: "pick", title: "Paint, dose and poison", pic: ["flower", "man", "gecko"], tip: "One pigment gene, its broken copies, and what one copy can do.",
-    voice: ["Purple paint plus nothing: what color?", "Dominant and recessive describe the phenotype, not the allele.", "I put my MC1R in a test tube. What color is the tube's hair?"],
-    solved: "One working copy of a pigment gene can be enough paint (dominant purple), or half the dose (pink). A poison needs only one copy (Huntington's). The same gene does different things in different bodies, and there are many ways to break it.",
+  ,{ key: "X2", label: "D", type: "pick", title: "What does the protein do?", pic: ["flower", "man", "gecko"], tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["Think of a gene for purple flowers as a can of purple paint. A broken copy of the gene is an empty can. If you pour one full can and one empty can on a white flower, what color is it going to be? It's purple. The purple copy didn't beat up the white one. The white one just didn't do anything.", "Once you think about what the protein is doing, dominant and recessive stop being magic. Try it with some other traits."],
+    solved: "Dominant isn't a kind of gene. It's a description of what you see when you have one of each, and that depends on what the protein does.",
     qs: [
-      { q: "One allele makes purple pigment; the other is broken and makes nothing. Why is Pp purple?", ok: "One copy makes enough pigment to look purple", no: ["The P allele switches the p allele off", "The p allele is destroyed in the heterozygote", "Pp plants make a new kind of pigment"], why: "Purple paint plus nothing is purple." },
-      { q: "In snapdragons, red × white gives pink F1. What is going on?", ok: "Color depends on the dose: one copy, half the pigment", no: ["The pigments blend and can't separate again", "Pink is a third allele", "The white allele is dominant there"], why: "Selfing the pinks brings red and white back: no blending." },
-      { q: "Huntington's disease shows with one bad copy. Why?", ok: "The allele makes something toxic; one copy is enough", no: ["The bad allele is more common", "The good allele is broken in carriers", "Two copies cancel out"], why: "A poison doesn't need a partner." },
-      { q: "Why does the Huntington's allele last, even though it kills?", ok: "It acts around 40, after most people have had kids", no: ["Carriers never show it", "It helps carriers survive childhood", "It arises new every generation"], why: "Selection can't see what happens after reproduction." },
-      { q: "MC1R gives a man reddish hair and a lizard white scales. What does that show?", ok: "The body around a gene decides what its protein does", no: ["Men and lizards have unrelated MC1R genes", "MC1R is dominant in one and recessive in the other", "Hair and scales are the same trait"], why: "In a test tube it gives no hair and no color at all." },
-      { q: "How many alleles can a population have at the flower-color locus?", ok: "Many: the protein can break in many places", no: ["Exactly two: P and p", "Three at most", "One per plant"], why: "Two phenotypes; many alleles behind each." },
-      { q: "Two white plants carry the same gene, broken in different places. Their kids are…", ok: "White: neither parent has a working copy", no: ["Purple: the two breaks fix each other", "Pink: half a dose each", "A 3:1 mix"], why: "Broken anywhere is white, every time." },
-      { q: "Which of Mendel's ideas holds the least often?", ok: "Dominance", no: ["Segregation", "Independent assortment", "That each parent passes one copy"], why: "Copies may not count equally." }] }
+      { q: "A plant has one copy that makes purple pigment, and one copy that's broken. Why is it purple?", ok: "One working copy makes plenty of pigment", no: ["The purple copy turns the white copy off", "The white copy gets destroyed", "The two copies make a new kind of pigment together"], why: "If you add purple paint to nothing, you get purple." },
+      { q: "If you cross a red snapdragon with a white one, you get pink. What's going on?", ok: "One working copy only makes half as much pigment", no: ["The red and white mix together for good", "There's a third version of the gene for pink", "White is dominant in snapdragons"], why: "If you breed the pink ones, you get red and white ones back. So nothing mixed together for good." },
+      { q: "You only need one bad copy to get Huntington's disease. Why doesn't the good copy save you?", ok: "The bad copy makes something poisonous", no: ["The bad copy is more common", "The good copy gets broken too", "The two copies cancel each other out"], why: "If somebody puts poison in your soup, it doesn't help that you also have a bowl of good soup." },
+      { q: "Huntington's kills everybody who gets it. Why hasn't it disappeared?", ok: "Most people have already had kids by the time they get sick", no: ["Most people with it never get sick", "It protects people from other diseases", "Every case is a brand new mutation"], why: "It usually starts around age 40. By then, the gene has already been passed on." },
+      { q: "The same gene, MC1R, can give a person red hair and a lizard white scales. How?", ok: "What a protein does depends on the body that it's in", no: ["They're two different genes with the same name", "It's dominant in people and recessive in lizards", "Hair and scales are the same thing"], why: "If you put that gene in a test tube, what color hair would the test tube have? It doesn't have any hair." },
+      { q: "How many different versions of the flower-color gene can there be?", ok: "A lot, because there are many ways to break a protein", no: ["Two, one purple and one white", "Three at most", "One for each plant"], why: "Mendel only saw two colors, but there could be dozens of broken versions that all look white." },
+      { q: "Two white plants both have broken copies of the same gene, but they're broken in different places. What color are their kids?", ok: "White, because neither of them has a working copy to give", no: ["Purple, because the two copies fix each other", "Pink, because each copy works a little", "Three purple for every white"], why: "It doesn't matter where the protein is broken. Two empty cans of paint are still empty." },
+      { q: "Which one of Mendel's ideas is wrong the most often?", ok: "One version hides the other", no: ["You get one copy from each parent", "Your two copies go into different sperm or eggs", "Genes on different chromosomes don't affect each other"], why: "Pink snapdragons are a good example. Most traits aren't all or nothing." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson25", version: 4, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,

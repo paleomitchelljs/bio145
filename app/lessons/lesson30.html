@@ -39,15 +39,12 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>A gene is read twice: once into RNA, once into protein.</li>
-      <li>Type the mRNA, find where reading starts, then click each codon's amino acid on the wheel. Four genes.</li>
-    </ul></div>
+    <div class="voice"><p>A gene gets read twice. First it gets copied into mRNA, and then a ribosome reads the mRNA and makes a protein. If you can do both of those by hand, you know most of what there is to know about this.</p><p>In this part, you'll do it for four genes. Type the mRNA, find the spot where the ribosome starts reading, and then use the wheel to look up each amino acid.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The gene<span class="tip"><span>Top: the DNA template strand, written 3′ to 5′. The mRNA is built along it, 5′ to 3′, each base pairing with the template's (A with U, T with A, G with C, C with G).</span><span>Once the mRNA is right, click the first base of the codon where reading starts. Then the current codon is highlighted.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The gene<span class="tip"><span>The DNA is on top. Type the letters that pair with it: A in the DNA pairs with U, T pairs with A, G pairs with C, and C pairs with G.</span><span>When you've got the mRNA, look for the start codon and click its first letter. After that, the codon that you're on will be highlighted.</span></span></span></h3>
         <div class="lbl">DNA template</div><div class="seq" id="A_dna"></div>
         <div class="lbl">mRNA</div><div class="seq" id="A_mrna"></div>
         <div id="A_typebox"><input id="A_m" type="text" autocomplete="off" spellcheck="false" placeholder="type the mRNA, 5′ to 3′"><div class="buttons"><button id="A_check" class="accent">Check</button></div></div>
@@ -56,7 +53,7 @@
     </div>
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The code<span class="tip"><span>Read from the center out: first base, second base, third base, then the amino acid. Click the codon (or its amino acid) for the highlighted mRNA codon.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The code<span class="tip"><span>Read it from the middle out. The first letter is in the center, then the second, then the third, and the amino acid is on the outside. Click the one that you want.</span></span></span></h3>
         <canvas id="A_wheel" width="460" height="460"></canvas>
       </div>
       <div class="panel tcard">
@@ -67,7 +64,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksA"><li data-task="rounds">Read four genes <span class="hint" id="A_rounds_now">0 of 4</span></li></ul>
-        <div class="solved-banner" id="solvedA">Stage B is open.</div>
+        <div class="solved-banner" id="solvedA">The ribosome doesn't start at the beginning of the mRNA. It starts at the first AUG, and then it goes three letters at a time until it hits a stop. Stage B is open.</div>
       </div>
     </div>
   </div>
@@ -78,15 +75,12 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>One letter wrong in a gene can do nothing, or a great deal.</li>
-      <li>Make one change to the DNA to get each kind of result. The mRNA and protein follow on their own.</li>
-    </ul></div>
+    <div class="voice"><p>One wrong letter in a gene might do nothing at all, or it might ruin the whole protein. It depends on where it is. In this part, you get to do the damage.</p><p>For each target, make one change to the DNA. The mRNA and the protein will update by themselves, and you can compare the new protein to the old one.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The gene<span class="tip"><span>Change: click a base to cycle it A → C → G → T. Insert: click a thin gap to add an A there. Delete: click a base to remove it.</span><span>Exactly one change counts. <b>Undo all</b> puts the gene back.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The gene<span class="tip"><span>To change a letter, click it, and it will go through A, C, G and T. To insert one, click on a gap between two letters. To delete one, click on it.</span><span>You only get one change for each target. If you want to start over, click Undo all.</span></span></span></h3>
         <div class="buttons" style="margin-top:0;"><span class="chips" id="B_mode"><button class="chip on" data-m="sub">change</button><button class="chip" data-m="ins">insert</button><button class="chip" data-m="del">delete</button></span><button id="B_undo" class="ghost">Undo all</button></div>
         <div class="lbl">DNA template</div><div class="seq click" id="B_dna"></div>
         <div class="lbl">mRNA</div><div class="seq" id="B_mrna"></div>
@@ -97,7 +91,7 @@
     <div class="col">
       <div class="panel"><h3>The code</h3><canvas id="B_wheel" width="460" height="460"></canvas></div>
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Five targets in any order. Each starts from the original gene.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are five targets, and you can do them in any order. You start with the original gene each time.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
         <div class="verdict" id="B_verdict"></div>
@@ -105,7 +99,7 @@
       <div class="panel">
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB"><li data-task="rounds">Hit five targets <span class="hint" id="B_rounds_now">0 of 5</span></li></ul>
-        <div class="solved-banner" id="solvedB">Stage C is open.</div>
+        <div class="solved-banner" id="solvedB">Changing one letter usually changes one amino acid, or none. Adding or losing one letter changes everything that comes after it. Stage C is open.</div>
       </div>
     </div>
   </div>
@@ -115,7 +109,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Codon cards come back with new codons. Amino acids: type the three-letter name (Met) or the full name. Two right in a row masters a card.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div><div class="panel"><h3>Word bank</h3><div id="C_bank"></div></div></div>
     <div class="col">
@@ -300,27 +294,27 @@ function C_start() {
 }
 
 const KX = Kit.extra({ pics: { "Bacteria only": "e-coli", "Eukaryotes only": "stem-cell" }, before: "stageC", off: 13 + C_CARDS.length, prev: "B", next: "F", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Three RNA polymerases", pic: "rna-polymerase", tip: "Eukaryotes have three. Each makes one kind of RNA.",
-    voice: ["Pol I, Pol II, Pol III. Uracil in place of thymine."],
-    solved: "Pol I makes rRNA, Pol II makes mRNA, Pol III makes tRNA: every protein-coding gene goes through Pol II.",
+  { key: "X1", label: "C", type: "classify", title: "Three copy machines", pic: "rna-polymerase", tip: "Pol I makes the RNA that ribosomes are built out of. Pol II makes mRNA. Pol III makes small RNAs, like tRNA.",
+    voice: ["Bacteria have one enzyme that makes all of their RNA. You have three, and each one has its own job. You already know what the different kinds of RNA are for, so you just have to match them up.", "For each card, decide which polymerase does it."],
+    solved: "If something is going to become a protein, it goes through Pol II. The other two make the tools that you need to read it.",
     bins: ["Pol I", "Pol II", "Pol III"],
-    items: [["Makes the RNA at the ribosome's core (rRNA)", 0], ["Transcribes the genes for ribosomal RNA in the nucleolus", 0], ["Makes the mRNA for insulin", 1, "pancreas"], ["Transcribes every protein-coding gene", 1], ["Makes the adapters that carry amino acids (tRNA)", 2], ["Makes the small RNAs with an anticodon loop", 2]] },
-  { key: "X2", label: "D", type: "classify", title: "Bacteria or eukaryotes?", tip: "Bacteria: efficient, inflexible. Eukaryotes: slower, and every step is a place to regulate.",
-    voice: ["No nucleus means the ribosome can start before the polymerase finishes. Cheap, fast, good: choose two."],
-    solved: "Bacteria transcribe and translate at once, several genes to one mRNA. Eukaryotes cap, tail and splice first: slower, but each step is a dial.",
+    items: [["Makes the RNA that ribosomes are built out of", 0], ["Works in the nucleolus, where ribosomes get made", 0], ["Makes the mRNA for insulin", 1, "pancreas"], ["Makes the RNA for every protein in your body", 1], ["Makes the RNA that carries amino acids to the ribosome", 2], ["Makes a small RNA with an anticodon on it", 2]] },
+  { key: "X2", label: "D", type: "classify", title: "Bacteria or eukaryotes?", tip: "Bacteria don't have a nucleus, so the ribosomes can get to the mRNA right away. Eukaryotes make the mRNA in the nucleus and fix it up before it goes out.",
+    voice: ["Cheap, fast, and good: you only get to pick two. Bacteria went with cheap and fast. They make a whole batch of proteins from one long mRNA, and they start before the mRNA is even finished. If they only want half as much of one of those proteins, tough luck.", "We went the other way. It takes us forever, and it wastes a lot, but we can control every step. For each card, decide who does it."],
+    solved: "Bacteria are fast and we're flexible. Every extra step that we do is one more place to change how much of something gets made.",
     bins: ["Bacteria only", "Eukaryotes only", "Both"],
-    items: [["Operons: several genes under one promoter", 0], ["Polycistronic mRNA: several proteins from one mRNA", 0], ["Translation starts before transcription ends", 0], ["A 5′ cap", 1, "mrna-5-cap"], ["A poly-A tail", 1, "poly-a-tail"], ["Introns spliced out", 1, "spliced-mrna"], ["Alternative splicing", 1], ["Enhancers that loop DNA, sometimes inside introns", 1], ["A promoter where the polymerase starts", 2], ["Uracil in place of thymine", 2]] },
-  { key: "X3", label: "E", type: "pick", title: "Processing the message", pic: ["pre-mrna", "spliced-mrna"], tip: "A pre-mRNA has exons (kept, expressed) and introns (removed). The spliceosome cuts the introns out and joins the exons. Cap on the 5′ end, poly-A tail on the 3′ end.",
-    voice: ["Exons are expressed; introns are in between. The naming is confusing; that is how to keep it straight.", "Promoters are a big target because the start codon is only three bases."],
+    items: [["Several genes share one promoter", 0], ["One mRNA makes several different proteins", 0], ["The ribosome starts reading before the mRNA is finished", 0], ["The mRNA gets a cap on its 5′ end", 1, "mrna-5-cap"], ["The mRNA gets a long tail of A's", 1, "poly-a-tail"], ["Pieces get cut out of the middle of the mRNA", 1, "spliced-mrna"], ["One gene can be cut in different ways to make different proteins", 1], ["A piece of DNA far away bends around to turn a gene on", 1], ["The polymerase starts at a promoter", 2], ["The RNA uses U instead of T", 2]] },
+  { key: "X3", label: "E", type: "pick", title: "Cutting out the extra parts", solved: "Cutting and pasting lets one gene make several proteins. That's how you can get by with only about 20,000 genes.", pic: ["pre-mrna", "spliced-mrna"], tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["You know how a recipe online starts with a long story about somebody's grandmother before it gets to the ingredients? That's what your genes are like. There's a lot of stuff in the middle that has to get cut out. The parts you keep are called exons, and the parts that you cut out are called introns.", "It sounds wasteful, but it lets you do something useful. If you leave out a different part, you get a different protein."],
     qs: [
-      { q: "Exons 1 to 4 (colored) with introns between (gray). Which is the mature mRNA?", ok: "cap – E1 E2 E3 E4 – AAAA", no: ["cap – E1 i E2 i E3 i E4 – AAAA", "E1 E2 E3 E4 (no cap, no tail)", "cap – i i i – AAAA"], w: 380, h: 70,
+      { q: "Here's a gene with four exons (colored) and the introns between them (gray). What does the finished mRNA look like?", ok: "cap – E1 E2 E3 E4 – AAAA", no: ["cap – E1 i E2 i E3 i E4 – AAAA", "E1 E2 E3 E4 with no cap or tail", "cap – i i i – AAAA"], w: 380, h: 70,
         draw(ctx, w, h) { let x = 10; [["E1", 1], ["i", 0], ["E2", 1], ["i", 0], ["E3", 1], ["i", 0], ["E4", 1]].forEach(([n, e]) => { const ww = e ? 52 : 34; ctx.fillStyle = e ? "#2f6b8f" : "#d0d0cc"; ctx.fillRect(x, 20, ww, 26); ctx.fillStyle = e ? "#fff" : "#6b6b68"; ctx.font = "12px sans-serif"; ctx.fillText(n, x + ww / 2 - 7, 38); x += ww + 2; }); } },
-      { q: "Exons 1 and 4 are always kept; exons 2 and 3 can each be kept or skipped. How many different mature mRNAs can one gene make?", ok: "4", no: ["2", "3", "8"], why: "2 × 2: E1E2E3E4, E1E2E4, E1E3E4, E1E4." },
-      { q: "Why is a promoter much bigger than a start codon?", ok: "A three-base target is too small to find; a large protein-covered promoter is easy to hit", no: ["The promoter codes for the first amino acids", "Ribosomes need the extra length", "It stores the poly-A tail"], why: "The small-target problem; the archery analogy." },
-      { q: "An enhancer thousands of bases away still switches a gene on. How?", ok: "The DNA loops so proteins on the enhancer touch the promoter", no: ["The enhancer is copied into the mRNA", "RNA polymerase starts at the enhancer", "It works only in bacteria"], why: "Proteins binding proteins." },
-      { q: "In 2026 a lab found QT45, a 45-nucleotide ribozyme that can copy itself, by fishing it out of random RNA sequences. Why does that matter?", ok: "An RNA small enough to arise by chance can carry information and act as its own copying enzyme, so early life may have used RNA alone", no: ["It proves DNA came first", "It shows RNA is more stable than DNA", "It means proteins are unnecessary today"], why: "The RNA world: one molecule, both jobs. Earlier self-copying ribozymes were far too big to appear by chance; a 45-letter one makes it much more plausible." },
-      { q: "Where does RNA polymerase start and stop copying a gene?", ok: "Just past the promoter, and well past the stop codon", no: ["Exactly at the start codon and the stop codon", "At the enhancer, and at the poly-A tail", "Anywhere in the gene, at random"], why: "The mRNA carries untranslated ends on both sides of the code." },
-      { q: "Most of the work in a cell is done by RNA and protein. Which is made first from a gene?", ok: "RNA, by transcription", no: ["Protein, by translation", "Both at once, from the DNA", "Neither: the DNA does the work"], why: "DNA is the archive; RNA is the working copy." }] }
+      { q: "Exons 1 and 4 always get kept. Exons 2 and 3 can each be kept or skipped. How many different mRNAs can you get from this gene?", ok: "4", no: ["2", "3", "8"], why: "You can keep both, keep only 2, keep only 3, or skip both." },
+      { q: "A start codon is only three letters long, but a promoter is much bigger. Why does it have to be?", ok: "The polymerase bumps around at random, so it needs a big target", no: ["It also codes for the first few amino acids", "The ribosome has to fit on it", "It's where the tail is stored"], why: "Imagine shooting arrows at a target with your eyes closed. You'd want a big target. Other proteins stick to the promoter too, and that makes it even bigger." },
+      { q: "Some pieces of DNA, called enhancers, can turn on a gene that's thousands of letters away. How?", ok: "The DNA bends around until the enhancer is next to the promoter", no: ["The enhancer gets copied into the mRNA", "The polymerase starts there and walks the whole way", "The enhancer gets cut out and moved"], why: "Proteins on the enhancer grab onto proteins at the promoter. DNA is like a long string, so two spots that are far apart can still touch." },
+      { q: "In 2026, a lab was looking through random pieces of RNA, and they found one called QT45 that can copy itself. It's only 45 letters long. Why is that a big deal?", ok: "It's short enough to show up by chance, so life could have started with just RNA", no: ["It proves that DNA came first", "It shows that RNA lasts longer than DNA", "It means that cells don't need proteins"], why: "DNA stores information, but it can't do anything. Proteins do things, but they can't be copied. RNA can do both. The ones that people had found before were way too long to have shown up by chance." },
+      { q: "Where does the polymerase start and stop copying?", ok: "It starts before the start codon, and it stops after the stop codon", no: ["It starts at the start codon, and it stops at the stop codon", "It starts at the enhancer, and it stops at the tail", "It starts and stops wherever it feels like it"], why: "So there's some extra mRNA on both ends that never becomes protein. The start and stop codons are for the ribosome." },
+      { q: "A cell turns on a gene. What gets made first?", ok: "RNA", no: ["The protein", "Both of them, at the same time", "Nothing, because the DNA does the work itself"], why: "The DNA stays in the nucleus. The RNA is the copy that you take into the kitchen and spill things on." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
 Lesson.init({ id: "b145_lesson30", version: 4, stages: KEYS, required: "C", bits: 13 + C_CARDS.length + KX.bits,

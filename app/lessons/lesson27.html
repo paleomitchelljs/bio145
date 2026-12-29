@@ -27,24 +27,21 @@
   <h2 class="stage-h">A</h2>
   <div class="lock-banner">Enter your name above to start.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>What's the chance this parent passes on r? Every ratio Mendel counted was set by what the parents carried.</li>
-      <li>Click the parents' alleles until the offspring bars fill the red boxes.</li>
-    </ul></div>
+    <div class="voice"><p>When Mendel looked at one trait, he kept getting 3 to 1. When he looked at two traits at once, he kept getting 9 to 3 to 3 to 1. It looks like a completely new pattern, but it's really just the first one happening twice.</p><p>In this part, the red boxes show you the offspring that you're trying to get. Click on the parents' copies until the bars fill up the boxes.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
-      <div class="panel"><h3><span class="info" tabindex="0">The parents<span class="tip"><span>Pea plants. Y yellow seeds, y green; R round seeds, r wrinkled. Each chromosome pair carries one gene; click a copy to switch it.</span></span></span></h3><div class="parents" id="A_par"></div></div>
-      <div class="panel"><h3><span class="info" tabindex="0">Offspring<span class="tip"><span>Bars: the share of offspring with each look, worked out exactly from every combination of egg and pollen. F2: the F1 bred among themselves at random. Red boxes: the target.</span></span></span></h3><canvas id="A_bars" width="780" height="300"></canvas></div>
+      <div class="panel"><h3><span class="info" tabindex="0">The parents<span class="tip"><span>These are pea plants. Y makes yellow seeds and y makes green ones. R makes round seeds and r makes wrinkled ones. Click a copy to switch it.</span></span></span></h3><div class="parents" id="A_par"></div></div>
+      <div class="panel"><h3><span class="info" tabindex="0">Offspring<span class="tip"><span>Each bar shows how many of the offspring would look that way. The red boxes are what you're aiming for. The F2 bars show what happens if the F1 plants breed with each other.</span></span></span></h3><canvas id="A_bars" width="780" height="300"></canvas></div>
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Five targets in any order, one gene and then two.</span></span></span> <span class="pips" id="A_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are five targets, and you can do them in any order. The first two are about one gene, and the rest are about two.</span></span></span> <span class="pips" id="A_pips"></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="buttons"><button id="A_lock" class="accent">Lock in</button></div>
         <div class="verdict" id="A_verdict"></div>
       </div>
-      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksA"><li data-task="rounds">Hit five targets <span class="hint" id="A_rounds_now">0 of 5</span></li></ul><div class="solved-banner" id="solvedA">Stage B is open.</div></div>
+      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksA"><li data-task="rounds">Hit five targets <span class="hint" id="A_rounds_now">0 of 5</span></li></ul><div class="solved-banner" id="solvedA">Three to one, times three to one, is nine to three to three to one. The two genes don't know anything about each other. Stage B is open.</div></div>
     </div>
   </div>
 </section>
@@ -53,16 +50,12 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><ul>
-      <li>Now genes that don't sort independently: fruit flies for one on the X, then sweet peas for two on the same chromosome.</li>
-      <li>Why can't this fly make all four gametes equally?</li>
-      <li>Set the parents (and, for genes on one chromosome, how far apart they sit) to fill the red boxes.</li>
-    </ul></div>
+    <div class="voice"><p>Those genes didn't pay any attention to each other, but some genes do. If a gene is on the X chromosome, it matters whether you're a male or a female, because males only have one X. And if two genes are neighbors on the same chromosome, they usually travel together.</p><p>You'll do fruit flies first, and then some flowers. Set up the parents so that the bars fill the red boxes. For the flowers, you also get to decide how far apart the two genes are.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The parents<span class="tip"><span>Eye color: R red, r white, on the X chromosome; a male has one X and a Y, which carries no copy.</span><span>Sweet peas, in the last two targets: P purple flowers, p red; L long pollen grains, l round. Both genes sit on one chromosome: the two copies on a chromosome travel together unless a crossover falls between them. The slider sets how often that happens.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">The parents<span class="tip"><span>In the flies, R makes red eyes and r makes white ones. The gene is on the X. A male has one X and one Y, and there's no copy of this gene on the Y.</span><span>In the flowers, P is purple and p is red, and L makes long pollen and l makes round pollen. Both of the genes are on one chromosome. The slider sets how far apart they are.</span></span></span></h3>
         <div class="parents" id="B_par"></div>
         <div class="tbar" id="B_cmrow" hidden><label>distance apart <input type="range" id="B_cm" min="0" max="50" value="25"></label><b id="B_cm_v"></b></div>
       </div>
@@ -70,12 +63,12 @@
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0">Target<span class="tip"><span>Four targets in any order: two on the X, two with genes on one chromosome.</span></span></span> <span class="pips" id="B_pips"></span></h3>
+        <h3><span class="info" tabindex="0">Target<span class="tip"><span>There are four targets, and you can do them in any order. Two of them are flies and two of them are flowers.</span></span></span> <span class="pips" id="B_pips"></span></h3>
         <p class="ttext" id="B_ttext"></p>
         <div class="buttons"><button id="B_lock" class="accent">Lock in</button></div>
         <div class="verdict" id="B_verdict"></div>
       </div>
-      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksB"><li data-task="rounds">Hit four targets <span class="hint" id="B_rounds_now">0 of 4</span></li></ul><div class="solved-banner" id="solvedB">Stage C is open.</div></div>
+      <div class="panel"><h3>To finish</h3><ul class="tasks" id="tasksB"><li data-task="rounds">Hit four targets <span class="hint" id="B_rounds_now">0 of 4</span></li></ul><div class="solved-banner" id="solvedB">A male shows whatever is on his one X, because he doesn't have another one to hide it. Two genes that are close together only get split up when a crossover happens right between them. Stage C is open.</div></div>
     </div>
   </div>
 </section>
@@ -84,7 +77,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">E</h2>
   <div class="lock-banner">Finish Stage D to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Two right in a row masters a card. Answer fractions like 3/16.</li></ul></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -112,17 +105,17 @@ const LB = { dom: "P", rec: "p", ph: ["purple", "red"] }, LV = { dom: "L", rec: 
 const MONO = { loci: [LY] }, DI = { loci: [LR, LY] }, XL = { loci: [LX] }, LINK = { loci: [LB, LV], linked: 0.25 };
 const q = (a, b) => a / b;
 const ROUNDS_A = [
-  { t: "F1 all yellow; F2 three yellow to one green.", spec: MONO, f1: { yellow: 1 }, f2: { yellow: q(3, 4), green: q(1, 4) } },
-  { t: "F1 half yellow, half green.", spec: MONO, f1: { yellow: q(1, 2), green: q(1, 2) } },
-  { t: "F1 all round and yellow; F2 9 : 3 : 3 : 1.", spec: DI, f1: { "round yellow": 1 }, f2: { "round yellow": q(9, 16), "round green": q(3, 16), "wrinkled yellow": q(3, 16), "wrinkled green": q(1, 16) } },
-  { t: "F1 1 : 1 : 1 : 1, all four looks.", spec: DI, f1: { "round yellow": q(1, 4), "round green": q(1, 4), "wrinkled yellow": q(1, 4), "wrinkled green": q(1, 4) } },
-  { t: "F1 3 : 3 : 1 : 1 (round yellow : round green : wrinkled yellow : wrinkled green).", spec: DI, f1: { "round yellow": q(3, 8), "round green": q(3, 8), "wrinkled yellow": q(1, 8), "wrinkled green": q(1, 8) } }
+  { t: "The F1 are all yellow, and the F2 are 3 yellow to 1 green", spec: MONO, f1: { yellow: 1 }, f2: { yellow: q(3, 4), green: q(1, 4) } },
+  { t: "Half of the F1 are yellow, and half are green", spec: MONO, f1: { yellow: q(1, 2), green: q(1, 2) } },
+  { t: "The F1 are all round and yellow, and the F2 are 9 : 3 : 3 : 1", spec: DI, f1: { "round yellow": 1 }, f2: { "round yellow": q(9, 16), "round green": q(3, 16), "wrinkled yellow": q(3, 16), "wrinkled green": q(1, 16) } },
+  { t: "The F1 have all four looks, and there are the same number of each", spec: DI, f1: { "round yellow": q(1, 4), "round green": q(1, 4), "wrinkled yellow": q(1, 4), "wrinkled green": q(1, 4) } },
+  { t: "The F1 are 3 round yellow : 3 round green : 1 wrinkled yellow : 1 wrinkled green", spec: DI, f1: { "round yellow": q(3, 8), "round green": q(3, 8), "wrinkled yellow": q(1, 8), "wrinkled green": q(1, 8) } }
 ];
 const ROUNDS_B = [
-  { t: "F1: every daughter red-eyed, every son white-eyed.", spec: XL, f1: { "red-eyed female": q(1, 2), "white-eyed male": q(1, 2) } },
-  { t: "F1: half red-eyed and half white-eyed, in daughters and sons alike.", spec: XL, f1: { "red-eyed female": q(1, 4), "white-eyed female": q(1, 4), "red-eyed male": q(1, 4), "white-eyed male": q(1, 4) } },
-  { t: "F1: 41.5% purple long, 41.5% red round, 8.5% purple round, 8.5% red long.", spec: LINK, link: true, f1: { "purple long": 0.415, "red round": 0.415, "purple round": 0.085, "red long": 0.085 } },
-  { t: "F1: 35% purple round, 35% red long, 15% purple long, 15% red round.", spec: LINK, link: true, f1: { "purple round": 0.35, "red long": 0.35, "purple long": 0.15, "red round": 0.15 } }
+  { t: "Every daughter has red eyes, and every son has white eyes", spec: XL, f1: { "red-eyed female": q(1, 2), "white-eyed male": q(1, 2) } },
+  { t: "Half of the daughters have white eyes, and so do half of the sons", spec: XL, f1: { "red-eyed female": q(1, 4), "white-eyed female": q(1, 4), "red-eyed male": q(1, 4), "white-eyed male": q(1, 4) } },
+  { t: "41.5% purple long, 41.5% red round, 8.5% purple round, 8.5% red long", spec: LINK, link: true, f1: { "purple long": 0.415, "red round": 0.415, "purple round": 0.085, "red long": 0.085 } },
+  { t: "35% purple round, 35% red long, 15% purple long, 15% red round", spec: LINK, link: true, f1: { "purple round": 0.35, "red long": 0.35, "purple long": 0.15, "red round": 0.15 } }
 ];
 function startParents(spec) {   /* both parents heterozygous at every locus to start (a male hemizygous for the X) */
   const L = spec.loci.length, het = sex => ({ sex, c: [spec.loci.map(l => l.dom), spec.loci.map(l => l.x && sex === "M" ? null : l.rec)] });
@@ -224,9 +217,9 @@ const MAPS = { "1": { ab: 12, bc: 7, ac: 19 }, "2": { ab: 20, ac: 8, bc: 12 }, "
 const mapD = S => ({ ab: Math.abs(S.b), ac: Math.abs(S.c), bc: Math.abs(S.b - S.c) });
 const mapOK = S => { const d = MAPS[S.set], m = mapD(S); return ["ab", "ac", "bc"].every(k => Math.abs(m[k] - d[k]) <= 1); };
 const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", next: "E", stages: [
-  { key: "X1", label: "C", type: "sim", title: "Draw the map", pic: ["fly", "chromosome"], tip: "Gene A sits at 0. Slide B and C to where they belong. Recombination between two genes (the percent of offspring with a new combination) is their distance in centimorgans. On a line, the two short distances add up to the long one.",
-    voice: ["Genetic mapping is geometry: three pairwise distances fix an order. Morgan's students mapped genes this way before anyone knew what DNA was.", "Pythagoras with your fingers."],
-    solved: "The largest distance tells you which two genes sit at the ends; the gene in the middle is the one whose two distances add up to it.",
+  { key: "X1", label: "C", type: "sim", title: "Draw the map", pic: ["fly", "chromosome"], tip: "Gene A stays at zero. Slide B and C along the chromosome. The line under the drawing compares the distances on your map to the distances from the crosses.",
+    voice: ["If two genes are far apart, there's a lot of room for a crossover to happen in between them, so they get split up a lot. If they're close together, they almost never do. So you can count the flies where they got split up, and use that as a distance. One percent is called one centimorgan.", "Morgan's students made maps of the fly's chromosomes this way, and nobody even knew what DNA was yet. You have three distances between three towns. Your job is to draw the road."],
+    solved: "The two genes that are the farthest apart have to be on the ends, and the other one goes in between them.",
     w: 640, h: 200,
     controls: [{ id: "set", label: "Cross data", type: "select", opts: [["1", "Set 1: A–B 12%, B–C 7%, A–C 19%"], ["2", "Set 2: A–B 20%, A–C 8%, B–C 12%"], ["3", "Set 3: A–B 5%, A–C 9%, B–C 14%"]], val: "1" },
       { id: "b", label: "Gene B", min: -30, max: 30, step: 1, val: 5, fmt: v => v + " cM" }, { id: "c", label: "Gene C", min: -30, max: 30, step: 1, val: -5, fmt: v => v + " cM" }],
@@ -238,12 +231,12 @@ const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", nex
       const ok = mapOK(S); ctx.fillStyle = ok ? "#4a7a2a" : "#6b6b68"; ctx.font = "13px sans-serif"; ctx.fillText(ok ? "every distance matches" : "", 30, 175);
     },
     goals: [
-      { text: "Map set 1: all three distances within 1 cM", test: S => S.set === "1" && mapOK(S) },
-      { text: "Map set 2", test: S => S.set === "2" && mapOK(S) },
-      { text: "Map set 3", test: S => S.set === "3" && mapOK(S) }] },
-  { key: "X2", label: "D", type: "classify", title: "Count the recombinants", pic: "fly", tip: "Morgan's cross. An F1 female got gray body and long wings (b⁺ vg⁺) from her mother and black body and vestigial wings (b vg) from her father. She is mated to a black, vestigial male, so each offspring shows exactly which combination her egg carried. Offspring with the combinations she inherited are parental; mixed ones are recombinant: a crossover between the two genes.",
-    voice: ["Linked genes are inherited together unless a crossover falls between them. Parental types are overrepresented.", "The centimorgan: the percent of offspring that are recombinant."],
-    solved: "Recombinants came out near 17%: body color and wing shape sit about 17 cM apart. Unlinked genes would give 50%.",
+      { text: "Draw the map for set 1", test: S => S.set === "1" && mapOK(S) },
+      { text: "Draw the map for set 2", test: S => S.set === "2" && mapOK(S) },
+      { text: "Draw the map for set 3", test: S => S.set === "3" && mapOK(S) }] },
+  { key: "X2", label: "D", type: "classify", title: "Who got shuffled?", pic: "fly", tip: "The mother got gray and long from one of her parents, and black and short from the other one. The father only has the recessive copies, so he never hides anything. If one of the offspring has the same combination as a grandparent, it's a parental type. If it's mixed, it's a recombinant.",
+    voice: ["Morgan spent years counting flies, thousands of them, by candlelight. One of his crosses was about body color and wing length. If the two genes were on different chromosomes, half of the offspring should get a mixed-up combination.", "Here are some of the flies. For each one, decide if it got one of the original combinations or a new one. Then look at the counts. Is it half?"],
+    solved: "It was nowhere near half. Only about 17% of the flies were mixed, so the two genes are on the same chromosome, about 17 centimorgans apart.",
     bins: ["Parental type", "Recombinant"], n: 40, ratio: 100,
     make: () => { const rec = Math.random() < 0.17, flip = Math.random() < 0.5, body = rec ? (flip ? "gray" : "black") : (flip ? "gray" : "black"), wing = rec ? (flip ? "vestigial" : "long") : (flip ? "long" : "vestigial");
       return { q: "Offspring: <b>" + body + " body, " + wing + " wings</b>", bin: rec ? 1 : 0 }; } }
