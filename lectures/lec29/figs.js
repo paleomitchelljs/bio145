@@ -77,7 +77,7 @@
       card(530, 80, 300, 120, 'k1s') + txt(680, 150, 'mRNA', 'f-tb f-mid', 'font-size:40px') + arrow(840, 140, 990, 140) + txt(915, 120, 'translation', 'f-t2 f-mid', 'font-size:18px') +
       card(1000, 80, 400, 120, 'k6s') + txt(1200, 150, 'protein', 'f-tb f-mid', 'font-size:40px') + txt(210, 240, 'stores', 'f-t2 f-mid') + txt(680, 240, 'carries', 'f-t2 f-mid') + txt(1200, 240, 'works', 'f-t2 f-mid')) +
     st(1, I('trna', 520, 300, 160, 158) + txt(700, 360, 'tRNA: anticodon at one end,', 'f-t2') + txt(700, 395, 'amino acid at the other', 'f-t2') + I('ribosome', 300, 320, 130, 120) + txt(365, 470, 'rRNA builds the chain', 'f-t2 f-mid', 'font-size:20px')) +
-    st(2, card(1090, 300, 360, 200, 'f-accsoft') + txt(1270, 350, 'which amino acid goes', 'f-t f-mid') + txt(1270, 385, 'with which anticodon:', 'f-t f-mid') + txt(1270, 430, 'arbitrary, and the same', 'f-tb f-mid') + txt(1270, 465, 'in nearly all life', 'f-tb f-mid')));
+    st(2, card(1070, 300, 400, 200, 'f-accsoft') + txt(1270, 350, 'which amino acid goes', 'f-t f-mid') + txt(1270, 385, 'with which anticodon:', 'f-t f-mid') + txt(1270, 430, 'arbitrary, and the same', 'f-tb f-mid') + txt(1270, 465, 'in nearly all life', 'f-tb f-mid')));
 
   /* reading it */
   F.readcode = () => {

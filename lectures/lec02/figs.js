@@ -32,8 +32,8 @@
     const bar = (x, w, cls) => `<rect class="${cls}" x="${x}" y="430" width="${w}" height="56" rx="4"/>`;
     return svg(1480, 600, base +
       st(0, paint(['H', 'C', 'N', 'O'], 'k2s') + txt(40, 412, 'you, by mass', 'f-t2') + bar(40, 1344, 'k2s') + txt(712, 468, 'C, O, H, N: about 96%', 'f-tb f-mid')) +
-      st(1, paint(['Na', 'P', 'S', 'Cl', 'K', 'Ca'], 'k6s') + bar(1384, 50, 'k6s') + `<path class="f-ink2" d="M1409 490v26"/>` + txt(1440, 540, 'P, S, Ca, Cl, Na, K: most of the other 4%', 'f-t2 f-end')) +
-      st(2, paint(['Fe'], 'k1s') + bar(1434, 6, 'k1s') + `<path class="f-ink2" d="M1437 490v60"/>` + txt(1440, 580, '14 more, iron among them: under 1%', 'f-t2 f-end')) + lab);
+      st(1, paint(['Na', 'P', 'S', 'Cl', 'K', 'Ca'], 'k6s') + bar(1384, 50, 'k6s') + `<path class="f-ink2" d="M1409 490v22"/>` + txt(1430, 540, 'P, S, Ca, Cl, Na, K: most of the other 4%', 'f-t2 f-end')) +
+      st(2, paint(['Fe'], 'k1s') + bar(1434, 6, 'k1s') + `<path class="f-ink2" d="M1437 490v12h15v66h-6"/>` + txt(1440, 580, '14 more, iron among them: under 1%', 'f-t2 f-end')) + lab);
   };
 
   /* how many connections each can make; water from those numbers; carbon's four */

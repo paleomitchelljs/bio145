@@ -245,6 +245,17 @@ order I actually made them ... Then proceed to generate drafts of more lectures.
 - **All new decks (13–36)** are drafts. Every one passes `check_decks.js` and was screenshot-checked for overlaps in
   light mode; the flags above are the places to look first.
 
+## Visual audit, all decks (2026-12-29)
+
+- Labels that sat on lines, arrows or other labels were moved across the decks. Icon credits now sit in a strip under
+  the figure (`svg()` in `shared/chem.js`), not on top of it.
+- Text-only slides in lectures 16-36 gained a drawing or an OpenStax picture where one helped; new pictures are in
+  `img/CREDITS.md`. Exam, logistics and question slides stay text.
+- Corrected drawings: glucose carbon numbering (carbon 1 is on the right, next to the ring O); the lecture 14 enzyme,
+  whose substrate didn't fit its active site; glycogen branches (lecture 4).
+- Corrected fact, lecture 21: human chromosome 2 is a fusion of two ape chromosomes now called 2A and 2B (once numbered
+  12 and 13). The slide said "their 2 and 3"; it now says "two of those".
+
 ## The rule
 
 **A deck is JM's lecture as he gave it: his order, and a screen that shows what he is talking about while he says it.**

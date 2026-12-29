@@ -37,7 +37,7 @@
       items: [{ kind: 'photo', box: [210, 500, 1180, 280], img: 'os-13-5-karyotype.jpg', diagram: true, credit: 'OpenStax Biology 2e, Fig. 13.5 (Andreas Blozer et al.), CC BY 4.0', alt: 'A human female karyotype: 23 pairs of chromosomes lined up by size' },
         { kind: 'points', box: [60, 120, 1480, 640], lines: [
         { t: 'karyo · type: nucleus type', sub: 'pro·karyote: before a nucleus · eu·karyote: true nucleus', at: 0 },
-        { t: 'Numbered by size: 1 is the biggest', sub: 'chimpanzees have 24 pairs: their 2 and 3 fused into our 2', at: 1 },
+        { t: 'Numbered by size: 1 is the biggest', sub: 'chimpanzees have 24 pairs: two of those fused into our 2', at: 1 },
         { t: 'Trisomy: three copies of one', sub: 'trisomy 21: Down syndrome', at: 2 },
         { t: 'Errors in big chromosomes: usually not survivable; small ones, milder; sex chromosomes, milder still', at: 3 }] }]
     },

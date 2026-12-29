@@ -73,8 +73,8 @@
   /* slow over distance: oxygen through water, t ≈ x² / 2D */
   F.slow = () => {
     const rows = [['1 µm', 'a quarter of a millisecond'], ['100 µm', 'about 2 seconds'], ['1 mm', 'about 4 minutes'], ['1 cm', 'about 7 hours'], ['1 m', 'about 8 years']];
-    return svg(1400, 560, txt(80, 60, 'oxygen spreading through water', 'f-tm') + rows.map(([d, t], i) => `<rect class="${i < 2 ? 'k3s' : i < 4 ? 'k4s' : 'k2s'}" x="80" y="${90 + i * 90}" width="1240" height="72" rx="14"/>` + txt(120, 138 + i * 90, d, 'f-tb') + txt(420, 138 + i * 90, t, 'f-t')).join('') +
-      st(1, txt(80, 548, `10× the distance: ${hl('100×')} the time`, 'f-tacc')));
+    return svg(1400, 580, txt(80, 60, 'oxygen spreading through water', 'f-tm') + rows.map(([d, t], i) => `<rect class="${i < 2 ? 'k3s' : i < 4 ? 'k4s' : 'k2s'}" x="80" y="${90 + i * 90}" width="1240" height="72" rx="14"/>` + txt(120, 138 + i * 90, d, 'f-tb') + txt(420, 138 + i * 90, t, 'f-t')).join('') +
+      st(1, txt(80, 566, `10× the distance: ${hl('100×')} the time`, 'f-tacc')));
   };
 
   /* the cube table */
