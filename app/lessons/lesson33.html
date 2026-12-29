@@ -26,74 +26,80 @@
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-/* the lac operon in any condition: lactose, glucose, and three mutants (no repressor made; an operator the repressor
-   cannot grip; a CAP site CAP cannot bind). Off = repressor on the operator; high = repressor off and CAP-cAMP helping. */
-function lac(c) {
-  const blocked = !c.noRep && !c.lactose && !c.opMut, cap = !c.glucose && !c.capMut;
-  return { blocked, cap, tx: blocked ? 0.02 : cap ? 1 : 0.2, word: blocked ? "Off" : cap ? "High: the cells turn blue" : "Low: a trickle" };
+/* the lac operon. Strains: normal; 1 makes no repressor; 2 has an operator the repressor can't grip; 3 has a CAP site CAP can't bind.
+   A plasmid with a good repressor gene rescues strain 1 and not strain 2, which is how you tell them apart.
+   Enzyme level: 2% leak when the repressor is on, 20% with no CAP, 100% with CAP. */
+function lac(S) {
+  const rep = S.cell !== "1" || S.plas === "rep", block = rep && !S.lactose && S.cell !== "2", cap = !S.glucose && S.cell !== "3";
+  return { rep, block, cap, on: block ? 2 : cap ? 100 : 20 };
 }
-function lacDraw(c, reveal) {
-  return (ctx, w, h) => {
-    const l = lac(c); ctx.font = "12px sans-serif";
-    ctx.fillStyle = "#1d1d1b"; ctx.fillText("lactose: " + (c.lactose ? "present" : "absent") + "   ·   glucose: " + (c.glucose ? "present" : "absent"), 10, 18);
-    const muts = [c.noRep && "no repressor made (lacI broken)", c.opMut && "operator mutated", c.capMut && "CAP site mutated"].filter(Boolean);
-    if (muts.length) { ctx.fillStyle = "#a8331a"; ctx.fillText("mutant: " + muts.join(", "), 10, 36); }
-    [["CAP site", 10, 60, "#8e6bb0"], ["promoter", 72, 66, "#2f6b8f"], ["operator", 140, 66, "#b5651d"], ["lacZ", 208, 80, "#4a7a2a"], ["lacY", 290, 80, "#4a7a2a"], ["lacA", 372, 80, "#4a7a2a"]].forEach(([n, x, ww, col]) => {
-      ctx.fillStyle = col; ctx.fillRect(x, 96, ww, 24); ctx.fillStyle = "#1d1d1b"; ctx.fillText(n, x + 4, 136); });
-    if (!reveal) { ctx.fillStyle = "#6b6b68"; ctx.fillText("transcription: ?", 10, 165); return; }
-    if (l.blocked) { ctx.fillStyle = "#a8331a"; ctx.beginPath(); ctx.arc(173, 80, 16, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText("R", 169, 84); }
-    if (l.cap && !l.blocked) { ctx.fillStyle = "#8e6bb0"; ctx.beginPath(); ctx.arc(40, 80, 14, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.fillText("CAP", 30, 84); }
-    ctx.fillStyle = "#1d1d1b"; ctx.fillText("transcription", 10, 165); ctx.fillStyle = "#e2e0d9"; ctx.fillRect(100, 155, 200, 12); ctx.fillStyle = "#4a7a2a"; ctx.fillRect(100, 155, 200 * l.tx, 12);
-    if (l.tx > 0.9) { ctx.fillStyle = "#2f6b8f"; ctx.beginPath(); ctx.arc(320, 161, 8, 0, 7); ctx.fill(); }
-  };
+const alone = S => S.cell === "n" ? true : "Those aren't normal cells.";
+function drawLac(ctx, w, h, S, r, t) {
+  const y = 120, now = r && t > .45; ctx.textAlign = "center"; ctx.font = "13px sans-serif";
+  ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(w - 10, y); ctx.stroke();
+  [["CAP site", 30, 66, "#d9cfe6"], ["promoter", 104, 76, "#d0e1ed"], ["operator", 188, 70, "#f0dcb8"], ["lacZ", 290, 120, "#cfe0bd"], ["lacY", 416, 80, "#cfe0bd"], ["lacA", 502, 60, "#cfe0bd"]].forEach(([n, x, ww, c]) => { ctx.fillStyle = c; ctx.fillRect(x, y - 13, ww, 26); ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1; ctx.strokeRect(x, y - 13, ww, 26); ctx.fillStyle = "#1d1d1b"; ctx.fillText(n, x + ww / 2, y + 5); });
+  if (r) {
+    const blob = (x, yy, rx, ry, c, l) => { ctx.beginPath(); ctx.ellipse(x, yy, rx, ry, 0, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1.5; ctx.stroke(); if (l) { ctx.fillStyle = "#fff"; ctx.font = "600 12px sans-serif"; ctx.fillText(l, x, yy + 4); ctx.font = "13px sans-serif"; } };
+    const k = Math.min(1, t / .45);
+    if (r.rep) { const tx = r.block ? 223 : 236, ty = r.block ? y - 26 : 40; blob(236 + (tx - 236) * k, 30 + (ty - 30) * k, 34, 15, "#a8331a", "repressor"); if (S.lactose) { ctx.fillStyle = "#e0a82e"; ctx.beginPath(); ctx.arc(268, 30 + (ty - 30) * k + 12, 6, 0, 7); ctx.fill(); ctx.strokeStyle = "#1d1d1b"; ctx.stroke(); } }
+    if (!S.glucose) blob(63, r.cap ? 30 + (y - 56) * k : 40, 24, 14, "#6f5499", "CAP");
+    if (now) { const f = Math.min(1, (t - .45) / .55), end = r.block ? 158 : 556, x = 142 + (end - 142) * f; if (!r.block) { ctx.strokeStyle = "#b23a48"; ctx.lineWidth = r.cap ? 3 : 2; const n = r.cap ? 4 : 1; for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.moveTo(292, y + 26 + i * 8); ctx.lineTo(Math.max(292, x), y + 26 + i * 8); ctx.stroke(); } } blob(x, y - 2, 20, 17, "#2f6b8f", "pol"); }
+  }
+  /* the dish: blue comes from lacZ's enzyme */
+  const v = r && t >= 1 ? r.on : 0; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText("enzyme made", 30, 214); ctx.fillStyle = "#eceae3"; ctx.fillRect(124, 203, 260, 14); ctx.fillStyle = "#4a7a2a"; ctx.fillRect(124, 203, 2.6 * v, 14);
+  ctx.beginPath(); ctx.ellipse(500, 206, 56, 24, 0, 0, 7); ctx.fillStyle = "#f6efe0"; ctx.fill(); ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5; ctx.stroke();
+  [[470, 202], [488, 214], [500, 198], [516, 212], [530, 203]].forEach(([x, yy]) => { ctx.beginPath(); ctx.arc(x, yy, 6, 0, 7); ctx.fillStyle = v > 50 ? "#2457a6" : v > 10 ? "#a9c3e6" : "#fff"; ctx.fill(); ctx.strokeStyle = "#8a8a86"; ctx.lineWidth = 1; ctx.stroke(); });
 }
-const LACQ = [
-  [{ lactose: false, glucose: true }, "No lactose to eat."],
-  [{ lactose: false, glucose: false }, "No lactose, and no glucose either: cAMP is high."],
-  [{ lactose: true, glucose: true }, "Lactose is here, but so is glucose."],
-  [{ lactose: true, glucose: false }, "Lactose and no glucose."],
-  [{ lactose: false, glucose: false, noRep: true }, "A mutant that makes no repressor. No lactose, no glucose."],
-  [{ lactose: false, glucose: true, opMut: true }, "A mutant operator the repressor can't grip. No lactose; glucose present."],
-  [{ lactose: true, glucose: false, capMut: true }, "A mutant CAP site. Lactose and no glucose."]
-].map(([c, txt]) => { const l = lac(c); return { q: txt + " Predict transcription of the lac genes.", ok: l.word, no: ["Off", "Low: a trickle", "High: the cells turn blue"].filter(x => x !== l.word), draw: lacDraw(c, false), after: lacDraw(c, true), w: 460, h: 180,
-  why: l.blocked ? "The repressor sits on the operator." : l.cap ? "Nothing blocks, and CAP-cAMP helps polymerase on." : "Nothing blocks, but without CAP-cAMP polymerase binds poorly." }; });
-Kit.run({ id: "b145_lesson33", num: 33, version: 4, stages: [
-  { type: "pick", title: "Predict the lac operon", pic: ["e-coli", "milk-carton"], tip: "lacZ, lacY and lacA are transcribed together from one promoter. The repressor grips the operator unless lactose (as allolactose) binds it and pulls it off. CAP, with cAMP, helps RNA polymerase onto the promoter; cAMP is high when glucose is low.",
-    voice: ["The operator: what is it made of? The repressor? What would make sense to bind the repressor?", "Two inputs, one output. The repressor is a roadblock; lactose, as allolactose, pulls it off. lacZ is still useful as a reporter that turns cells blue."],
-    solved: "On only when lactose is present; high only when glucose is also absent. Break the repressor or the operator and it ignores lactose; break the CAP site and it ignores glucose.",
-    qs: LACQ },
-  { type: "classify", title: "Open or close the chromatin", pic: "nucleosome", solved: "Acetylation always opens; methylation depends on which lysine.", tip: "Acetylation always opens chromatin. Methylation depends on which lysine.",
-    voice: ["Histone octamer, tails with lysines. H3K4me3 opens; H3K9me3 closes."],
+Kit.run({ id: "b145_lesson33", num: 33, version: 5, stages: [
+  { type: "lab", title: "Eat what's there", tip: "This is a stretch of a bacterium's DNA. The polymerase (blue) starts at the promoter and reads the three lac genes. The repressor (red) can sit on the operator. The yellow dot is lactose. CAP (purple) helps the polymerase get started. The colonies in the dish turn blue when they make a lot of the enzyme.",
+    voice: ["Lactose is the sugar in milk. Bacteria can eat it, but they need a few special enzymes to do it, and it takes energy to make those. There's no point in making them if there isn't any lactose around. And if there's glucose, that's easier to eat, so why bother with the lactose?",
+      "A bacterium can't think about any of that. All it has are some proteins that stick to its DNA. In this part, you decide what's in the dish. Work out what normal cells do, and then try to figure out what's broken in some cells that aren't normal."],
+    solved: "The repressor keeps the genes off until lactose shows up, and CAP turns them up when there isn't any glucose. If you know what each part does, you can tell which one is broken just by looking at the dish.",
+    w: 600, h: 240, go: "Grow the cells", ms: 2200, task: "Work out how the genes get turned on, and what's broken in each mutant", askTitle: "What do your cells show?",
+    setup: [{ id: "cell", label: "Cells", type: "select", val: "n", opts: [["n", "normal"], ["1", "mutant 1", 1], ["2", "mutant 2", 1], ["3", "mutant 3", 1]] }, { id: "lactose", label: "Lactose in the dish", type: "check", val: false }, { id: "glucose", label: "Glucose in the dish", type: "check", val: true },
+      { id: "plas", label: "Give them an extra gene", type: "select", val: "0", opts: [["0", "none"], ["rep", "a working repressor gene", 1]] }],
+    run: lac, draw: drawLac,
+    cols: [["Cells", S => S.cell === "n" ? "normal" : "mutant " + S.cell], ["Lactose", S => S.lactose ? "yes" : "no"], ["Glucose", S => S.glucose ? "yes" : "no"], ["Extra gene", S => S.plas === "rep" ? "repressor" : "none"], ["Enzyme made", (S, r) => r.on > 50 ? "<b>a lot</b>" : r.on > 10 ? "a little" : "almost none"]],
+    steps: [
+      { say: "Use normal cells first. Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "If there's no lactose, the cell hardly makes any of the enzyme", done: "No lactose, no enzyme. The repressor is in the way.", test: S => S.lactose ? "There was lactose in that dish." : alone(S) },
+        { text: "If both sugars are there, the cell only makes a little", done: "With both sugars, it only makes a little.", test: S => !S.lactose || !S.glucose ? "That dish didn't have both sugars in it." : alone(S) },
+        { text: "The cell makes a lot when lactose is the only thing to eat", done: "With only lactose, it makes a lot. Now CAP is helping.", test: S => !S.lactose ? "There wasn't any lactose in that dish." : S.glucose ? "There was glucose in that dish too." : alone(S) }] },
+      { q: "Mutant 1 makes the enzyme even when there's no lactose. What's broken?", ok: "It can't make the repressor", no: ["The repressor can't stick to its DNA", "CAP can't stick to its DNA"], needs: rows => rows.some(q => q.S.cell === "1" && !q.S.lactose && q.S.plas === "0") && rows.some(q => q.S.cell === "1" && !q.S.lactose && q.S.plas === "rep"), wait: "You need two runs to tell. Grow mutant 1 without any lactose, and then do it again with the extra repressor gene.", why: "When you gave it a working repressor gene, it went back to normal. So the DNA that the repressor sticks to is fine." },
+      { q: "Mutant 2 does the same thing. Is it broken in the same way?", ok: "No, the repressor can't stick to its DNA", no: ["Yes, it can't make the repressor", "No, CAP can't stick to its DNA"], needs: rows => rows.some(q => q.S.cell === "2" && !q.S.lactose && q.S.plas === "rep"), wait: "Try the same thing that worked on mutant 1. Grow mutant 2 without any lactose, and give it the extra repressor gene.", why: "It has plenty of repressor now, and it doesn't help. The operator is broken, so there's nothing for the repressor to hold on to." },
+      { q: "What's broken in mutant 3?", ok: "CAP can't stick to its DNA", no: ["It can't make the repressor", "The repressor can't stick to its DNA"], needs: rows => rows.some(q => q.S.cell === "3" && q.S.lactose && !q.S.glucose), wait: "Grow mutant 3 in the dish where a normal cell makes the most enzyme.", why: "It never makes more than a little, even when lactose is the only thing to eat. The repressor still works fine." }] },
+  { type: "classify", title: "Loosen it or tighten it", pic: "nucleosome", solved: "Acetyl groups always open things up. For methyl groups, you just have to know which spot it is. The same tag can mean on in one place and off in another.", tip: "DNA is wrapped around histones. If it's wound tight, nothing can read it. An acetyl group always loosens it. A methyl group can do either one, depending on where it goes. H3K4 means the 4th amino acid (a lysine, or K) on histone 3.",
+    voice: ["Histones have little tails sticking out of them, and your cells can stick things on those tails. If you change the charge on a tail, it holds on to the DNA more tightly or more loosely. That's one way that a skin cell and a brain cell can have the same DNA and act completely different.", "For each card, decide if it loosens the DNA so that the gene can be read, or tightens it up."],
     bins: ["Opens chromatin (gene on)", "Closes chromatin (gene off)"],
-    items: [["Acetylation of a histone lysine", 0], ["H3K4me3", 0], ["H3K9me3", 1], ["A repressive methyl mark", 1], ["Histone acetyltransferase active at a promoter", 0], ["Heterochromatin", 1]] },
-  { type: "classify", title: "Operons and gene control (book, chapter 16)", solved: "Lac is off until lactose turns it on; trp is on until tryptophan turns it off.", tip: "The lac operon is inducible; the trp operon is repressible.",
-    voice: ["Prokaryotes control genes at the operon; eukaryotes have more knobs: chromatin, transcription, processing, stability, translation."],
-    bins: ["Lac operon (inducible)", "Trp operon (repressible)", "Eukaryote-only controls"],
-    items: [["Normally off; lactose turns it on", 0, "milk-carton"], ["Normally on; the amino acid tryptophan turns it off", 1], ["Repressor works only when bound to the end product", 1], ["Repressor is released when the inducer binds", 0], ["Enhancers far from the promoter", 2], ["Histone modification", 2], ["Alternative splicing", 2], ["mRNA half-life set by the 3′ UTR", 2]] },
-  { type: "classify", title: "Find the dial", solved: "The same output can be set at five places: chromatin, transcription, processing, mRNA lifetime, translation.", tip: "Multiple knobs, the same output.",
-    voice: ["Chromatin state, transcription rate, mRNA processing, mRNA stability, translation rate."],
+    items: [["An acetyl group gets stuck on a histone tail", 0], ["Three methyl groups on H3K4", 0], ["Three methyl groups on H3K9", 1], ["A methyl group that makes the DNA wind up tighter", 1], ["The enzyme that adds acetyl groups is working on this gene", 0], ["DNA packed so tightly that it looks dark under a microscope", 1]] },
+  { type: "classify", title: "Two operons and everything else", solved: "Both operons use a repressor that sits on the DNA. For lactose, the sugar pulls the repressor off. For tryptophan, the amino acid is what helps the repressor get on.", tip: "The lac genes are for eating lactose. The trp genes are for making tryptophan, which is an amino acid. The third group is for things that bacteria don't do.",
+    voice: ["The lac genes are off until there's something to eat. The trp genes work the other way around. They're for making an amino acid that the cell always needs, so they stay on until there's enough of it.", "You're a eukaryote, and you have a lot more ways to control a gene than a bacterium does. For each card, decide which group it goes in."],
+    bins: ["The lac genes", "The trp genes", "Only in eukaryotes"],
+    items: [["Usually off, until the right food shows up", 0, "milk-carton"], ["Usually on, until the cell has made enough", 1], ["The repressor only works if the thing being made is stuck to it", 1], ["The repressor falls off when a sugar binds to it", 0], ["DNA from far away bends around to help", 2], ["The DNA gets wound up tighter around its histones", 2], ["One gene gets spliced in different ways", 2], ["An mRNA leaves the nucleus and lasts for ten hours", 2]] },
+  { type: "classify", title: "Five places to turn a gene down", solved: "Your cells use all five of these at the same time. The early ones save more energy, and the late ones work faster.", tip: "They're in order. First the DNA gets opened, then it gets copied, then the mRNA gets processed, then it lasts for a while, and then it gets read.",
+    voice: ["Say that you want less of a protein. You could keep the DNA wound up. You could copy the gene less often. You could mess with the mRNA, or throw it away sooner, or read it more slowly. They all get you less protein in the end.", "For each card, decide which step is being controlled."],
     bins: ["Chromatin state", "Transcription", "mRNA processing", "mRNA stability", "Translation"],
-    items: [["Histone acetylation", 0], ["Enhancers and the TATA box", 1], ["Transcription factors binding the promoter", 1], ["Alternative splicing", 2], ["Capping and polyadenylation", 2], ["miRNA degrades the message", 3], ["3′ UTR sets the half-life", 3], ["Ribosome loading and tRNA supply", 4]] },
-  { type: "pick", title: "Introns, transposons, selfish RNA", solved: "Introns began as self-splicing intruders; the genome is a nest of replicators.", tip: "Introns descend from self-splicing elements.",
-    voice: ["Whatever gets copied more becomes more common, at every level: cells (cancer, held back by neighbors) and DNA (transposons, held back by RNAs that silence them).", "An insert in your genome: what are the only three effects it can have on you?"],
+    items: [["Acetyl groups get added to the histones", 0], ["An enhancer bends over and touches the promoter", 1], ["Proteins on the promoter help the polymerase get started", 1], ["An exon gets left out", 2], ["A cap and a tail get added", 2], ["A tiny RNA gets the message destroyed", 3], ["The message gets protected, so it lasts for longer", 3], ["The ribosome has to wait for a rare tRNA", 4]] },
+  { type: "pick", title: "Who's living in your genome?", solved: "Most of your DNA isn't there to help you. It's there because it was good at getting copied.", tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["We like to think of ourselves as one thing, but we're really a lot of parts that are all trying to make more copies of themselves. When a cell does that, we call it cancer. When a piece of DNA does it, we call it a transposon, and your genome is full of them.", "A transposon copies itself and drops the copy somewhere else in your DNA. These questions are about what happens after that."],
     qs: [
-      { q: "Introns are thought to descend from…", ok: "Self-splicing group II elements that inserted into genes", no: ["Viruses of bacteria", "Mitochondrial DNA", "tRNA genes"], why: "A good outcome of an insertion." },
-      { q: "How is an intron removed?", ok: "Lariat splicing by the spliceosome", no: ["Reverse transcription", "Methylation", "Translation"], why: "Alternative splicing makes several proteins from one gene." },
-      { q: "A transposon inserting into a gene most often…", ok: "Does little (neutral), sometimes harms", no: ["Always benefits", "Always kills", "Always silences"], why: "Inserts that broke genes mostly vanished with their carriers. LINEs between genes are about a sixth of our DNA, and some still copy with their own reverse transcriptase." },
-      { q: "The lac repressor is released from the operator when…", ok: "Lactose (allolactose) binds it", no: ["Glucose binds it", "RNA polymerase pushes it", "The operon is deleted"], why: "Inducer binding changes its shape." },
-      { q: "The CAP site boosts transcription when…", ok: "Glucose is low, so cAMP is high", no: ["Glucose is high", "Lactose is absent", "The repressor is bound"], why: "Two inputs: lactose and glucose." }] },
-  { type: "pick", title: "Find the intron, and the odd letters", pic: ["pre-mrna", "spliced-mrna", "trna"], solved: "Every intron starts GU and ends AG, with a branch-point A: one motif, probably one ancestor. DNA uses T so that a U, made when C decays, stands out as damage. The T in a tRNA is a U the cell modified after copying.",
-    tip: "An intron in the pre-mRNA, 5′ to 3′: GU at the start, a branch-point A, a run of pyrimidines (C and U), AG at the end.",
-    voice: ["How does the spliceosome find an intron? It reads a short motif that every intron shares.", "Cytosine slowly decays into uracil. So why would DNA use T, never U?"],
+      { q: "Where did introns come from in the first place?", ok: "Bits of selfish DNA that could cut themselves out", no: ["Genes that got too long and broke", "Mistakes made by ribosomes", "Old telomeres"], why: "If something drops into the middle of your gene, you want it to be able to get itself out again. That's probably where the spliceosome came from too." },
+      { q: "How does an intron get taken out?", ok: "The spliceosome cuts it out as a loop", no: ["The ribosome skips over it", "It gets cut out of the DNA", "It falls out when the RNA folds"], why: "Then the two ends get joined back together." },
+      { q: "A new copy of a transposon drops into somebody's DNA. What usually happens?", ok: "Usually nothing, and sometimes it breaks something", no: ["It usually helps them", "It always kills the cell", "It always makes a new gene"], why: "Most of your DNA isn't doing anything, so there's a lot of room to miss. The ones that broke something important aren't around anymore. One kind, called LINEs, makes up about a sixth of your DNA." },
+      { q: "What makes the lac repressor let go of the DNA?", ok: "Lactose sticks to it", no: ["Glucose sticks to it", "The polymerase knocks it off", "The cell runs out of ATP"], why: "When the sugar binds to it, the repressor changes shape, and it can't hold on anymore." },
+      { q: "When does CAP help the polymerase get started?", ok: "When there isn't much glucose", no: ["When there's a lot of glucose", "When there isn't any lactose", "When the repressor is on the DNA"], why: "When a cell runs low on glucose, it makes a signal called cAMP, and that's what turns CAP on." }] },
+  { type: "pick", title: "Finding the edges", pic: ["pre-mrna", "spliced-mrna", "trna"], solved: "Introns start with GU and end with AG. That's probably because they all came from the same ancestor, a long time ago.",
+    tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["How does the cell know where an intron is? It can't read, and it doesn't know what the protein is supposed to look like. But nearly every intron starts with the same two letters and ends with the same two letters, so there's something for it to grab.", "There are some questions here about another odd thing too. DNA uses T, and RNA uses U. Why would they be different?"],
     qs: [
-      { q: "Which two bases start almost every intron (5′ end)?", ok: "GU", no: ["AG", "AUG", "UAA"], why: "And AG ends it." },
-      { q: "The spliceosome loops the intron through its branch-point A into a…", ok: "Lariat (a lasso)", no: ["Hairpin", "Circle of exons", "Cloverleaf"], why: "Then it joins the exons and the lasso is degraded." },
-      { q: "Why do introns all share one motif?", ok: "They probably share one ancestor, a self-splicing invader", no: ["The motif codes for an amino acid", "Ribosomes need it to start", "Each evolved it independently"], why: "The leading hypothesis, not settled." },
-      { q: "Cut at a different pair of sites, an intron can take an exon with it. That gives…", ok: "Alternative splicing", no: ["A frameshift every time", "A new promoter", "A longer poly-A tail"], why: "Several proteins from one gene." },
-      { q: "Cytosine in DNA slowly decays into…", ok: "Uracil", no: ["Thymine", "Guanine", "Adenine"], why: "A C–G pair becomes U–G." },
-      { q: "Why does DNA use T instead of U?", ok: "So any U in DNA is plainly damage, easy to spot and fix", no: ["T pairs with G more tightly", "U can't pair with A", "T is cheaper to make"], why: "RNA doesn't last long enough to need that." },
-      { q: "A tRNA has a T in one loop. Where did it come from?", ok: "A U the cell modified after copying", no: ["A DNA base copied by mistake", "The ribosome added it", "The amino acid carried it"], why: "Ribothymidine: tRNAs carry many modified bases." }] },
-  { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
+      { q: "Almost every intron starts with the same two letters. What are they?", ok: "GU", no: ["AG", "AUG", "UAA"], why: "It ends with AG." },
+      { q: "What shape does the intron make when it gets cut out?", ok: "A lasso", no: ["A straight line", "A cloverleaf", "A double helix"], why: "It's called a lariat. The front end curls around and sticks to an A near the other end, and then the whole thing gets thrown away." },
+      { q: "Why would introns that are in completely different genes all start and end the same way?", ok: "They probably all came from one ancestor", no: ["Those letters code for an amino acid", "The ribosome needs those letters to start", "It's a coincidence"], why: "That's the best idea we have right now, but it isn't settled." },
+      { q: "Sometimes the cell cuts in different places, and an exon gets thrown out along with the introns. What do you get?", ok: "A different protein from the same gene", no: ["A broken gene, every time", "A new promoter", "A longer tail"], why: "That's alternative splicing. You have a lot more kinds of proteins than you have genes." },
+      { q: "A C in your DNA can fall apart and turn into a different letter. Which one?", ok: "U", no: ["T", "G", "A"], why: "It happens hundreds of times a day in each of your cells. Now there's a U across from a G." },
+      { q: "So why does DNA use T, and not U?", ok: "If there's a U in your DNA, you know that something went wrong", no: ["T can pair with G", "U can't pair with A", "T takes less energy to make"], why: "If DNA used U, you couldn't tell a real one from a broken C. RNA doesn't last long enough for it to matter." },
+      { q: "RNA isn't supposed to have T, but tRNA has one. Where did it come from?", ok: "The cell changed a U after the RNA was made", no: ["The polymerase made a mistake", "The ribosome put it there", "It came in with the amino acid"], why: "A tRNA has to last for a long time, so the cell changes a lot of its letters to make it tougher." }] },
+  { type: "drill", title: "Cards",
     bank: ["operon", "promoter", "operator", "repressor", "inducer", "CAP", "cAMP", "lacZ", "enhancer", "TATA box", "acetylation", "methylation", "histone", "intron", "exon", "spliceosome", "transposon", "alternative splicing", "Xist", "allolactose", "GU", "AG", "lariat", "uracil", "LINEs"],
     cards: [
       C("A cluster of genes transcribed together with one promoter.", ["operon", "an operon"]), C("The DNA site where RNA polymerase begins.", ["promoter"]), C("The DNA site where a repressor binds.", ["operator"]),

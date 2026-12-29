@@ -24,62 +24,89 @@
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
 <script src="../assets/kit.js"></script>
+<script src="../assets/code.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-const dna = "…ATGGCATTACGCGTTGACCGG…";
-const edit = S => !S.match ? { word: "Nothing: it is not cut", out: "No match, no cut: Cas9 leaves the DNA alone, template or not.", cut: false }
-  : S.tmpl ? { word: "Precisely changed: the template's base is copied in", out: "Cut, then the cell copies the template.", cut: true, fix: true }
-  : { word: "Knocked out: a few bases lost or added, the reading frame shifts", out: "Cut, then sloppy end joining: an insertion or deletion, usually a frameshift.", cut: true, fix: false };
-const editDraw = (S, reveal) => (ctx, w, h) => {
-  const e = edit(S); ctx.font = "600 15px ui-monospace,Menlo,monospace"; ctx.fillStyle = "#1d1d1b";
-  ctx.fillText("DNA  " + (!reveal || !e.cut ? dna : e.fix ? "…ATGGCATAACGCGTTGACCGG…" : "…ATGGCATTA  GTTGACCGG…"), 20, 50);
-  ctx.fillStyle = S.match ? "#4a7a2a" : "#a8331a"; ctx.fillRect(110, 70, 220, 12); ctx.fillStyle = "#1d1d1b"; ctx.font = "12px sans-serif"; ctx.fillText("guide RNA" + (S.tmpl ? "   +   repair template" : ""), 110, 100);
-  if (reveal && e.cut) { ctx.strokeStyle = "#a8331a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(215, 20); ctx.lineTo(235, 58); ctx.stroke(); ctx.lineWidth = 1; }
-  ctx.fillStyle = "#6b6b68"; ctx.fillText(reveal ? e.out : "", 20, 135);
-};
+/* The start of a beta-hemoglobin gene with the sickle change (GAG to GTG in the seventh codon). Cas9 cuts between letters 19 and 20
+   when the guide matches. No template: the ends are joined with 1 or 2 letters lost, 1 gained, or a whole codon lost (drawn at random).
+   With a template the healthy letter is copied in. */
+const GENE = "ATGGTGCATCTGACTCCTGTGGAGAAGTCTGCCGTTACT", CUT = 19, GUIDES = { a: "ACGUCUGAGCAA", b: "ACUCCUGUGGAG", c: "GGACUUUACCAG" };
+const prot = d => { const o = []; for (let i = 0; i + 3 <= d.length; i += 3) { const a = Code.aa(d.slice(i, i + 3).replace(/T/g, "U")); o.push(a); if (a === "Stop") break; } return o; };
+function edit(S) {
+  if (S.guide !== "b") return { d: GENE, kind: "none", say: "not cut" };
+  if (S.tmpl) return { d: GENE.slice(0, CUT) + "A" + GENE.slice(CUT + 1), kind: "fix", say: "cut, and the template was copied" };
+  const k = pick(["-1", "-2", "+1", "-3"]);
+  return { d: k === "+1" ? GENE.slice(0, CUT) + "A" + GENE.slice(CUT) : GENE.slice(0, CUT - (k === "-3" ? 1 : 0)) + GENE.slice(CUT + (k === "-3" ? 2 : +k[1])), kind: k === "-3" ? "codon" : "shift", say: k === "+1" ? "cut, and 1 letter was added" : "cut, and " + k[1] + (k[1] === "1" ? " letter was lost" : " letters were lost") };
+}
+function drawEdit(ctx, w, h, S, r, t) {
+  const X = i => 22 + i * 15.2 + Math.floor(i / 3) * 1.5, P = prot(GENE), COLS = { A: "#2f6b8f", T: "#b23a48", G: "#1d1d1b", C: "#4a7a2a" };
+  const seq = (d, y, open) => { ctx.font = "600 16px ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; [...d].forEach((b, i) => { ctx.fillStyle = COLS[b]; ctx.fillText(b, X(i) + (open && i >= CUT ? 10 : 0), y); }); };
+  const aas = (p, y, old) => { ctx.font = "13px sans-serif"; ctx.textAlign = "center"; p.forEach((a, i) => { const bad = old && a !== old[i]; ctx.fillStyle = bad ? "#f3d3cb" : "#eceae3"; ctx.fillRect(X(i * 3) - 8, y - 14, 45, 20); ctx.fillStyle = bad ? "#a8331a" : "#1d1d1b"; ctx.fillText(a, X(i * 3) + 15, y); }); };
+  const lab = (s, y) => { ctx.font = "13px sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#6b6b68"; ctx.fillText(s, 14, y); };
+  lab("the patient's gene, and the protein it makes", 20); const cutting = r && r.kind !== "none" && t > .35; seq(GENE, 48, cutting); aas(P, 74);
+  const g = GUIDES[S.guide], hit = S.guide === "b", at = hit ? 12 : 12 + 14 * (r ? Math.sin(t * 9) * (1 - t) : 0); lab("Cas9 with your guide", 108);
+  ctx.fillStyle = "#efe6d3"; ctx.strokeStyle = "#b08d4f"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(X(at) - 16, 116, 14 * 14.6, 30, 14); ctx.fill(); ctx.stroke();
+  ctx.font = "600 15px ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; [...g].forEach((b, i) => { ctx.fillStyle = "#8a5a12"; ctx.fillText(b, X(at + i), 137); });
+  if (S.tmpl) { ctx.textAlign = "left"; let x = X(26) + 4; [["template: ", "13px sans-serif", "#6b6b68"], ["…CCTG", "15px ui-monospace,Menlo,monospace", "#4a7a2a"], ["A", "700 19px ui-monospace,Menlo,monospace", "#a8331a"], ["GGAG…", "15px ui-monospace,Menlo,monospace", "#4a7a2a"]].forEach(([q, f, c]) => { ctx.font = f; ctx.fillStyle = c; ctx.fillText(q, x, 136); x += ctx.measureText(q).width; }); }
+  if (cutting) { ctx.strokeStyle = "#a8331a"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(CUT) - 2, 30); ctx.lineTo(X(CUT) - 2, 56); ctx.stroke(); }
+  if (r && t >= 1) { lab("after the cell repairs it: " + r.say, 176); seq(r.d, 204); aas(prot(r.d), 230, P); }
+}
+/* a CRISPR array: the same repeat (black, mirror-image arrows for the palindrome) with a different spacer after each */
+function drawArray(ctx, w, h) {
+  ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(6, 44); ctx.lineTo(w - 6, 44); ctx.stroke();
+  ["#b23a48", "#2f6b8f", "#d08a2e", "#4a7a2a", "#7a5aa0"].forEach((c, i) => { const x = 24 + i * 102; rep(x); ctx.fillStyle = c; ctx.fillRect(x + 42, 28, 52, 32); }); rep(24 + 5 * 102);
+  function rep(x) { ctx.fillStyle = "#1d1d1b"; ctx.beginPath(); ctx.moveTo(x, 28); ctx.lineTo(x + 17, 44); ctx.lineTo(x, 60); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(x + 34, 28); ctx.lineTo(x + 17, 44); ctx.lineTo(x + 34, 60); ctx.closePath(); ctx.fill(); }
+}
+const FIRST = "Cas9 never cut that gene.";
 /* Lecture 36 order (2026 recording): the omics ladder, why proteins are hard, dimension reduction, CRISPR arrays, bacterial
    immunity, the tool and its two repairs, the sickle-cell therapy. */
-Kit.run({ pics: { "Genomics": "dna", "Epigenomics": "nucleosome", "Transcriptomics": "pre-mrna", "Proteomics": "protein", "Metabolomics": "mass-spectrometer" }, id: "b145_lesson36", num: 36, version: 4, stages: [
-  { type: "classify", title: "Name the -ome", solved: "The genome is fixed; the transcriptome, proteome and metabolome change with the cell and the day.", tip: "Closer to phenotype means harder to measure.",
-    voice: ["Your genome is fixed. Hunger, pain, stress: those are changes in which proteins your cells make.", "Up the ladder: closer to what a cell is doing, and harder to measure."],
+Kit.run({ pics: { "Genomics": "dna", "Epigenomics": "nucleosome", "Transcriptomics": "pre-mrna", "Proteomics": "protein", "Metabolomics": "mass-spectrometer" }, id: "b145_lesson36", num: 36, version: 5, stages: [
+  { type: "classify", title: "Name the -ome", solved: "The closer you get to what a cell is actually doing, the harder it is to measure. DNA is easy, and proteins are hard.", tip: "The genome is the DNA. The epigenome is the tags on it. The transcriptome is the RNA, the proteome is the proteins, and the metabolome is the small molecules, like sugars.",
+    voice: ["Your genome is the same today as it was yesterday. But yesterday you might have been hungry, or sick, or stressed out, and your cells were doing completely different things. If you want to know what's happening right now, you have to look at something that changes.", "Biologists stick -ome on the end of a word when they mean all of it at once. For each card, decide what somebody is trying to measure."],
     bins: ["Genomics", "Epigenomics", "Transcriptomics", "Proteomics", "Metabolomics"],
-    items: [["The complete DNA sequence", 0], ["Which histones and cytosines are modified", 1], ["Every mRNA being made in a cell right now", 2], ["Every protein present, with no universal handle to tag them", 3], ["Glucose, lactate and other small molecules", 4], ["Variants present in every cell of the body", 0], ["RNA-seq", 2], ["Mass spectrometry of proteins", 3]] },
-  { type: "pick", title: "Too much to look at", solved: "Proteins have no pairing rule and no shared tag, so they are hard even to find. With 20,000 genes, every cell differs 20,000 ways; summaries collapse that onto a few axes, and every summary loses information.", tip: "Biotechnology steals from nature.",
-    voice: ["Why would proteins be harder to even find than transcripts?", "How many genes do you have? Then every cell can differ in that many ways. Statistics trades information for simplicity; machine learning keeps more."],
+    items: [["Every letter of somebody's DNA", 0], ["Which genes are wound up tight in a skin cell", 1], ["Every message that a cell is making right now", 2], ["Every enzyme and channel that's in a cell", 3], ["How much glucose and lactate is in your blood", 4], ["The mutations that somebody was born with", 0], ["Which genes a cell turned on after you stressed it out", 2], ["Which antibodies are in your blood after a vaccine", 3]] },
+  { type: "pick", title: "Too much to look at", solved: "Most of biotechnology is stealing from nature. Something out there has already solved your problem, and it had a few billion years to work on it.", tip: "One question at a time. When you miss one, you can try again.",
+    voice: ["You have about 20,000 genes. If you measure all of them in one cell, you get 20,000 numbers. Then you do it for ten thousand cells. Nobody can look at that. So you have to boil it down to something that you can look at, and every time you do that, you lose something.", "Some of these questions are about that, and some of them are about where our tools came from. We didn't invent most of them. We stole them."],
     qs: [
-      { q: "Why are proteins harder to find than transcripts?", ok: "No pairing rule and no shared tag: each needs its own antibody", no: ["Proteins are smaller than mRNAs", "There are fewer proteins than mRNAs", "Proteins are made only in the nucleus"], why: "And they fold, change, and get modified." },
-      { q: "One primer can catch almost every mature mRNA. Which?", ok: "A run of T's, pairing with the poly-A tail", no: ["A random six-base primer", "A primer matching the 5′ cap", "One primer per gene"], why: "Every mature mRNA ends in A's." },
-      { q: "About how many protein-coding genes do you have?", ok: "About 20,000", no: ["About 2,000", "About 200,000", "About 3 billion"], why: "3 billion is the bases." },
-      { q: "Collapsing 20,000 genes onto two axes…", ok: "Shows the biggest patterns and loses the rest", no: ["Keeps every difference", "Changes the cells' DNA", "Works only for bacteria"], why: "A small difference can look big once it's the axis you plot." },
-      { q: "Cells cluster by tissue in an expression dataset because…", ok: "Different tissues turn on different genes from the same genome", no: ["Their DNA differs", "They have different chromosomes", "Clustering invents groups"], why: "Dimensionality reduction makes this visible." },
-      { q: "Which tool came from a hot-spring bacterium? (Biotech steals from nature.)", ok: "Taq polymerase", no: ["Reverse transcriptase", "Cas9", "EcoRI"], why: "Thermus aquaticus." },
-      { q: "Which tool came from a virus?", ok: "Reverse transcriptase", no: ["Taq polymerase", "Restriction enzymes", "Agarose"], why: "Retroviruses." },
-      { q: "Restriction enzymes evolved as a bacterial defense against…", ok: "Viruses (phages)", no: ["Starvation", "Heat", "Antibiotics"], why: "Like CRISPR." },
-      { q: "In the book (chapter 17), making an organism with a gene from another species is…", ok: "Making a transgenic (genetically modified) organism", no: ["Cloning an individual", "Gene therapy only", "DNA fingerprinting"], why: "Cloning copies a whole genome; transgenics add a gene." }] },
-  { type: "pick", title: "Name the repeats", pic: ["bacteriophage-t4", "e-coli"], solved: "Clustered regularly interspaced short palindromic repeats, and the CRISPR-associated (Cas) proteins next to them. The spacers match phages that attacked the bacterium's ancestors.",
-    tip: "In a bacterial chromosome: short palindromic repeats, evenly spaced, with different stretches of DNA (spacers) between them, and genes for proteins next door.",
-    voice: ["What would you name a cluster of palindromic repeats with DNA between them?", "Named by people studying microbes for their own sake, not for a biotech future."],
+      { q: "It's easy to find an mRNA in a cell. Why is it so much harder to find a protein?", ok: "Nothing pairs with a protein, so you need a different antibody for each one", no: ["Proteins are a lot bigger than mRNAs", "There are hardly any proteins in a cell", "Proteins never leave the nucleus"], why: "For RNA, you just write down the letters that pair with it. Proteins don't have letters that pair." },
+      { q: "One primer can catch almost every finished mRNA in a cell. What is it?", ok: "A string of T's", no: ["A string of G's", "The start codon", "The promoter"], why: "They all have a tail that's made of A's." },
+      { q: "About how many genes do you have for making proteins?", ok: "About 20,000", no: ["About 2,000", "About 200,000", "About 3 billion"], why: "Three billion is how many letters there are in one copy of your DNA." },
+      { q: "You squash 20,000 numbers for each cell down to 2, so that you can make a graph. What happens?", ok: "You see the biggest patterns, and you lose everything else", no: ["You can still see everything", "The cells all look the same", "The graph is always wrong"], why: "It's like looking at a shadow. You can tell that it's a dog, but you can't tell what color it is." },
+      { q: "On that graph, the liver cells end up together, and so do the brain cells. They have the same DNA, so why?", ok: "They have different genes turned on", no: ["They have different mutations", "They have different chromosomes", "They were in different tubes"], why: "It's the same set of recipes, but they're cooking different things." },
+      { q: "Which one of our tools did we steal from bacteria in a hot spring?", ok: "Taq polymerase", no: ["Reverse transcriptase", "Cas9", "EcoRI"], why: "It copies DNA even when it's nearly boiling." },
+      { q: "Which one did we steal from a virus?", ok: "Reverse transcriptase", no: ["Taq polymerase", "Restriction enzymes", "Agarose"], why: "Retroviruses use it to turn their RNA into DNA, and so do we." },
+      { q: "What do bacteria use restriction enzymes for?", ok: "Cutting up viruses", no: ["Digesting their food", "Copying their DNA", "Making antibiotics"], why: "CRISPR is for the same thing, but it has a better memory." },
+      { q: "You put a jellyfish gene in a fish, and now the fish glows. What did you make?", ok: "A transgenic fish", no: ["A clone", "A new species", "A hybrid"], why: "It has a gene from something else in it. A clone is a copy of a whole animal." }] },
+  { type: "pick", title: "A weird pattern in some bacteria", pic: ["bacteriophage-t4", "e-coli"], solved: "Clustered regularly interspaced short palindromic repeats. The pieces in between came from viruses. It's a list of everything that ever attacked this bacterium's ancestors and lost.",
+    tip: "The black shapes are all the same. The colored pieces in between are called spacers, and they're all different. One question at a time. When you miss one, you can try again.",
+    voice: ["Some people were studying bacteria, just because they liked bacteria. They found a place in the DNA with the same palindrome over and over, and in between, there were these pieces that were all different. They called it CRISPR, which is a terrible name. It's short for six words that describe the pattern. Then somebody noticed what the pieces in between were."],
     qs: [
-      { q: "CRISPR stands for clustered regularly interspaced short palindromic…", ok: "Repeats", no: ["RNAs", "Restriction sites", "Recombinants"], why: "The repeats are what you see first." },
-      { q: "The spacers between the repeats match…", ok: "Viruses that attacked this bacterium's ancestors", no: ["The bacterium's own genes", "Random sequences", "Plasmids it wants to keep"], why: "A record of past infections." },
-      { q: "Is a virus alive? Can a bacterium kill one?", ok: "It can cut the virus's DNA so it can't copy itself", no: ["No: a virus can't be harmed", "Yes: with antibiotics it makes", "Only by starving it of food"], why: "Cut its DNA and it's just DNA." },
-      { q: "Where are the spacers stored?", ok: "In the bacterial chromosome, so daughter cells inherit them", no: ["In a plasmid that gets lost", "In the cell membrane", "In the phage"], why: "A heritable memory." }] },
-  { type: "order", title: "Run a bacterial immune system", pic: ["bacteriophage-t4", "e-coli"], solved: "The bacterium keeps a record of past viruses and uses it to cut them on sight.", tip: "A bacterial immune system: clustered regularly interspaced short palindromic repeats.",
-    voice: ["An arms race older than photosynthesis: surviving bacteria had defenses. Cas1 and Cas2 capture viral DNA and store it as a spacer between repeats in the CRISPR locus.", "A guide RNA has a constant part and a variable part, like an antibody. Cas9 cuts what the guide matches."],
-    items: ["A phage injects its DNA", "Cas1 and Cas2 capture a piece of it", "The piece is stored as a spacer in the CRISPR locus", "The locus is transcribed into guide RNAs", "Cas9 with a guide RNA finds the matching viral DNA", "Cas9 cuts the viral DNA"] },
-  { type: "pick", title: "Predict the edit", tip: "Cas9 cuts both strands where its 20-base guide RNA matches the DNA. The cell repairs the cut itself: joining the ends directly is sloppy and usually adds or loses a few bases; given a repair template with matching ends, it copies the template instead.",
-    solved: "Cas9 only cuts where the guide matches. What the gene becomes depends on the cell's repair: sloppy joining knocks it out with a frameshift; a template writes in a precise change.",
-    voice: ["Make a custom guide. The cell does the repair."],
-    qs: [
-      [{ match: false, tmpl: false }, "Cas9 with a guide that matches nothing in this gene."],
-      [{ match: true, tmpl: false }, "Cas9 with a matching guide; no template."],
-      [{ match: true, tmpl: true }, "Cas9 with a matching guide, plus a repair template carrying one changed base."],
-      [{ match: false, tmpl: true }, "A template, but a guide that matches nothing in this gene."]
-    ].map(([S, txt]) => { const e = edit(S); return { q: txt + " What happens to the gene?", ok: e.word, no: ["Nothing: it is not cut", "Knocked out: a few bases lost or added, the reading frame shifts", "Precisely changed: the template's base is copied in"].filter(x => x !== e.word), w: 640, h: 150, draw: editDraw(S, false), after: editDraw(S, true), why: e.out }; }) },
-  { type: "order", title: "Run the therapy", pic: ["bone-marrow", "red-blood-cell"], solved: "Out, edited, the old marrow cleared, back in.", tip: "Edit the cells outside the body, then put them back.",
-    voice: ["A point mutation in β-hemoglobin. The therapy reactivates fetal hemoglobin. Bone marrow out, edit ex vivo, ablate the marrow, reinfuse."],
-    items: ["Stem cells are taken from the patient's bone marrow", "The cells are edited in the lab to reactivate fetal hemoglobin", "The patient's own marrow is cleared with chemotherapy", "The edited cells are infused back", "They settle in the marrow and make red cells with fetal hemoglobin"] },
-  { type: "drill", title: "Cards", voice: ["Type each term. Two right in a row masters a card."],
+      { q: "What does the R at the end of CRISPR stand for?", draw: drawArray, w: 600, h: 80, ok: "Repeats", no: ["RNA", "Restriction", "Retrovirus"], why: "The repeats are what people saw first. It took a while for anybody to look at what was in between." },
+      { q: "What do the pieces in between the repeats match?", draw: drawArray, w: 600, h: 80, ok: "Viruses", no: ["The bacterium's own genes", "Nothing, because they're random", "Our genes"], why: "Each one is a piece of a virus that attacked before." },
+      { q: "How can a bacterium stop a virus that has already gotten in?", ok: "It can cut up the virus's DNA", no: ["It can't, because a virus isn't alive", "It can make an antibiotic", "It can starve the virus"], why: "A virus is just some instructions in a box. If you cut up the instructions, there's nothing left." },
+      { q: "Where does the bacterium keep those pieces?", ok: "In its own chromosome, so its kids get them too", no: ["In a plasmid that it throws away later", "In the cell membrane", "In its ribosomes"], why: "It's a memory that you can inherit. Yours doesn't work like that." }] },
+  { type: "order", title: "How a bacterium fights a virus", pic: ["bacteriophage-t4", "e-coli"], solved: "The bacterium's kids inherit the list, so they're protected against viruses that they've never even seen.", tip: "Cas stands for CRISPR-associated. Cas1 and Cas2 save the evidence, and Cas9 does the cutting.",
+    voice: ["Viruses have been attacking bacteria for billions of years. The bacteria that are still here are the ones that found a way to fight back. One way is to keep a piece of every virus that you've beaten, like a wanted poster. If it ever shows up again, you'll know what to look for.", "Put the steps in order, starting from the first time that a virus attacks."],
+    items: ["A virus shoots its DNA into the cell", "Cas1 and Cas2 grab a piece of that DNA", "The piece gets saved in between two repeats", "The saved pieces get copied into guide RNAs", "The virus comes back, and Cas9 uses a guide to recognize it", "Cas9 cuts the virus's DNA"] },
+  { type: "lab", title: "Edit a gene", tip: "The gene is at the top, with the amino acids under it. The guide is RNA, so it has U wherever the DNA has T. After a run, the new gene and the new protein are at the bottom, and anything that changed in the protein is red. A real guide is 20 letters long, and the real gene is a lot longer.",
+    voice: ["Somebody looked at that immune system and thought, what if I gave it a guide of my own? Then Cas9 would cut anything that I wanted it to. That's the whole idea. It's a pair of scissors that can read.",
+      "But cutting is all that it does. The cell has to fix the cut, and it isn't always careful about it. This is the start of a hemoglobin gene, from somebody with sickle cell disease. One wrong letter gives them a Val where there should be a Glu. You get to pick the guide, and you can also give the cell a template to copy from. Run it more than once, because the cell doesn't always fix it the same way."],
+    solved: "Cas9 decides where the cut is, and the cell decides what happens next. If you leave it alone, you'll probably break the gene. If you want a particular letter there, you have to give the cell something to copy.",
+    w: 660, h: 250, go: "Send in Cas9", ms: 1800, task: "Find out how to break a gene and how to fix one", askTitle: "What do your edits show?",
+    setup: [{ id: "guide", label: "Guide RNA", type: "select", val: "a", opts: [["a", GUIDES.a], ["b", GUIDES.b], ["c", GUIDES.c]] }, { id: "tmpl", label: "Give the cell a template with the healthy letter", type: "check", val: false }],
+    run: edit, draw: drawEdit,
+    cols: [["Guide", S => "<span class='mono'>" + GUIDES[S.guide] + "</span>"], ["Template", S => S.tmpl ? "yes" : "no"], ["The gene", (S, r) => r.say], ["The protein", (S, r) => ({ none: "the same", shift: "wrong after the cut", codon: "one amino acid is missing", fix: "Val is now Glu" })[r.kind]]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "If the guide doesn't match, nothing happens to the gene", done: "If the guide doesn't match, Cas9 never cuts.", test: (S, r) => r.kind === "none" ? true : "That guide matched, and the gene got cut." },
+        { text: "When the cell fixes a cut by itself, it can ruin everything after the cut", done: "Losing or gaining a letter or two shifts everything after it. That's called a knockout.", test: (S, r) => r.kind === "none" ? FIRST : S.tmpl ? "The cell had a template to copy from in that one." : r.kind === "codon" ? "Look at the amino acids after the cut in that one. They're fine." : true },
+        { text: "Sometimes the cell gets lucky, and most of the protein is still fine", done: "If it loses exactly three letters, the rest still reads the same way.", test: (S, r) => r.kind === "none" ? FIRST : S.tmpl ? "That wasn't luck. The cell had a template." : r.kind === "shift" ? "Everything after the cut is wrong in that one. Try running it again." : true },
+        { text: "You can change one letter and leave the rest of the gene alone", done: "With a template, the cell copies the letter that you gave it.", test: (S, r) => r.kind === "none" ? "Nothing changed in that one." : r.kind === "fix" ? true : "More than one letter changed in that one, or some are missing." }] },
+      { q: "A mouse has a gene, and you want to know what it does. What should you send in?", ok: "Cas9 and a matching guide, without a template", no: ["A template by itself", "Cas9 and a guide that doesn't match anything", "Cas9, a matching guide, and a healthy template"], why: "If you want to know what a part does, break it and see what goes wrong. You don't have to be neat about it." }] },
+  { type: "order", title: "Fix a person", pic: ["bone-marrow", "red-blood-cell"], solved: "The hard part isn't the editing anymore. It's getting the old cells out and the new ones in.", tip: "Red blood cells don't have any DNA to edit, so you have to go after the cells in the bone marrow that make them. Fetal hemoglobin is the kind that you made before you were born.",
+    voice: ["This isn't science fiction. In 2023, the FDA approved a treatment for sickle cell disease that uses CRISPR. It doesn't fix the broken letter. It turns back on a different hemoglobin gene, one that all of us had when we were babies, and that one works just fine.", "Put the steps in order."],
+    items: ["Take stem cells out of the patient", "Edit them in the lab, so that fetal hemoglobin turns back on", "Kill off the marrow that's left in the patient with chemotherapy", "Put the edited cells back into the blood", "The cells settle in and start making healthy red blood cells"] },
+  { type: "drill", title: "Cards",
     bank: ["CRISPR", "Cas9", "guide RNA", "spacer", "PAM", "phage", "non-homologous end joining", "knockout", "template", "genomics", "epigenomics", "transcriptomics", "proteomics", "metabolomics", "bioinformatics", "ex vivo", "fetal hemoglobin", "transgenic", "chemotherapy", "20,000"],
     cards: [
       C("The bacterial immune system adapted for genome editing.", ["crispr", "crispr-cas9"]),
