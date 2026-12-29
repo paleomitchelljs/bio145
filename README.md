@@ -36,7 +36,7 @@ app/assets/
   code.js                  the genetic code and a clickable codon wheel (lesson 30)
   cross.js                 crosses on lesson 23's meiosis (BIO 202 lesson 9's chromatids / two divisions, copied): gametes,
                            offspring, phenotype ratios, X-linkage, linkage, parent cards (lessons 25-27)
-  kit.js, kit.css          builds a lesson from a config of stages (sort / order / pick / sim / drill); lessons 1, 3, 5, 8, 11, 12, 14-19, 21, 22, 24, 31-36
+  kit.js, kit.css          builds a lesson from a config of stages (classify / order / pick / sim / lab / drill); lessons 1, 3, 5, 8, 11, 12, 14-19, 21, 22, 24, 31-36
   score.js, lock.js, hover.*, pips.js, score.css   copied from BIO 202 (salt and storage keys renamed to bio145)
 instructor/                verify_code.html, aggregate.html (decode student codes)
 scripts/

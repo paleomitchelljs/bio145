@@ -57,6 +57,8 @@ What exists:
 - Hit-the-ratio: lesson 27.
 - Kit stages (`app/assets/kit.js`): `classify`, `order`, `pick`, `sim`, `drill`. `Kit.extra` adds kit stages to a hand-built lesson.
 - `classify`, after evo lesson 17's Stage D: one card at a time (text, drawn, or generated), dragged or clicked into a bin, right or wrong at once, a row of dots, and a count on each bin. It replaced every kit `sort`. It earns the most where the counts are the data: F2 offspring building 3:1 (25), Labrador puppies building 9:3:4 (26), recombinants giving a map distance (27), root-tip cells giving the mitotic index (21).
+- `lab`, for setting something up, running it, and backing a claim with a run. The student picks conditions, each run adds a row to a notebook, and they click the row that shows a claim. A wrong row gets a reason ("That pot had soil in it too"). Later steps can add controls or ask a question that opens only after the runs that would answer it (`needs`). Used in 1 (pots, lizards), 5 (unfold a protein), 12 (Hedgehog), 16 (two patients), 22 (cell cycle), 33 (lac mutants), 36 (CRISPR). Prefer it to a `pick` stage that asks "what happens if". The API is in the header of `kit.js`; `check.js` runs each lab at random until every claim can be shown.
+- Classify items take `art` (a drawing on the card) and `why` (a line after a miss). Lesson 1's cards draw from `alive.js`.
 - `pick` takes an `after` drawing, shown once the answer is right: predict, then see (16, 22, 33, 36).
 - Any kit stage takes `solved`, the finding shown in its banner once the stage is beaten.
 - `sort` (all cards placed, then checked) still works but no lesson uses it.

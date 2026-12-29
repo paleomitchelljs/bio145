@@ -2,6 +2,14 @@
 
 From the review of 2026-10-31: all 35 lessons against their 2026 outlines and for teaching value. Lessons 1, 3, 5, 8, 11, 12, 14–19, 21, 22, 24 and 31–36 were drafted with Sonnet from the outlines; the other 14 were built earlier from JM's idea list. Rules for doing the work are in `guidelines.md` and `style.md`.
 
+## December 2026 pass (JM's notes on lesson 1, carried through the rest)
+
+- [x] Every lesson but 23: voice, tips, questions, whys and banners rewritten as plain sentences (`style.md`, Voice). Giveaways taken out of the voices and tips.
+- [x] Lesson 1: 21 drawn cards in "is it alive", the pots and the lizards as labs, no dice.
+- [x] `lab` stages in 1, 5, 12, 16, 22, 33, 36. Versions bumped where the bit count changed.
+- [ ] More `pick` stages could become labs: 14 (enzyme inhibitors), 27 (three-point cross), 34 (cloning).
+- [ ] JM to read lessons 14-36 for his voice. The analogies come from the recordings; the sentences around them don't.
+
 ## First
 
 - [x] Bump `version` in lessons 2, 3 and 4. Their bit counts changed when isotopes, pH and polysaccharides went in, and the version did not.
@@ -54,10 +62,10 @@ From the review of 2026-10-31: all 35 lessons against their 2026 outlines and fo
 
 ## Across lessons
 
-- [ ] Rewrite weak distractors in every `pick` stage. Lesson 1's two named examples are fixed; the rest still need a read-through.
+- [x] Rewrite weak distractors in every `pick` stage.
 - [ ] Decide which overlaps are deliberate spacing and cut the rest: tonicity (10, 11), structure levels (5, 6), functional groups (3, 4), mitosis (21, 23 M), mutation types (30, 32), RNA zoo (31, 33).
 - [x] Spelling: American throughout (JM, 2026-10-31).
-- [ ] Voice: dictation for every draft voice block.
+- [ ] Voice: dictation, where the December rewrite doesn't sound like JM.
 
 ## Open from PLAN.md
 

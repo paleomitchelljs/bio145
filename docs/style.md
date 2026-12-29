@@ -23,13 +23,19 @@ A stage carries, in order:
 
 ## Voice
 
-The voice block is JM's lecture prose, trimmed, or dictated. Every voice block in the October drafts is a stand-in: bullets paraphrased from the outlines, waiting for dictation. Lesson 23 keeps BIO 202 lesson 9's real paragraphs.
+The voice block is one to three short paragraphs of plain full sentences, the way BIO 202's lessons 12-19 read (JM, 2026-12). No bullets and no fragments. Lessons 1-36 were rewritten this way in December 2026 from the lecture quotes; lesson 23 keeps BIO 202 lesson 9's paragraphs.
 
-The voice says why the question is worth asking. It does not explain the picture, define a term, or give away what the stage finds. The finding goes in the solved banner. The kit lessons' banners only say "Stage C is open," which wastes the slot.
+- Start with something concrete the student already knows, or with his analogy, and explain it. An analogy that isn't explained ("Voltron", "the aglet") is worse than none.
+- Then say what the student does here: "In this part, you control the temperature." "For each card, decide which one it is." "Your job is to..."
+- Second person, present tense, contractions. Everyday words first, and the term after.
+- Don't give away what the stage finds. That goes in the solved banner, in two or three short declarative sentences. No banner is empty.
+- Say nothing about scoring, bits or mechanics beyond what is needed to act. No dice, no simulations-explained.
+- Questions are real questions ("Why does chemotherapy make your hair fall out?"), not sentence stems ("Chemotherapy causes hair loss because...").
+- "Why" lines are full sentences that add something.
 
 ## Hover text
 
-Setup lives in tips (`.info` with a hidden `.tip`), not in bullets under the voice. First what is literally on screen, then what to do and watch. A definition may live in a tip.
+Setup lives in tips (`.info` with a hidden `.tip`), not in bullets under the voice. Plain full sentences: first what is literally on screen, then what to do and watch. A definition may live in a tip.
 
 ## Words
 
@@ -64,7 +70,7 @@ Setup lives in tips (`.info` with a hidden `.tip`), not in bullets under the voi
 
 - Three or four options, parallel in length and grammar.
 - Distractors are things students actually believe. For Sanger, reading the gel top to bottom; for tonicity, "shrinks" where it swells. Not "Light has mass."
-- The "why" line runs under 20 words and adds something the right answer did not say.
+- The "why" line is a sentence or two and adds something the right answer did not say.
 
 ## Sort and classify bins
 
