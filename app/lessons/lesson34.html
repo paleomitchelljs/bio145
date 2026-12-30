@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -33,7 +34,7 @@ const comp = { A: "T", T: "A", G: "C", C: "G" };
 const rc = s => s.split("").reverse().map(b => comp[b]).join("");
 const six = () => { if (Math.random() < 0.5) { const h = Array.from({ length: 3 }, () => pick("ACGT".split(""))).join(""); return h + rc(h); } let s; do { s = Array.from({ length: 6 }, () => pick("ACGT".split(""))).join(""); } while (s === rc(s)); return s; };
 const fp = (lanes, mark) => (ctx, w, h) => { ctx.fillStyle = "#1d1d1b"; ctx.fillRect(10, 10, w - 20, h - 20); const lw = (w - 40) / lanes.length; lanes.forEach((l, i) => { const x = 20 + i * lw; ctx.fillStyle = "#fff"; ctx.font = "11px sans-serif"; ctx.fillText(l.n, x + 4, h - 2); l.b.forEach(y => { ctx.fillStyle = "#d0e1ed"; ctx.fillRect(x + 4, 18 + y * (h - 50), lw - 14, 4); }); }); };
-Kit.run({ id: "b145_lesson34", num: 34, version: 3, stages: [
+Kit.run({ id: "b145_lesson34", num: 34, version: 4, stages: [
   { type: "sim", title: "Run a gel", pic: ["agarose-gel", "micropipette"], solved: "If you run it for too long, the small pieces fall off the end. If you don't run it for long enough, everything is still bunched up at the top. You'll do this in lab, and you'll probably get it wrong the first time.", tip: "The DNA starts at the top and moves toward the positive end. The five pieces are 600, 1000, 1100, 2000 and 3000 letters long. Agarose is the stuff that the gel is made of, and it comes from seaweed.",
     voice: ["DNA has a negative charge, so if you put it in an electric field, it moves. If you make it crawl through some jello while it does that, the long pieces get tangled up and the short pieces slip right through. So you can sort DNA by how long it is, using seaweed and a battery.", "In this part, you run the gel. Two of these pieces are almost the same length, and your job is to get them apart."],
     w: 640, h: 250,

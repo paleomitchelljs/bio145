@@ -468,7 +468,7 @@
 <section class="stage stage-locked" id="stageF">
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><ul><li>Name the phase, the part, the count. Two right in a row masters a card; drawn cards come back as a new cell.</li></ul></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cell-metaphase.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/sperm.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/oocyte.svg" alt=""></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The cards with a drawing show you a new cell each time.</p><p>If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer.</p><p>There are also a few cards from earlier lessons. You only have to get those right once.</p></div><div class="kit-pics"><img class="kit-pic" src="../../lectures/img/bc/cell-metaphase.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/sperm.svg" alt=""><img class="kit-pic" src="../../lectures/img/bc/oocyte.svg" alt=""></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="F_drill"></div></div></div>
     <div class="col">
@@ -488,6 +488,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script>
 /* =====================================================================
    LESSON 8b — three passes over one machine.
@@ -3784,6 +3785,7 @@ const F_CARDS = [
 function pick1(a) { return a[Math.floor(Math.random() * a.length)]; }
 const F_BANK = F_PH.concat(["twofold", "asexual reproduction", "queen", "bigger", "anisogamy", "isogamy", "alternation of generations", "gametophyte", "metaphase I", "anaphase I", "sister chromatids", "centromere", "homologous chromosomes", "diploid", "haploid", "zygote", "cytokinesis", "synthesis", "mitosis", "meiosis", "crossing over", "independent assortment"]);
 let F_D = null;
+F_CARDS.push(...Review.cards(23, F_CARDS));   /* a few from earlier lessons (review.js) */
 function F_start() {
   if (F_D) return;
   F_D = Drill.make({ mount: document.getElementById("F_drill"), bankMount: document.getElementById("F_bank"), bank: F_BANK, cards: F_CARDS,

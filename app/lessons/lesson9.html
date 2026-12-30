@@ -135,7 +135,7 @@
 <section class="stage stage-locked" id="stageD">
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p><p>If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer.</p><p>There are also a few cards from earlier lessons. You only have to get those right once.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="D_drill"></div></div></div>
     <div class="col">
@@ -153,6 +153,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 /* bits: A 0-3 (first pick at each event of trip 1), 4 (trip 2 clean), 5 (trip 3 clean); B 6-9; C 10-12; D 13+ */
@@ -358,6 +359,7 @@ D_BANK.push("tubulin", "actin", "keratin", "9+2", "integrins", "fibronectin", "g
 let D_D = null;
 function D_start() { if (D_D) return; D_D = Drill.make({ mount: $("D_drill"), bankMount: $("D_bank"), bank: D_BANK, cards: D_CARDS, onFirst: (i, ok) => Lesson.record(13 + i, ok), onProgress: (k, n) => Lesson.tick("D", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("D") }); }
 
+D_CARDS.push(...Review.cards(9, D_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ pics: { "Microtubules": "microtubule", "Microfilaments (actin)": "actin-filament", "Intermediate filaments": "intermediate-filament" }, before: "stageD", off: 13 + D_CARDS.length, prev: "C", next: "F", stages: [
   { key: "X1", label: "D", type: "classify", title: "Three kinds of filament", tip: "Microtubules are hollow tubes, and they're the biggest. Microfilaments are thin, solid strands of actin. Intermediate filaments are like ropes, and they're in between.",
     voice: ["If you put salt on a slug, it shrivels up. If you put salt on a lizard, it runs away. The difference is a protein called keratin in the lizard's skin, and keratin is one kind of filament. Your cells are full of filaments. Some of them are tracks, some of them pull, and some of them are just tough.", "For each card, decide which kind of filament is doing the job. The names don't help much, because the microtubules are the big ones."],
@@ -370,7 +372,7 @@ const KX = Kit.extra({ pics: { "Microtubules": "microtubule", "Microfilaments (a
     items: ["Cytoplasm", "Plasma membrane", "Secondary wall (rigid, with lignin)", "Primary wall (flexible, growing)", "Middle lamella (pectin, shared)", "The neighbor's primary wall"] }
 ] });
 const KEYS = ["A", "B", "C"].concat(KX.keys, ["D"]);
-Lesson.init({ id: "b145_lesson9", version: 2, stages: KEYS, required: "D", bits: 13 + D_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson9", version: 3, stages: KEYS, required: "D", bits: 13 + D_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "D") D_start(); if (s === "B") B_paint(); if (s === "C") C_paint(); },
   onReveal: () => { BX.solved.fill(true); CX.solved.fill(true); B_open(0); C_open(0); D_start(); D_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "trips", true, "3 of 3"); Lesson.tick("A", "clean", true, "done"); Lesson.tick("B", "rounds", true, "4 of 4"); Lesson.tick("C", "rounds", true, "3 of 3"); } });
 window.addEventListener("resize", () => { A_paint(); B_paint(); C_paint(); });

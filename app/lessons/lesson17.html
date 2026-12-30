@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -31,7 +32,7 @@ const g = (x, m, s) => Math.exp(-0.5 * Math.pow((x - m) / s, 2));
 const absA = x => Math.min(1, 0.95 * g(x, 430, 18) + 0.85 * g(x, 662, 16) + 0.06);
 const absB = x => Math.min(1, 0.9 * g(x, 455, 18) + 0.6 * g(x, 642, 14) + 0.05);
 const absL = x => Math.max(absA(x), absB(x));
-Kit.run({ id: "b145_lesson17", num: 17, version: 2, stages: [
+Kit.run({ id: "b145_lesson17", num: 17, version: 3, stages: [
   { type: "classify", title: "You don't only eat sugar", solved: "Fat gets chopped into pieces with two carbons. Protein has to lose its nitrogen before you can burn it. After that, it all goes through the same machinery.", tip: "Each card is a fuel. The boxes are the three places where a fuel can get into respiration. Glycolysis takes sugars and things with three carbons. Acetyl-CoA takes pieces with two carbons. The citric acid cycle takes pieces with four or five.",
     voice: ["So far, everything has started with glucose. But you eat bread, and butter, and beans, and your body burns all of it. It doesn't have a different machine for each one. It cuts everything up until it looks like something that glucose would have turned into anyway, and it drops it in at that spot.", "For each fuel, decide where it gets dropped in."],
     bins: ["Enters at glycolysis", "Enters as acetyl-CoA", "Enters the citric acid cycle"],

@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -55,7 +56,7 @@ function drawChain(ctx, w, h, S, r, t) {
   if (r && t >= 1) { tx("ATP, at most", 150, 236, "#6b6b68", "12px sans-serif", "right"); ctx.fillStyle = "#4a7a2a"; ctx.fillRect(158, 226, r.atp * 6, 13); tx(String(r.atp), 164 + r.atp * 6, 237, "#1d1d1b", "600 13px sans-serif", "left"); const H = { low: 1, normal: 4, "very high": 16 }[r.heat]; tx("heat", 150, 256, "#6b6b68", "12px sans-serif", "right"); ctx.fillStyle = "#d9822b"; ctx.fillRect(158, 246, H * 10, 13); tx(r.heat, 164 + H * 10, 257, "#1d1d1b", "13px sans-serif", "left"); }
   ctx.textAlign = "left";
 }
-Kit.run({ id: "b145_lesson16", num: 16, version: 5, stages: [
+Kit.run({ id: "b145_lesson16", num: 16, version: 6, stages: [
   { type: "lab", title: "Shut down the chain", tip: "This is the inner membrane of a mitochondrion. The orange dots are electrons, moving down the chain. The blue dots are protons. ATP is made when protons fall back through the green protein. The tube is what the cells are living in. The ATP is the most that a cell could get from one glucose: up to 3 for each NADH and up to 2 for each FADH₂, plus 2 from glycolysis and 2 from the citric acid cycle.",
     voice: ["If you own a bakery, a cake is worth a lot, but you can't pay your electric bill with it. You have to sell it first. So far, your cells have been baking cakes. They're called NADH and FADH₂. This is the part where the cakes get sold and you finally get the cash, which is ATP.",
       "Here's how it works. Electrons from the NADH move down a chain of proteins, and the chain uses their energy to pump protons across a membrane. The protons fall back through ATP synthase, and it makes ATP, like water turning a turbine in a dam. Oxygen takes the electrons at the end. In this part, you have cells in a tube, and you get to mess with them. After that, two patients come into the emergency room, and you have to figure out what they took."],
@@ -105,7 +106,7 @@ Kit.run({ id: "b145_lesson16", num: 16, version: 5, stages: [
       C("The tissue with uncoupling proteins.", ["brown fat", "brown adipose tissue"]),
       C("The molecule produced when oxygen accepts electrons.", "water"),
       C("Protons flow back through ATP synthase into which part of the mitochondrion?", ["matrix", "the matrix", "mitochondrial matrix"]),
-      { make() { const n = rint(2, 10), f = rint(0, 4); return { q: "Count it the way the slide does: up to 3 ATP per NADH, up to 2 per FADH₂. How many ATP, at most, from " + n + " NADH and " + f + " FADH₂?", a: String(3 * n + 2 * f) }; } },
+      { make() { const n = rint(2, 10), f = rint(0, 4); return { q: "Count up to 3 ATP per NADH, up to 2 per FADH₂. How many ATP, at most, from " + n + " NADH and " + f + " FADH₂?", a: String(3 * n + 2 * f) }; } },
       C("The energy lost at every step ends up as…", "heat")] }
 ] });
 

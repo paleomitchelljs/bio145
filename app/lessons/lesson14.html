@@ -23,12 +23,33 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
 const ENZ = { liver: { t: 37, ph: 7.4, n: "A human liver enzyme" }, pepsin: { t: 37, ph: 2, n: "Pepsin (stomach)" }, taq: { t: 72, ph: 8.3, n: "Taq polymerase (hot spring bacterium)" } };
 const act = S => { const e = ENZ[S.enz], dt = S.t - e.t, ft = dt <= 0 ? Math.exp(-Math.pow(dt / 18, 2)) : Math.exp(-Math.pow(dt / 5, 2)), fp = Math.exp(-Math.pow((S.ph - e.ph) / 1.3, 2)); return ft * fp; };
-Kit.run({ id: "b145_lesson14", num: 14, version: 3, stages: [
+/* Three unknown inhibitors, by the usual rate law. Rate is a percent of the enzyme's best; Km = 20, "a little" substrate = 20, "a lot" = 2000
+   (relative). A raises Km tenfold (competitive). B cuts the best rate to a fifth and comes off (allosteric). C does the same and stays on.
+   All the numbers are invented. */
+function tube(S) {
+  const s = S.sub === "lots" ? 2000 : 20, on = S.inh === "0" ? null : S.wash && S.inh !== "C" ? null : S.inh;
+  return { rate: Math.round((on === "B" || on === "C" ? 20 : 100) * s / ((on === "A" ? 200 : 20) + s)) };
+}
+const NORM = S => S.sub === "lots" ? 99 : 50;
+function drawTube(ctx, w, h, S, r, t) {
+  const lots = S.sub === "lots", n = lots ? 90 : 18, made = r ? r.rate / 100 * t : 0, X = 24, Y = 34, W = 400, H = h - 60;
+  ctx.fillStyle = "#eaf2f8"; ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 2; ctx.fillRect(X, Y, W, H); ctx.strokeRect(X, Y, W, H);
+  const at = (i, m) => [X + 14 + (i * 83 + m * 41 + (r ? t * 60 * ((i % 5) - 2) : 0) + 4000) % (W - 28), Y + 14 + (i * 47 + m * 29) % (H - 28)];
+  for (let i = 0; i < n; i++) { const [x, y] = at(i, 1); ctx.fillStyle = "#d9822b"; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fill(); }
+  for (let i = 0; i < Math.round(40 * made); i++) { const [x, y] = at(i, 7); ctx.fillStyle = "#4a7a2a"; ctx.beginPath(); ctx.arc(x - 3, y, 3.5, 0, 7); ctx.arc(x + 4, y + 2, 3.5, 0, 7); ctx.fill(); }
+  if (S.inh !== "0" && !(S.wash && r)) for (let i = 0; i < 16; i++) { const [x, y] = at(i, 13); ctx.fillStyle = "#1d1d1b"; ctx.fillRect(x - 4, y - 4, 8, 8); }
+  for (let i = 0; i < 6; i++) { const x = X + 50 + (i % 3) * 145, y = Y + 48 + Math.floor(i / 3) * 84; ctx.fillStyle = "#64a5cf"; ctx.strokeStyle = "#12496b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, 22, .5, 5.78); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = "#1d1d1b"; ctx.font = "13px sans-serif"; ctx.textAlign = "left"; let lx = X; [["#64a5cf", "enzyme"], ["#d9822b", "substrate"], ["#4a7a2a", "product"], ["#1d1d1b", "inhibitor"]].forEach(([c, s]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(lx + 5, 18, 5, 0, 7); ctx.fill(); ctx.fillStyle = "#1d1d1b"; ctx.fillText(s, lx + 15, 22); lx += 92; });
+  const bx = 500, by = Y + H, bh = H - 10; ctx.strokeStyle = "#6b6b68"; ctx.strokeRect(bx, by - bh, 60, bh); const v = r ? r.rate * Math.min(1, t * 2) : 0; ctx.fillStyle = "#4a7a2a"; ctx.fillRect(bx + 1, by - bh * v / 100, 58, bh * v / 100);
+  ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "center"; ctx.fillText("speed", bx + 30, by + 18); if (r && t >= 1) { ctx.font = "600 14px sans-serif"; ctx.fillText(r.rate + "%", bx + 30, by - bh * v / 100 - 6 < 40 ? 22 : by - bh * v / 100 - 6); } ctx.textAlign = "left";
+}
+Kit.run({ id: "b145_lesson14", num: 14, version: 4, stages: [
   { type: "sim", title: "Find each enzyme's conditions", solved: "Every enzyme works best in the place that it comes from. The one in your stomach likes acid, and the one from a hot spring is still going at a temperature that would cook the rest of yours.", tip: "The curves show how well the enzyme works at each temperature and each pH. The number is how well it's working right now, compared to its best.",
     voice: ["If your body got ten degrees hotter, you would die. If it got ten degrees colder, you would probably die too. Why? Because your enzymes would stop working, and they're doing everything in you. Heat unfolds them, and cold slows them down.", "Not every enzyme likes what you like, though. Some of them live in your stomach, and some of them come from bacteria in hot springs. In this part, you control the temperature and the pH. Find where each enzyme works, and then see how easy it is to break one."],
     w: 620, h: 250,
@@ -53,10 +74,21 @@ Kit.run({ id: "b145_lesson14", num: 14, version: 3, stages: [
     voice: ["If a word ends in -ase, it's an enzyme, and the front of the word usually tells you what it does. That's a gift. It means that you don't have to memorize a thousand enzymes. You only need to know a few kinds, and then you can read the rest.", "For each card, decide what kind of enzyme is doing the job."],
     bins: ["Hydrolase", "Kinase", "Oxidoreductase", "Ligase", "Isomerase"],
     items: [["Breaks a bond by adding water", 0], ["Splits starch into sugars", 0, "bread-loaf"], ["Adds a phosphate from ATP to a target", 1], ["Phosphofructokinase puts a phosphate on fructose", 1], ["Moves electrons between molecules", 2], ["Pyruvate dehydrogenase pulls hydrogens (and their electrons) off of pyruvate", 2], ["Joins two molecules using ATP", 3], ["DNA ligase seals the backbone", 3, "dna"], ["Rearranges a molecule into an isomer", 4], ["Turns glucose 6-phosphate into fructose 6-phosphate", 4]] },
-  { type: "classify", title: "Three ways to stop an enzyme", solved: "The first two can be undone, because the inhibitor eventually falls off. The third one can't. After you take aspirin, the cell has to make a new enzyme.", tip: "The active site is the pocket where the enzyme does its work. A competitive inhibitor gets in the way there. An allosteric inhibitor sticks somewhere else. An irreversible inhibitor never comes off.",
-    voice: ["Medicines, venoms and poisons are all doing the same thing. They're messing with your enzymes. The only questions are which enzyme, and how much.", "There are three ways to stop one. You can plug up the pocket where it works. You can stick to it somewhere else and bend it out of shape. Or you can stick to it and never let go. For each card, decide which one is going on."],
-    bins: ["Competitive", "Allosteric", "Irreversible"],
-    items: [["It looks like the real thing, so it gets into the active site", 0], ["A blood pressure drug that is shaped like what the enzyme normally grabs", 0], ["It sticks to the side of the enzyme, and the pocket changes shape", 1], ["The end product of a pathway sticks to the side of the first enzyme and slows it down", 1], ["When there's plenty of ATP, it sticks to a spot on PFK that isn't the active site", 1], ["Nerve gas bonds to an enzyme in your nerves for good", 2], ["Penicillin bonds to a bacterial enzyme and never lets go", 2, "e-coli"], ["Aspirin leaves a piece of itself stuck in the enzyme for good", 2]] },
+  { type: "lab", title: "Three ways to stop an enzyme", solved: "The first two can be undone, because the inhibitor eventually falls off. The third one can't. After you take aspirin, the cell has to make a new enzyme.", tip: "The enzyme turns the orange substrate into the green product. The bar shows how fast it's working, compared to its best. If you wash the tube, anything that isn't stuck to the enzyme for good gets rinsed away, and then you add fresh substrate.",
+    voice: ["Medicines, venoms and poisons are all doing the same thing. They're messing with your enzymes. The only questions are which enzyme, and how much.", "There are three ways to stop one. You can plug up the pocket where it works, which is called the active site. You can stick to it somewhere else and bend it out of shape. Or you can stick to it and never let go. You have three mystery inhibitors, A, B and C. In this part, you test them and figure out which one is which."],
+    w: 620, h: 270, go: "Run the tube", ms: 1800, task: "Figure out how each inhibitor works", askTitle: "What do your tubes show?", askTip: "Run a tube with no inhibitor first, so that you know what normal looks like.",
+    setup: [{ id: "inh", label: "Inhibitor", type: "select", val: "0", opts: [["0", "none"], ["A", "inhibitor A"], ["B", "inhibitor B"], ["C", "inhibitor C"]] }, { id: "sub", label: "Substrate", type: "select", val: "little", opts: [["little", "a little"], ["lots", "a lot"]] }, { id: "wash", label: "Wash the tube before you measure", type: "check", val: false }],
+    run: tube, draw: drawTube,
+    cols: [["Inhibitor", S => S.inh === "0" ? "none" : S.inh], ["Substrate", S => S.sub === "lots" ? "a lot" : "a little"], ["Washed", S => S.wash ? "yes" : "no"], ["Speed", (S, r) => r.rate + "%"], ["Normal speed", S => NORM(S) + "%"]],
+    steps: [
+      { say: "Find a tube that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "You can beat inhibitor A by adding a lot of substrate", done: "A lot of substrate gets the enzyme past A.", test: S => S.inh !== "A" ? "Inhibitor A isn't in that tube." : S.wash ? "You washed A out of that tube, so you can't tell what the substrate did." : S.sub !== "lots" ? "There's only a little substrate in that tube." : true },
+        { text: "Adding a lot of substrate doesn't beat inhibitor B", done: "B still slows the enzyme down, no matter how much substrate there is.", test: S => S.inh !== "B" ? "Inhibitor B isn't in that tube." : S.wash ? "You washed B out of that tube." : S.sub !== "lots" ? "There's only a little substrate in that tube." : true },
+        { text: "Inhibitor B comes off, and the enzyme is fine", done: "Once B is rinsed away, the enzyme goes back to normal.", test: S => S.inh !== "B" ? "Inhibitor B isn't in that tube." : !S.wash ? "B is still in that tube. How would you get it out?" : true },
+        { text: "Inhibitor C never comes off", done: "You can rinse the tube, and the enzyme is still stuck.", test: S => S.inh !== "C" ? "Inhibitor C isn't in that tube." : !S.wash ? "C is still floating around in that tube. How would you get rid of it?" : true }] },
+      { q: "Why would a lot of substrate beat inhibitor A?", ok: "They both want the same pocket, and the substrate wins if there's more of it", no: ["The substrate breaks A apart", "The substrate turns into more enzyme", "A only works when it's cold"], why: "This is a competitive inhibitor. Some blood pressure drugs work this way. They're shaped like what the enzyme normally grabs." },
+      { q: "Inhibitor B never goes into the pocket. How could it slow the enzyme down?", ok: "It sticks somewhere else, and the pocket changes shape", no: ["It eats the substrate", "It uses up the enzyme's ATP", "It turns the reaction around"], why: "This is an allosteric inhibitor. Your cells do this on purpose. The end product of a pathway will stick to the side of the first enzyme and slow it down." },
+      { q: "Aspirin leaves a piece of itself stuck in its enzyme for good. Which one of yours is it like?", ok: "C", no: ["A", "B"], why: "This is an irreversible inhibitor. Penicillin does it to an enzyme that bacteria need, and nerve gas does it to one in your nerves." }] },
   { type: "pick", title: "Why isn't your desk on fire?", solved: "Enzymes don't make impossible things happen. They take something that would have happened anyway, and they make it happen fast enough to keep you alive.", tip: "One question at a time. When you miss one, you can try again.",
     voice: ["Wood burns, and it gives off a lot of energy when it does. So why doesn't your desk catch fire on its own? It has to get over a hill first. A match gives it enough of a push to get started. Your cells can't use a match, so they use enzymes, and an enzyme makes the hill shorter.", "These questions are about that hill, and about the electrons that get moved around once a reaction gets going."],
     qs: [

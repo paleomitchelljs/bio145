@@ -110,7 +110,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p><p>If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer.</p><p>There are also a few cards from earlier lessons. You only have to get those right once.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -128,6 +128,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 /* bits: A 0-2, B 3-5, C 6+ */
@@ -287,6 +288,7 @@ C_BANK.push("antiparallel", "dimer", "nucleotide excision repair", "transition",
 let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(6 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
+C_CARDS.push(...Review.cards(28, C_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ before: "stageC", off: 6 + C_CARDS.length, prev: "B", next: "F", stages: [
   { key: "X1", label: "C", type: "classify", title: "Damage and repair", tip: "Base excision repair cuts out one bad base. Nucleotide excision repair cuts out a whole stretch of DNA, when there's a bulge in it. Mismatch repair fixes a wrong letter that was put in during copying.",
     voice: ["Does DNA polymerase know what an adenine is? It doesn't. It doesn't have eyes, or a brain. It just makes it easier for the right pair to stick together, and every so often a wrong one gets in anyway. On top of that, sunlight and chemicals are breaking your DNA all day long.", "So your cells have repair crews, and they all work in different ways. For each kind of damage, decide which crew gets the call."],
@@ -312,7 +314,7 @@ const KX = Kit.extra({ before: "stageC", off: 6 + C_CARDS.length, prev: "B", nex
       { q: "Nobody fixed that G and T, and the cell copied its DNA again. Now what?", ok: "One of the new cells has a new allele, and it's permanent", no: ["The next round of copying fixes it", "It stays as a G across from a T forever", "That piece of DNA gets deleted"], why: "Each old strand got a partner that matches it, so nothing looks wrong anymore." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson28", version: 3, stages: KEYS, required: "C", bits: 6 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson28", version: 4, stages: KEYS, required: "C", bits: 6 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); if (s === "B") B_paintSpin(); },
   onReveal: () => { AX.solved.fill(true); [0, 1, 2].forEach(i => AX.kept[i] = true); BX.solved.fill(true); BX.spun = true; A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "3 of 3"); Lesson.tick("B", "rounds", true, "3 of 3"); } });
 window.addEventListener("resize", () => { A_paintModel(); B_paintSpin(); });

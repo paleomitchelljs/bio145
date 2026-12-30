@@ -108,7 +108,7 @@
 <section class="stage stage-locked" id="stageC">
   <h2 class="stage-h">E</h2>
   <div class="lock-banner">Finish Stage D to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p><p>If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer.</p><p>There are also a few cards from earlier lessons. You only have to get those right once.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
     <div class="col">
@@ -126,6 +126,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/cross.js"></script>
 <script>
@@ -255,6 +256,7 @@ C_BANK.push("1/4", "1:1", "carrier", "MC1R", "2");
 let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(10 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
+C_CARDS.push(...Review.cards(25, C_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", next: "E", stages: [
   { key: "X1", label: "C", type: "classify", title: "Count like Mendel", pic: ["flower", "flower"], tip: "Each card is one offspring, and it shows you the two copies it got. A plant with at least one working P makes purple pigment.",
     voice: ["Mendel bred thousands of pea plants and counted them. When he crossed two plants that were carrying both versions, he kept getting about three purple ones for every white one. But it was never exactly three.", "Here are forty of them. Decide what color each one will be, and watch what happens to the counts as you go."],
@@ -275,7 +277,7 @@ const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", ne
       { q: "Which one of Mendel's ideas is wrong the most often?", ok: "One version hides the other", no: ["You get one copy from each parent", "Your two copies go into different sperm or eggs", "Genes on different chromosomes don't affect each other"], why: "Pink snapdragons are a good example. Most traits aren't all or nothing." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson25", version: 4, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson25", version: 5, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => KX.resize());

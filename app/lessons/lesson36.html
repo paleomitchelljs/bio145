@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/code.js"></script>
 <script>
@@ -60,7 +61,7 @@ function drawArray(ctx, w, h) {
 const FIRST = "Cas9 never cut that gene.";
 /* Lecture 36 order (2026 recording): the omics ladder, why proteins are hard, dimension reduction, CRISPR arrays, bacterial
    immunity, the tool and its two repairs, the sickle-cell therapy. */
-Kit.run({ pics: { "Genomics": "dna", "Epigenomics": "nucleosome", "Transcriptomics": "pre-mrna", "Proteomics": "protein", "Metabolomics": "mass-spectrometer" }, id: "b145_lesson36", num: 36, version: 5, stages: [
+Kit.run({ pics: { "Genomics": "dna", "Epigenomics": "nucleosome", "Transcriptomics": "pre-mrna", "Proteomics": "protein", "Metabolomics": "mass-spectrometer" }, id: "b145_lesson36", num: 36, version: 6, stages: [
   { type: "classify", title: "Name the -ome", solved: "The closer you get to what a cell is actually doing, the harder it is to measure. DNA is easy, and proteins are hard.", tip: "The genome is the DNA. The epigenome is the tags on it. The transcriptome is the RNA, the proteome is the proteins, and the metabolome is the small molecules, like sugars.",
     voice: ["Your genome is the same today as it was yesterday. But yesterday you might have been hungry, or sick, or stressed out, and your cells were doing completely different things. If you want to know what's happening right now, you have to look at something that changes.", "Biologists stick -ome on the end of a word when they mean all of it at once. For each card, decide what somebody is trying to measure."],
     bins: ["Genomics", "Epigenomics", "Transcriptomics", "Proteomics", "Metabolomics"],

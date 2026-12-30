@@ -23,10 +23,28 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-Kit.run({ pics: { "Leaf": "leaf", "Mesophyll cell": "plant-cell", "Chloroplast": "chloroplast" }, id: "b145_lesson18", num: 18, version: 4, stages: [
+/* Algae in a sealed flask. Normal oxygen is oxygen-16 and the heavy kind is oxygen-18, so O₂ weighs 32 or 36. This is the 1941 experiment of
+   Ruben, Randall, Kamen and Hyde: the O₂ matches the water. How much O₂ each color gives is relative and invented (Engelmann's pattern). */
+const GLOW = { white: 100, red: 80, blue: 85, green: 8, dark: 0 }, LAMP = { white: "#fff3b0", red: "#e2574c", blue: "#4b74d6", green: "#5fb04a", dark: "#3a3a3a" };
+const flask = S => ({ o2: GLOW[S.light], wt: S.heavy === "water" ? 36 : 32 });
+function drawFlask(ctx, w, h, S, r, t) {
+  const tx = (s, x, y, a, f) => { ctx.textAlign = a || "left"; ctx.font = f || "13px sans-serif"; ctx.fillStyle = "#1d1d1b"; ctx.fillText(s, x, y); };
+  ctx.fillStyle = LAMP[S.light]; ctx.globalAlpha = .45; ctx.beginPath(); ctx.moveTo(60, 60); ctx.lineTo(398, 60); ctx.lineTo(398, 248); ctx.lineTo(60, 90); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(50, 72, 22, 0, 7); ctx.fillStyle = LAMP[S.light]; ctx.fill(); ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; ctx.stroke(); tx(S.light === "dark" ? "no light" : S.light + " light", 50, 116, "center");
+  const x = 190, y = 40, W = 210, H = 210, top = y + 62; ctx.fillStyle = "#d3e6f3"; ctx.fillRect(x, top, W, H - 62); ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 3; ctx.strokeRect(x, y, W, H);
+  for (let i = 0; i < 16; i++) { ctx.beginPath(); ctx.ellipse(x + 22 + (i * 53) % (W - 44), top + 50 + (i * 37) % 86, 11, 7, i, 0, 7); ctx.fillStyle = "#7fb069"; ctx.fill(); ctx.strokeStyle = "#3e6b22"; ctx.lineWidth = 1.5; ctx.stroke(); }
+  const O = (a, b, hv, R) => { ctx.beginPath(); ctx.arc(a, b, R, 0, 7); ctx.fillStyle = hv ? "#7a1f2b" : "#e88a7d"; ctx.fill(); }, dot = (a, b, c, R) => { ctx.beginPath(); ctx.arc(a, b, R, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1; ctx.stroke(); };
+  for (let i = 0; i < 6; i++) { const a = x + 24 + i * 32, b = top + 22 + (i % 2) * 14; dot(a - 7, b + 6, "#fff", 4); dot(a + 7, b + 6, "#fff", 4); O(a, b, S.heavy === "water", 6.5); }
+  for (let i = 0; i < 3; i++) { const a = x + 34 + i * 26, b = y + 18 + (i % 2) * 20; O(a - 9, b, S.heavy === "co2", 6); O(a + 9, b, S.heavy === "co2", 6); dot(a, b, "#4a4a4a", 5.5); }
+  if (r) { const n = Math.round(r.o2 / 10 * t); for (let i = 0; i < n; i++) { const a = x + 122 + (i % 4) * 24, b = y + 14 + Math.floor(i / 4) * 17; O(a - 5, b, r.wt === 36, 5.5); O(a + 5, b, r.wt === 36, 5.5); } }
+  let ly = 66; const key = (f, s) => { f(436, ly); tx(s, 458, ly + 4); ly += 30; };
+  key((a, b) => { dot(a - 6, b + 5, "#fff", 4); dot(a + 6, b + 5, "#fff", 4); O(a, b, S.heavy === "water", 6.5); }, "water"); key((a, b) => { O(a - 9, b, S.heavy === "co2", 6); O(a + 9, b, S.heavy === "co2", 6); dot(a, b, "#4a4a4a", 5.5); }, "CO₂"); key((a, b) => O(a, b, false, 7), "normal oxygen atom"); key((a, b) => O(a, b, true, 7), "heavy oxygen atom");
+  if (r && t >= 1) tx(r.o2 ? "The O₂ weighs " + r.wt + "." : "No O₂ came off.", 436, 212, "left", "600 14px sans-serif"); ctx.textAlign = "left";
+}
+Kit.run({ pics: { "Leaf": "leaf", "Mesophyll cell": "plant-cell", "Chloroplast": "chloroplast" }, id: "b145_lesson18", num: 18, version: 5, stages: [
   { type: "order", title: "Zoom in", solved: "The membranes inside of a chloroplast are folded into stacks, just like the ones inside of a mitochondrion are folded. It's the same reason, too. More membrane means more room for the machinery.", tip: "Each of these is inside of the one before it. The biggest goes at the top, in slot 1.",
     voice: ["You're going to start with a leaf and keep zooming in until you get to one molecule. A leaf is made like a sandwich, with a waxy layer on the top and the bottom and a filling of cells in the middle. The filling is where all the work gets done.", "Put these in order, from the biggest to the smallest."],
     items: ["Leaf", "Mesophyll cell", "Chloroplast", "Granum (a stack)", "Thylakoid membrane", "Chlorophyll molecule"] },
@@ -42,18 +60,21 @@ Kit.run({ pics: { "Leaf": "leaf", "Mesophyll cell": "plant-cell", "Chloroplast":
     solved: "Up, down, up, down. If you draw it sideways, it looks like a Z, so people call it the Z-scheme. Light does all of the lifting.",
     bins: ["Going up", "Coming down"],
     items: [["Light hits photosystem II", 0], ["Light hits photosystem I", 0], ["Water gives up an electron to photosystem II", 1], ["A carrier takes the electron to the next complex, and protons get pumped", 1], ["A carrier takes the electron over to photosystem I", 1], ["A carrier hands the electron to NADP⁺", 1]] },
-  { type: "pick", title: "Where does the oxygen come from?", solved: "The oxygen that you're breathing right now came out of water. A plant tore it apart to get at the electrons, and the oxygen was the part it didn't need.", tip: "One question at a time. When you miss one, you can try again.",
-    voice: ["Photosynthesis is respiration run backwards. Respiration takes sugar and oxygen and gives you CO₂ and water. Photosynthesis takes CO₂ and water and gives you sugar and oxygen. The plant even uses the same kind of machinery, with a chain, a pile of protons, and an ATP synthase.", "And remember that plants do both. They have mitochondria too. These questions are about how the light part works."],
-    qs: [
-      { q: "Where does the oxygen that plants give off come from?", ok: "Water", no: ["The CO₂ they take in", "The sugar they make", "Chlorophyll"], why: "The plant splits water to get at the electrons. The oxygen is left over." },
+  { type: "lab", title: "Where does the oxygen come from?", solved: "The oxygen that you're breathing right now came out of water. A plant tore it apart to get at the electrons, and the oxygen was the part it didn't need.", tip: "The green blobs are algae in a sealed flask. Some oxygen atoms are a little heavier than others, but they do all of the same chemistry, so you can use them to keep track of where the oxygen goes. Normal O₂ weighs 32, and O₂ made out of two heavy atoms weighs 36.",
+    voice: ["Photosynthesis is respiration run backwards. Respiration takes sugar and oxygen and gives you CO₂ and water. Photosynthesis takes CO₂ and water and gives you sugar and oxygen. The plant even uses the same kind of machinery, with a chain, a pile of protons, and an ATP synthase.", "There's oxygen in CO₂, and there's oxygen in water. So which one does the O₂ come from? For a long time, almost everybody guessed wrong. In this part, you get some algae, a lamp, and some heavy oxygen, and you find out."],
+    w: 620, h: 270, go: "Turn on the lamp", ms: 1800, task: "Trace the oxygen", askTitle: "What do your flasks show?",
+    setup: [{ id: "heavy", label: "Put the heavy oxygen in", type: "select", val: "none", opts: [["none", "nothing"], ["water", "the water"], ["co2", "the CO₂"]] }, { id: "light", label: "Light", type: "select", val: "white", opts: [["white", "white"], ["red", "red"], ["green", "green"], ["blue", "blue"], ["dark", "none"]] }],
+    run: flask, draw: drawFlask,
+    cols: [["Heavy oxygen in", S => ({ none: "nothing", water: "the water", co2: "the CO₂" })[S.heavy]], ["Light", S => S.light === "dark" ? "none" : S.light], ["O₂ made, relative", (S, r) => r.o2], ["O₂ weighs", (S, r) => r.o2 ? r.wt : "–"]],
+    steps: [
+      { say: "Find a flask that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "The O₂ doesn't come from the CO₂", done: "The CO₂ was heavy, and the O₂ wasn't.", test: (S, r) => !r.o2 ? "That flask didn't make any O₂." : S.heavy !== "co2" ? "The CO₂ was normal in that flask, so you can't tell where its oxygen went." : true },
+        { text: "The O₂ comes from the water", done: "When the water was heavy, the O₂ was heavy too.", test: (S, r) => !r.o2 ? "That flask didn't make any O₂." : S.heavy !== "water" ? "The water was normal in that flask, so you can't tell where its oxygen went." : true },
+        { text: "Algae can't do much with green light", done: "In green light, hardly any O₂ came off.", test: S => S.light === "dark" ? "There wasn't any light on that flask." : S.light !== "green" ? "That flask wasn't in green light." : true }] },
+      { q: "So why do plants look green?", ok: "Green light bounces off of them", no: ["Chlorophyll soaks up green light the best", "Plants need green light the most", "Chlorophyll glows green"], why: "The colors that a plant uses are the ones that you don't see. In the 1880s, Engelmann shined a rainbow on some alga and added bacteria that swim toward oxygen. They all piled up in the red and the blue." },
       { q: "The light reactions make ATP and one other thing that the plant needs to build sugar. What is it?", ok: "NADPH", no: ["NADH", "O₂", "Glucose"], why: "ATP brings the energy, and NADPH brings the electrons and the hydrogens." },
-      { q: "Why do plants look green?", ok: "Green light bounces off of them", no: ["Chlorophyll soaks up green light the best", "Plants need green light the most", "Chlorophyll glows green"], why: "The colors that a plant uses are the ones that you don't see." },
       { q: "There are hundreds of chlorophylls around each reaction center. What are they for?", ok: "They catch light and pass the energy to the middle", no: ["They make the ATP", "They split the water", "They build the sugar"], why: "They work like a satellite dish. If they didn't pass the energy along, it would be lost as a red glow." },
-      { q: "In the 1880s, Engelmann shined a rainbow on a strand of alga and added bacteria that swim toward oxygen. Where did the bacteria end up?", ok: "In the red light and the blue light", no: ["In the green light", "Spread out evenly", "Away from the light"], why: "The alga only made oxygen where it was soaking up light, and the bacteria showed him where that was." },
-      { q: "If you write photosynthesis out as a reaction, what does it look like?", ok: "Respiration running backwards", no: ["Respiration running faster", "Fermentation with light", "Water turning into sugar"], why: "CO₂ and water turn into sugar and oxygen. It's a fire running in reverse, and light pays for it." },
-      { q: "Chlorophyll a and chlorophyll b like slightly different colors. Why have both?", ok: "Together, they catch more of the light", no: ["They cancel out the green", "They make different sugars", "One of them works at night"], why: "One of them picks up some of the light that the other one misses." },
-      { q: "Where do the protons pile up?", ok: "Inside the thylakoid", no: ["In the stroma", "In the cytoplasm", "Outside of the cell"], why: "It's a tiny space, so it doesn't take very many protons to fill it up. They come back out through ATP synthase." },
-      { q: "Which of these is true of chloroplasts and mitochondria?", ok: "They both have two membranes, their own DNA, and ATP synthase", no: ["They both have photosystems", "Neither one has DNA", "Plants only have one of them"], why: "They both used to be bacteria." }] },
+      { q: "Where do the protons pile up?", ok: "Inside the thylakoid", no: ["In the stroma", "In the cytoplasm", "Outside of the cell"], why: "It's a tiny space, so it doesn't take very many protons to fill it up. They come back out through ATP synthase." }] },
   { type: "drill", title: "Cards",
     bank: ["mesophyll", "palisade", "stomata", "guard cell", "chloroplast", "stroma", "thylakoid", "granum", "lumen", "photosystem II", "photosystem I", "P680", "P700", "antenna complex", "plastoquinone", "NADPH", "photolysis", "ATP synthase", "oxygen", "water"],
     cards: [

@@ -57,7 +57,7 @@
 <section class="stage stage-locked" id="stageB">
   <h2 class="stage-h">D</h2>
   <div class="lock-banner">Finish Stage C to unlock this section.</div>
-  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div></div>
+  <div class="panel stage-intro"><div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p><p>If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer.</p><p>There are also a few cards from earlier lessons. You only have to get those right once.</p></div></div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="B_drill"></div></div></div>
     <div class="col">
@@ -75,6 +75,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/atoms.js"></script>
 <script>
@@ -260,6 +261,7 @@ function drawBase(name) {
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   };
 }
+B_CARDS.push(...Review.cards(6, B_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ before: "stageB", off: 6 + B_CARDS.length, prev: "A", next: "D", stages: [
   { key: "X1", label: "B", type: "classify", title: "One ring or two", tip: "Purines have two rings, and pyrimidines have one. Count the rings in the drawing. An N is a nitrogen, and a corner with no letter is a carbon.",
     voice: ["DNA has four bases, and RNA swaps one of them for a different one. That makes five main ones, and they come in two sizes: big ones called purines, and small ones called pyrimidines. Look at the drawing on each card and decide which one it is. I threw in a couple of extras.", "A student once gave me a good way to remember which name is which. Pyrimidines are CUT PY. A pie that you cut is one circle, not two."],
@@ -277,7 +279,7 @@ const KX = Kit.extra({ before: "stageB", off: 6 + B_CARDS.length, prev: "A", nex
       { q: "ATP pays for reactions, and cyclic AMP carries signals. What kind of molecule are they?", ok: "Nucleotides", no: ["Amino acids", "Lipids", "Polysaccharides"], why: "They're both an adenine with a sugar and phosphate on it. The A in both names is adenosine." }] }
 ] });
 const KEYS = ["A"].concat(KX.keys, ["B"]);
-Lesson.init({ id: "b145_lesson6", version: 2, stages: KEYS, required: "B", bits: 6 + B_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson6", version: 3, stages: KEYS, required: "B", bits: 6 + B_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "B") B_start(); },
   onReveal: () => { AX.solved.fill(true); A_open(0); B_start(); B_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "6 of 6"); } });
 window.addEventListener("resize", A_paint);

@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -40,7 +41,7 @@ function cellDraw(ctx, w, h, ph) {
   if (ph === 4) { ctx.fillStyle = "#f4d3d7"; [cx - W / 4, cx + W / 4].forEach(x => { ctx.beginPath(); ctx.arc(x, cy, 15, 0, 7); ctx.fill(); }); }
   ctx.lineWidth = 1;
 }
-Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of histones": "nucleosome", "A chromosome that is packed and ready to divide": "chromosome" }, id: "b145_lesson21", num: 21, version: 3, stages: [
+Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of histones": "nucleosome", "A chromosome that is packed and ready to divide": "chromosome" }, id: "b145_lesson21", num: 21, version: 4, stages: [
   { type: "order", title: "Pack it", solved: "The spools are proteins called histones. Packing also works as a switch, because a gene that is wound up tight can't be read.", tip: "Start with plain DNA at the top. Each step after that is packed tighter than the last one.",
     voice: ["Every cell in your body has about two meters of DNA in it. If you pulled it out straight, it would be longer than I am tall. So how do you fit that into something you can't even see? You wrap it around spools, and then you coil that up, and then you fold the coils.", "Put the steps in order, from loose DNA to a chromosome that is ready for the cell to divide."],
     items: ["A plain double helix", "DNA wrapped around a spool of histones", "A row of spools, like beads on a string", "The beads coil up and fold into loops", "A chromosome that is packed and ready to divide"] },

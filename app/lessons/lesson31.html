@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/code.js"></script>
 <script>
@@ -37,7 +38,7 @@ function antiQ() {
   while (no.length < 3) { const r = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); if (r !== c && !no.includes(r)) no.push(r); }
   return { q: "A tRNA's anticodon reads <b class='mono'>3′-" + a + "-5′</b>. Which mRNA codon (5′ to 3′) does it pair with?", ok: c, no, why: c + " codes for " + Code.FULL[Code.aa(c)] + ", so this tRNA always carries it, in a bacterium and in you." };
 }
-Kit.run({ pics: { "Prokaryote": "e-coli", "Eukaryote": "stem-cell", "tRNA": "trna", "rRNA": "ribosome", "mRNA": "pre-mrna", "5′ cap": "mrna-5-cap", "Poly-A tail": "poly-a-tail", "Free ribosome": "ribosome", "Rough ER": "rough-er" }, id: "b145_lesson31", num: 31, version: 3, stages: [
+Kit.run({ pics: { "Prokaryote": "e-coli", "Eukaryote": "stem-cell", "tRNA": "trna", "rRNA": "ribosome", "mRNA": "pre-mrna", "5′ cap": "mrna-5-cap", "Poly-A tail": "poly-a-tail", "Free ribosome": "ribosome", "Rough ER": "rough-er" }, id: "b145_lesson31", num: 31, version: 4, stages: [
   { type: "pick", title: "Pair the anticodon", pic: "trna", solved: "The tRNA is the part that actually knows the code. It's the only thing in the cell that touches both the codon and the amino acid.",
     tip: "A pairs with U, and G pairs with C. The anticodon is written backwards, from 3′ to 5′, so that each letter is right under the one it pairs with. The questions are different every time.",
     voice: ["A tRNA has three letters on one end and an amino acid on the other end. The three letters are called the anticodon, and they pair with a codon on the mRNA. That's how the ribosome knows which amino acid goes next.", "If you know one of them, you can work out the other one."],

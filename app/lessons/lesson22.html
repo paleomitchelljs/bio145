@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -59,7 +60,7 @@ function spindle(ctx, w, h, t) {
   ctx.fillStyle = "#1d1d1b"; ctx.beginPath(); ctx.arc(pole, 60, 8, 0, 7); ctx.fill(); ctx.fillRect(k, 45, 10, 30);
   ctx.font = "12px sans-serif"; ctx.fillText("pole", pole - 12, 95); ctx.fillText("chromosome", k - 20, 95); ctx.fillText(t ? "later in anaphase" : "just after bleaching (gap = bleached band)", 10, 115);
 }
-Kit.run({ pics: { "Animals and fungi": "stem-cell", "Plants": "plant-cell", "Prokaryotes": "e-coli" }, id: "b145_lesson22", num: 22, version: 4, stages: [
+Kit.run({ pics: { "Animals and fungi": "stem-cell", "Plants": "plant-cell", "Prokaryotes": "e-coli" }, id: "b145_lesson22", num: 22, version: 5, stages: [
   { type: "lab", title: "Will it divide?", tip: "The cell goes around the circle, starting in G1. The two red bars are checkpoints, where the cell stops if something isn't right. If it makes it all the way around, it divides.",
     voice: ["A big part of being you is that most of your cells aren't dividing. If one of them started making as many copies of itself as it could, that would be great for the cell and terrible for you. So a cell doesn't divide unless it gets the go-ahead. It has to be told to, its DNA has to be in good shape, and its chromosomes have to be hooked up properly.",
       "In this part, you control all of that. First, find out what a healthy cell does when something is wrong. After that, you'll get to break some of its genes, and see how many it takes before nothing can stop it."],

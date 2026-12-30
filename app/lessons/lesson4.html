@@ -102,7 +102,7 @@
   <h2 class="stage-h">F</h2>
   <div class="lock-banner">Finish Stage E to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p></div>
+    <div class="voice"><p>For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.</p><p>If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer.</p><p>There are also a few cards from earlier lessons. You only have to get those right once.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col"><div class="panel"><h3>Card</h3><div id="C_drill"></div></div></div>
@@ -125,6 +125,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/atoms.js"></script>
 <script>
@@ -448,6 +449,7 @@ function C_start() {
     onFirst: (i, ok) => Lesson.record(14 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") });
 }
 
+C_CARDS.push(...Review.cards(4, C_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ pics: { "Starch": "potato", "Glycogen": "liver", "Cellulose": "tree", "Chitin": "beetle", "Phospholipid": "lipid-bilayer" }, before: "stageC", off: 14 + C_CARDS.length, prev: "B", next: "F", stages: [
   { key: "X1", label: "C", type: "classify", title: "Four big sugars", solved: "Starch and glycogen store energy, in plants and in animals. Cellulose and chitin hold things up. If you've ever found the shell that a cicada left behind, that was chitin.", tip: "All four of these are long chains of sugars. Each card describes one of them. (Book, chapter 3.)",
     voice: ["Starch is delicious. It's what makes pasta taste good, and it's what makes sticky rice sticky. Cellulose is the rest of the plant, the part you can't digest. The funny thing is that they're both made of nothing but glucose. The only difference is which way the glucose is turned when it gets hooked on.", "Animals have their own versions. We store sugar in one form, and insects and crabs build skeletons out of another. For each card, decide which of the four it's describing."],
@@ -470,7 +472,7 @@ const KX = Kit.extra({ pics: { "Starch": "potato", "Glycogen": "liver", "Cellulo
     items: [["Butter, which is solid on the counter", 0, "cheese-wedge"], ["Lard", 0], ["Its tails are straight", 0], ["Olive oil, which is a liquid on the counter", 1], ["Fish oil", 1, "salmon"], ["Its tails have double bonds that bend them", 1], ["One end likes water and the other end doesn't", 2], ["Put it in water and it makes a membrane by itself", 2], ["Works like soap or detergent", 2], ["Carries fat and cholesterol through your blood", 3]] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson4", version: 4, stages: KEYS, required: "C", bits: 14 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson4", version: 5, stages: KEYS, required: "C", bits: 14 + C_CARDS.length + KX.bits,
   onOpen: s => { if (s === "C") C_start(); if (s === "B") B_paint(); KX.open(s); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish);
     Lesson.tick("A", "rounds", true, "8 of 8"); Lesson.tick("B", "rounds", true, "6 of 6"); } });

@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script src="../assets/code.js"></script>
 <script>
@@ -53,7 +54,7 @@ const mutQ = () => {
   }
   return { q: "One change to the gene. Before:" + frameHtml(frame.join("")) + "After:" + frameHtml(after) + "This mutation is…", a: kind };
 };
-Kit.run({ id: "b145_lesson32", num: 32, version: 4, stages: [
+Kit.run({ id: "b145_lesson32", num: 32, version: 5, stages: [
   { type: "sim", title: "Build a backbone", tip: "The body grows from left to right. Every time the clock ticks, the cells that just settled become one segment. The clock is an mRNA that turns off its own gene. When the mRNA falls apart, the gene turns back on. So if the mRNA falls apart faster, the clock ticks faster.",
     solved: "A snake doesn't have any special snake genes for this. Its message just falls apart a lot faster, so it fits in a lot more ticks before it stops growing.",
     voice: ["You start out as a blob of cells, and you need to end up with 33 vertebrae. Your cells can't count, and nobody is in charge. So how do they know when to stop?", "They use a clock. A message gets made and falls apart over and over, and every time it does, the growing tail leaves one more segment behind. In this part, you control the clock and the tail. Snakes and frogs use the same genes that we do. See if you can build one of each."],

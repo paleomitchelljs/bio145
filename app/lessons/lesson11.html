@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -36,14 +37,43 @@ const pump = S => {
   const ghk = 61.5 * Math.log10((pK * 5 + pNa * 145) / (pK * kIn + pNa * naIn)), vm = ghk + (S.atp ? -3 : 0);
   return { naIn, kIn, vm };
 };
-Kit.run({ id: "b145_lesson11", num: 11, version: 4, stages: [
-  { type: "pick", title: "Too much stuff in the cell", solved: "Water moves toward the side with more stuff dissolved in it. A cell that brings something in can get into trouble unless it sends something else out.", tip: "<i>Hypo</i> means low and <i>hyper</i> means high. They tell you how much is dissolved in the water outside of the cell, compared to the inside.",
-    voice: ["What's a hypothesis? A thesis is an idea, and <i>hypo</i> means low, so a hypothesis is a low idea. It's a guess. Whenever you see hypo, think low. A hypotonic solution doesn't have much dissolved in it.", "Your cells are packed full of dissolved stuff, and water is always trying to get in and even things out. So every time a cell brings something in, it has to think about water too. These questions are about how cells deal with that."],
-    qs: [
-      { q: "You drop a red blood cell into pure water. What kind of solution is that, and what happens to the cell?", ok: "Hypotonic, and the cell swells", no: ["Hypertonic, and the cell swells", "Isotonic, and the cell swells", "Hypotonic, and the cell shrinks"], why: "There's more dissolved inside of the cell, so the water goes in. The cell might even pop." },
-      { q: "You put a plant cell in very salty water. What happens to it?", ok: "It loses water, and the membrane pulls away from the wall", no: ["It bursts", "Nothing, because the wall protects it", "It fills up with water and gets stiffer"], why: "The wall can keep a cell from swelling, but it can't keep it from shrinking. This is called plasmolysis." },
-      { q: "An antiporter sends one thing out every time it brings one thing in. Why is that useful?", ok: "The cell doesn't end up with more dissolved stuff in it", no: ["It makes ATP", "It digests whatever it brings in", "It keeps the water from moving at all"], why: "A symporter brings two things in at once, so the cell has even more water coming in after it." },
-      { q: "Enzymes that work together are often stuck in the same membrane. Why does that make them faster?", ok: "They bump into each other and their targets more often", no: ["Their activation energy drops to zero", "The membrane gives them ATP", "They stop needing a substrate"], why: "That's why the inside of a mitochondrion has so many folds. More membrane means more room for enzymes." },
+/* A cell in water. The inside starts with 300 units of dissolved stuff (about right for an animal cell, in mOsm). Water moves until
+   both sides match, so size = stuff inside / stuff outside. A symporter load of 60 is invented. An animal cell pops above 1.5 times
+   its size (red blood cells pop at roughly that); a wall stops a plant cell at 1.05. */
+const OUT = { pure: 0, same: 300, salty: 600 };
+function soak(S) {
+  const inside = 300 + (S.door === "sym" ? 60 : 0), out = OUT[S.water], want = out ? inside / out : 9, wall = S.cell === "plant";
+  return { size: wall ? Math.min(1.05, want) : Math.min(1.5, want), pop: !wall && want > 1.5, stiff: wall && want > 1.05 };
+}
+function drawSoak(ctx, w, h, S, r, t) {
+  const cx = w / 2, cy = h / 2 - 4, R = 74, out = OUT[S.water], wall = S.cell === "plant", k = r ? 1 + (Math.sqrt(r.size) - 1) * t : 1, burst = r && r.pop && t > .85, inn = 30 + (r && S.door === "sym" ? Math.round(10 * t) : 0);
+  ctx.fillStyle = "#dcebf5"; ctx.fillRect(0, 0, w, h);
+  const box = 1.05 * 2 * R, rr = (x, y, a, b, q) => { ctx.beginPath(); ctx.moveTo(x + q, y); ctx.arcTo(x + a, y, x + a, y + b, q); ctx.arcTo(x + a, y + b, x, y + b, q); ctx.arcTo(x, y + b, x, y, q); ctx.arcTo(x, y, x + a, y, q); ctx.closePath(); };
+  ctx.fillStyle = "#8a6a4a";
+  for (let i = 0, n = 0; n < out / 6 && i < 900; i++) { const x = 6 + (i * 0.6180 % 1) * (w - 12), y = 30 + (i * 0.7549 % 1) * (h - 62); if (Math.hypot(x - cx, y - cy) < 122) continue; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); n++; }
+  if (wall) { rr(cx - box / 2 - 8, cy - box / 2 - 8, box + 16, box + 16, 16); ctx.fillStyle = "#cfe0b8"; ctx.fill(); ctx.strokeStyle = "#3e6b22"; ctx.lineWidth = 6; ctx.stroke(); }
+  if (wall) rr(cx - R * k, cy - R * k, 2 * R * k, 2 * R * k, 14); else { ctx.beginPath(); ctx.arc(cx, cy, R * k, 0, 7); }
+  ctx.fillStyle = wall ? "#eef5e2" : "#f4d3d7"; ctx.fill(); ctx.strokeStyle = wall ? "#7fb069" : "#b23a48"; ctx.lineWidth = 3; if (burst) ctx.setLineDash([16, 14]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = "#8a6a4a"; for (let i = 0; i < inn; i++) { const a = i * 2.4, d = R * k * (burst ? 1.35 : .82) * Math.sqrt((i + .5) / inn); ctx.beginPath(); ctx.arc(cx + d * Math.cos(a), cy + d * Math.sin(a), 3, 0, 7); ctx.fill(); }
+  if (S.door !== "none") { const x = cx + R * k * (wall ? 1 : 1); ctx.fillStyle = "#2f6b8f"; ctx.fillRect(x - 8, cy - 14, 16, 28); ctx.font = "600 12px sans-serif"; ctx.fillStyle = "#1d3a5a"; ctx.textAlign = "left"; ctx.fillText(S.door === "sym" ? "two in" : "one in, one out", x + 14, cy + 4); }
+  if (r && t < 1 && r.size !== 1) { const inw = r.size > 1; ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 3; [0, 1.57, 3.14, 4.71].forEach(a => { const d0 = 120, d1 = 96, a2 = a + .78, x = d => cx + d * Math.cos(a2), y = d => cy + d * Math.sin(a2), tip = inw ? d1 : d0, tail = inw ? d0 : d1, s = inw ? 8 : -8; ctx.beginPath(); ctx.moveTo(x(tail), y(tail)); ctx.lineTo(x(tip), y(tip)); ctx.lineTo(x(tip + s) + 6 * Math.sin(a2), y(tip + s) - 6 * Math.cos(a2)); ctx.moveTo(x(tip), y(tip)); ctx.lineTo(x(tip + s) - 6 * Math.sin(a2), y(tip + s) + 6 * Math.cos(a2)); ctx.stroke(); }); }
+  ctx.font = "13px sans-serif"; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText("brown dots: dissolved stuff", 10, h - 10); ctx.fillText(wall ? "plant cell" : "animal cell", 10, 20);
+  if (r && t >= 1) { ctx.textAlign = "right"; ctx.font = "600 14px sans-serif"; ctx.fillText(r.pop ? "It popped." : "Now " + Math.round(r.size * 100) + "% of the size it was", w - 10, 20); ctx.textAlign = "left"; }
+}
+Kit.run({ id: "b145_lesson11", num: 11, version: 5, stages: [
+  { type: "lab", title: "Too much stuff in the cell", solved: "Water moves toward the side with more stuff dissolved in it. A cell that brings something in can get into trouble unless it sends something else out.", tip: "The brown dots are things dissolved in the water, like salt and sugar. They can't get through the membrane on their own, but the water can. A symporter brings two things into the cell at once. An antiporter sends one thing out every time it brings one thing in.",
+    voice: ["What's a hypothesis? A thesis is an idea, and <i>hypo</i> means low, so a hypothesis is a low idea. It's a guess. Whenever you see hypo, think low. A hypotonic solution doesn't have much dissolved in it, a hypertonic one has a lot, and an isotonic one matches the cell.", "Your cells are packed full of dissolved stuff, and water is always trying to even things out. So every time a cell brings something in, it has to think about water too. In this part, you pick a cell, put it in some water, and see what happens to it."],
+    w: 620, h: 270, go: "Drop it in", ms: 1800, task: "Find out what makes a cell swell or shrink", askTitle: "What happened to your cells?",
+    setup: [{ id: "cell", label: "Cell", type: "select", val: "animal", opts: [["animal", "animal cell"], ["plant", "plant cell (it has a wall)"]] }, { id: "water", label: "Water outside", type: "select", val: "same", opts: [["pure", "pure water"], ["same", "matches the cell"], ["salty", "very salty"]] }, { id: "door", label: "The cell brings food in with", type: "select", val: "none", opts: [["none", "nothing"], ["sym", "a symporter"], ["anti", "an antiporter"]] }],
+    run: soak, draw: drawSoak,
+    cols: [["Cell", S => S.cell], ["Water", S => ({ pure: "pure", same: "matches", salty: "very salty" })[S.water]], ["Bringing food in", S => ({ none: "no", sym: "symporter", anti: "antiporter" })[S.door]], ["Size afterwards", (S, r) => r.pop ? "popped" : Math.round(r.size * 100) + "%" + (r.stiff ? ", stiff" : "")]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "A hypotonic solution can make a cell pop", done: "In a hypotonic solution, water goes in, and an animal cell pops.", test: (S, r) => r.pop ? true : S.water !== "pure" ? "Hypotonic means that there's less dissolved outside than there is inside. That isn't true of that water." : "That cell didn't pop. What's holding it together?" },
+        { text: "A wall doesn't stop a cell from shrinking", done: "The plant cell shrank away from its wall. This is called plasmolysis.", test: (S, r) => S.cell !== "plant" ? "That cell doesn't have a wall." : r.size >= 1 ? "That cell didn't shrink." : true },
+        { text: "Bringing in food can make a cell swell, even when the water matches it", done: "The symporter put more stuff inside of the cell, and the water followed it.", test: (S, r) => S.water !== "same" ? "The water didn't match the cell in that run, so you can't tell which one did it." : r.size <= 1 ? "That cell didn't swell." : S.cell === "plant" ? "It only swelled a little, because the wall stopped it. Try it with a cell that doesn't have one." : true }] },
+      { q: "How can a cell bring food in without swelling up?", ok: "Send something else out at the same time", no: ["Bring the food in faster", "Bring in two kinds of food at once", "Close its channels to ATP"], needs: rows => rows.some(q => q.S.water === "same" && q.S.door === "anti"), wait: "Try the antiporter first, in water that matches the cell.", why: "That's what an antiporter does. One thing comes in and one goes out, so the total stays the same." },
+      { q: "You put a plant cell in pure water. Why didn't it pop?", ok: "The wall pushed back, so no more water could fit", no: ["Water can't get into a plant cell", "It pumped all of the water back out", "It didn't have anything dissolved in it"], needs: rows => rows.some(q => q.S.water === "pure" && q.S.cell === "plant"), wait: "Put a plant cell in pure water first.", why: "That's what keeps a plant standing up. When it runs out of water, it goes soft and wilts." },
       { q: "A nerve releases acetylcholine, and it opens channels on a muscle cell. What did the nerve put into the muscle cell?", ok: "Nothing. It opened a door, and ions came in", no: ["Acetylcholine", "ATP", "A piece of its own membrane"], why: "One cell makes the key, and the other cell has the door." }] },
   { type: "classify", title: "Which way across?", solved: "Going down a gradient is free, whether it's through the membrane or through a protein. Going up a gradient costs energy. The really big things go by bubble.", tip: "Diffusion is free, because things are moving from where there's a lot to where there's a little. Simple means straight through the membrane, and facilitated means through a protein. Active transport goes the other way, so it has to be paid for. Vesicles are for anything too big to fit through a protein.",
     voice: ["If something is small and greasy, it can slip right through a membrane. If it's charged, it can't, and it needs a protein to let it in. If you want to move something from where there's a little to where there's already a lot, you're going to have to pay for it. And if it's huge, you have to wrap it in a bubble.", "For each card, decide how it's getting across."],

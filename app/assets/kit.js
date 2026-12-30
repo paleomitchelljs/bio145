@@ -23,7 +23,8 @@
                         (piece.use, a list of ids) the thing gets made. When a level's things are all made, the student names the
                         level, and they become the next box. `have` pieces come ready-made; `also` heads them as a group of their own.
                         One bit per level named
-       { type: "drill", title, voice, cards: [...], bank: [...] }                         cards as in drill.js
+       { type: "drill", title, voice, cards: [...], bank: [...] }                         cards as in drill.js; Kit.run adds the
+                                                                                         review cards from review.js at the end
      ] });
    voice: one string or an array of them, each a paragraph.
    A classify item written as an object may carry `art`: html (an inline svg) drawn above its text, and `why`: a line shown
@@ -47,7 +48,8 @@ const Kit = (function () {
   const tipH = (t, tip) => tip ? '<span class="info" tabindex="0">' + t + '<span class="tip"><span>' + tip + "</span></span></span>" : t;
   const BC = "../../lectures/img/bc/", bcf = n => { const m = window.Deck && window.Deck.bc && window.Deck.bc[n]; return m ? BC + m.f : null; };
   const icoH = (n, cls) => { const f = bcf(n); return f ? '<img class="' + (cls || "kit-ico") + '" src="' + f + '" alt="" draggable="false">' : ""; };
-  const DRILL_VOICE = "For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.";
+  const DRILL_VOICE = num => ["For this last part, you'll type the answer to each card. When you get a card right twice in a row, it's done. If you miss one, it will come back a few cards later. The word bank shows you how everything is spelled.",
+    "If you don't know a word, look it up in your reading or take a guess. If you're wrong, you'll see the answer."].concat(num > 1 ? ["There are also a few cards from earlier lessons. You only have to get those right once."] : []);
   let LESSON_PICS = {};
   const picOf = (st, t) => (st.pics && st.pics[t]) || LESSON_PICS[t] || null;
   const withPic = (st, t, html) => { const n = picOf(st, t); return (n ? icoH(n) : "") + html; };
@@ -74,7 +76,7 @@ const Kit = (function () {
     const lab = st.label || st.k;
     return '<section class="stage stage-locked" id="stage' + st.k + '"><h2 class="stage-h">' + lab + "</h2>" +
       '<div class="lock-banner">' + (prev ? "Finish Stage " + prev + " to unlock this section." : "Enter your name above to start.") + "</div>" +
-      '<div class="panel stage-intro"><div class="voice">' + [].concat(st.voice || (st.type === "drill" ? DRILL_VOICE : [])).map(v => "<p>" + v + "</p>").join("") + "</div>" +
+      '<div class="panel stage-intro"><div class="voice">' + [].concat(st.voice || (st.type === "drill" ? DRILL_VOICE(num) : [])).map(v => "<p>" + v + "</p>").join("") + "</div>" +
       (st.pic ? '<div class="kit-pics">' + [].concat(st.pic).map(n => icoH(n, "kit-pic")).join("") + "</div>" : "") + "</div>" +
       '<div class="stage-body grid"><div class="col"><div class="panel"><h3>' + tipH(st.title || "", st.tip) + '</h3><div id="' + st.k + '_main"></div></div></div>' +
       '<div class="col">' + (st.type === "drill" ? '<div class="panel"><h3>Word bank</h3><div id="' + st.k + '_bank"></div></div>' : "") +
@@ -448,7 +450,7 @@ const Kit = (function () {
   function run(cfg) {
     const S = cfg.stages, N = S.length; window.__kit = cfg; LESSON_PICS = cfg.pics || {};
     let off = 0;
-    S.forEach((st, i) => { st.k = LET[i]; st.i = i; });
+    S.forEach((st, i) => { st.k = LET[i]; st.i = i; if (st.type === "drill") st.cards = st.cards.concat(Review.cards(cfg.num, st.cards)); });
     /* ---------- DOM ---------- */
     $("toc").innerHTML = S.map((st, i) => '<a href="#stage' + st.k + '" id="toc' + st.k + '"' + (i ? ' class="locked"' : "") + ">" + (st.label || st.k) + "</a>").join(" ");
     $("kit").innerHTML = S.map((st, i) => sectionHtml(st, i ? S[i - 1].label || S[i - 1].k : null, i < N - 1 ? S[i + 1].label || S[i + 1].k : null, cfg.num)).join("");

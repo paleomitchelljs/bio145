@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -50,7 +51,7 @@ function drawLac(ctx, w, h, S, r, t) {
   ctx.beginPath(); ctx.ellipse(500, 206, 56, 24, 0, 0, 7); ctx.fillStyle = "#f6efe0"; ctx.fill(); ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5; ctx.stroke();
   [[470, 202], [488, 214], [500, 198], [516, 212], [530, 203]].forEach(([x, yy]) => { ctx.beginPath(); ctx.arc(x, yy, 6, 0, 7); ctx.fillStyle = v > 50 ? "#2457a6" : v > 10 ? "#a9c3e6" : "#fff"; ctx.fill(); ctx.strokeStyle = "#8a8a86"; ctx.lineWidth = 1; ctx.stroke(); });
 }
-Kit.run({ id: "b145_lesson33", num: 33, version: 5, stages: [
+Kit.run({ id: "b145_lesson33", num: 33, version: 6, stages: [
   { type: "lab", title: "Eat what's there", tip: "This is a stretch of a bacterium's DNA. The polymerase (blue) starts at the promoter and reads the three lac genes. The repressor (red) can sit on the operator. The yellow dot is lactose. CAP (purple) helps the polymerase get started. The colonies in the dish turn blue when they make a lot of the enzyme.",
     voice: ["Lactose is the sugar in milk. Bacteria can eat it, but they need a few special enzymes to do it, and it takes energy to make those. There's no point in making them if there isn't any lactose around. And if there's glucose, that's easier to eat, so why bother with the lactose?",
       "A bacterium can't think about any of that. All it has are some proteins that stick to its DNA. In this part, you decide what's in the dish. Work out what normal cells do, and then try to figure out what's broken in some cells that aren't normal."],

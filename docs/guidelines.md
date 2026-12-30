@@ -17,6 +17,13 @@ A lesson does two jobs. It makes the student work the lecture's logic with their
 3. No R panels. No real-data panels (JM, 2026-10-31).
 4. Copy engines from BIO 202 wherever possible. The copies may drift; they are different classes (JM, 2026-10-31).
 
+## Timing
+
+Homework N is due around lecture N: before it, or after it and before lecture N+1 (JM, 2026-12-30: *"to force pacing & repetition"*; the exact deadline is still open). Students also have OpenStax readings. So a lesson has to work either way:
+
+- Never write "as you saw in lecture" or "like on the slide". Pointing back to an earlier lesson is fine.
+- A drill word that the stages don't introduce may be new to them. The drill's voice says to look it up in the reading or take a guess.
+
 ## Coverage
 
 Sources, in order:
@@ -57,7 +64,7 @@ What exists:
 - Hit-the-ratio: lesson 27.
 - Kit stages (`app/assets/kit.js`): `classify`, `order`, `pick`, `sim`, `lab`, `build`, `drill`. `Kit.extra` adds kit stages to a hand-built lesson.
 - `classify`, after evo lesson 17's Stage D: one card at a time (text, drawn, or generated), dragged or clicked into a bin, right or wrong at once, a row of dots, and a count on each bin. It replaced every kit `sort`. It earns the most where the counts are the data: F2 offspring building 3:1 (25), Labrador puppies building 9:3:4 (26), recombinants giving a map distance (27), root-tip cells giving the mitotic index (21).
-- `lab`, for setting something up, running it, and backing a claim with a run. The student picks conditions, each run adds a row to a notebook, and they click the row that shows a claim. A wrong row gets a reason ("That pot had soil in it too"). Later steps can add controls or ask a question that opens only after the runs that would answer it (`needs`). Used in 1 (pots, lizards), 5 (unfold a protein), 12 (Hedgehog), 16 (two patients), 22 (cell cycle), 33 (lac mutants), 36 (CRISPR). Prefer it to a `pick` stage that asks "what happens if". The API is in the header of `kit.js`; `check.js` runs each lab at random until every claim can be shown.
+- `lab`, for setting something up, running it, and backing a claim with a run. The student picks conditions, each run adds a row to a notebook, and they click the row that shows a claim. A wrong row gets a reason ("That pot had soil in it too"). Later steps can add controls or ask a question that opens only after the runs that would answer it (`needs`). Used in 1 (pots, lizards), 5 (unfold a protein), 11 (cells in water), 12 (Hedgehog), 14 (mystery inhibitors), 15 (PFK as a valve), 16 (two patients), 18 (heavy oxygen), 22 (cell cycle), 33 (lac mutants), 35 (chopstick gene), 36 (CRISPR). Prefer it to a `pick` stage that asks "what happens if". The API is in the header of `kit.js`; `check.js` runs each lab at random until every claim can be shown.
 - Classify items take `art` (a drawing on the card) and `why` (a line after a miss). Lesson 1's cards draw from `alive.js`.
 - `pick` takes an `after` drawing, shown once the answer is right: predict, then see (16, 22, 33, 36).
 - Any kit stage takes `solved`, the finding shown in its banner once the stage is beaten.
@@ -72,6 +79,10 @@ Typed answers. Two right in a row masters a card. A miss comes back two or three
 - Accepted answers list real synonyms only.
 - No card may teach a framing the lecture rejects. Lesson 25 currently defines "dominant" as an allele property; lecture 25 says "Alleles are not dominant -- Phenotypes are."
 - Yes/no cards are coin flips. Use them only when generated.
+
+### Review cards
+
+Every drill ends with up to six cards from earlier lessons (`app/assets/review.js`): two from the lesson before, then one each from 2, 4, 8 and 16 lessons back. They are mixed in with the rest, need one right answer, and say which lesson they came from. The reason is spacing and interleaving. `Kit.run` adds them by itself; a hand-built lesson pushes them onto its card list. Three cards per lesson live in `review.js`. Write them as a use of the idea ("A cell is in G1. Which phase is next?"), not a definition. The choice is fixed, because each card owns a scoring bit: change the cards or the schedule and the versions have to go up.
 
 ## Scoring
 

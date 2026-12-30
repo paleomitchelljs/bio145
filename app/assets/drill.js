@@ -11,6 +11,8 @@
        cards: [ { q: "html", a: ["answer", "also ok"] },
                 { q: "html", a: "x", draw: (ctx, w, h) => {...}, w: 320, h: 140 },   a picture under the prompt
                 { q: "html", a: "x", pic: "mitochondrion" },                          a BioCartoon icon above it (kit.js)
+                { q: "html", a: "x", need: 1, from: 7 },     a review card (review.js): its own number of right answers, and the
+                                                             lesson it came from, shown above it; its answer joins the bank
                 { make: () => ({ q, a, draw }) } ],                                   a fresh instance each time it comes up
        onFirst: (i, ok) => Lesson.record(BIT0 + i, ok),
        onProgress: (mastered, total) => ...,
@@ -48,7 +50,7 @@ const Drill = (function () {
   }
 
   function make(o) {
-    const need = o.need || 2, cards = o.cards, n = cards.length;
+    const need = o.need || 2, cards = o.cards, n = cards.length, needOf = i => cards[i].need || need;
     const st = cards.map(() => ({ run: 0, done: false, tried: false }));
     let queue = shuffle(cards.map((_, i) => i)), cur = null, inst = null, mode = "ask", spellTry = false, last = -1;
     const m = o.mount; m.classList.add("drill");
@@ -59,14 +61,16 @@ const Drill = (function () {
     inp.addEventListener("paste", e => e.preventDefault());
     inp.addEventListener("drop", e => e.preventDefault());
     if (o.bankMount) {
-      const words = o.bank || cards.filter(c => !c.make).map(c => [].concat(c.a)[0]);
+      const first = c => [].concat(c.a)[0], lc = w => String(w).toLowerCase();
+      let words = o.bank || cards.filter(c => !c.make).map(first);
+      cards.forEach(c => { if (c.from && !c.make && /[a-z]{2}/i.test(first(c)) && !words.some(w => [].concat(c.a).map(lc).includes(lc(w)))) words = words.concat(first(c)); });
       o.bankMount.classList.add("bank"); o.bankMount.innerHTML = bankHtml(words, o.bankMount.clientWidth);
     }
     const answers = () => [].concat(inst.a).map(norm);
     function paintDots() {
       const k = st.filter(s => s.done).length;
       bar.style.width = (100 * k / n) + "%";
-      stat.textContent = k + " of " + n + " mastered · " + need + " right in a row each";
+      stat.textContent = k + " of " + n + " done";
       dots.innerHTML = st.map((s, i) => '<span class="' + (s.done ? "m" : s.run >= 2 ? "s2" : s.run === 1 ? "s1" : "") + (i === cur && mode !== "done" ? " cur" : "") + '"></span>').join("");
       if (o.onProgress) o.onProgress(k, n);
     }
@@ -75,7 +79,7 @@ const Drill = (function () {
       let k = 0; if (queue[0] === last && queue.length > 1) k = 1;
       cur = queue.splice(k, 1)[0]; last = cur;
       const c = cards[cur]; inst = c.make ? c.make() : c;
-      q.innerHTML = (inst.pic && window.Kit && Kit.icoH ? '<div class="kit-qpics">' + [].concat(inst.pic).map(n => Kit.icoH(n, "kit-qpic")).join("") + "</div>" : "") + (inst.q || "");
+      q.innerHTML = (c.from ? '<div class="dfrom">From lesson ' + c.from + "</div>" : "") + (inst.pic && window.Kit && Kit.icoH ? '<div class="kit-qpics">' + [].concat(inst.pic).map(n => Kit.icoH(n, "kit-qpic")).join("") + "</div>" : "") + (inst.q || "");
       if (inst.draw) { const cv = document.createElement("canvas"); cv.width = inst.w || 340; cv.height = inst.h || 150; q.appendChild(cv); const g = hiDPI(cv); inst.draw(g.ctx, g.w, g.h); }
       mode = "ask"; spellTry = false; inp.value = ""; inp.disabled = go.disabled = false; go.textContent = "Check"; fb.innerHTML = "";
       paintDots(); inp.focus({ preventScroll: true });
@@ -96,7 +100,7 @@ const Drill = (function () {
       }
       if (!s.tried) { s.tried = true; if (o.onFirst) o.onFirst(cur, ok && !spellTry); }
       if (ok) {
-        s.run++; if (s.run >= need) s.done = true; else put(cur, rint(3, 6));
+        s.run++; if (s.run >= needOf(cur)) s.done = true; else put(cur, rint(3, 6));
         fb.innerHTML = '<span class="ok">✓ Correct.</span>' + (s.done ? " Mastered." : "");
         mode = "next"; go.textContent = "Next"; inp.disabled = true; go.focus(); paintDots();
       } else {
@@ -110,7 +114,7 @@ const Drill = (function () {
     go.addEventListener("keydown", e => { if (e.key === "Enter" && mode === "next") { e.preventDefault(); show(); } });
     show();
     return {
-      reveal() { st.forEach(s => { s.done = true; s.run = need; }); queue = []; show(); },
+      reveal() { st.forEach(s => { s.done = true; }); queue = []; show(); },
       mastered: () => st.filter(s => s.done).length
     };
   }

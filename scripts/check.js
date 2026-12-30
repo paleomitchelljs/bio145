@@ -100,8 +100,16 @@ function checkStages(stages, out) {
   }
 }
 
+/* review cards (review.js): three per lesson, all with answers, every drill gets some, only from earlier lessons, no answer twice */
+function checkReview() {
+  const R = new Function(fs.readFileSync(path.join(ROOT, "app/assets/review.js"), "utf8") + ";return Review")(), out = [];
+  for (const n in R.CARDS) { if (R.CARDS[n].length !== 3) out.push("lesson " + n + " has " + R.CARDS[n].length + " cards"); R.CARDS[n].forEach((c, i) => { for (let k = 0; k < 20; k++) { const g = c.make ? c.make() : c; if (!g.q || !g.a || ![].concat(g.a).every(a => String(a).trim())) { out.push("lesson " + n + " card " + (i + 1) + ": empty question or answer"); break; } } }); }
+  for (let n = 2; n <= 36; n++) { const cs = R.cards(n, []), a = cs.filter(c => !c.make).map(c => String([].concat(c.a)[0]).toLowerCase()); if (!cs.length || cs.some(c => c.from >= n) || new Set(a).size !== a.length) out.push("bad set for lesson " + n); }
+  out.forEach(m => console.log("    review.js: " + m)); return out.length;
+}
+
 (async () => {
-  let bad = 0;
+  let bad = checkReview();
   for (const f of files) {
     for (const who of ["Test Student", "JMitchell"]) {
       const { dom, errs } = load(f), d = dom.window.document;

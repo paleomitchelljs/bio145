@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -42,7 +43,7 @@ function drawDish(ctx, w, h, S, r, t) {
   ctx.textAlign = "left"; ctx.font = "600 13px sans-serif"; ctx.fillStyle = "#1d1d1b"; ctx.fillText(S.line === "n" ? "normal cells" : "line " + S.line, 8, 92); ctx.font = "13px sans-serif"; ctx.fillStyle = "#6b6b68";
   if (r && t >= 1) ctx.fillText(r.on ? "genes on" : "genes off", 8, 112);
 }
-Kit.run({ pics: { "G protein-linked": "gpcr", "Enzyme-linked": "rtk" }, id: "b145_lesson12", num: 12, version: 5, stages: [
+Kit.run({ pics: { "G protein-linked": "gpcr", "Enzyme-linked": "rtk" }, id: "b145_lesson12", num: 12, version: 6, stages: [
   { type: "classify", title: "How far does the signal go?", solved: "The same molecule could be private or public, depending on how it gets sent. Insulin goes into the blood, so every muscle in your body hears it.", tip: "Autocrine means to yourself. Paracrine means to the cells nearby. Endocrine means through the blood, to everybody. A neurotransmitter goes to one cell, across a tiny gap. Direct contact means that the two cells are touching.",
     voice: ["Sometimes you text one person. Sometimes you send it to the group. And every so often, somebody hits reply-all on an email to the entire college. Cells do the same thing. Some signals only go to one other cell, and some of them get dumped into the blood, where every cell in the body will hear them.", "For each card, decide who gets the message."],
     bins: ["Autocrine", "Direct contact", "Paracrine", "Endocrine", "Neurotransmitter"],

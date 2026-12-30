@@ -23,6 +23,7 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
@@ -36,7 +37,19 @@ const HITS = [7.5, 9.1, 6.6];
 const maxNull = Math.max(...NUL);
 /* Lecture 35 order (2026 recording): RT primers, Sanger, whole genomes, genomics, GWAS, why a locus is associated, CYP2D6,
    comparative genomics. */
-Kit.run({ id: "b145_lesson35", num: 35, version: 3, stages: [
+/* 100 people with each letter at one spot, and how many of each do the thing. All of the numbers are invented to show the logic: the chopstick
+   letter is only common in one place and does nothing; the milk letter is common everywhere here and does something everywhere. */
+const PEOPLE = { chop: { all: [15, 78], japan: [97, 97], norway: [3, 3] }, milk: { all: [18, 88], japan: [15, 85], norway: [20, 91] } };
+const poll = S => { const [t, a] = PEOPLE[S.trait][S.who]; return { t, a }; }, DOES = { chop: "use chopsticks", milk: "can drink milk" };
+function drawPoll(ctx, w, h, S, r, t) {
+  [["T", r && r.t], ["A", r && r.a]].forEach(([b, v], g) => {
+    const x0 = 30 + g * 310; ctx.fillStyle = "#1d1d1b"; ctx.font = "600 14px sans-serif"; ctx.textAlign = "left"; ctx.fillText("100 people with a" + (b === "A" ? "n " : " ") + b, x0, 24);
+    for (let i = 0; i < 100; i++) { const x = x0 + 8 + (i % 20) * 13.4, y = 46 + Math.floor(i / 20) * 34, on = r && i / 100 < t && (i * 37) % 100 < v; ctx.fillStyle = on ? "#b23a48" : r && i / 100 < t ? "#c9c5b8" : "#e9e7e0"; ctx.beginPath(); ctx.arc(x, y - 6, 4, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - 5, y + 14); ctx.quadraticCurveTo(x, y - 8, x + 5, y + 14); ctx.fill(); }
+    ctx.font = "14px sans-serif"; ctx.fillStyle = "#1d1d1b"; if (r && t >= 1) ctx.fillText(v + " of them " + DOES[S.trait], x0, 226);
+  });
+  ctx.fillStyle = "#b23a48"; ctx.fillRect(30, 244, 11, 11); ctx.fillStyle = "#1d1d1b"; ctx.font = "13px sans-serif"; ctx.fillText(DOES[S.trait], 47, 254);
+}
+Kit.run({ id: "b145_lesson35", num: 35, version: 4, stages: [
   { type: "classify", title: "Pick the primer", pic: ["pre-mrna", "poly-a-tail"], solved: "If you want everything that has a tail, use T's. If you only care about one gene, make a primer for that gene.",
     tip: "Oligo-dT is a string of T's, so it sticks to a string of A's. A gene-specific primer matches one gene. Random primers are short pieces of every sequence that you can think of.",
     voice: ["Your genome doesn't tell you what a cell is doing. The mRNA does. But RNA falls apart, so the first thing you do is copy it back into DNA. The enzyme that does that came from a virus, and it can't get started without a primer.", "You can choose what kind of primer to use, and that decides which RNA gets copied. For each card, decide which primer it's about."],
@@ -64,12 +77,19 @@ Kit.run({ id: "b145_lesson35", num: 35, version: 3, stages: [
       { text: "Get rid of all of the junk, by putting the line above the highest gray dot", test: S => S.th > maxNull && S.th < 10 },
       { text: "Get rid of all of the junk, but keep all three of the real ones", test: S => S.th > maxNull && HITS.every(v => v >= S.th) },
       { text: "Divide 0.05 by 30,000 tests, and put the line there (about 5.8)", test: S => Math.abs(S.th - 5.8) <= 0.3 }] },
-  { type: "pick", title: "Why is it associated?", pic: ["manhattan-plot", "man"], solved: "Anything that you get from your parents is going to line up with everything else that you get from your parents. That doesn't mean that one of them causes the other.", tip: "One question at a time. When you miss one, you can try again.",
-    voice: ["Is having red hair genetic? Yes. Is speaking English genetic? No. But you get both of them from your parents. So if you go looking for genes that go along with speaking English, one of the best ones you'll find is a gene for red hair.", "It's a real pattern, and it doesn't mean what it looks like it means. These questions are about how that happens."],
-    qs: [
-      { q: "Why do people with red-hair genes tend to speak English?", ok: "They got both of them from parents who came from the same place", no: ["The red-hair gene does something in the brain", "Speaking English changes your hair", "It's just luck, and the pattern isn't real"], why: "If a baby with red hair grows up in Japan, they're going to speak Japanese." },
-      { q: "You find a letter that goes along with a disease, but it isn't even inside of a gene. How could that happen?", ok: "It's close to the real cause, so they get inherited together", no: ["Every letter changes some protein", "It has to be a mistake", "Genes that are close together make the same protein"], why: "Remember Morgan's flies. Things that are close together on a chromosome don't get split up very often." },
-      { q: "You find a letter that goes along with eating with chopsticks. Is it a chopstick gene?", ok: "No, it's just more common in places where people use chopsticks", no: ["No, using chopsticks changed their DNA", "Yes, because the pattern is really strong", "Yes, because it helps them use their hands"], why: "Where your ancestors came from affects your genes, and it also affects what's on the dinner table." },
+  { type: "lab", title: "Why is it associated?", solved: "Anything that you get from your parents is going to line up with everything else that you get from your parents. That doesn't mean that one of them causes the other.", tip: "Each group is 100 people. One group has a T at some spot in their DNA, and the other one has an A. The red people are the ones who do the thing that you're asking about. The numbers are made up, but patterns like these are real. The chopstick spot and the milk spot are different places in the genome.",
+    voice: ["Is having red hair genetic? Yes. Is speaking English genetic? No. But you get both of them from your parents. So if you go looking for genes that go along with speaking English, one of the best ones you'll find is a gene for red hair.", "It's a real pattern, and it doesn't mean what it looks like it means. In this part, you have two letters to check out. One goes along with using chopsticks, and the other goes along with being able to drink milk as an adult. You choose who to ask, and then you figure out which letter is really doing something."],
+    w: 640, h: 266, go: "Ask everybody", ms: 1600, task: "Find out which letter is doing something", askTitle: "What do your surveys show?",
+    setup: [{ id: "trait", label: "Ask people if they", type: "select", val: "chop", opts: [["chop", "use chopsticks"], ["milk", "can drink milk"]] }, { id: "who", label: "Who you ask", type: "select", val: "all", opts: [["all", "people from all over the world"], ["japan", "only people from one town in Japan"], ["norway", "only people from one town in Norway"]] }],
+    run: poll, draw: drawPoll,
+    cols: [["Question", S => S.trait === "chop" ? "chopsticks" : "milk"], ["Who", S => ({ all: "all over", japan: "Japan", norway: "Norway" })[S.who]], ["Yes, with a T", (S, r) => r.t + "%"], ["Yes, with an A", (S, r) => r.a + "%"]],
+    steps: [
+      { say: "Find a survey that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "People with one of the chopstick letters use chopsticks a lot more often", done: "If you ask the whole world, an A goes along with using chopsticks.", test: (S, r) => S.trait !== "chop" ? "That survey was about milk." : r.a - r.t < 20 ? "The two groups are the same in that survey." : true },
+        { text: "When everybody comes from the same place, the chopstick letter doesn't matter", done: "In one town, the letter makes no difference at all.", test: S => S.trait !== "chop" ? "That survey was about milk." : S.who === "all" ? "Those people came from all over." : true },
+        { text: "The milk letter still matters when everybody comes from the same place", done: "Even in one town, people with an A are a lot more likely to be able to drink milk.", test: S => S.trait !== "milk" ? "That survey was about chopsticks." : S.who === "all" ? "Those people came from all over." : true }] },
+      { q: "So is it a chopstick gene?", ok: "No. The letter is just more common in places where people use chopsticks", no: ["No. Using chopsticks changed their DNA", "Yes. The pattern is really strong", "Yes. It helps them use their hands"], why: "Where your ancestors came from affects your genes, and it also affects what's on the dinner table." },
+      { q: "The milk letter still works in one town. Does that prove that it's the one doing it?", ok: "No. It could just be close to the real cause, so they get inherited together", no: ["Yes. Nothing else could explain it", "No. The pattern has to be a mistake", "Yes. Every letter changes some protein"], why: "Things that are close together on a chromosome don't get split up very often. Morgan figured that out with his flies." },
       { q: "Why isn't p = 0.05 good enough when you're looking at the whole genome?", ok: "If you do millions of tests, a lot of them will look good by luck", no: ["It costs too much", "It doesn't find enough genes", "P values don't work on DNA"], why: "1 out of 20 will get through by luck. If you do a million tests, that's 50,000 of them." }] },
   { type: "classify", title: "Same pill, three people", pic: ["liver", "group-3"], solved: "The enzyme makes the painkiller. If you don't have any, you don't get any morphine. If you have too much, you get all of it at once.", tip: "Codeine doesn't do much for pain by itself. An enzyme in your liver, called CYP2D6, turns it into morphine, and the morphine is what works. Some people have copies of the gene that don't work, and some people have extra copies.",
     voice: ["Three people go to the doctor. They're the same age and the same weight, and they all get the same dose of codeine. One of them feels better. One of them doesn't feel anything. And one of them ends up in the emergency room.", "The only difference is one enzyme in the liver. For each card, decide which person it is."],

@@ -23,10 +23,31 @@
 <script src="../assets/hover.js"></script>
 <script src="../assets/stage.js"></script>
 <script src="../assets/drill.js"></script>
+<script src="../assets/review.js"></script>
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-Kit.run({ pics: { "Citric acid cycle": "mitochondrion", "Electron transport chain": "mitochondrion", "Liver enzymes that clear drugs": "liver", "Cell wall enzyme of bacteria": "e-coli", "Cytochrome oxidase (respiration)": "mitochondrion" }, id: "b145_lesson15", num: 15, version: 4, stages: [
+/* One cell for a minute. Relative numbers, invented: a resting cell needs 20 ATP and a sprinting one needs 100. Only glycolysis is counted,
+   at its real net of 2 ATP per glucose. A working PFK burns what the cell needs; stuck open burns 50 glucose no matter what; stuck shut burns 5. */
+function burn(S) {
+  const need = S.act === "rest" ? 20 : 100, sugar = S.pfk === "open" ? 50 : S.pfk === "shut" ? 5 : need / 2, got = 2 * sugar;
+  return { need, sugar, got, amp: got < need ? "very high" : S.act === "rest" ? "low" : "high", extra: Math.max(0, got - need) };
+}
+function drawBurn(ctx, w, h, S, r, t) {
+  const k = r ? t : 0, run = S.act !== "rest", mid = 150; ctx.textAlign = "center"; ctx.font = "13px sans-serif";
+  ctx.fillStyle = "#1d1d1b"; ctx.fillText("glucose", 60, 40); ctx.fillText("PFK", 205, 40); ctx.fillText("ATP made", 370, 24); ctx.fillText("ATP needed", 470, 24); ctx.fillText(run ? "sprinting" : "resting", 570, 24);
+  /* pipe and valve */
+  ctx.fillStyle = "#e9e3d2"; ctx.fillRect(20, mid - 26, 300, 52); ctx.strokeStyle = "#8a6a4a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, mid - 26); ctx.lineTo(320, mid - 26); ctx.moveTo(20, mid + 26); ctx.lineTo(320, mid + 26); ctx.stroke();
+  const flow = r ? r.sugar : 0, gap = r ? 6 + 38 * flow / 50 : S.pfk === "open" ? 44 : S.pfk === "shut" ? 10 : 24; ctx.fillStyle = S.pfk === "ok" ? "#64a5cf" : "#b23a48"; ctx.fillRect(195, mid - 60, 20, 60 - gap / 2); ctx.fillRect(195, mid + gap / 2, 20, 60 - gap / 2);
+  const hex = (x, y) => { ctx.beginPath(); for (let i = 0; i < 6; i++) ctx.lineTo(x + 8 * Math.cos(i * 1.047), y + 8 * Math.sin(i * 1.047)); ctx.closePath(); ctx.fillStyle = "#d9a02c"; ctx.fill(); };
+  for (let i = 0; i < 12; i++) hex(32 + (i % 6) * 27, mid - 12 + Math.floor(i / 6) * 24);
+  if (r && t < 1) { const n = Math.max(1, Math.round(flow / 5)); for (let i = 0; i < n; i++) { const u = (t * 3 + i / n) % 1; hex(190 + 130 * u, mid + (u < .25 ? 0 : (i % 3 - 1) * 12)); } }
+  const bar = (x, v, c) => { ctx.fillStyle = c; ctx.fillRect(x - 26, 236 - 190 * v / 100, 52, 190 * v / 100); ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1; ctx.strokeRect(x - 26, 46, 52, 190); ctx.fillStyle = "#1d1d1b"; ctx.fillText(Math.round(v), x, 254); };
+  bar(370, r ? r.got * k : 0, "#4a7a2a"); bar(470, r ? r.need : run ? 100 : 20, "#2f6b8f");
+  if (r && t >= 1) { ctx.font = "600 13px sans-serif"; const m = r.got < r.need ? ["It ran out", "of ATP."] : r.extra ? ["It wasted", "sugar."] : ["It made", "what it needed."]; m.forEach((s, i) => ctx.fillText(s, 566, 130 + i * 18)); }
+  ctx.textAlign = "left";
+}
+Kit.run({ pics: { "Citric acid cycle": "mitochondrion", "Electron transport chain": "mitochondrion", "Liver enzymes that clear drugs": "liver", "Cell wall enzyme of bacteria": "e-coli", "Cytochrome oxidase (respiration)": "mitochondrion" }, id: "b145_lesson15", num: 15, version: 5, stages: [
   { type: "classify", title: "A very slow fire", solved: "It all comes down to moving hydrogens from sugar to oxygen. The hydrogens end up in water, and the carbons get breathed out as CO₂.", tip: "Glycolysis splits the sugar in half. Then each half loses a carbon and turns into acetyl-CoA. The citric acid cycle takes apart what's left. The electron transport chain cashes everything in.",
     voice: ["Strike a match, and all of the energy comes out at once. Your cells run the same reaction, sugar plus oxygen, but they do it one small step at a time, so that they can catch some of the energy on the way down. It's like lowering a bucket down the stairs instead of dropping it.", "There are four parts to it. For each card, decide which part it belongs to."],
     bins: ["Glycolysis", "Pyruvate to acetyl-CoA", "Citric acid cycle", "Electron transport chain"],
@@ -40,15 +61,20 @@ Kit.run({ pics: { "Citric acid cycle": "mitochondrion", "Electron transport chai
     solved: "The cell spends 2 ATP and gets 4 back, so it comes out 2 ahead. It also gets 2 NADH, and those are going to be worth a lot more later on.",
     bins: ["Investment: spends ATP", "Rearranges or splits: no ATP", "Payoff: makes ATP or NADH"],
     items: [["Hexokinase puts a phosphate from ATP on glucose", 0], ["PFK puts a second phosphate from ATP on the sugar", 0], ["Glucose 6-phosphate is rearranged into fructose 6-phosphate", 1], ["The six-carbon sugar splits into two three-carbon G3P", 1], ["Each G3P is oxidized, turning NAD⁺ into NADH", 2], ["Each three-carbon molecule hands two phosphates to ADP", 2]] },
-  { type: "pick", title: "When to burn sugar", solved: "The product shuts off the pathway that makes it. When the ATP gets used up, the pathway opens back up. Nobody has to be in charge of it.", tip: "PFK is the enzyme that controls how fast glycolysis goes. AMP is what's left when ATP has been used up. One question at a time. When you miss one, you can try again.",
-    voice: ["You don't want to burn sugar all the time. If you already have plenty of ATP, then you'd just be wasting it. So the cell has a valve. It's an enzyme near the start of glycolysis called PFK, and it pays attention to how much ATP is around.", "Your body has a say in it too. When there's a lot of sugar in your blood, insulin tells your cells to start burning it."],
-    qs: [
-      { q: "Glycolysis spends 2 ATP and makes 4. How many does the cell come out ahead?", ok: "2 ATP", no: ["4 ATP", "6 ATP", "0 ATP"], why: "It also ends up with 2 NADH and 2 pyruvate." },
-      { q: "A cell has more ATP than it needs. What happens to PFK?", ok: "It slows down, and so does glycolysis", no: ["It speeds up, and so does glycolysis", "It gets destroyed", "Nothing"], why: "There's no reason to keep making something that you have plenty of." },
-      { q: "A cell has been working hard, and AMP is piling up. What happens to PFK?", ok: "It speeds up", no: ["It slows down", "It gets destroyed", "Nothing"], why: "AMP is what an empty ATP looks like. If there's a lot of it, the cell needs energy." },
-      { q: "How does insulin get sugar out of your blood?", ok: "Cells burn glucose faster, so more of it moves in from the blood", no: ["It breaks down the glucose while it's in the blood", "It shuts off glycolysis", "It turns the glucose into cholesterol"], why: "In type 2 diabetes, the cells stop listening to insulin, so the sugar stays in the blood." },
-      { q: "Pyruvate has three carbons, and acetyl-CoA only has two to give. Where did the other one go?", ok: "You breathed it out as CO₂", no: ["It went into ATP", "It turned back into glucose", "It turned into heat"], why: "That's the first carbon to leave. By the end, all six of them go out the same way." },
-      { q: "Some drugs come with a warning not to drink grapefruit juice. Why?", ok: "It blocks the liver enzymes that get rid of the drug", no: ["It makes the drug dissolve faster", "It cancels out the drug", "It has the same drug in it"], why: "The drug keeps building up, so you end up with a much bigger dose than your doctor planned." }] },
+  { type: "lab", title: "When to burn sugar", solved: "The product shuts off the pathway that makes it. When the ATP gets used up, the pathway opens back up. Nobody has to be in charge of it.", tip: "PFK is the enzyme that controls how fast glycolysis goes, so it's drawn here as a valve. AMP is what's left when ATP has been used up. The numbers are made up, but each glucose really does give you 2 ATP. Only the ATP from glycolysis is counted.",
+    voice: ["You don't want to burn sugar all the time. If you already have plenty of ATP, then you'd just be wasting it. So the cell has a valve. It's an enzyme near the start of glycolysis called PFK, and it pays attention to how much ATP is around.", "In this part, you have a muscle cell. You decide whether it's resting or sprinting, and you can break the valve to see what it was doing for you."],
+    w: 640, h: 270, go: "Watch it for a minute", ms: 1800, task: "Find out what the valve does", askTitle: "What do your cells show?",
+    setup: [{ id: "act", label: "The muscle is", type: "select", val: "rest", opts: [["rest", "resting"], ["run", "sprinting"]] }, { id: "pfk", label: "PFK", type: "select", val: "ok", opts: [["ok", "working"], ["open", "stuck open"], ["shut", "stuck shut"]] }],
+    run: burn, draw: drawBurn,
+    cols: [["Muscle", S => S.act === "rest" ? "resting" : "sprinting"], ["PFK", S => ({ ok: "working", open: "stuck open", shut: "stuck shut" })[S.pfk]], ["Glucose burned", (S, r) => r.sugar], ["ATP made", (S, r) => r.got], ["ATP needed", (S, r) => r.need], ["AMP", (S, r) => r.amp]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "When a cell doesn't need much ATP, PFK slows down", done: "A resting cell only burns a little sugar.", test: S => S.pfk !== "ok" ? "The valve is broken in that cell, so it can't slow down or speed up." : S.act !== "rest" ? "That cell needed a lot of ATP." : true },
+        { text: "When AMP piles up, PFK speeds up", done: "A lot of AMP means that the cell is running low, so the valve opens.", test: S => S.pfk !== "ok" ? "The valve is broken in that cell, so it can't slow down or speed up." : S.act === "rest" ? "There isn't much AMP in that cell." : true },
+        { text: "Without a working valve, a cell can waste its sugar", done: "The valve was stuck open, so the cell burned five times as much sugar as it needed.", test: (S, r) => S.pfk === "ok" ? "The valve is working in that cell." : r.got < r.need ? "That cell didn't waste any. It didn't have enough." : r.extra ? true : "That cell used all of the ATP that it made." }] },
+      { q: "PFK is stuck shut, and the cell starts to sprint. What goes wrong?", ok: "It runs out of ATP, even though there's plenty of sugar around", no: ["It runs out of sugar", "It makes too much ATP", "Nothing, because it can burn AMP"], needs: rows => rows.some(q => q.S.pfk === "shut" && q.S.act === "run"), wait: "Try it first. Make the cell sprint with PFK stuck shut.", why: "Some people are born with a PFK that doesn't work in their muscles. They get cramps when they exercise." },
+      { q: "Glycolysis makes 4 ATP from each glucose, but the cells in your notebook only got 2. Why?", ok: "It spends 2 ATP to get started", no: ["Half of the glucose leaks out", "PFK eats 2 of them", "The other 2 turn into AMP"], why: "You have to spend money to make money. It also ends up with 2 NADH and 2 pyruvate." },
+      { q: "You eat a big meal, and insulin tells your cells to burn more glucose. What happens to your blood?", ok: "The sugar in it goes down, because the cells take more in", no: ["The sugar in it goes up, because the cells make more", "The sugar gets broken down while it's in the blood", "Nothing, because the blood doesn't have sugar in it"], why: "In type 2 diabetes, the cells stop listening to insulin, so the sugar stays in the blood." }] },
   { type: "drill", title: "Cards",
     bank: ["decarboxylation", "glycolysis", "pyruvate", "acetyl-CoA", "citric acid cycle", "electron transport chain", "cytoplasm", "matrix", "inner membrane", "phosphofructokinase", "NADH", "ATP", "CO2", "oxygen", "cyanide", "penicillin", "aspirin", "coenzyme A", "ATP synthase"],
     cards: [
