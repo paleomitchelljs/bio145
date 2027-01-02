@@ -368,6 +368,8 @@ function linkAt(x, y) {
           const grp = comps().find(g => g.includes(d.p)), E1 = endXY(d.p, d.k), E2 = endXY(t.p, t.k), ex = KIND[t.p.kind].ends[t.k], L = Math.hypot(ex.dx, ex.dy) || 1;
           const ax = Math.abs(ex.dx) >= Math.abs(ex.dy), ux = ax ? Math.sign(ex.dx) : 0, uy = ax ? 0 : Math.sign(ex.dy), tx = E2.x + ux * 30, ty = E2.y + uy * 30; for (const q of grp) { q.x += tx - E1.x; q.y += ty - E1.y; }
           d.p.used[d.k] = true; t.p.used[t.k] = true; BX.links.push({ a: d.p.id, ea: d.k, b: t.p.id, eb: t.k, name }); BX.water++;
+          const all = comps().find(g => g.includes(t.p)), cw = drawnW(cv) || 780, L1 = Math.min(...all.map(q => q.x - KIND[q.kind].w / 2), ...all.flatMap(q => KIND[q.kind].ends.map(e => q.x + e.dx - 16))), R1 = Math.max(...all.map(q => q.x + KIND[q.kind].w / 2), ...all.flatMap(q => KIND[q.kind].ends.map(e => q.x + e.dx + 16))), T1 = Math.min(...all.map(q => q.y)) - 56, B1 = Math.max(...all.map(q => q.y)) + 56;
+          const sx = L1 < 8 ? 8 - L1 : R1 > cw - 8 ? Math.max(cw - 8 - R1, 8 - L1) : 0, sy = T1 < 4 ? 4 - T1 : B1 > 416 ? Math.max(416 - B1, 4 - T1) : 0; for (const q of all) { q.x += sx; q.y += sy; }
           $("B_msg").textContent = "joined: one water made.";
         } else $("B_msg").textContent = sameGroup ? "already joined." : "these ends do not join.";
         Lesson.bump("B");
@@ -397,7 +399,7 @@ Pips.wire($("B_pips"), B_open);
 B_open(0);
 
 /* ====== C: the drill. Drawn cards reuse the builder, so every showing is a new molecule ====== */
-function drawSt(st) { return (ctx, w, h) => Atoms.drawMol(ctx, toMol(st), { scale: 30, ox: w / 2 - (st.n - 1) * GAP * 15, oy: h / 2, charges: false }); }
+function drawSt(st) { return (ctx, w, h) => { const m = toMol(st), ys = m.atoms.map(a => a.y), lo = Math.min(...ys), hi = Math.max(...ys), s = Math.min(30, (h - 36) / Math.max(1, hi - lo)); Atoms.drawMol(ctx, m, { scale: s, ox: w / 2 - (st.n - 1) * GAP * s / 2, oy: h / 2 - (lo + hi) / 2 * s, charges: false }); }; }
 function randomWith(g, where) {   /* a 3-carbon chain carrying one group, on an end carbon or the middle */
   const st = blank(3), i = where === "end" ? pick([0, 2]) : where === "mid" ? 1 : rint(0, 2); st.g[i][pick(["up", "down"])] = g; return st;
 }

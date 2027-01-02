@@ -33,7 +33,7 @@ function hh(c) { const ptc = !c.ptcBroken && !c.hh, smo = !!c.smoStuck || (!c.sm
 function drawDish(ctx, w, h, S, r, t) {
   const N = [["Hedgehog", 8], ["Patched", 134], ["Smoothened", 260], ["Gli", 386], ["target genes", 512]], y = 14;
   ctx.textAlign = "center"; ctx.font = "13px sans-serif";
-  N.forEach(([n, x], i) => { const here = i === 0 && S.hh, add = { ptc: 1, smo: 2, gli: 3 }[S.fix] === i; ctx.fillStyle = here || add ? "#d0e1ed" : "#fff"; ctx.strokeStyle = here || add ? "#2f6b8f" : "#6b6b68"; ctx.lineWidth = add ? 2.5 : 1.2; ctx.fillRect(x, y, 98, 34); ctx.strokeRect(x, y, 98, 34); ctx.fillStyle = i === 0 && !S.hh ? "#b5b3ab" : "#1d1d1b"; ctx.fillText(n, x + 49, y + 22); });
+  N.forEach(([n, x], i) => { const here = i === 0 && S.hh, add = { ptc: 1, smo: 2, gli: 3 }[S.fix] === i; ctx.fillStyle = here || add ? "#d0e1ed" : "#fff"; ctx.strokeStyle = here || add ? "#2f6b8f" : "#6b6b68"; ctx.lineWidth = add ? 2.5 : 1.2; ctx.fillRect(x, y, 98, 34); ctx.strokeRect(x, y, 98, 34); ctx.fillStyle = i === 0 && !S.hh ? "#6b6b68" : "#1d1d1b"; ctx.fillText(i === 0 && !S.hh ? "no Hedgehog" : n, x + 49, y + 22); });
   ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 2; [[106, 134, 1], [232, 260, 1], [358, 386, 0], [484, 512, 0]].forEach(([a, b, bar]) => { ctx.beginPath(); ctx.moveTo(a + 2, y + 17); ctx.lineTo(b - 5, y + 17); ctx.stroke(); ctx.beginPath(); if (bar) { ctx.moveTo(b - 5, y + 8); ctx.lineTo(b - 5, y + 26); } else { ctx.moveTo(b - 11, y + 11); ctx.lineTo(b - 5, y + 17); ctx.lineTo(b - 11, y + 23); } ctx.stroke(); });
   const cx = w / 2, cy = 158, glow = r && r.on ? t : 0;
   ctx.fillStyle = "#fff"; ctx.strokeStyle = "#c9c5b8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy, 200, 76, 0, 0, 7); ctx.fill(); ctx.stroke();

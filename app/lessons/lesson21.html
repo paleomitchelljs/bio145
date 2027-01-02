@@ -70,7 +70,7 @@ function drawRing(ctx, w, h, S, r, t) {
   if (gate != null) { const a = ang(gate); ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * (R - 22), cy + Math.sin(a) * (R - 22)); ctx.lineTo(cx + Math.cos(a) * (R + 22), cy + Math.sin(a) * (R + 22)); ctx.stroke(); }
   ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "center"; ctx.font = "600 15px sans-serif"; ctx.fillText(Math.round(hrs) + (Math.round(hrs) === 1 ? " hour" : " hours"), cx, cy);
   ctx.font = "13px sans-serif"; ctx.textAlign = "left"; ctx.fillText("out of 200 cells", 346, 26);
-  PHASE.forEach((p, i) => { const y = 54 + i * 38; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(p, 346, y); ctx.fillStyle = i ? "#b23a48" : "#2f6b8f"; ctx.fillRect(346, y + 9, n[i] * 1.2, 11); ctx.fillStyle = "#1d1d1b"; ctx.fillText(n[i], 346 + n[i] * 1.2 + 7, y + 15); });
+  PHASE.forEach((p, i) => { const y = 54 + i * 38; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(p, 346, y); ctx.fillStyle = i ? "#b23a48" : "#2f6b8f"; ctx.fillRect(346, y + 9, n[i] * 1.1, 11); ctx.fillStyle = "#1d1d1b"; ctx.fillText(n[i], 346 + n[i] * 1.1 + 7, y + 15); });
   ctx.textBaseline = "alphabetic";
 }
 Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of histones": "nucleosome", "A chromosome that is packed and ready to divide": "chromosome" }, id: "b145_lesson21", num: 21, version: 5, stages: [

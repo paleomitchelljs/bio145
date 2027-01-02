@@ -10,7 +10,7 @@ From the review of 2026-10-31: all 35 lessons against their 2026 outlines and fo
 - [x] Review cards from earlier lessons in every drill (`review.js`); versions of 2-36 bumped.
 - [x] Labs replacing recall stages: 11 (cells in water), 14 (three mystery inhibitors), 15 (PFK), 18 (heavy oxygen), 35 (chopstick gene). Cut on the way: grapefruit and the first lost carbon from 15's questions (both still in its sorts and cards), chlorophyll a vs b and chloroplast vs mitochondrion from 18 (in 17 and 7), "enzymes in the same membrane" from 11 (in 8).
 - [x] Lesson 1's build stage cut from about 95 drags to 70.
-- [ ] More `pick` stages could become labs: 27 (three-point cross), 34 (cloning).
+- [ ] More `pick` stages could become labs: 27 (three-point cross).
 - [ ] About 90 drill words are in no stage of their lesson or an earlier one (most: 10, 35, 3), so a student who hasn't had the lecture or done the reading meets them cold. Check them against the assigned OpenStax sections; drop the ones that are in neither.
 - [ ] JM to read lessons 14-36 for his voice. The analogies come from the recordings; the sentences around them don't.
 
@@ -53,6 +53,11 @@ New labs, where a stage was recall:
 - [x] 18: the Z-scheme as a height, with two lamps and three real poisons (diuron, gramicidin, tentoxin). Was an up-or-down sort. The parts of a leaf are drawn now (`leaf.js`), not described.
 - [x] 19: one day in wheat, corn or a cactus, with a box for everything RuBisCO grabs. In the old model corn always beat wheat, so it couldn't explain why anything is C3. The rates are the Farquhar model now, and wheat wins on a cool day. The carbon counting has pictures.
 - [x] 15: "What does the drug block?" had cards that named their own answer. Now they say what happened to somebody, and the student works backward.
+- [x] 34: copying DNA in a tube (heat, cool, which polymerase, how many cycles). Was ordering three steps and five questions about a list of numbers. Suspects share bands with the crime scene now, and one scene matches nobody. The cut sites are new every time, and the wrong answers read the same backward on one strand, like "racecar".
+
+Pictures:
+
+- [x] Every word drawn in a picture was checked for being cut off, too faint to read, or on top of another word. Fixed: 34's gels (the lane names and the two ends were white on white, so nobody could ever have read them), 4's bench (a long chain slid off the edge), 29's fork (the ends were cut off on the cards, and the card for a missing primase showed a finished strand), 27's bars, 2's waters (they could sit on top of each other), and small ones in 6, 10, 12, 13, 21 and 23.
 
 Labs, everywhere:
 

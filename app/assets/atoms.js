@@ -81,8 +81,10 @@ const Atoms = (function () {
     mol.atoms.forEach((a, i) => atom(ctx, P[i].x, P[i].y, a.el, R * RAD[a.el], o.charges ? q[i] : 0));
     if (o.charges) mol.atoms.forEach((a, i) => {
       if (Math.abs(q[i]) < 0.25) return;
-      ctx.fillStyle = q[i] > 0 ? "#2f6b8f" : "#b23a48"; ctx.font = "600 13px -apple-system,sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(q[i] > 0 ? "δ+" : "δ−", P[i].x + R * 0.95, P[i].y - R * 0.95);
+      ctx.fillStyle = q[i] > 0 ? "#2f6b8f" : "#b23a48"; ctx.font = "600 13px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const nb = mol.bonds.filter(b => b[0] === i || b[1] === i).map(b => P[b[0] === i ? b[1] : b[0]]), far = R * RAD[a.el] + 11;
+      const roomAt = t => Math.min(...(o.avoid || []).map(p => Math.hypot(P[i].x + far * Math.cos(t) - ox - p.x * S, P[i].y + far * Math.sin(t) - oy - p.y * S) - 2), ...P.map((p, j) => j === i ? 99 : Math.hypot(P[i].x + far * Math.cos(t) - p.x, P[i].y + far * Math.sin(t) - p.y) - R * RAD[mol.atoms[j].el])) - (nb.length === 1 && Math.cos(t - Math.atan2(P[i].y - nb[0].y, P[i].x - nb[0].x)) > 0.9 ? 30 : 0) - 0.5 * Math.sin(t);
+      const t = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(k => k * Math.PI / 6).reduce((a, b) => roomAt(b) > roomAt(a) + 0.01 ? b : a); ctx.fillText(q[i] > 0 ? "δ+" : "δ−", P[i].x + far * Math.cos(t), P[i].y + far * Math.sin(t)); ctx.textBaseline = "alphabetic";
     });
     let nx = 0, ny = 0;
     for (const [i, j] of mol.bonds) {   /* each bond's pull, from the electron-poor atom toward the greedy one */

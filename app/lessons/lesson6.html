@@ -121,7 +121,7 @@ function A_paint() {
   ctx.fillStyle = "#eef3f7"; ctx.fillRect(ox, oy, c * COLS, c * ROWS);
   ctx.strokeStyle = "#dbe5ec"; ctx.lineWidth = 1; for (let i = 0; i <= COLS; i++) { ctx.beginPath(); ctx.moveTo(ox + i * c, oy); ctx.lineTo(ox + i * c, oy + ROWS * c); ctx.stroke(); }
   for (let j = 0; j <= ROWS; j++) { ctx.beginPath(); ctx.moveTo(ox, oy + j * c); ctx.lineTo(ox + COLS * c, oy + j * c); ctx.stroke(); }
-  ctx.fillStyle = "#8fb8d3"; ctx.font = "10px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText("water", ox + 24, oy + 12);
+  ctx.fillStyle = "#44748f"; ctx.font = "13px -apple-system,sans-serif"; ctx.textAlign = "left"; ctx.fillText("water", ox + 6, oy + 16);
   const at = new Map(P.map((p, i) => [p[0] + "," + p[1], i]));
   ctx.setLineDash([4, 3]); ctx.strokeStyle = "#b07a1c"; ctx.lineWidth = 2.5;
   P.forEach((p, i) => { if (seq[i] !== "H") return; for (const [dx, dy] of DIR4) { const j = at.get((p[0] + dx) + "," + (p[1] + dy)); if (j != null && j > i + 1 && seq[j] === "H") { ctx.beginPath(); ctx.moveTo(X(p[0]), Y(p[1])); ctx.lineTo(X(P[j][0]), Y(P[j][1])); ctx.stroke(); } } });

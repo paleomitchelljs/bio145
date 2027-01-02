@@ -22,7 +22,7 @@ const Fork = (function () {
   const DECOYS = ["RNA polymerase", "ribosome", "telomerase", "reverse transcriptase"];
   function draw(ctx, w, h, k, o) {
     o = o || {}; const miss = o.missing, did = key => { const i = STEPS.findIndex(s => s.key === key); return i < k && STEPS[i].key !== miss && !(miss === "primase" && (key === "primase1" || key === "primase2")); };
-    const open = did("helicase"), held = did("ssb"), fx = w * 0.6, cy = h / 2, spread = open ? (held ? 105 : 30) : 0;
+    const open = did("helicase"), held = did("ssb"), fx = w * 0.6, cy = h / 2, spread = open ? (held ? Math.min(105, cy - 16) : 30) : 0;
     const ink = "#1d1d1b", newc = "#2f6b8f", rna = "#e8730c";
     ctx.save(); ctx.lineCap = "round";
     /* the parent duplex ahead of the fork, twisted tight unless topoisomerase has acted */
@@ -45,16 +45,16 @@ const Fork = (function () {
     /* new strands sit just inside their templates */
     const inT = x => top(x) + 9, inB = x => bot(x) - 9;
     const seg = (f, x1, x2, col, wd) => { ctx.strokeStyle = col; ctx.lineWidth = wd || 4; ctx.beginPath(); ctx.moveTo(x1, f(x1)); ctx.lineTo(x2, f(x2)); ctx.stroke(); };
-    const primed = did("primase1"), primed2 = did("primase2"), lead = did("pol3a"), lag = did("pol3b"), swapped = did("pol1"), sealed = did("ligase");
+    const primed = did("primase1"), primed2 = did("primase2"), lead = did("pol3a"), lag = did("pol3b"), swapped = did("pol1"), sealed = did("ligase") && primed2 && swapped;   /* ligase can't join a piece that still starts with RNA */
     /* leading strand: one primer at the far left, then DNA toward the fork */
     if (primed) seg(inT, 40, 70, swapped ? newc : rna);
     if (primed && lead) seg(inT, 70, fx - 30, newc);
     /* lagging strand: a primer at the fork end of each piece, each piece built leftward from it */
-    const pieces = [[40, 150], [160, 270], [280, fx - 40]];
+    const room = fx - 80, np = room > 300 ? 3 : 2, len = (room - 10 * (np - 1)) / np, pieces = Array.from({ length: np }, (_, i) => [40 + i * (len + 10), 40 + i * (len + 10) + len]);
     if (primed2) pieces.forEach(([a, b]) => {
       seg(inB, b - 24, b, swapped ? newc : rna);
       if (lag) seg(inB, a, b - 24, newc);
-      if (lag && !sealed && b < fx - 40) { ctx.fillStyle = "#a8331a"; ctx.font = "600 11px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText("gap", b + 5, inB(b + 5) - 8); }
+      if (lag && !sealed && b < fx - 41) { ctx.fillStyle = "#a8331a"; ctx.font = "600 11px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText("gap", b + 5, inB(b + 5) - 8); }
     });
     if (lag && sealed) seg(inB, 40, fx - 40, newc);
     if (o.labels) {

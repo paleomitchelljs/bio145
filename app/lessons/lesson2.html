@@ -250,13 +250,21 @@ function B_paint() {
     return r;
   }
   const hb = hbonds(), cx = w / 2, cy = h / 2;
-  BX.waters.forEach(wt => Atoms.drawMol(ctx, placed(wt), { scale: S, ox: cx, oy: cy, charges: true }));
   ctx.setLineDash([4, 4]); ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 2.5;
   for (const b of hb) { ctx.beginPath(); ctx.moveTo(cx + b.a.x * S, cy + b.a.y * S); ctx.lineTo(cx + b.b.x * S, cy + b.b.y * S); ctx.stroke(); }
   ctx.setLineDash([]);
+  const avoid = hb.flatMap(b => [0.15, 0.3, 0.5, 0.7, 0.85].map(f => ({ x: b.a.x + (b.b.x - b.a.x) * f, y: b.a.y + (b.b.y - b.a.y) * f })));   /* the charge labels keep off the dashed lines */
+  BX.waters.forEach(wt => Atoms.drawMol(ctx, placed(wt), { scale: S, ox: cx, oy: cy, charges: true, avoid }));
   const n = hb.filter(b => b.i === 0 || b.j === 0).length;
   $("B_read").innerHTML = "hydrogen bonds to the middle molecule: <b>" + n + "</b>";
   return n;
+}
+function bump(wt) {   /* two molecules can't be in the same place, and none of them can leave the canvas */
+  const cv = $("B_mol"), W = drawnW(cv) / 2 / S - 1.3, H = +cv.dataset.h / 2 / S - 1.3;
+  for (let k = 0; k < 6; k++) {
+    for (const o of BX.waters) { if (o === wt) continue; const dx = wt.x - o.x, dy = wt.y - o.y, d = Math.hypot(dx, dy) || 0.01; if (d < 2.4) { wt.x = o.x + dx / d * 2.4; wt.y = o.y + dy / d * 2.4; } }
+    wt.x = Math.max(-W, Math.min(W, wt.x)); wt.y = Math.max(-H, Math.min(H, wt.y));
+  }
 }
 function B_open(i) {
   BX.cur = i; const T = B_T[i];
@@ -332,7 +340,7 @@ $("B_choices").addEventListener("click", e => {
     if (d.bend) {   /* angle from the pointer to the center atom, measured from straight down */
       const cy = -60 / S;   /* B_paint draws it 60 px above the middle, and units() counts from the middle */
       const a = Math.atan2(Math.abs(u.x), u.y - cy) * 180 / Math.PI * 2; BX.angle = Math.max(60, Math.min(180, a));
-    } else { const wt = BX.waters[d.i]; if (d.turn) wt.rot = d.r0 + Math.atan2(u.y - wt.y, u.x - wt.x) - d.a0; else { wt.x = u.x + d.dx; wt.y = u.y + d.dy; } }
+    } else { const wt = BX.waters[d.i]; if (d.turn) wt.rot = d.r0 + Math.atan2(u.y - wt.y, u.x - wt.x) - d.a0; else { wt.x = u.x + d.dx; wt.y = u.y + d.dy; bump(wt); } }
     B_paint();
   });
   cv.addEventListener("pointerup", () => { if (BX.drag) Lesson.bump("B"); BX.drag = null; });

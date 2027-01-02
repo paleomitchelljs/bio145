@@ -135,7 +135,9 @@ function bars(cv, now, target, now2, target2) {
       ctx.fillStyle = "#2f6b8f"; ctx.fillRect(x + 6, y0 - v * H, bw - 12, v * H);
       if (t > 0) { ctx.strokeStyle = "#b23a48"; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y0 - t * H - 3, bw - 6, 6); }
       ctx.fillStyle = "#1d1d1b"; ctx.font = "11px ui-monospace,Menlo,monospace"; ctx.textAlign = "center"; ctx.fillText(Math.round(v * 1000) / 10 + "%", x + bw / 2, y0 - v * H - 8);
-      ctx.save(); ctx.translate(x + bw / 2, y0 + 8); ctx.rotate(Math.PI / 5); ctx.textAlign = "left"; ctx.font = "11.5px -apple-system,sans-serif"; ctx.fillText(k, 0, 0); ctx.restore();
+      ctx.font = "12px -apple-system,sans-serif"; const words = k.split(" ");
+      if (words.every(s => ctx.measureText(s).width < bw - 3)) words.forEach((s, j) => ctx.fillText(s, x + bw / 2, y0 + 17 + j * 15));
+      else { ctx.save(); ctx.translate(x + bw / 2 - 2, y0 + 10); ctx.rotate(Math.PI / 4); ctx.textAlign = "left"; ctx.fillText(k, 0, 0); ctx.restore(); }
     });
   });
 }

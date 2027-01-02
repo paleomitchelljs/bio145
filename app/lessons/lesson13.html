@@ -170,7 +170,7 @@ function A_plot() {
   const T = A_T[AX.cur]; ctx.strokeStyle = "#b23a48"; ctx.lineWidth = 2; ctx.strokeRect(X(TEND) - 26, Y(T.box[1]), 24, Y(T.box[0]) - Y(T.box[1]));
   ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
   ctx.fillStyle = "#6b6b68"; ctx.font = "11px -apple-system,sans-serif"; ctx.textAlign = "right"; [0, 0.5, 1].forEach(f => ctx.fillText(f, x0 - 5, Y(f) + 4));
-  ctx.textAlign = "center"; [0, 10, 20, 30].forEach(t => ctx.fillText(t + " s", X(t), y0 + 15));
+  ctx.textAlign = "center"; [0, 10, 20, 30].forEach(t => { ctx.textAlign = t === 30 ? "right" : "center"; ctx.fillText(t + " s", X(t) + (t === 30 ? 7 : 0), y0 + 15); });
   if (AX.trace.length) { ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 2; ctx.beginPath(); AX.trace.forEach(([t, f], i) => ctx[i ? "lineTo" : "moveTo"](X(t), Y(f))); ctx.stroke(); }
 }
 function A_reset() { AX.pos = Array.from({ length: N }, () => ({ s: 0, jx: rnd(-1, 1), jy: Math.random() })); AX.trace = []; }
