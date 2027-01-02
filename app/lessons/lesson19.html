@@ -27,37 +27,82 @@
 <script src="../assets/kit.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-/* stomata open fraction falls with dryness; relative rates (arbitrary but self-consistent) */
-const plant = S => {
-  const open = 1 - 0.9 * S.dry / 100, co2 = 400 * open;
-  if (S.type === "c3") { const fix = co2 / (co2 + 150), loss = 0.45 * (1 - co2 / 400) * (S.hot / 100 + 0.5); return { net: Math.max(0, fix - loss), loss, water: open }; }
-  if (S.type === "c4") { const fix = (co2 * 4) / (co2 * 4 + 150); return { net: fix * 0.92, loss: 0.01, water: open }; }
-  return { net: 0.38 - 0.0005 * S.hot, loss: 0.01, water: 0.15 };
-};
-Kit.run({ id: "b145_lesson19", num: 19, version: 4, stages: [
-  { type: "sim", title: "Get through a drought", pic: ["sun", "cactus"], solved: "Corn stockpiles CO₂ right next to its RuBisCO, so it can keep its stomata mostly closed. A cactus opens its stomata at night, when it's cool, and saves the CO₂ for the morning.", tip: "The bars show how much carbon the plant is taking in, how much it's losing by grabbing oxygen instead, and how much water it's losing. When a plant dries out, it closes its stomata, and then CO₂ can't get in.",
-    voice: ["RuBisCO is the enzyme that grabs CO₂ out of the air. It has one big flaw. It can't always tell CO₂ from oxygen. If there isn't much CO₂ around, it grabs oxygen instead, and the plant loses carbon that it already had. That happens when it's hot and dry and the plant has closed its stomata to save water.", "Some plants have found ways around it. In this part, you control the drought and the heat, and you pick the plant. See how each one does."],
-    w: 620, h: 250,
-    controls: [{ id: "type", label: "Plant", type: "select", opts: [["c3", "C3 (wheat, rice)"], ["c4", "C4 (corn, sugarcane)"], ["cam", "CAM (cactus, agave)"]], val: "c3" }, { id: "dry", label: "Water stress", min: 0, max: 100, step: 1, val: 0, fmt: v => v + "%" }, { id: "hot", label: "Heat", min: 0, max: 100, step: 1, val: 30, fmt: v => v + "%" }],
-    readout: S => { const p = plant(S); return "Net carbon fixed <b>" + (p.net * 100).toFixed(0) + "</b> · lost to photorespiration <b>" + (p.loss * 100).toFixed(0) + "</b> · water lost <b>" + (p.water * 100).toFixed(0) + "</b>"; },
-    draw(ctx, w, h, S) {
-      const p = plant(S), bars = [["net fixed", p.net, "#4a7a2a"], ["photorespiration", p.loss, "#b23a48"], ["water lost", p.water, "#2f6b8f"]]; ctx.font = "12px sans-serif";
-      bars.forEach(([n, v, c], i) => { const x = 60 + i * 170; ctx.fillStyle = "#e2e0d9"; ctx.fillRect(x, 30, 90, 170); ctx.fillStyle = c; ctx.fillRect(x, 200 - 170 * Math.min(1, v), 90, 170 * Math.min(1, v)); ctx.fillStyle = "#1d1d1b"; ctx.fillText(n, x + 4, 220); });
-    },
-    goals: [
-      { text: "Give wheat a bad drought and a hot day (heat of 40% or more), until it's losing more than half of what it takes in", test: S => S.type === "c3" && S.dry >= 70 && S.hot >= 40 && plant(S).loss > plant(S).net },
-      { text: "Put corn in the same drought, and keep it above 40", test: S => S.type === "c4" && S.dry >= 70 && plant(S).net > 0.4 },
-      { text: "Put a cactus in a drought, and keep its water loss under 20", test: S => S.type === "cam" && S.dry >= 70 && plant(S).water < 0.2 },
-      { text: "Give wheat a cool day and plenty of water, and get it above 60", test: S => S.type === "c3" && S.dry <= 10 && S.hot <= 40 && plant(S).net > 0.6 }] },
+/* One day in a leaf. Light pays for 100 grabs by RuBisCO. Each CO₂ is worth 1, and each O₂ costs half of one, so sugar = CO₂ - O₂/2.
+   How often it grabs O₂ comes from the Farquhar model with Γ* from Bernacchi et al. 2001 (25 ppm at 15 °C, 81 ppm at 38 °C): CO₂ inside settles
+   where what comes in through the stomata matches what gets used. At 25 °C that gives the textbook quarter of the grabs, and wheat ties corn.
+   Corn: 5 ATP for each CO₂ instead of 3, so the same light only pays for 67. Cactus: 25 is invented, for a night's worth of acid.
+   Water lost is relative: how far the stomata are open, times how dry the air is. */
+const COMP = { cool: 25.3, hot: 81.2 }, OPEN = { day: 0.4, part: 0.15, night: 0 }, DRYAIR = { cool: 16, hot: 100 };
+function oxyShare(g, G) { let lo = G, hi = 400; for (let i = 0; i < 40; i++) { const c = (lo + hi) / 2; if (50 * (c - G) / (c + 2 * G) > g * (400 - c) / 1.6) hi = c; else lo = c; } const q = 2 * G / lo; return q / (1 + q); }
+function oneDay(S) {
+  const night = S.when === "night", fat = S.type === "cam" ? 0.35 : 1, store = S.type === "cam" && night;
+  const all = S.type === "c4" ? (night ? 0 : 67) : store ? 25 : 100, bad = S.type === "c4" ? (night ? 0 : 2) : store ? 1 : Math.round(100 * oxyShare(OPEN[S.when] * fat, COMP[S.sky]));
+  return { all, bad, store, pump: S.type === "c4" && !night ? 33 : 0, sugar: Math.max(0, Math.round(all - 1.5 * bad)), water: Math.round(fat * (night ? 0.2 * DRYAIR[S.sky] : DRYAIR[S.sky] * OPEN[S.when] / 0.4)) };
+}
+const PLANT = { c3: "wheat", c4: "corn", cam: "cactus" }, NIGHT = 0.4;
+function drawOneDay(ctx, w, h, S, r, t) {
+  const say = (s, x, y, a, f, c) => { ctx.font = f || "12px sans-serif"; ctx.textAlign = a || "left"; ctx.fillStyle = c || "#1d1d1b"; ctx.fillText(s, x, y); }, box = (x, y, W, H, R, fill, line) => { ctx.beginPath(); ctx.roundRect(x, y, W, H, R); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.stroke(); };
+  const co2 = (x, y) => { ctx.fillStyle = "#2f6b8f"; ctx.beginPath(); ctx.arc(x, y, 4.2, 0, 7); ctx.fill(); }, o2 = (x, y) => { ctx.strokeStyle = "#b23a48"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 3.5, y - 3.5); ctx.lineTo(x + 3.5, y + 3.5); ctx.moveTo(x + 3.5, y - 3.5); ctx.lineTo(x - 3.5, y + 3.5); ctx.stroke(); };
+  const k = r ? t : 0, dark = k < NIGHT, sun = dark ? 0 : (k - NIGHT) / (1 - NIGHT), moon = Math.min(1, k / NIGHT), hour = Math.round(18 + (dark ? 12 * moon : 12 + 12 * sun)) % 24, tm = k * 22, night = S.when === "night", gapTo = { day: 52, part: 21, night: 0 }[S.when], gap = !r ? 3 : dark ? (night ? 52 : 3) : Math.max(3, gapTo);
+  /* the clock: a strip that's dark and then light */
+  ctx.fillStyle = "#4a5670"; ctx.fillRect(8, 8, (w - 16) * NIGHT, 18); ctx.fillStyle = "#f6e7a6"; ctx.fillRect(8 + (w - 16) * NIGHT, 8, (w - 16) * (1 - NIGHT), 18); say("night", 16, 21, "left", null, "#fff"); say("day", 16 + (w - 16) * NIGHT, 21);
+  const mx = 8 + (w - 16) * k; ctx.beginPath(); ctx.arc(Math.max(17, Math.min(w - 17, mx)), 17, 9, 0, 7); ctx.fillStyle = dark ? "#fff" : "#e8b923"; ctx.fill(); ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1.5; ctx.stroke();
+  /* outside, the skin of the leaf, and one pore through it */
+  ctx.fillStyle = dark ? "#c8cfdb" : "#eaf3f9"; ctx.fillRect(0, 40, 84, 224); say("outside", 42, 58, "center"); say((hour % 12 || 12) + (hour < 12 ? " AM" : " PM"), 42, 252, "center", "600 13px sans-serif");
+  ctx.fillStyle = "#fdfdfb"; ctx.fillRect(100, 40, 308, 224); const mid = 152; box(84, 40, 16, mid - gap / 2 - 40, 4, "#dbe5cb", "#3e6b22"); box(84, mid + gap / 2, 16, 264 - mid - gap / 2, 4, "#dbe5cb", "#3e6b22");
+  say(gap > 30 ? "open" : gap > 10 ? "partly closed" : "closed", 92, 280, "center", "600 12px sans-serif");
+  /* inside: one cell for wheat, two for corn, and a cell with a tank of acid for a cactus */
+  const RX = S.type === "c4" ? 342 : S.type === "cam" ? 352 : 306; if (S.type === "c4") { box(140, 62, 102, 186, 20, "#edf2e4", "#3e6b22"); box(264, 62, 136, 186, 20, "#e0ead0", "#3e6b22"); say("outer cell", 191, 82, "center"); say("cell by the vein", 332, 82, "center"); box(232, 128, 42, 42, 10, "#e9d9a8", "#8a6d1f"); say("pump", 253, 144, "center"); } else { box(146, 62, 254, 186, 24, "#edf2e4", "#3e6b22"); }
+  if (S.type === "cam") { ctx.beginPath(); ctx.arc(224, 155, 62, 0, 7); ctx.fillStyle = "#dfeaf1"; ctx.fill(); ctx.strokeStyle = "#5b8fb0"; ctx.lineWidth = 2; ctx.stroke(); say("acid tank", 224, 112, "center"); }
+  ctx.fillStyle = "#c9a36a"; ctx.strokeStyle = "#6e4f1c"; ctx.lineWidth = 1.5; [[-9, -8], [9, -8], [-9, 8], [9, 8]].forEach(([a, b]) => { ctx.beginPath(); ctx.arc(RX + a, 155 + b, 10, 0, 7); ctx.fill(); ctx.stroke(); }); say("RuBisCO", RX, 192, "center", "600 12px sans-serif");
+  /* the gas around RuBisCO in the daytime, in the proportions that it ends up grabbing it */
+  const near = r && !dark && r.all ? 12 : 0, share = r && r.all ? r.bad / r.all : 0, xs = Math.max(r && r.bad ? 1 : 0, Math.round(near * share)), left = r && r.store ? Math.ceil(near * (1 - sun)) : near;
+  for (let i = 0; i < left; i++) { const R = i % 2 ? 50 : 35, a = (168 + i * 17.6) / 57.3 + 0.12 * Math.sin(tm + i * 2), x = RX + R * Math.cos(a) * (S.type === "c3" ? 1.2 : 0.95), y = 155 + R * Math.sin(a) + 2 * Math.cos(tm * 1.3 + i); if (i * xs % near < xs) o2(x, y); else co2(x, y); }
+  /* CO₂ on its way in, and water on its way out */
+  if (r && t < 1 && gap > 10) {
+    const flow = gap > 30 ? 7 : 3, end = S.type === "c4" ? 230 : S.type === "cam" ? 176 : 262; if (!(dark && S.type === "c4")) for (let i = 0; i < flow; i++) { const u = (tm * 0.16 + i / flow) % 1; co2(14 + (end - 14) * u, mid + (gap / 2 - 7) * Math.sin(i * 2.1) * Math.min(1, Math.abs(u - 0.33) * 2 + 0.5)); }
+    const wet = Math.max(1, Math.round((dark ? 0.2 * DRYAIR[S.sky] : DRYAIR[S.sky]) * gap / 52 / 11)); for (let i = 0; i < wet; i++) { const u = (tm * 0.2 + i / wet + 0.07) % 1, x = 128 - 116 * u, y = mid + 5 + (gap / 2 - 6) * Math.cos(i * 1.7) - 26 * u; ctx.fillStyle = "#9cc9e3"; ctx.strokeStyle = "#4f86a6"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y - 7); ctx.quadraticCurveTo(x + 6, y + 2, x, y + 4); ctx.quadraticCurveTo(x - 6, y + 2, x, y - 7); ctx.fill(); ctx.stroke(); }
+  }
+  if (r && S.type === "c4" && !dark && r.all && t < 1) for (let i = 0; i < 4; i++) { const u = (tm * 0.3 + i / 4) % 1; co2(238 + 44 * u, 158); }
+  if (r && r.store) { const n = Math.round(24 * (dark ? moon : 1 - sun)); for (let i = 0; i < n; i++) co2(224 + 50 * Math.sqrt((i + 0.5) / 24) * Math.cos(i * 2.4), 162 + 42 * Math.sqrt((i + 0.5) / 24) * Math.sin(i * 2.4)); }
+  /* everything RuBisCO grabbed: 100 boxes, one for each grab that the light could pay for */
+  say("what RuBisCO grabbed", 438, 54, "left", "600 13px sans-serif"); const done = r ? Math.round(r.all * sun) : 0;
+  for (let i = 0; i < 100; i++) { const x = 438 + i % 10 * 17, y = 64 + Math.floor(i / 10) * 15; if (r && i >= 100 - Math.round(r.pump * sun)) { ctx.fillStyle = "#e9d9a8"; ctx.fillRect(x, y, 14, 12); continue; } if (i < done) { const o = Math.floor((i + 1) * share + 1e-6) > Math.floor(i * share + 1e-6); ctx.fillStyle = o ? "#f6dcdf" : "#2f6b8f"; ctx.fillRect(x, y, 14, 12); if (o) o2(x + 7, y + 6); } else { ctx.strokeStyle = "#d8d5ca"; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, 13, 11); } }
+  co2(444, 228); say("CO₂" + (r && t >= 1 ? ": " + (r.all - r.bad) : ""), 454, 232); o2(520, 228); say("oxygen" + (r && t >= 1 ? ": " + r.bad : ""), 530, 232); if (S.type === "c4") { ctx.fillStyle = "#e9d9a8"; ctx.fillRect(438, 240, 12, 12); say("light that went to the pump", 454, 250); }
+  if (r && t >= 1) { say("Sugar: " + r.sugar, 438, 278, "left", "600 14px sans-serif"); say("Water lost: " + r.water, 520, 278, "left", "600 14px sans-serif"); } ctx.textAlign = "left";
+}
+/* chains of carbons, for following where they go */
+function chain(ctx, x, y, n, c) { ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 13 * (n - 1), y); ctx.stroke(); for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.arc(x + 13 * i, y, 5, 0, 7); ctx.fillStyle = Array.isArray(c) ? c[i] : c || "#6b6b68"; ctx.fill(); ctx.stroke(); } }
+const tag = (ctx, s, x, y) => { ctx.font = "12px sans-serif"; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(s, x, y); }, RED = "#b23a48", GRAY = "#8a8a86";
+const rubps = (ctx, x, y, red) => { for (let i = 0; i < 6; i++) chain(ctx, x + i % 2 * 84, y + Math.floor(i / 2) * 26, 5, i < (red || 0) ? [0, 1, 2, 3, 4].map(j => j === i * 2 % 5 ? RED : GRAY) : GRAY); };
+const g3ps = (ctx, x, y, n, per) => { for (let i = 0; i < n; i++) chain(ctx, x + i % per * 48, y + Math.floor(i / per) * 26, 3, i % 2 ? GRAY : [RED, GRAY, GRAY]); };
+Kit.run({ id: "b145_lesson19", num: 19, version: 5, stages: [
+  { type: "lab", title: "Get through a hot day", askTitle: "What do your plants show?", solved: "Corn keeps CO₂ packed around its RuBisCO, so it can keep its stomata partly closed. A cactus opens its stomata at night, when it's cool, and saves the CO₂ for the morning.", tip: "Stomata are the pores in a leaf. There's enough light in a day for RuBisCO to grab something 100 times. Every CO₂ adds one sugar, and every oxygen costs half of one. How often it makes that mistake comes from real measurements. The sugar and the water are only there so that you can compare.",
+    voice: ["RuBisCO is the enzyme that grabs CO₂ out of the air, and it has one big flaw. It can't always tell CO₂ from oxygen. If it grabs oxygen by mistake, the plant loses some of the carbon that it already had.", "A leaf has to open its stomata to let the CO₂ in. But whenever they're open, water gets out. So what should a plant do if it's hot, and it hasn't rained in weeks? In this part, you pick the plant and the weather, and you decide when the stomata open. Before each run, guess how much sugar it's going to make."],
+    w: 640, h: 290, go: "Run one day", ms: 4200, task: "Work out how each plant gets by",
+    setup: [{ id: "type", label: "Plant", type: "select", val: "c3", opts: [["c3", "wheat"], ["c4", "corn"], ["cam", "cactus"]] },
+      { id: "sky", label: "Weather", type: "select", val: "cool", opts: [["cool", "cool, 15 °C"], ["hot", "hot, 38 °C"]] },
+      { id: "when", label: "Stomata", type: "select", val: "day", opts: [["day", "open all day"], ["part", "partly closed all day"], ["night", "open only at night"]] }],
+    run: oneDay, draw: drawOneDay,
+    cols: [["Plant", S => PLANT[S.type]], ["Weather", S => S.sky], ["Stomata", S => ({ day: "open", part: "partly closed", night: "only at night" })[S.when]], ["Oxygen grabbed", (S, r) => r.all ? r.bad + " of " + r.all : "none"], ["Sugar", (S, r) => r.sugar], ["Water lost", (S, r) => r.water]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "RuBisCO grabbed oxygen at least 4 out of every 10 times", done: "When the stomata close, the CO₂ runs low. When it's hot, RuBisCO gets even worse at telling them apart. Losing carbon this way is called photorespiration.", test: (S, r) => !r.all ? "It didn't grab anything at all in that one." : r.bad / r.all < 0.4 ? "It only grabbed oxygen " + r.bad + " times out of " + r.all + " in that one." : true },
+        { text: "It was hot, and it made more than 50 sugar without losing even 50 water", done: "It pumps CO₂ into the cells around its veins, so there's plenty of it in there, even if the stomata are partly closed.", test: (S, r) => S.sky !== "hot" ? "It wasn't hot that day." : r.sugar <= 50 ? "That one only made " + r.sugar + " sugar." : r.water >= 50 ? "That one lost " + r.water + " water." : true },
+        { text: "It was hot, and it made some sugar without losing even 10 water", done: "It turned CO₂ into an acid and stored it all night. Then it shut the doors and used it up during the day.", test: (S, r) => S.sky !== "hot" ? "It wasn't hot that day." : !r.sugar ? "That one didn't make any sugar." : r.water >= 10 ? "That one lost " + r.water + " water." : true }] },
+      { q: "On a cool day, wheat makes more sugar than corn does, even though corn hardly ever grabs oxygen. Why does corn lose?", ok: "It has to spend some of its light on the pump", no: ["It has to keep its stomata shut when it's cool", "It doesn't have as much RuBisCO to work with", "It can only make sugar when it's hot out"],
+        needs: q => ["c3", "c4"].every(p => q.some(a => a.S.type === p && a.S.sky === "cool" && a.S.when === "day")), wait: "Your notebook can't answer this yet. Try wheat and corn on a cool day, with the stomata open.", why: "The pump is an enzyme called PEP carboxylase, and it costs extra ATP for every CO₂. That's only worth it when RuBisCO would be making a lot of mistakes." },
+      { q: "You keep a wheat plant's stomata shut all day, and you only open them at night. Why does it starve?", ok: "It can't store the CO₂ until the sun comes up", no: ["It loses too much water at night", "No light can get in if the stomata are shut", "RuBisCO only grabs oxygen in the dark"], why: "The CO₂ drifts in, and then it drifts right back out. You need a way to turn it into an acid, and a big vacuole to put it in." },
+      { q: "So why does a cactus grow so slowly?", ok: "It runs out of stored CO₂ before the day is over", no: ["It runs out of light before the day is over", "Its RuBisCO grabs oxygen most of the time", "It loses too much water to keep growing"], why: "There's only so much acid that you can fit in a cell. It's a slow way to live, but it beats being dead." }] },
   { type: "pick", title: "Keep track of the carbons", solved: "30 carbons, plus 6 from the air, minus 6 for the sugar, and you're back to 30. The cycle ends up right where it started, with one glucose to show for it.", tip: "RuBP is the molecule that CO₂ gets added to. It has 5 carbons. G3P is the sugar that comes out, and it has 3. One question at a time. When you miss one, you can try again.",
     voice: ["The cycle that builds sugar has to put itself back together every time it goes around. If a plant took out more carbons than it put in, it would run out after a few turns. So the carbons have to add up.", "Let's say you start with six RuBP, and you want to end up with one glucose. Follow the carbons. You can do the math on a piece of paper if you want to."],
     qs: [
-      { q: "You have six RuBP, and each one has 5 carbons. How many carbons is that?", ok: "30", no: ["6", "15", "36"], why: "Six times five." },
-      { q: "Now RuBisCO adds six CO₂. How many carbons do you have?", ok: "36 carbons", no: ["30 carbons", "6 carbons", "12 carbons"], why: "30 plus 6." },
-      { q: "Two G3P leave to make a glucose. How many carbons is that?", ok: "6", no: ["3", "12", "30"], why: "Each one has 3 carbons, and glucose needs 6." },
-      { q: "How many carbons are left to make RuBP with?", ok: "30", no: ["6", "36", "0"], why: "That's six RuBP again, which is right where you started." },
+      { q: "You have six RuBP, and each one has 5 carbons. How many carbons is that?", ok: "30", no: ["6", "15", "36"], why: "Six times five.", w: 380, h: 84, draw: c => rubps(c, 100, 16) },
+      { q: "Now RuBisCO adds six CO₂. How many carbons do you have?", ok: "36 carbons", no: ["30 carbons", "6 carbons", "12 carbons"], why: "30 plus 6. Each one has six carbons now, and it falls apart into two halves right away. That makes twelve G3P.", w: 380, h: 84, draw: c => { rubps(c, 60, 16); for (let i = 0; i < 6; i++) chain(c, 262 + i % 2 * 26, 16 + Math.floor(i / 2) * 26, 1, RED); tag(c, "CO₂", 304, 46); }, after: c => g3ps(c, 52, 16, 12, 6) },
+      { q: "Two G3P leave to make a glucose. How many carbons is that?", ok: "6", no: ["3", "12", "30"], why: "Each one has 3 carbons, and glucose needs 6.", w: 380, h: 84, draw: c => g3ps(c, 52, 16, 12, 6), after: c => { g3ps(c, 30, 29, 10, 5); c.strokeStyle = "#b23a48"; c.lineWidth = 1.5; c.strokeRect(296, 6, 56, 50); g3ps(c, 311, 20, 2, 1); tag(c, "glucose", 302, 72); } },
+      { q: "How many carbons are left to make RuBP with?", ok: "30", no: ["6", "36", "0"], why: "That's six RuBP again, which is right where you started.", w: 380, h: 84, draw: c => g3ps(c, 72, 29, 10, 5), after: c => rubps(c, 100, 16, 5) },
       { q: "Which enzyme hooks the CO₂ onto RuBP?", ok: "RuBisCO", no: ["PEP carboxylase", "ATP synthase", "Catalase"], why: "It's probably the most common enzyme on Earth. It has to be, because it's slow." },
-      { q: "The cycle uses more ATP than NADPH. Plants can send electrons around photosystem I in a loop to make up the difference. What does the loop make?", ok: "ATP only", no: ["NADPH only", "ATP, NADPH and O₂", "Glucose"], why: "The electron never ends up on NADPH. It goes back around and pumps more protons." }] },
+      { q: "The cycle uses more ATP than NADPH. Plants can send electrons around photosystem I in a loop to make up the difference. What does the loop make?", ok: "ATP only", no: ["NADPH only", "ATP, NADPH and O₂", "Glucose"], why: "The electron never ends up on NADPH. It goes back around and pumps more protons. That's called cyclic electron flow." }] },
   { type: "classify", title: "Three parts of the cycle", solved: "Most of the sugar never leaves. Ten out of every twelve G3P go right back into making more RuBP. All together, one glucose costs the plant 18 ATP and 12 NADPH.", tip: "Fixation is grabbing CO₂. Reduction is adding electrons to it, to turn it into sugar. Regeneration is building the RuBP back up.",
     voice: ["Every time the cycle goes around, it does three things. It grabs CO₂. It uses up ATP and NADPH from the light reactions to turn that into sugar. Then it puts itself back together so that it can do it again. For each step, decide which part it belongs to."],
     bins: ["Fixation", "Reduction", "Regeneration"],
@@ -65,23 +110,23 @@ Kit.run({ id: "b145_lesson19", num: 19, version: 4, stages: [
   { type: "classify", title: "Wheat, corn, or cactus?", solved: "Corn keeps the two steps apart in space, and a cactus keeps them apart in time. Either way, RuBisCO always has plenty of CO₂ around it.", tip: "C3 plants do it the plain way. C4 plants grab CO₂ in one cell and use it in a different one. CAM plants grab CO₂ at one time of day and use it at another.",
     voice: ["There are three ways to run this. Most plants do it the plain way, and they do fine as long as it's not too hot and dry. Some plants grab CO₂ in one place and use it in another. And some of them grab it at one time and use it at another. For each card, decide which kind of plant it's about."],
     bins: ["C3", "C4", "CAM"],
-    items: [["Wheat and rice", 0, "leaf"], ["RuBisCO grabs the CO₂ as soon as it comes in", 0], ["Corn and sugarcane", 1, "corn"], ["CO₂ gets packed into an acid in one cell and sent to the cell next door", 1], ["The sugar gets built in the cells around the veins", 1], ["Cacti and agave", 2, "cactus"], ["The stomata only open at night", 2], ["It tastes sour in the morning, because it stored up acid all night", 2]] },
-  { type: "order", title: "How plants changed the air", solved: "The first trees pulled so much CO₂ out of the air that the planet froze, because nothing knew how to eat them yet. Then flowering plants showed up, with better plumbing, and they built the rainforests and the prairies.", pic: ["e-coli", "tree", "flower"], tip: "The oldest goes at the top, in slot 1. The pictures are bacteria, a tree and a flower.",
+    items: [["Wheat and rice", 0, "leaf"], ["RuBisCO grabs the CO₂ as soon as it comes in", 0], ["Corn and sugarcane", 1, "corn"], ["CO₂ gets packed into an acid in one cell and sent to the cell next door", 1], { q: "The sugar gets built in the cells around the veins", bin: 1, why: "Those cells are called the bundle sheath." }, ["Cacti and agave", 2, "cactus"], ["The stomata only open at night", 2], ["It tastes sour in the morning, because it stored up acid all night", 2]] },
+  { type: "order", title: "How plants changed the air", solved: "The first trees pulled so much CO₂ out of the air that the planet froze, because nothing knew how to eat lignin yet, which is the tough stuff in wood. Then the flowering plants showed up, which are called angiosperms. They had better plumbing, and they built the rainforests and the prairies.", pic: ["e-coli", "tree", "flower"], tip: "The oldest goes at the top, in slot 1. The pictures are bacteria, a tree and a flower.",
     voice: ["Mars is red because it's rusty. Oxygen reacts with everything, so if you had some on a planet, it would be gone before long. The only reason that we have any is that something keeps making it. Plants and bacteria have been changing the air for billions of years, and they've changed the climate along with it.", "Dinosaurs never saw a prairie, and for most of their time there weren't any rainforests either. Put these events in order, and you'll see why."],
     items: ["Cyanobacteria begin releasing oxygen", "Oxygen rusts the iron in the oceans", "Land plants appear (about 400 million years ago)", "Wood piles up because nothing can eat it, CO₂ falls, and the Earth cools", "Fungi and animals evolve that can break down plants", "Flowering plants take over (about 100 million years ago)", "Rainforests, savannas and prairies spread"] },
   { type: "drill", title: "Cards",
     bank: ["dehydration", "RuBisCO", "RuBP", "G3P", "fixation", "reduction", "regeneration", "photorespiration", "C4", "CAM", "PEP carboxylase", "bundle sheath", "cyclic", "starch", "glycogen", "lignin", "angiosperm", "18", "12"],
     cards: [
-      C("The enzyme that fixes CO₂.", ["rubisco"]), { make() { const g = rint(1, 5); return { q: "To make " + g + " glucose" + (g > 1 ? "s" : "") + ", how many CO₂ must the Calvin cycle fix? (a number)", a: String(6 * g) }; } }, C("Two glucoses linked into starch: the reaction that gives off water.", ["dehydration", "dehydration synthesis", "condensation"]), C("The 5-carbon acceptor.", ["rubp", "ribulose bisphosphate"]), C("The 3-carbon sugar that leaves the cycle.", ["g3p", "glyceraldehyde 3-phosphate", "glyceraldehyde-3-phosphate"]),
+      C("The enzyme that fixes CO₂.", ["rubisco"]), { make() { const g = rint(1, 5); return { q: "To make " + g + " glucose" + (g > 1 ? "s" : "") + ", how many CO₂ must the Calvin cycle fix? (a number)", a: String(6 * g) }; } },
+      Drill.turns([C("The 5-carbon acceptor.", ["rubp", "ribulose bisphosphate"]), C("The 3-carbon sugar that leaves the cycle.", ["g3p", "glyceraldehyde 3-phosphate", "glyceraldehyde-3-phosphate"])]),
       C("Where the Calvin cycle runs.", "stroma"),
-      C("Calvin cycle phase: CO₂ attached.", ["fixation", "carbon fixation"]), C("Calvin cycle phase: ATP and NADPH spent.", "reduction"), C("Calvin cycle phase: RuBP rebuilt.", "regeneration"),
-      C("ATP spent per glucose in the Calvin cycle.", ["18", "eighteen"]), C("NADPH spent per glucose.", ["12", "twelve"]),
+      Drill.turns([C("Calvin cycle phase: CO₂ attached.", ["fixation", "carbon fixation"]), C("Calvin cycle phase: ATP and NADPH spent.", "reduction"), C("Calvin cycle phase: RuBP rebuilt.", "regeneration")]),
+      Drill.turns([C("ATP spent per glucose in the Calvin cycle.", ["18", "eighteen"]), C("NADPH spent per glucose.", ["12", "twelve"])]),
       C("RuBisCO binds O₂ instead of CO₂: this wasteful process is…", ["photorespiration"]),
-      C("Plants that separate steps in space with PEP carboxylase.", ["c4", "c4 plants"]), C("Plants that separate steps in time, opening stomata at night.", ["cam", "cam plants"]),
-      C("The enzyme in C4 mesophyll that captures CO₂ as a four-carbon acid.", ["pep carboxylase", "pepc"]),
-      C("In C4 plants the Calvin cycle runs in the…", ["bundle sheath", "bundle sheath cells"]),
+      Drill.turns([C("Plants that separate steps in space with PEP carboxylase.", ["c4", "c4 plants"]), C("Plants that separate steps in time, opening stomata at night.", ["cam", "cam plants"])]),
+      Drill.turns([C("The enzyme in C4 mesophyll that captures CO₂ as a four-carbon acid.", ["pep carboxylase", "pepc"]), C("In C4 plants the Calvin cycle runs in the…", ["bundle sheath", "bundle sheath cells"])]),
       C("Electron flow using photosystem I only.", ["cyclic", "cyclic electron flow"]),
-      C("Plants store glucose as…", "starch"), C("Animals store glucose as…", "glycogen"),
+      Drill.turns([C("Plants store glucose as…", "starch"), C("Animals store glucose as…", "glycogen")]), C("Two glucoses linked into starch: the reaction that gives off water.", ["dehydration", "dehydration synthesis", "condensation"]),
       C("The tough polymer land plants made that nothing could digest at first.", "lignin"),
       C("The flowering plants.", ["angiosperms", "angiosperm"])] }
 ] });

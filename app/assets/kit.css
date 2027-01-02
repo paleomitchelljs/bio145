@@ -97,7 +97,11 @@ button.kit-piece:hover { border-color:var(--ink); background:#fff; }
 .kit-lev div { display:flex; flex-wrap:wrap; gap:4px; }
 .kit-lev i svg { display:block; width:38px; height:auto; }
 @media (max-width:640px) {
+  /* the notebook: the last columns are the results, so they have to fit without scrolling sideways */
+  .kit-book table { font-size:12px; }
+  .kit-book th, .kit-book td { padding:5px 2.5px; line-height:1.25; }
+  .kit-book th:first-child, .kit-book td:first-child { padding-left:7px; }
   .kit-build { grid-template-columns:1fr; } .kit-pieces { grid-template-columns:repeat(3,1fr); }
-  .kit-row { flex-wrap:wrap; } .kit-row select { flex:1 1 200px; padding:6px 5px; }
+  .kit-row { flex-wrap:wrap; } .kit-row:has(input[type=checkbox]) { flex-wrap:nowrap; } .kit-row select { flex:1 1 200px; padding:6px 5px; }
   .kit-row input[type=range] { min-width:180px; max-width:none; height:28px; }
 }

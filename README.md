@@ -31,6 +31,7 @@ app/assets/
   stage.js                 gates, task ticks, first-try bits, bypass/study mode, drag tiles (Tiles)
   drill.js                 the typed mastery drill and PNG word bank
   atoms.js                 electronegativity widget: bonds, partial charges, pull arrows (lessons 2, 4, 6, 28-30)
+  leaf.js                  a slice through a leaf and a chloroplast, with one part lit up (lesson 18)
   fork.js                  the replication fork at any step, with any molecule missing (lesson 29)
   quiz.js, sim.js, paths.js, paths.css   copied from BIO 202 for lesson 23 (the meiosis bench)
   code.js                  the genetic code and a clickable codon wheel (lesson 30)

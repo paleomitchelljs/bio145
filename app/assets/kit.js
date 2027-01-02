@@ -364,10 +364,11 @@ const Kit = (function () {
           advance(""); tally();
         }
       });
-      const choose = e => { const tr = e.target.closest("tr[data-r]"); if (!tr) return; sel = +tr.dataset.r; book(); };
+      /* picking an old row also brings back the picture of how that run ended, so two runs can be compared by eye */
+      const choose = e => { const tr = e.target.closest("tr[data-r]"); if (!tr) return; sel = +tr.dataset.r; book(); if (!busy) { last = rows[sel]; draw(1); } };
       $(st.k + "_b").addEventListener("click", choose);
       $(st.k + "_b").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e); } });
-      $(st.k + "_c").addEventListener("input", () => { Lesson.bump(st.k); last = null; read(); draw(0); });
+      $(st.k + "_c").addEventListener("input", () => { if (busy) return; Lesson.bump(st.k); last = null; read(); draw(0); });
       $(st.k + "_go").onclick = () => {
         if (busy) return; read(); const S = Object.assign({}, state), r = st.run(S); last = { S, r }; busy = true; Lesson.bump(st.k);
         const lock = on => { $(st.k + "_go").disabled = on; m.querySelectorAll(".kit-ctl input, .kit-ctl select").forEach(el => el.disabled = on); };

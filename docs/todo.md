@@ -48,6 +48,16 @@ New labs, where a stage was recall:
 
 - [x] 21: freeze the cells and count, with a drug that stops them in metaphase or before copying. (Was three questions about a table of counts.)
 - [x] 24: be the gene that cheats (a hundred babies; pull toward the egg, or poison the other sperm) and raise sisters (count the matching chromosomes). Were thirteen questions.
+- [x] 8: follow the glow. Feed a cell glowing amino acids, wait, and look; three broken cells are each missing one step. Was "Which organelle does it?". The organelles moved to "What would this cell be full of?" (plasma cell, liver cell, sperm).
+- [x] 17: fermentation as a cell that runs out of NAD⁺ carts. Was a nine-card sort. The chlorophyll curve only draws where the student has shone the light.
+- [x] 18: the Z-scheme as a height, with two lamps and three real poisons (diuron, gramicidin, tentoxin). Was an up-or-down sort. The parts of a leaf are drawn now (`leaf.js`), not described.
+- [x] 19: one day in wheat, corn or a cactus, with a box for everything RuBisCO grabs. In the old model corn always beat wheat, so it couldn't explain why anything is C3. The rates are the Farquhar model now, and wheat wins on a cool day. The carbon counting has pictures.
+- [x] 15: "What does the drug block?" had cards that named their own answer. Now they say what happened to somebody, and the student works backward.
+
+Labs, everywhere:
+
+- [x] Clicking an old row in the notebook brings back the picture of how that run ended.
+- [x] On a phone, the notebook's last columns (the results) ran off the side of the screen.
 
 ## First
 

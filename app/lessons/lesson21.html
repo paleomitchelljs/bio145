@@ -102,7 +102,7 @@ Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of 
     setup: [{ id: "drug", label: "Add", type: "select", val: "none", opts: [["none", "nothing"], ["spindle", "a drug that keeps chromosomes from being pulled apart"], ["copy", "a drug that keeps DNA from being copied"]] },
       { id: "wait", label: "Then wait", type: "select", val: "0", opts: [["0", "0 hours"], ["6", "6 hours"], ["12", "12 hours"], ["24", "24 hours"]] }],
     run: freeze, draw: drawRing,
-    cols: [["Drug", S => ({ none: "none", spindle: "no pulling apart", copy: "no copying" })[S.drug]], ["Hours", S => S.wait], ["Interphase", (S, r) => r.n[0]], ["Prophase", (S, r) => r.n[1]], ["Metaphase", (S, r) => r.n[2]], ["Ana. + telo.", (S, r) => r.n[3] + r.n[4]]],
+    cols: [["Drug", S => ({ none: "none", spindle: "no pulling apart", copy: "no copying" })[S.drug]], ["Hours", S => S.wait], ["Inter&shy;phase", (S, r) => r.n[0]], ["Pro&shy;phase", (S, r) => r.n[1]], ["Meta&shy;phase", (S, r) => r.n[2]], ["Ana. + telo.", (S, r) => r.n[3] + r.n[4]]],
     steps: [
       { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
         { text: "When nobody bothers them, about 4 out of 5 cells are in interphase", done: "About 4 out of 5 cells are in interphase, so a cell spends about 4/5 of its time there.", test: S => S.drug !== "none" ? "Those cells had a drug on them." : true },

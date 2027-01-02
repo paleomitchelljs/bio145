@@ -69,7 +69,7 @@ Kit.run({ pics: { "Animals and fungi": "stem-cell", "Plants": "plant-cell", "Pro
     setup: [{ id: "growth", label: "Signal to divide", type: "check", val: true }, { id: "damage", label: "Damaged DNA", type: "check", val: false }, { id: "loose", label: "One chromosome not attached to the spindle", type: "check", val: false },
       { id: "ts", label: "Tumor suppressor gene (the brakes)", type: "select", val: "2", opts: [["2", "both copies work"], ["1", "one copy broken", 1], ["0", "both copies broken", 1]] }, { id: "onco", label: "Growth gene (the accelerator)", type: "select", val: "ok", opts: [["ok", "normal"], ["on", "stuck on", 1]] }],
     run: fate, draw: drawCycle,
-    cols: [["Signal", S => S.growth ? "yes" : "no"], ["DNA", S => S.damage ? "damaged" : "fine"], ["Attached", S => S.loose ? "all but one" : "all"], ["Brakes", S => ({ 2: "both work", 1: "one broken", 0: "both broken" })[S.ts]], ["Accelerator", S => S.onco === "on" ? "stuck on" : "normal"], ["The cell", (S, r) => r.stop ? "stops: " + r.stop : "<b>divides</b>"]],
+    cols: [["Signal", S => S.growth ? "yes" : "no"], ["DNA", S => S.damage ? "damaged" : "fine"], ["Attached", S => S.loose ? "all but one" : "all"], ["Brakes", S => ({ 2: "both work", 1: "one broken", 0: "both broken" })[S.ts]], ["Accel&shy;erator", S => S.onco === "on" ? "stuck on" : "normal"], ["The cell", (S, r) => r.stop ? "stops: " + r.stop : "<b>divides</b>"]],
     steps: [
       { say: "Start with a healthy cell. Find a run that shows each of these, click its row, and then click the claim.", claims: [
         { text: "A cell waits until it's told to divide", done: "With no signal, it stays in G1.", test: S => !healthy(S) ? SICK : S.growth ? "That cell got the signal." : S.damage || S.loose ? MORE : true },

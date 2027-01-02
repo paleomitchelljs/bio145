@@ -91,7 +91,7 @@ Kit.run({ id: "b145_lesson5", num: 5, version: 6, stages: [
     run(S) { const heat = 1 / (1 + Math.exp((S.T - 58) / 3)), acid = 1 / (1 + Math.exp((Math.abs(S.ph - 7) - 3.6) / 0.35)), cutter = heat * acid, fold = S.cut && cutter > .5 ? 0 : heat * acid, len = S.cut && cutter > .5 ? 9 : 120;
       return { fold, len, work: Math.round(100 * fold * Math.min(1, Math.pow(2, (S.T - 37) / 10))) }; },
     draw: drawFold,
-    cols: [["Temperature", S => S.T + " °C"], ["pH", S => S.ph.toFixed(1)], ["Cutter", S => S.cut ? "yes" : "no"], ["Shape", (S, r) => r.len < 120 ? "in pieces" : r.fold > .5 ? "folded" : "unfolded"], ["Chain", (S, r) => r.len < 120 ? "pieces of about 9" : "all 120"], ["Works", (S, r) => r.work + "%"]],
+    cols: [["Tempera&shy;ture", S => S.T + " °C"], ["pH", S => S.ph.toFixed(1)], ["Cutter", S => S.cut ? "yes" : "no"], ["Shape", (S, r) => r.len < 120 ? "in pieces" : r.fold > .5 ? "folded" : "unfolded"], ["Chain", (S, r) => r.len < 120 ? "pieces of about 9" : "all 120"], ["Works", (S, r) => r.work + "%"]],
     steps: [
       { say: "Which run shows it? Click a row in your notebook, then click the claim.", claims: [
         { text: "Heat can unfold a protein without breaking its chain", done: "Heat unfolded it, and all 120 amino acids were still hooked together.", test: (S, r) => S.T < 60 ? "That one wasn't very hot." : r.fold > .5 ? "That protein is still folded." : Math.abs(S.ph - 7) > 2 ? "The pH was a long way from 7 as well, so you can't tell whether it was the heat." : r.len < 120 ? "That chain was cut." : true },
