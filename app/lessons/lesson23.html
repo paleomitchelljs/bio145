@@ -933,10 +933,24 @@ function markTask(stage, key) {
 function showSolved(stage) {
   const el = document.getElementById("solved" + stage);
   if (el) el.classList.add("shown");
+  if (typeof Score !== "undefined" && Score.keep) Score.keep("stages", Object.keys(Gates).filter(K => Gates[K].done));   // finished stages survive a reload
+}
+// The stages this student finished before a reload, in order, up to the first
+// unfinished one. The bench starts over; the gates and the ticks don't.
+function resumeStages() {
+  const had = (Score.kept && Score.kept("stages")) || [];
+  let at = "M";
+  for (; at && at !== "F" && had.includes(at); at = NEXT[at]) {
+    Gates[at].done = true; showSolved(at); unlockNext(at);
+    for (const li of document.querySelectorAll(`#tasks${at} li`)) { li.classList.add("done"); const h = li.querySelector(".hint"); if (h) h.classList.add("gone"); }
+  }
+  const st = document.getElementById("score-name-status");
+  if (had.length && st) st.innerHTML = had.includes("F") ? "Welcome back. Your code is at the bottom of the page." : 'Welcome back. <a href="#stage' + at + '">Pick up where you left off.</a>';
 }
 function record(pos, ok) {
   if (pos == null) return;                     // Stage B has no first question
   if (typeof Score === "undefined" || !Score.recordCheckpoint) return;
+  if (Score.isAnswered && Score.isAnswered("scaffold", pos)) return;   // the first try is the one that counts, also after a reload
   Score.recordCheckpoint(pos, ok);
   // Re-mint if the lesson is already complete. Stage C's written question is
   // answered *after* the 200th embryo closes the last gate, so a code minted
@@ -3573,38 +3587,15 @@ function buildLab(K, cfg) {
 }
 
 /* ====== Boot + Score ================================================
-   Scaffold layout, 30 bits. Every stage records the same six slots: the
-   doing, then the question that opens the next step, three times over.
-      0  A  filled four gametes by hand
-      1  A  gametes carrying big A in one round
-      2  A  drew five hundred gametes
-      3  A  big A per hundred gametes
-      4  A  fused by hand and then built two hundred embryos
-      5  A  Aa per hundred embryos
-      6  B  filled four gametes by hand
-      7  B  kinds of gamete in one round
-      8  B  drew five hundred gametes
-      9  B  kinds of gamete possible
-     10  B  fused by hand and then built two hundred embryos
-     11  B  embryos per hundred carrying at least one ABCD
-     12  C  cut both chromosomes and filled four gametes by hand
-     13  C  gametes in one round carrying a version the parent lacked
-     14  C  drew five hundred gametes
-     15  C  the same per hundred
-     16  C  fused by hand and then built two hundred embryos
-     17  C  embryos per hundred carrying at least one ABCD
-     18  D  filled four gametes by hand
-     19  D  gametes carrying big A and big B together in one round
-     20  D  drew five hundred gametes
-     21  D  gametes per hundred carrying big A with little b
-     22  D  fused by hand and then built two hundred flowers
-     23  D  frilled petals per hundred flowers
-     24  E  built the biggest gamete the eight spots allow, and the smallest
-     25  E  what all four gametes of a round are worth together
-     26  E  drew five hundred gametes
-     27  E  what one gamete is worth on average
-     28  E  fused by hand and then built five hundred offspring
-     29  E  the average offspring, wherever the marks went
+   The bits. A, B and C record the same six slots: the doing, then the
+   question that opens the next step, three times over.
+      0- 5  A  by hand; big A in one round; 500 gametes; big A per hundred; 200 embryos; Aa per hundred
+      6-11  B  by hand; kinds in one round; 500 gametes; kinds possible; 200 embryos; carrying an ABCD
+     12-17  C  by hand with crossing over; versions the parent lacked; 500 gametes; the same per hundred; 200 embryos; carrying an ABCD
+     18-20  D  which gene drives which trait; which allele does what; the question
+     21-23  E  the highest and lowest kernels; a population left alone; a population under selection
+     24-26  M  two divisions by hand; the two questions
+     27 on  F  the drill, one per card
    ================================================================== */
 for (const K of ["A", "B", "C"]) buildLab(K, STAGES[K]);
 buildDeduceLab();      // D: cross two parents and work out which gene is which
@@ -3804,6 +3795,7 @@ Score.init({
     document.getElementById("stageM").classList.remove("stage-locked");
     const t = document.getElementById("tocM"); if (t) t.classList.remove("locked");
     Gates.M.open = true;
+    if (!(Score.isStudy && Score.isStudy())) resumeStages();
   }
 });
 </script>

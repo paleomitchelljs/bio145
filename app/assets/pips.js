@@ -6,6 +6,8 @@
                                                                       the open one is underlined; off disables every circle.
                                                                       solved(i) may return "off": tried once, missed (lesson 15's one-shot targets): a red ●
      Pips.wire(el, i => open target i)                              once, on the element (clicks are delegated)
+     Pips.next(verdictEl, solved, open)                             after a hit whose result is worth a look: a "Next target" button
+                                                                      that opens the first unsolved one. solved is the array of flags
 
    A lesson decides what "open target i" does; a run in progress or a locked card passes off = true. */
 const Pips = {
@@ -16,6 +18,10 @@ const Pips = {
       s += '<button type="button" class="pip' + (ok ? " ok" : miss ? " off" : "") + (i === cur ? " cur" : "") + '" data-i="' + i + '"' + (off ? " disabled" : "") + ' aria-label="target ' + (i + 1) + (ok ? ", solved" : miss ? ", missed" : "") + '">' + (done ? "●" : i === cur ? "◉" : "○") + "</button>";
     }
     return s;
+  },
+  next(el, solved, open) {
+    const i = solved.indexOf(false); if (!el || i < 0) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "ghost pip-next"; b.textContent = "Next target"; b.onclick = () => open(i); el.append(" ", b);
   },
   wire(el, pick) {
     if (!el) return;

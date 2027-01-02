@@ -13,12 +13,16 @@
                 { q: "html", a: "x", pic: "mitochondrion" },                          a BioCartoon icon above it (kit.js)
                 { q: "html", a: "x", need: 1, from: 7 },     a review card (review.js): its own number of right answers, and the
                                                              lesson it came from, shown above it; its answer joins the bank
-                { make: () => ({ q, a, draw }) } ],                                   a fresh instance each time it comes up
+                { make: () => ({ q, a, draw }) },                                     a fresh instance each time it comes up
+                Drill.turns([{ q, a }, { q, a }, ...]) ],                             two to five facts that get mixed up with each other,
+                                                                                      on one card: each has to be answered right once, or
+                                                                                      twice after a miss. An item may be a { make } too
        onFirst: (i, ok) => Lesson.record(BIT0 + i, ok),
        onProgress: (mastered, total) => ...,
        onDone: () => ...
      });
      D.reveal()    every card mastered (instructor bypass)
+   Mastered cards are kept with the score (Score.keep), so after a reload only the rest come up.
 */
 const Drill = (function () {
   function norm(s) {
@@ -49,10 +53,14 @@ const Drill = (function () {
     return img(textPng(ws, { cols, size: 14 }));
   }
 
+  function turns(set) { return { set, make: () => { const x = set[Math.floor(Math.random() * set.length)]; return x.make ? x.make() : x; } }; }   /* make: one of them, for anything that only wants an example */
   function make(o) {
     const need = o.need || 2, cards = o.cards, n = cards.length, needOf = i => cards[i].need || need;
-    const st = cards.map(() => ({ run: 0, done: false, tried: false }));
-    let queue = shuffle(cards.map((_, i) => i)), cur = null, inst = null, mode = "ask", spellTry = false, last = -1;
+    const had = (typeof Score !== "undefined" && Score.kept && Score.kept("drill")) || "", back = typeof had === "string" && had.length === n ? had : "";
+    const st = cards.map((c, i) => ({ run: 0, left: c.set ? c.set.map(() => 1) : null, at: -1, done: back[i] === "1", tried: back[i] === "1" }));
+    const some = s => s.left ? s.left.some(x => !x) : s.run > 0;   /* a card that is partway there */
+    const keep = () => { if (typeof Score !== "undefined" && Score.keep) Score.keep("drill", st.map(s => s.done ? 1 : 0).join("")); };
+    let queue = shuffle(cards.map((_, i) => i).filter(i => !st[i].done)), cur = null, inst = null, mode = "ask", spellTry = false, last = -1;
     const m = o.mount; m.classList.add("drill");
     m.innerHTML = '<div class="dq"></div><div class="drow"><input class="dans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type your answer">' +
       '<button class="accent dgo">Check</button></div><div class="dfeed"></div><div class="dbar"><i></i></div><div class="dstat"></div><div class="ddots"></div>';
@@ -62,7 +70,7 @@ const Drill = (function () {
     inp.addEventListener("drop", e => e.preventDefault());
     if (o.bankMount) {
       const first = c => [].concat(c.a)[0], lc = w => String(w).toLowerCase();
-      let words = o.bank || cards.filter(c => !c.make).map(first);
+      let words = o.bank || cards.flatMap(c => c.set ? c.set.filter(x => !x.make) : c.make ? [] : [c]).map(first);
       cards.forEach(c => { if (c.from && !c.make && /[a-z]{2}/i.test(first(c)) && !words.some(w => [].concat(c.a).map(lc).includes(lc(w)))) words = words.concat(first(c)); });
       o.bankMount.classList.add("bank"); o.bankMount.innerHTML = bankHtml(words, o.bankMount.clientWidth);
     }
@@ -71,14 +79,16 @@ const Drill = (function () {
       const k = st.filter(s => s.done).length;
       bar.style.width = (100 * k / n) + "%";
       stat.textContent = k + " of " + n + " done";
-      dots.innerHTML = st.map((s, i) => '<span class="' + (s.done ? "m" : s.run >= 2 ? "s2" : s.run === 1 ? "s1" : "") + (i === cur && mode !== "done" ? " cur" : "") + '"></span>').join("");
+      dots.innerHTML = st.map((s, i) => '<span class="' + (s.done ? "m" : s.run >= 2 ? "s2" : some(s) ? "s1" : "") + (i === cur && mode !== "done" ? " cur" : "") + '"></span>').join("");
       if (o.onProgress) o.onProgress(k, n);
     }
     function show() {
       if (!queue.length) { mode = "done"; q.innerHTML = "<b>All " + n + " mastered.</b>"; inp.disabled = go.disabled = true; fb.textContent = ""; paintDots(); if (o.onDone) o.onDone(); return; }
       let k = 0; if (queue[0] === last && queue.length > 1) k = 1;
       cur = queue.splice(k, 1)[0]; last = cur;
-      const c = cards[cur]; inst = c.make ? c.make() : c;
+      const c = cards[cur], sc = st[cur]; let it = c;
+      if (c.set) { const open = c.set.map((_, i) => i).filter(i => sc.left[i] && i !== sc.at); sc.at = open.length ? open[Math.floor(Math.random() * open.length)] : sc.left.findIndex(x => x); it = c.set[sc.at]; }
+      inst = it.make ? it.make() : it;
       q.innerHTML = (c.from ? '<div class="dfrom">From lesson ' + c.from + "</div>" : "") + (inst.pic && window.Kit && Kit.icoH ? '<div class="kit-qpics">' + [].concat(inst.pic).map(n => Kit.icoH(n, "kit-qpic")).join("") + "</div>" : "") + (inst.q || "");
       if (inst.draw) { const cv = document.createElement("canvas"); cv.width = inst.w || 340; cv.height = inst.h || 150; q.appendChild(cv); const g = hiDPI(cv); inst.draw(g.ctx, g.w, g.h); }
       mode = "ask"; spellTry = false; inp.value = ""; inp.disabled = go.disabled = false; go.textContent = "Check"; fb.innerHTML = "";
@@ -100,11 +110,12 @@ const Drill = (function () {
       }
       if (!s.tried) { s.tried = true; if (o.onFirst) o.onFirst(cur, ok && !spellTry); }
       if (ok) {
-        s.run++; if (s.run >= needOf(cur)) s.done = true; else put(cur, rint(3, 6));
+        s.run++; if (s.left) s.left[s.at]--;
+        if (s.left ? !s.left.some(x => x) : s.run >= needOf(cur)) { s.done = true; keep(); } else put(cur, rint(3, 6));
         fb.innerHTML = '<span class="ok">✓ Correct.</span>' + (s.done ? " Mastered." : "");
         mode = "next"; go.textContent = "Next"; inp.disabled = true; go.focus(); paintDots();
       } else {
-        s.run = 0; put(cur, rint(2, 3));
+        s.run = 0; if (s.left) s.left[s.at] = 2; put(cur, rint(2, 3));
         fb.innerHTML = '<span class="off">✗ Incorrect.</span> The answer:' + img(textPng([[].concat(inst.a)[0]], { size: 17, bold: true, bg: "#fbf7ea" })) + "Type it to go on.";
         mode = "retype"; inp.value = ""; inp.focus(); paintDots();
       }
@@ -118,5 +129,5 @@ const Drill = (function () {
       mastered: () => st.filter(s => s.done).length
     };
   }
-  return { make, textPng, norm };
+  return { make, turns, textPng, norm };
 })();

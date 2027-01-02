@@ -11,7 +11,8 @@
                         goals: [ {text, test(S) -> bool} ] },
        { type: "classify", title, voice, bins: ["a","b"], items: [["text", 0], { q: "html", draw, w, h, bin: 1 }, ...] }
                         or make: () => ({ q, draw?, w?, h?, bin }), n: how many to place right; ratio: true shows the counts relative to the smallest,
-                        a number (4, 16) scales them to that total
+                        a number (4, 16) scales them to that total. rest: 300 (with make) puts up a button after the n by hand that
+                        sorts that many more at once, so the student sees the counts settle without placing them all
        { type: "lab", title, voice, w, h, setup: [controls as in a sim; a select option may carry a third value, the step it appears at],
                         go: "button text", ms, run(S) -> result r, draw(ctx,w,h,S,r,t) (r null before a run; t 0 to 1 while it plays),
                         cols: [ [heading, (S,r) -> html], ... ], steps: [ { say?, claims: [ { text, test(S,r) -> true | "why not", done? } ] },
@@ -53,12 +54,8 @@ const Kit = (function () {
   let LESSON_PICS = {};
   const picOf = (st, t) => (st.pics && st.pics[t]) || LESSON_PICS[t] || null;
   const withPic = (st, t, html) => { const n = picOf(st, t); return (n ? icoH(n) : "") + html; };
-  /* hiDPI narrows a canvas to its panel; this also shrinks the drawing, so nothing is cut off on the right in a narrow window */
-  function fitCanvas(cv) {
-    const g = hiDPI(cv), W = +cv.dataset.w, H = +cv.dataset.h, k = g.w / W; if (k >= 1) return g;
-    const r = window.devicePixelRatio || 1; cv.height = Math.round(H * k * r); cv.style.height = H * k + "px"; g.ctx.setTransform(r * k, 0, 0, r * k, 0, 0);
-    return { ctx: g.ctx, w: W, h: H };
-  }
+  /* kit drawings are laid out for one width, so a narrow window shrinks them whole (hiDPI's data-min) */
+  function fitCanvas(cv) { cv.dataset.min = cv.dataset.w || cv.getAttribute("width"); return hiDPI(cv); }
   /* icons drawn on canvases: cached images; when one finishes loading, everything repaints */
   const IMG = {};
   function ico(ctx, n, x, y, w, h) {
@@ -127,11 +124,12 @@ const Kit = (function () {
       if (fixed) items.forEach(it => { if (it.bin < 0) throw new Error("bad bin in classify " + st.k); });
       const n = fixed ? items.length : st.n || 20; st.bits = n;
       const m = $(st.k + "_main"), counts = st.bins.map(() => 0);
-      let queue = fixed ? shuffle(items.map((_, i) => i)) : [], cur = null, shown = 0, right = 0, done = false; const dots = [], tried = new Set();
+      let queue = fixed ? shuffle(items.map((_, i) => i)) : [], cur = null, shown = 0, right = 0, done = false, resting = false; const dots = [], tried = new Set();
       m.innerHTML = '<div class="kit-cwrap"><div class="kit-card" id="' + st.k + '_card"></div></div><div class="kit-dots" id="' + st.k + '_dots"></div>' +
-        '<div class="kit-cbins">' + st.bins.map((b, i) => '<div class="kit-cbin" data-bin="' + i + '">' + (picOf(st, b) ? icoH(picOf(st, b), "kit-binpic") : "") + '<div class="kit-binh">' + b + '</div><div class="kit-cnt">0</div></div>').join("") + "</div>" +
+        '<div class="kit-cbins">' + st.bins.map((b, i) => '<div class="kit-cbin" role="button" tabindex="0" data-bin="' + i + '">' + (picOf(st, b) ? icoH(picOf(st, b), "kit-binpic") : "") + '<div class="kit-binh">' + b + '</div><div class="kit-cnt">0</div></div>').join("") + "</div>" +
         '<div class="kit-ratio" id="' + st.k + '_ratio"></div><div class="verdict" id="' + st.k + '_v"></div>';
       task(st, "m", fixed ? "Place every card right" : "Place " + n + " right");
+      if (st.rest) task(st, "r", "Then sort " + st.rest + " more at once");
       const card = $(st.k + "_card"), binEls = [...m.querySelectorAll(".kit-cbin")];
       function paintCounts() {
         binEls.forEach((el, i) => el.querySelector(".kit-cnt").textContent = counts[i]);
@@ -152,8 +150,22 @@ const Kit = (function () {
         card.classList.remove("gone"); paintCounts();
       }
       function finish() { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; card.classList.add("gone"); paintCounts(); Lesson.tick(st.k, "m", true, fixed ? items.length + " of " + items.length : right + " of " + n); Lesson.finish(st.k); }
+      /* the n by hand are done: the rest go in all at once, with the counts running, so the ratio can be watched settling */
+      function offer() {
+        resting = true; card.classList.add("gone"); paintCounts(); Lesson.tick(st.k, "m", true, right + " of " + n);
+        card.innerHTML = '<div class="kit-cq">You placed ' + n + " by hand.</div>" + '<div class="buttons"><button class="accent" id="' + st.k + '_auto">Sort ' + st.rest + " more</button></div>";
+        $(st.k + "_auto").onclick = e => {
+          e.target.disabled = true; Lesson.bump(st.k); let left = st.rest;
+          const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, step = calm ? left : Math.ceil(left / 50);
+          (function go() {
+            for (let i = 0; i < step && left > 0; i++, left--) counts[st.make().bin]++;
+            paintCounts(); if (left > 0) { setTimeout(go, 50); return; }
+            Lesson.tick(st.k, "r", true, "done"); finish();
+          })();
+        };
+      }
       function place(b) {
-        if (done || !cur) return;
+        if (done || !cur || resting) return;
         const ok = b === cur.bin; Lesson.bump(st.k);
         const key = fixed ? cur.i : shown;
         if (!tried.has(key) && key < n) { tried.add(key); Lesson.record(st.off + key, ok); }
@@ -163,15 +175,20 @@ const Kit = (function () {
         const fb = binEls[cur.bin]; fb.classList.add("flash"); setTimeout(() => fb.classList.remove("flash"), 450);
         shown++;
         Lesson.tick(st.k, "m", false, right + " of " + n);
-        if (!fixed && right >= n) { finish(); return; }
+        if (!fixed && right >= n) { if (st.rest) offer(); else finish(); return; }
         if (fixed && !queue.length) { finish(); return; }
         next();
       }
       m.querySelector(".kit-cbins").addEventListener("click", e => { const b = e.target.closest(".kit-cbin"); if (b) place(+b.dataset.bin); });
+      /* Enter or Space on a bin, or the bin's number while any of them has the focus */
+      m.querySelector(".kit-cbins").addEventListener("keydown", e => {
+        const b = e.target.closest(".kit-cbin"), d = +e.key; if (!b) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); place(+b.dataset.bin); } else if (d >= 1 && d <= st.bins.length) place(d - 1);
+      });
       let ghost = null, over = -1;
       card.addEventListener("pointerdown", e => {
-        if (done) return; e.preventDefault();
-        ghost = card.cloneNode(true); ghost.classList.add("kit-ghost"); Object.assign(ghost.style, { position: "fixed", pointerEvents: "none", zIndex: 60, width: card.offsetWidth + "px", left: e.clientX - card.offsetWidth / 2 + "px", top: e.clientY - 20 + "px" });
+        if (done || resting || ghost) return; e.preventDefault();
+        ghost = card.cloneNode(true); ghost.removeAttribute("id"); ghost.classList.add("kit-ghost"); Object.assign(ghost.style, { position: "fixed", pointerEvents: "none", zIndex: 60, width: card.offsetWidth + "px", left: e.clientX - card.offsetWidth / 2 + "px", top: e.clientY - 20 + "px" });
         const cv = card.querySelector("canvas"), gcv = ghost.querySelector("canvas"); if (cv && gcv) { gcv.getContext("2d").drawImage(cv, 0, 0); }
         document.body.appendChild(ghost); card.classList.add("lift");
       });
@@ -180,12 +197,10 @@ const Kit = (function () {
         const u = document.elementFromPoint(e.clientX, e.clientY), b = u && u.closest(".kit-cbin"); over = b && m.contains(b) ? +b.dataset.bin : -1;
         binEls.forEach((el, i) => el.classList.toggle("over", i === over));
       });
-      window.addEventListener("pointerup", () => {
-        if (!ghost) return; ghost.remove(); ghost = null; card.classList.remove("lift"); binEls.forEach(el => el.classList.remove("over"));
-        if (over >= 0) { const b = over; over = -1; place(b); }
-      });
+      const letGo = ok => { if (!ghost) return; ghost.remove(); ghost = null; card.classList.remove("lift"); binEls.forEach(el => el.classList.remove("over")); const b = over; over = -1; if (ok && b >= 0) place(b); };
+      window.addEventListener("pointerup", () => letGo(true)); window.addEventListener("pointercancel", () => letGo(false));
       st.start = () => { if (!cur && !done) next(); };
-      st.reveal = () => { if (!done) { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; } Lesson.tick(st.k, "m", true, "done"); };
+      st.reveal = () => { if (!done) { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; } Lesson.tick(st.k, "m", true, "done"); if (st.rest) Lesson.tick(st.k, "r", true, "done"); };
     };
 
     T.order = function (st) {
@@ -193,7 +208,7 @@ const Kit = (function () {
       const m = $(st.k + "_main"), seen = new Set();
       m.innerHTML = '<div class="tiles kit-tray" id="' + st.k + '_tray"></div><div class="kit-slots">' +
         st.items.map((_, i) => '<div class="slot" data-pos="' + i + '"><b>' + (i + 1) + "</b></div>").join("") +
-        '</div><div class="buttons"><button class="accent" id="' + st.k + '_chk">Check</button></div><div class="verdict" id="' + st.k + '_v"></div>';
+        '</div><p class="tap-note">Drag each step into place, or tap it and then tap where it goes.</p><div class="buttons"><button class="accent" id="' + st.k + '_chk">Check</button></div><div class="verdict" id="' + st.k + '_v"></div>';
       const tray = $(st.k + "_tray");
       shuffle(st.items.map((_, i) => i)).forEach(i => { const d = document.createElement("div"); d.className = "tile"; d.dataset.i = i; d.innerHTML = withPic(st, st.items[i], esc(st.items[i])); tray.appendChild(d); });
       Tiles.wire($("stage" + st.k), () => Lesson.bump(st.k));

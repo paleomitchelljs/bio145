@@ -109,7 +109,7 @@ function bestFold(seq) {
 }
 CHAINS.forEach(c => c.best = bestFold(c.s));
 const AX = { cur: 0, solved: Array(6).fill(false), path: [], drag: false, kept: {} };
-const cell = () => { const cv = $("A_grid"), w = cv.clientWidth || 780; return Math.min((w - 20) / COLS, (+cv.dataset.h - 40) / ROWS); };
+const cell = () => { const cv = $("A_grid"), w = drawnW(cv) || 780; return Math.min((w - 20) / COLS, (+cv.dataset.h - 40) / ROWS); };
 function wetEdges(seq, path) {
   const at = new Set(path.map(p => p[0] + "," + p[1])), out = [];
   path.forEach((p, i) => { if (seq[i] !== "H") return; for (const [dx, dy] of DIR4) if (!at.has((p[0] + dx) + "," + (p[1] + dy))) out.push([p, dx, dy]); });
@@ -141,7 +141,7 @@ function A_paint() {
   [...rest].forEach((ch, k) => { ctx.fillStyle = ch === "H" ? "#e2c48a" : "#5b8db0"; ctx.beginPath(); ctx.arc(ox + 96 + k * 16, oy + ROWS * c + 11, 6, 0, 7); ctx.fill(); });
   $("A_n").textContent = P.length + " of " + seq.length; $("A_hh").textContent = contacts(seq, P); $("A_wet").textContent = wetEdges(seq, P).length;
 }
-function A_cellAt(e) { const cv = $("A_grid"), p = canvasXY(cv, e), c = cell(), w = cv.clientWidth, h = +cv.dataset.h, ox = (w - c * COLS) / 2, oy = 8; return [Math.floor((p.x - ox) / c), Math.floor((p.y - oy) / c)]; }
+function A_cellAt(e) { const cv = $("A_grid"), p = canvasXY(cv, e), c = cell(), w = drawnW(cv), h = +cv.dataset.h, ox = (w - c * COLS) / 2, oy = 8; return [Math.floor((p.x - ox) / c), Math.floor((p.y - oy) / c)]; }
 function A_try(g) {
   const P = AX.path, seq = CHAINS[AX.cur].s, last = P[P.length - 1];
   if (g[0] < 0 || g[1] < 0 || g[0] >= COLS || g[1] >= ROWS) return;

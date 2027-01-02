@@ -31,7 +31,7 @@ const BI = 24; /* blood bicarbonate, mM */
 const sci = x => { const e = Math.floor(Math.log10(x) + 1e-9); return (x / Math.pow(10, e)).toFixed(1) + " × 10" + String(e).replace(/./g, c => c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]); };
 const phBlood = (pco2, acid) => 6.1 + Math.log10(Math.max(0.5, BI - acid) / (0.03 * pco2));
 const phPlain = acid => acid <= 0 ? 7 : Math.max(1, -Math.log10(acid / 1000 + 1e-7));
-Kit.run({ id: "b145_lesson3", num: 3, version: 6, stages: [
+Kit.run({ id: "b145_lesson3", num: 3, version: 7, stages: [
   { type: "classify", title: "The strange things that water does", solved: "Every one of these comes from water molecules holding on to each other. One weak bond doesn't do much, but there are an enormous number of them in a glass of water.", tip: "Each card is something you can see water do. The boxes are four properties of water. Put each card with the property that explains it.",
     voice: ["At a daycare, if you push one three-year-old, he falls over. If he's linked arms with all of his buddies, the same push barely moves him, because the others hold him up. Each of those grips is weak, but there are a lot of them. Water molecules hold on to each other the same way, with hydrogen bonds, and that gives water some properties that other liquids don't have.", "Below are some things that you've probably seen water do. For each one, decide which property is behind it."],
     bins: ["Surface tension and cohesion", "High specific heat", "Evaporative cooling", "Ice is less dense than liquid"],
@@ -80,30 +80,23 @@ Kit.run({ id: "b145_lesson3", num: 3, version: 6, stages: [
     bins: ["Structural: atoms connected in a different order", "Geometric: cis or trans around a double bond", "Chiral: mirror-image hands"],
     items: [["Ethanol and dimethyl ether", 0], ["Butane and isobutane", 0], ["A straight chain and a ring with the same formula", 0], ["cis-2-butene and trans-2-butene", 1], ["A cis fat and a trans fat", 1], ["Left-handed and right-handed linalool (one smells like oranges, the other like lavender)", 2, "orange"], ["A left-handed and a right-handed amino acid", 2]] },
   { type: "drill", title: "Cards",
-    bank: ["acidic", "log", "hydrogen bond", "cohesion", "specific heat", "evaporative cooling", "acid", "base", "buffer", "bicarbonate", "pH", "structural isomer", "geometric isomer", "cis", "trans", "chiral", "hydroxyl", "carbonyl", "amino", "phosphate", "sulfhydryl", "carbon"],
+    bank: ["water", "log", "hydrogen bond", "cohesion", "specific heat", "evaporative cooling", "acid", "base", "buffer", "bicarbonate", "pH", "structural isomer", "geometric isomer", "cis", "trans", "chiral", "hydroxyl", "carbonyl", "amino", "phosphate", "sulfhydryl", "up", "down"],
     cards: [
       C("The bond between a hydrogen on one water and the oxygen of another.", ["hydrogen bond", "hydrogen bonds"]),
       C("Ionic bonds are strong in a dry crystal and weak once the ions are surrounded by…", ["water"]),
-      C("Water molecules sticking to each other.", "cohesion"),
-      C("The amount of heat needed to warm a substance by one degree is its…", ["specific heat", "specific heat capacity"]),
-      C("The most energetic water molecules leave as vapor and the rest cool: this is…", ["evaporative cooling", "evaporation"]),
-      C("A molecule that donates protons.", "acid"), C("A molecule that accepts protons.", ["base", "a base"]),
+      Drill.turns([C("Water molecules sticking to each other.", "cohesion"), C("The amount of heat needed to warm a substance by one degree is its…", ["specific heat", "specific heat capacity"]),
+        C("The most energetic water molecules leave as vapor and the rest cool: this is…", ["evaporative cooling", "evaporation"])]),
+      Drill.turns([C("A molecule that donates protons.", ["acid", "an acid"]), C("A molecule that accepts protons.", ["base", "a base"])]),
       C("A mix of a weak acid and its partner that resists changes in pH.", ["buffer", "a buffer"]),
       C("The buffer pair in blood: carbonic acid and ___.", "bicarbonate"),
       C("Hyperventilation blows off CO₂, so blood pH goes… (up or down)", ["up", "rises"]),
-      C("The pH scale is logarithmic: one unit means a ___-fold change in H⁺.", ["10", "ten", "tenfold"]),
-      C("Pure water has a pH of…", "7"),
-      C("A solution of pH 3 has ___ times more H⁺ than a solution of pH 5.", ["100", "one hundred", "a hundred"]),
-      C("The pH of a neutral solution at which H⁺ equals OH⁻.", ["7", "seven"]),
+      { make() { const a = rint(1, 6), d = rint(1, 3), n = Math.pow(10, d); return { q: "A solution of pH " + a + " has how many times more H⁺ than a solution of pH " + (a + d) + "?", a: [String(n), n.toLocaleString("en-US"), ["", "ten", "one hundred", "one thousand"][d]] }; } },
+      C("The pH of a neutral solution, where H⁺ equals OH⁻.", ["7", "seven"]),
       C("pH is the negative ___ of the H⁺ concentration.", ["log", "logarithm", "log10", "base 10 log"]),
-      C("A solution with pH below 7 is…", ["acidic", "an acid", "acid"]),
-      C("Same atoms, different connections, such as butane and isobutane.", ["structural isomer", "structural isomers", "structural"]),
-      C("Same connections, different arrangement around a double bond.", ["geometric isomer", "geometric isomers", "geometric", "cis-trans", "cis trans"]),
-      C("Both groups on the same side of a double bond.", "cis"), C("Groups on opposite sides of a double bond.", "trans"),
+      Drill.turns([C("Same atoms, different connections, such as butane and isobutane.", ["structural isomer", "structural isomers", "structural"]), C("Same connections, different arrangement around a double bond.", ["geometric isomer", "geometric isomers", "geometric", "cis-trans", "cis trans"])]),
+      Drill.turns([C("Both groups on the same side of a double bond.", "cis"), C("Groups on opposite sides of a double bond.", "trans")]),
       C("Molecules that are mirror images, like hands.", ["chiral", "enantiomers", "enantiomer"]),
-      C("–OH is the ___ group.", "hydroxyl"), C("C=O is the ___ group.", "carbonyl"), C("–NH₂ is the ___ group.", "amino"),
-      C("–SH is the ___ group.", ["sulfhydryl", "thiol"]), C("–OPO₃²⁻ is the ___ group.", "phosphate"),
-      C("The element whose backbones hold organic molecules together.", "carbon")] }
+      Drill.turns([C("–OH is the ___ group.", "hydroxyl"), C("C=O is the ___ group.", "carbonyl"), C("–NH₂ is the ___ group.", "amino"), C("–SH is the ___ group.", ["sulfhydryl", "thiol"]), C("–OPO₃²⁻ is the ___ group.", "phosphate")])] }
 ] });
 
 </script>

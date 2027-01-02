@@ -14,6 +14,36 @@ From the review of 2026-10-31: all 35 lessons against their 2026 outlines and fo
 - [ ] About 90 drill words are in no stage of their lesson or an earlier one (most: 10, 35, 3), so a student who hasn't had the lecture or done the reading meets them cold. Check them against the assigned OpenStax sections; drop the ones that are in neither.
 - [ ] JM to read lessons 14-36 for his voice. The analogies come from the recordings; the sentences around them don't.
 
+## Homework audit (January 2027)
+
+Every lesson was played from start to finish in a real browser by a scripted student, on a desktop and at phone size, and read for accuracy and for busy work. What it turned up:
+
+Couldn't be finished, or only by luck:
+
+- [x] 2: N–O rounded to "nonpolar", so one target had no answer. Bending only worked when the drag started at the bottom of the picture.
+- [x] 4: on a phone, one building spot was off the edge of the bench.
+- [x] 9 C: a muscle left to shorten all the way could never grip again, so target 2 was out of reach.
+- [x] 31: the second message goal was about one slider step wide out of 3,000. Now a lab.
+- [x] 35: about one load in a hundred had a random dot above the lowest real one, so no line worked.
+- [x] 13 target 3, 7's two cube goals: the window was narrower than the slider or the dice.
+- [x] 7, 10: some targets were already met before the student touched anything.
+
+Everywhere:
+
+- [x] A reload used to lose the finished stages and the mastered cards. They come back now (`Score.keep`), also in 23.
+- [x] Tiles and cards can be tapped into place or moved with the keyboard, not only dragged.
+- [x] Wide drawings shrink to fit a phone, with a note to turn it sideways.
+- [x] "Next target" button after a hit in 9, 10, 13 and 25, where nothing moved the student on.
+
+Busy work:
+
+- [x] Drills over 25 cards: 1, 2, 3, 4, 29, 30. Facts that get mixed up with each other now share a card (`Drill.turns`).
+- [x] 2: sorting the bonds is one click a molecule, and twice only after a miss. 9 A: three trips of two steps, not four.
+- [x] 31: eight stages down to seven. "Where is it made?" went (lesson 8 has it, and the cards stay). The seven-bin matching stage became three bins.
+- [ ] Sorting by hand past the point where the counts tell you anything: 21, 25, 26, 27.
+- [ ] 24 has ten stages.
+- [ ] Silent, missense, nonsense and frameshift get asked about 40 times across 29, 30 and 32.
+
 ## First
 
 - [x] Bump `version` in lessons 2, 3 and 4. Their bit counts changed when isotopes, pH and polysaccharides went in, and the version did not.

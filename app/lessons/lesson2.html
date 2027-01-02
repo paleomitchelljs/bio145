@@ -37,8 +37,8 @@
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
-        <h3><span class="info" tabindex="0">The bond<span class="tip"><span>The two blue dots are the pair of electrons that the atoms are sharing. The blue cloud shows where the pair spends its time.</span><span>The bar under each atom shows how hard that atom pulls. The end that gets more of the pair is a little bit negative (δ−), and the other end is a little bit positive (δ+). A full + and − means that one atom took the pair completely.</span></span></span></h3>
-        <canvas id="A_bond" width="780" height="300"></canvas>
+        <h3><span class="info" tabindex="0">The bond<span class="tip"><span>The two blue dots are the pair of electrons that the atoms are sharing. The blue cloud shows where the pair spends its time.</span><span>The bar and the number under each atom show how hard that atom pulls. That's its electronegativity. The number in the middle is the difference between the two.</span><span>The end that gets more of the pair is a little bit negative (δ−), and the other end is a little bit positive (δ+). A full + and − means that one atom took the pair completely.</span></span></span></h3>
+        <canvas id="A_bond" width="780" height="300" data-min="460"></canvas>
         <div class="pickrow">left: <div class="chips" id="A_left"></div></div>
         <div class="pickrow">right: <div class="chips" id="A_right"></div></div>
       </div>
@@ -69,13 +69,13 @@
   <h2 class="stage-h">B</h2>
   <div class="lock-banner">Finish Stage A to unlock this section.</div>
   <div class="panel stage-intro">
-    <div class="voice"><p>You already know that some bonds are lopsided. Does that mean that the whole molecule is? Not always. If two people pull on a rope equally hard in opposite directions, the rope doesn't go anywhere.</p><p>In this part, you're going to bend some molecules, and then drag water molecules around until they stick to each other. After that, you'll sort a set of molecules into polar and nonpolar.</p></div>
+    <div class="voice"><p>You already know that some bonds are lopsided. Does that mean that the whole molecule is? Not always. If two people pull on a rope equally hard in opposite directions, the rope doesn't go anywhere.</p><p>In this part, you're going to bend some molecules, and then drag water molecules around until they stick to each other. After that, you'll sort a set of molecules into polar and nonpolar. The arrows stay hidden until you answer, so look at the shape and figure out if the pulls are going to cancel.</p></div>
   </div>
   <div class="stage-body grid">
     <div class="col">
       <div class="panel">
         <h3><span class="info" tabindex="0">The molecule<span class="tip"><span>Each red arrow is one bond pulling electrons toward the hungry atom. The black arrow underneath is what you get when you add up all of the red ones. If there's no black arrow, the pulls cancel out.</span><span>To bend a molecule, drag one of its outer atoms. To move a water, drag it by the middle. To turn it, drag one of its hydrogens. A dashed blue line is a hydrogen bond.</span></span></span></h3>
-        <canvas id="B_mol" width="780" height="380"></canvas>
+        <canvas id="B_mol" width="780" height="380" data-min="520"></canvas>
         <div class="readout" id="B_read"></div>
       </div>
     </div>
@@ -91,7 +91,7 @@
         <h3>To finish</h3>
         <ul class="tasks" id="tasksB">
           <li data-task="rounds">Complete four targets <span class="hint" id="B_rounds_now">0 of 4</span></li>
-          <li data-task="sort">Sort each molecule right twice in a row <span class="hint" id="B_sort_now">0 of 10</span></li>
+          <li data-task="sort">Sort all ten molecules <span class="hint" id="B_sort_now">0 of 10</span></li>
         </ul>
         <div class="solved-banner" id="solvedB">A molecule is polar when its pulls don't cancel. Water is bent, so its pulls add up, and that's why water sticks to itself. Stage C is open.</div>
       </div>
@@ -154,8 +154,9 @@ function A_paint() {
   const { ctx, w, h } = hiDPI($("A_bond")), x1 = w * 0.3, x2 = w * 0.7, y = 140;
   Atoms.drawBond(ctx, x1, y, x2, y, AX.a, AX.b, { r: 46 });
   const bar = (x, e) => { const v = Atoms.EN[e] / 4; ctx.fillStyle = "#eeece4"; ctx.fillRect(x - 60, 240, 120, 12); ctx.fillStyle = "#b23a48"; ctx.fillRect(x - 60, 240, 120 * v, 12);
-    ctx.fillStyle = "#1d1d1b"; ctx.font = "12.5px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText(Atoms.NAME[e], x, 272); };
+    ctx.fillStyle = "#1d1d1b"; ctx.font = "12.5px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText(Atoms.NAME[e] + "  " + Atoms.EN[e].toFixed(2), x, 272); };
   bar(x1, AX.a); bar(x2, AX.b);
+  ctx.fillStyle = "#6b6b68"; ctx.fillText("difference", w / 2, 244); ctx.fillStyle = "#1d1d1b"; ctx.font = "600 17px -apple-system,sans-serif"; ctx.fillText(Math.abs(Atoms.EN[AX.a] - Atoms.EN[AX.b]).toFixed(2), w / 2, 264);
 }
 function A_open(i) {
   AX.cur = i; $("A_ttext").textContent = A_T[i][0];
@@ -203,7 +204,7 @@ const MOLS = {
 };
 const SORT = Object.keys(MOLS);
 const BX = { cur: 0, solved: Array(4).fill(false), angle: 180, waters: [], center: "water", drag: null,
-  sort: { queue: [], run: {}, done: {}, tried: {}, cur: null, choice: null, started: false } };
+  sort: { queue: [], run: {}, need: {}, done: {}, cur: null, shown: false, started: false } };
 const B_T = [
   { t: "Bend carbon dioxide until its pulls no longer cancel.", mode: "bend", mol: "carbon dioxide", start: 180 },
   { t: "Straighten water until its pulls cancel.", mode: "bend", mol: "water", start: 104.5 },
@@ -239,7 +240,7 @@ function B_paint() {
   const { ctx, w, h } = hiDPI($("B_mol")), T = B_T[BX.cur];
   const sorting = BX.sort.started && BX.solved.every(Boolean);
   if (sorting) {
-    const m = MOLS[BX.sort.cur]; Atoms.drawMol(ctx, m, { scale: S, ox: w / 2, oy: h / 2 - 40, charges: true, arrows: true, net: true });
+    const m = MOLS[BX.sort.cur], on = BX.sort.shown; Atoms.drawMol(ctx, m, { scale: S * 1.15, ox: w / 2, oy: h / 2 - 30, charges: true, arrows: on, net: on });   /* the pulls stay hidden until they answer */
     ctx.fillStyle = "#1d1d1b"; ctx.font = "600 15px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText(BX.sort.cur, w / 2, 30);
     $("B_read").textContent = ""; return;
   }
@@ -266,11 +267,11 @@ function B_open(i) {
   $("B_verdict").innerHTML = BX.solved[i] ? '<span class="ok">✓ Correct.</span>' : "";
   $("B_pips").innerHTML = Pips.html(4, j => BX.solved[j], i); B_paint();
 }
-/* the sorting: ten molecules, each right twice in a row */
+/* the sorting: ten molecules, one click each. A miss comes back, and then it has to be right twice in a row */
 function B_sortNext() {
-  const so = BX.sort;
-  if (!so.queue.length) { $("B_ttext").textContent = "All ten sorted."; $("B_choices").innerHTML = ""; $("B_lock").disabled = true; Lesson.finish("B"); B_paint(); return; }
-  so.cur = so.queue.shift(); so.choice = null;
+  const so = BX.sort; so.shown = false;
+  if (!so.queue.length) { $("B_ttext").textContent = "All ten sorted."; $("B_choices").innerHTML = ""; so.cur = so.cur || SORT[0]; so.shown = true; Lesson.finish("B"); B_paint(); return; }
+  so.cur = so.queue.shift();
   $("B_ttext").textContent = "Polar or nonpolar?";
   $("B_choices").innerHTML = '<button class="chip" data-a="polar">polar</button><button class="chip" data-a="nonpolar">nonpolar</button>';
   $("B_verdict").textContent = ""; B_paint();
@@ -278,20 +279,20 @@ function B_sortNext() {
 function B_sortStart() {
   const so = BX.sort; if (so.started) return; so.started = true;
   so.queue = shuffle(SORT); SORT.forEach(k => so.run[k] = 0);
-  $("B_pips").innerHTML = ""; $("B_lock").disabled = false; B_sortNext();
+  $("B_pips").innerHTML = ""; $("B_lock").hidden = true; B_sortNext();
+}
+function B_sortPick(choice) {
+  const so = BX.sort, m = MOLS[so.cur], k = SORT.indexOf(so.cur), ok = (choice === "polar") === m.polar; if (so.shown) return;
+  if (!so.need[so.cur]) { so.need[so.cur] = ok ? 1 : 2; Lesson.record(11 + k, ok); }
+  Lesson.bump("B"); so.shown = true;
+  if (ok) { if (++so.run[so.cur] >= so.need[so.cur]) so.done[so.cur] = true; else so.queue.splice(Math.min(so.queue.length, rint(2, 4)), 0, so.cur); }
+  else { so.run[so.cur] = 0; so.queue.splice(Math.min(so.queue.length, 2), 0, so.cur); }
+  const n = Object.keys(so.done).length, pulls = m.bonds.some(([a, b]) => Atoms.kind(m.atoms[a].el, m.atoms[b].el) !== "nonpolar");
+  Lesson.tick("B", "sort", n === 10, n + " of 10");
+  $("B_verdict").innerHTML = (ok ? '<span class="ok">✓ Correct.</span> ' : '<span class="off">✗ Incorrect.</span> ') + (m.polar ? "The pulls don't cancel." : pulls ? "The pulls cancel." : "None of its bonds are lopsided.");
+  B_paint(); setTimeout(B_sortNext, ok ? 1300 : 2400);
 }
 function B_lock() {
-  if (BX.sort.started) {
-    const so = BX.sort; if (!so.choice) { $("B_verdict").textContent = "Pick one first."; return; }
-    const ok = (so.choice === "polar") === MOLS[so.cur].polar, k = SORT.indexOf(so.cur);
-    if (!so.tried[so.cur]) { so.tried[so.cur] = true; Lesson.record(11 + k, ok); }
-    Lesson.bump("B");
-    if (ok) { so.run[so.cur]++; if (so.run[so.cur] >= 2) so.done[so.cur] = true; else so.queue.splice(Math.min(so.queue.length, rint(3, 5)), 0, so.cur); }
-    else { so.run[so.cur] = 0; so.queue.splice(Math.min(so.queue.length, 2), 0, so.cur); }
-    const n = Object.keys(so.done).length; Lesson.tick("B", "sort", n === 10, n + " of 10");
-    $("B_verdict").innerHTML = ok ? '<span class="ok">✓ Correct.</span>' : '<span class="off">✗ Incorrect.</span> It comes back soon.';
-    setTimeout(B_sortNext, ok ? 600 : 1300); return;
-  }
   const i = BX.cur, T = B_T[i]; if (BX.solved[i]) return;
   let ok;
   if (T.mode === "bend") { const r = B_paint(); ok = T.mol === "water" ? r.net.len < 0.15 : r.net.len > 0.5; }
@@ -308,11 +309,11 @@ function B_lock() {
 $("B_choices").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   for (const c of $("B_choices").children) c.classList.toggle("on", c === b);
-  if (BX.sort.started) BX.sort.choice = b.dataset.a; else BX.choice = b.dataset.a;
+  if (BX.sort.started) B_sortPick(b.dataset.a); else BX.choice = b.dataset.a;
 });
 (function () {
   const cv = $("B_mol");
-  const units = e => { const p = canvasXY(cv, e); return { x: (p.x - cv.clientWidth / 2) / S, y: (p.y - +cv.dataset.h / 2) / S, px: p.x, py: p.y }; };
+  const units = e => { const p = canvasXY(cv, e); return { x: (p.x - drawnW(cv) / 2) / S, y: (p.y - +cv.dataset.h / 2) / S, px: p.x, py: p.y }; };
   cv.addEventListener("pointerdown", e => {
     if (BX.sort.started && BX.solved.every(Boolean)) return;
     const T = B_T[BX.cur], u = units(e);
@@ -329,7 +330,7 @@ $("B_choices").addEventListener("click", e => {
   cv.addEventListener("pointermove", e => {
     const d = BX.drag; if (!d) return; const u = units(e);
     if (d.bend) {   /* angle from the pointer to the center atom, measured from straight down */
-      const cy = (+cv.dataset.h / 2 - 60) / S;
+      const cy = -60 / S;   /* B_paint draws it 60 px above the middle, and units() counts from the middle */
       const a = Math.atan2(Math.abs(u.x), u.y - cy) * 180 / Math.PI * 2; BX.angle = Math.max(60, Math.min(180, a));
     } else { const wt = BX.waters[d.i]; if (d.turn) wt.rot = d.r0 + Math.atan2(u.y - wt.y, u.x - wt.x) - d.a0; else { wt.x = u.x + d.dx; wt.y = u.y + d.dy; } }
     B_paint();
@@ -343,46 +344,32 @@ B_open(0);
 /* ====== C: the drill ====== */
 const PAIRS = [["C", "H"], ["O", "H"], ["N", "H"], ["C", "O"], ["Na", "Cl"], ["C", "C"], ["O", "O"], ["K", "Cl"], ["C", "N"], ["H", "H"], ["Na", "O"], ["H", "Cl"]];
 const KNAME = { nonpolar: "nonpolar covalent", polar: "polar covalent", ionic: "ionic" };
+const BONDS = { carbon: [4, "four"], oxygen: [2, "two"], nitrogen: [3, "three"], hydrogen: [1, "one"] };
 const C_CARDS = [
   { q: "How strongly an atom pulls shared electrons toward itself.", a: "electronegativity" },
   { q: "Of carbon, hydrogen, nitrogen and oxygen, the greediest for electrons.", a: ["oxygen", "o"] },
-  { q: "A bond whose pair of electrons is shared evenly.", a: ["nonpolar covalent", "nonpolar covalent bond"] },
-  { q: "A bond whose pair of electrons is shared unevenly.", a: ["polar covalent", "polar covalent bond"] },
-  { q: "A bond where an electron has moved over completely and opposite charges hold the atoms together.", a: ["ionic bond", "ionic"] },
   { q: "Any bond made of a shared pair of electrons.", a: ["covalent bond", "covalent"] },
-  { q: "The charge on the oxygen in water (two words).", a: ["partial negative", "partial negative charge"] },
-  { q: "The charge on each hydrogen in water (two words).", a: ["partial positive", "partial positive charge"] },
-  { q: "The weak attraction between a δ+ hydrogen and a δ− oxygen or nitrogen on another molecule.", a: "hydrogen bond" },
-  { q: "Dissolves in water; 'water-loving'.", a: "hydrophilic" },
-  { q: "Does not mix with water; 'water-fearing'.", a: "hydrophobic" },
-  { q: "Carbon dioxide: polar or nonpolar?", a: "nonpolar" },
-  { q: "Ammonia: polar or nonpolar?", a: "polar" },
-  { q: "The most hydrogen bonds one water molecule can make at once.", a: ["4", "four"] },
-  { q: "Oil is made almost entirely of C–H bonds. Are those bonds polar or nonpolar?", a: "nonpolar" },
-  { make() { const [a, b] = pick(PAIRS); return { q: "What kind of bond is this?", a: KNAME[Atoms.kind(a, b)], w: 340, h: 150, draw: (ctx, w, h) => Atoms.drawBond(ctx, w * 0.3, 85, w * 0.7, 85, a, b, { r: 28 }) }; } },
+  Drill.turns(Object.keys(KNAME).map(k => ({ make() { const [a, b] = pick(PAIRS.filter(p => Atoms.kind(p[0], p[1]) === k)); return { q: "What kind of bond is this?", a: k === "ionic" ? ["ionic", "ionic bond"] : [KNAME[k], KNAME[k] + " bond"], w: 340, h: 150, draw: (ctx, w, h) => Atoms.drawBond(ctx, w * 0.3, 85, w * 0.7, 85, a, b, { r: 28 }) }; } }))),
   { make() { const [a, b] = pick(PAIRS.filter(p => Atoms.kind(p[0], p[1]) !== "nonpolar")); const g = Atoms.EN[a] > Atoms.EN[b] ? a : b;
-      return { q: "Which atom gets the pair? Type its name.", a: [Atoms.NAME[g], g.toLowerCase()], w: 340, h: 150, draw: (ctx, w, h) => { ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w * 0.3, 85); ctx.lineTo(w * 0.7, 85); ctx.stroke(); Atoms.atom(ctx, w * 0.3, 85, a, 26); Atoms.atom(ctx, w * 0.7, 85, b, 26); } }; } }
-];
-const C_BANK = ["electronegativity", "oxygen", "nitrogen", "carbon", "hydrogen", "chlorine", "sodium", "potassium", "nonpolar covalent", "polar covalent", "ionic bond", "covalent bond", "partial negative", "partial positive", "hydrogen bond", "hydrophilic", "hydrophobic", "polar", "nonpolar", "ionic"];
-C_CARDS.push(
-  { q: "Losing electrons.", a: ["oxidation", "oxidized"] },
-  { q: "Gaining electrons.", a: ["reduction", "reduced"] },
+      return { q: "Which atom gets the pair? Type its name.", a: [Atoms.NAME[g], g.toLowerCase()], w: 340, h: 150, draw: (ctx, w, h) => { ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w * 0.3, 85); ctx.lineTo(w * 0.7, 85); ctx.stroke(); Atoms.atom(ctx, w * 0.3, 85, a, 26); Atoms.atom(ctx, w * 0.7, 85, b, 26); } }; } },
+  Drill.turns([{ q: "The charge on the oxygen in water (two words).", a: ["partial negative", "partial negative charge"] }, { q: "The charge on each hydrogen in water (two words).", a: ["partial positive", "partial positive charge"] }]),
+  { q: "The weak attraction between a δ+ hydrogen and a δ− oxygen or nitrogen on another molecule.", a: "hydrogen bond" },
+  { q: "The most hydrogen bonds one water molecule can make at once.", a: ["4", "four"] },
+  Drill.turns([{ q: "Dissolves in water; 'water-loving'.", a: "hydrophilic" }, { q: "Does not mix with water; 'water-fearing'.", a: "hydrophobic" }]),
+  { q: "Oil is made almost entirely of C–H bonds. Are those bonds polar or nonpolar?", a: "nonpolar" },
+  Drill.turns(Object.keys(BONDS).map(e => ({ q: "How many covalent bonds does " + e + " usually make?", a: BONDS[e].map(String) }))),
+  Drill.turns([{ q: "Losing electrons.", a: ["oxidation", "oxidized"] }, { q: "Gaining electrons.", a: ["reduction", "reduced"] }]),
   { q: "NAD⁺ picks up electrons and becomes NADH. NAD⁺ has been…", a: ["reduced", "reduction"] },
-  { q: "How many covalent bonds does carbon usually make?", a: ["4", "four"] },
-  { q: "How many covalent bonds does oxygen usually make?", a: ["2", "two"] },
-  { q: "How many covalent bonds does nitrogen usually make?", a: ["3", "three"] },
   { q: "Hydrogen, oxygen, nitrogen and which other element make up about 96% of the body?", a: ["carbon", "c"] },
-  { q: "The number of protons in an atom is its ___ number.", a: ["atomic", "atomic number"] },
-  { q: "Protons plus neutrons is the ___ number.", a: ["mass", "mass number"] },
+  Drill.turns([{ q: "The number of protons in an atom is its ___ number.", a: ["atomic", "atomic number"] }, { q: "Protons plus neutrons is the ___ number.", a: ["mass", "mass number"] }]),
   { q: "Atoms of one element with different numbers of neutrons.", a: ["isotopes", "isotope"] },
   { q: "An atom that has gained or lost electrons.", a: ["ion", "an ion"] },
-  { q: "A particle in the nucleus with no charge.", a: ["neutron", "neutrons"] },
   { q: "Isotopes of one element have the same chemistry because they have the same number of…", a: ["electrons", "protons and electrons"] },
   { q: "An unstable isotope that gives off radiation is…", a: ["radioactive"] },
   { q: "The time for half of a radioactive sample to decay.", a: ["half-life", "half life"] },
-  { q: "Carbon-14 has a half-life of about how many years?", a: ["5730", "5,730", "5700"] },
-  { make() { const n = rint(2, 4); return { q: "A sample has 1/" + Math.pow(2, n) + " of its original radioactive atoms. How many half-lives have passed?", a: String(n) }; } });
-C_BANK.push("oxidation", "reduction", "carbon", "4", "2", "atomic number", "mass number", "isotope", "ion", "neutron", "electron", "proton", "radioactive", "half-life");
+  { make() { const n = rint(2, 4); return { q: "A sample has 1/" + Math.pow(2, n) + " of its original radioactive atoms. How many half-lives have passed?", a: String(n) }; } }
+];
+const C_BANK = ["electronegativity", "oxygen", "nitrogen", "carbon", "hydrogen", "chlorine", "sodium", "potassium", "nonpolar covalent", "polar covalent", "ionic", "covalent bond", "partial negative", "partial positive", "hydrogen bond", "hydrophilic", "hydrophobic", "polar", "nonpolar", "oxidation", "reduction", "atomic number", "mass number", "isotope", "ion", "neutron", "electrons", "proton", "radioactive", "half-life"];
 let C_D = null;
 function C_start() {
   if (C_D) return;
@@ -435,7 +422,7 @@ const KX = Kit.extra({ before: "stageC", off: 21 + C_CARDS.length, prev: "B", ne
     items: ["Double covalent bond", "Single covalent bond", "Ionic bond, in water", "Hydrogen bond"] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson2", version: 6, stages: KEYS, required: "C", bits: 21 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson2", version: 7, stages: KEYS, required: "C", bits: 21 + C_CARDS.length + KX.bits,
   onOpen: s => { if (s === "C") C_start(); if (s === "B") B_paint(); KX.open(s); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish);
     Lesson.tick("A", "rounds", true, "7 of 7"); Lesson.tick("B", "rounds", true, "4 of 4"); Lesson.tick("B", "sort", true, "10 of 10"); } });

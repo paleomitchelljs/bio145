@@ -38,7 +38,7 @@
     <div class="col">
       <div class="panel">
         <h3><span class="info" tabindex="0">The molecule<span class="tip"><span>Every carbon makes four bonds. Any bonds you haven't used are filled in with hydrogens. If a carbon turns red, it has more than four, so take something off of it.</span><span>Drag a group onto one of the faint circles. To swap a group for another one, drop the new one on top of it. To get rid of one, use the eraser. Click a bond between two carbons to make it single, double or triple.</span></span></span></h3>
-        <canvas id="A_mol" width="780" height="360"></canvas>
+        <canvas id="A_mol" data-min="500" width="780" height="360"></canvas>
         <div class="palette" id="A_pal"></div>
       </div>
     </div>
@@ -70,7 +70,7 @@
     <div class="col">
       <div class="panel">
         <h3><span class="info" tabindex="0">The bench<span class="tip"><span>Each piece is labeled with the ends that can react. To move a piece, drag it by its body. To join two pieces, drag from an end of one to an end of the other.</span><span>To break a join, turn on <b>Add water</b> and then click on the join. The count at the bottom is the number of waters that you've made, minus the ones you've used up.</span></span></span></h3>
-        <canvas id="B_bench" width="780" height="420"></canvas>
+        <canvas id="B_bench" data-min="560" width="780" height="420"></canvas>
         <div class="readout">water made: <b id="B_water">0</b> · <span id="B_msg"></span></div>
         <div class="buttons">
           <button class="ghost" data-add="sugar">+ sugar</button><button class="ghost" data-add="amino">+ amino acid</button>
@@ -194,7 +194,7 @@ function aminoNextToCarboxyl(st) {
 }
 
 const AX = { cur: 0, solved: Array(8).fill(false), st: blank(3), held: null, sel: null, S: 50 };
-function A_layout() { const cv = $("A_mol"), w = cv.clientWidth || 780; return { ox: w / 2 - (AX.st.n - 1) * GAP * AX.S / 2, oy: 180 }; }
+function A_layout() { const cv = $("A_mol"), w = drawnW(cv) || 780; return { ox: w / 2 - (AX.st.n - 1) * GAP * AX.S / 2, oy: 180 }; }
 function A_paint() {
   const { ctx } = hiDPI($("A_mol")), L = A_layout(), S = AX.S, st = AX.st;
   const bad = new Set(); for (let i = 0; i < st.n; i++) if (hLeft(st, i) < 0) bad.add(i);
@@ -237,10 +237,11 @@ function A_put(h, g) {
   window.addEventListener("pointerup", e => {
     if (!ghost) return; ghost.remove(); ghost = null;
     const cv = $("A_mol"), r = cv.getBoundingClientRect();
-    if (moved && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) A_put(A_hit(e.clientX - r.left, e.clientY - r.top), AX.held);
+    if (moved && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) { const q = canvasXY(cv, e); A_put(A_hit(q.x, q.y), AX.held); }
     else if (!moved) { AX.sel = AX.sel === AX.held ? null : AX.held; A_pal(); }
     AX.held = null;
   });
+  window.addEventListener("pointercancel", () => { if (ghost) { ghost.remove(); ghost = null; AX.held = null; } });
   $("A_mol").addEventListener("click", e => { const p = canvasXY($("A_mol"), e); A_put(A_hit(p.x, p.y), AX.sel); });
 })();
 function A_open(i) {
@@ -282,11 +283,13 @@ const B_T = [
   { t: "Build a fat: three fatty acids on one glycerol.", ok: () => comps().some(c => c.filter(p => p.kind === "glycerol").length === 1 && c.filter(p => p.kind === "fatty").length === 3) },
   { t: "Join two nucleotides.", ok: () => BX.links.some(l => l.name === "phosphodiester") },
   { t: "Split a peptide bond with water.", ok: () => !!BX.split.peptide },
-  { t: "Build one chain of four sugars. How much water did it make?", ok: () => comps().some(c => c.length === 4 && c.every(p => p.kind === "sugar")) }
+  { t: "Build one chain of four sugars. Before you start, guess how many waters will come off.", ok: () => comps().some(c => c.length === 4 && c.every(p => p.kind === "sugar")) }
 ];
 function addPiece(kind) {
-  const cv = $("B_bench"), w = cv.clientWidth || 780;
-  BX.pieces.push({ id: BX.pieces.length ? Math.max(...BX.pieces.map(p => p.id)) + 1 : 0, kind, x: rnd(90, w - 90), y: rnd(70, 360), used: KIND[kind].ends.map(() => false) });
+  const cv = $("B_bench"), w = drawnW(cv) || 780;
+  let at = null;   /* of thirty spots, the one with the most room around it, so a new piece doesn't land on an old one */
+  for (let i = 0; i < 30; i++) { const x = rnd(90, w - 90), y = rnd(70, 360), d = Math.min(999, ...BX.pieces.map(p => Math.hypot((p.x - x) * 0.6, p.y - y))); if (!at || d > at.d) at = { x, y, d }; }
+  BX.pieces.push({ id: BX.pieces.length ? Math.max(...BX.pieces.map(p => p.id)) + 1 : 0, kind, x: at.x, y: at.y, used: KIND[kind].ends.map(() => false) });
   Lesson.bump("B"); B_paint();
 }
 function comps() {   /* joined pieces, as groups */
@@ -383,7 +386,7 @@ function B_lock() {
   const i = BX.cur; if (BX.solved[i]) return;
   const ok = B_T[i].ok(); Lesson.record(8 + i, ok); Lesson.bump("B");
   if (ok) {
-    BX.solved[i] = true; $("B_verdict").innerHTML = '<span class="ok">✓ Correct.</span>' + (i === 5 ? " Three joins, three waters." : "");
+    BX.solved[i] = true; $("B_verdict").innerHTML = '<span class="ok">✓ Correct.</span>' + (i === 5 ? " Four sugars, three joins, three waters." : "");
     const n = BX.solved.filter(Boolean).length; Lesson.tick("B", "rounds", n === 6, n + " of 6");
     if (n === 6) Lesson.finish("B"); else setTimeout(() => B_open(BX.solved.indexOf(false)), 1100);
   } else $("B_verdict").innerHTML = '<span class="off">✗ Incorrect.</span>';
@@ -399,49 +402,34 @@ function randomWith(g, where) {   /* a 3-carbon chain carrying one group, on an 
   const st = blank(3), i = where === "end" ? pick([0, 2]) : where === "mid" ? 1 : rint(0, 2); st.g[i][pick(["up", "down"])] = g; return st;
 }
 const GNAME = { OH: "hydroxyl", NH2: "amino", SH: "sulfhydryl", PO4: "phosphate", CH3: "methyl" };
+const big = draw => ({ w: 340, h: 190, draw });
+const groupCard = g => ({ make: () => Object.assign({ q: "Name the functional group on this molecule.", a: GNAME[g] }, big(drawSt(randomWith(g)))) });
 const C_CARDS = [
-  { make() { const g = pick(Object.keys(GNAME)); return { q: "Name the functional group on this molecule.", a: GNAME[g] + (g === "OH" ? "" : ""), w: 340, h: 190, draw: drawSt(randomWith(g)) }; } },
-  { make() { const st = randomWith("O2"); return { q: "Name the functional group (C=O).", a: "carbonyl", w: 340, h: 190, draw: drawSt(st) }; } },
-  { make() { const st = blank(3), i = pick([0, 2]); st.g[i].up = "O2"; st.g[i].down = "OH"; return { q: "Name the functional group on the end carbon.", a: "carboxyl", w: 340, h: 190, draw: drawSt(st) }; } },
-  { make() { const end = Math.random() < 0.5, st = randomWith("O2", end ? "end" : "mid"); return { q: "Aldehyde or ketone?", a: end ? "aldehyde" : "ketone", w: 340, h: 190, draw: drawSt(st) }; } },
-  { make() { const g = pick(["OH", "SH", "CH3"]); return { q: "Does this molecule's group make it more polar (hydrophilic) or leave it nonpolar (hydrophobic)? Type hydrophilic or hydrophobic.", a: g === "CH3" ? "hydrophobic" : "hydrophilic", w: 340, h: 190, draw: drawSt(randomWith(g)) }; } },
-  { q: "Joining two monomers by pulling out a water molecule.", a: ["dehydration synthesis", "dehydration", "condensation", "dehydration reaction"] },
-  { q: "Splitting a polymer apart by adding water.", a: "hydrolysis" },
-  { q: "The bond between two sugars.", a: ["glycosidic linkage", "glycosidic bond", "glycosidic"] },
-  { q: "The bond between two amino acids.", a: ["peptide bond", "peptide"] },
-  { q: "The bond between a fatty acid and glycerol.", a: ["ester linkage", "ester bond", "ester"] },
-  { q: "The bond joining nucleotides in a strand of DNA.", a: ["phosphodiester linkage", "phosphodiester bond", "phosphodiester"] },
-  { q: "The building block (monomer) of a protein.", a: "amino acid" },
-  { q: "The building block of a nucleic acid.", a: "nucleotide" },
-  { q: "The building block of a polysaccharide like starch.", a: ["monosaccharide", "sugar", "glucose"] },
+  Drill.turns(["OH", "NH2", "SH"].map(groupCard)),
+  Drill.turns([groupCard("PO4"), groupCard("CH3"),
+    { make: () => Object.assign({ q: "Name the functional group (C=O).", a: "carbonyl" }, big(drawSt(randomWith("O2")))) },
+    { make() { const st = blank(3), i = pick([0, 2]); st.g[i].up = "O2"; st.g[i].down = "OH"; return Object.assign({ q: "Name the functional group on the end carbon.", a: "carboxyl" }, big(drawSt(st))); } }]),
+  Drill.turns(["end", "mid"].map(where => ({ make: () => Object.assign({ q: "Aldehyde or ketone?", a: where === "end" ? "aldehyde" : "ketone" }, big(drawSt(randomWith("O2", where)))) }))),
+  Drill.turns([["OH", "NH2"], ["CH3"]].map(gs => ({ make() { const g = pick(gs); return Object.assign({ q: "Does this molecule's group make it more polar (hydrophilic), or leave it nonpolar (hydrophobic)? Type hydrophilic or hydrophobic.", a: g === "CH3" ? "hydrophobic" : "hydrophilic" }, big(drawSt(randomWith(g)))); } }))),
+  Drill.turns([{ q: "Joining two monomers by pulling out a water molecule.", a: ["dehydration synthesis", "dehydration", "condensation", "dehydration reaction"] }, { q: "Splitting a polymer apart by adding water.", a: "hydrolysis" }]),
+  Drill.turns([{ q: "The bond between two sugars.", a: ["glycosidic linkage", "glycosidic bond", "glycosidic"] }, { q: "The bond between two amino acids.", a: ["peptide bond", "peptide"] },
+    { q: "The bond between a fatty acid and glycerol.", a: ["ester linkage", "ester bond", "ester"] }, { q: "The bond joining nucleotides in a strand of DNA.", a: ["phosphodiester linkage", "phosphodiester bond", "phosphodiester"] }]),
+  Drill.turns([{ q: "The building block (monomer) of a protein.", a: "amino acid" }, { q: "The building block of a nucleic acid.", a: "nucleotide" }, { q: "The building block of a polysaccharide like starch.", a: ["monosaccharide", "sugar", "glucose"] }]),
+  { make() { const n = rint(3, 9); return { q: "How many water molecules are made when " + n + " glucose join into one chain?", a: String(n - 1) }; } },
   { q: "A chain of many amino acids.", a: ["polypeptide", "protein"] },
   { q: "A fat: three fatty acids on one glycerol.", a: ["triglyceride", "triacylglycerol"] },
-  { q: "Fatty acids with one or more C=C double bonds are…", a: "unsaturated" },
-  { q: "Fatty acids with only single C–C bonds (as many hydrogens as possible) are…", a: "saturated" },
-  { q: "The large molecule class that does not form true polymers.", a: ["lipids", "lipid"] },
-  { make() { const n = rint(3, 9); return { q: "How many water molecules are made when " + n + " glucose join into one chain?", a: String(n - 1) }; } }
+  Drill.turns([{ q: "Fatty acids with one or more C=C double bonds are…", a: "unsaturated" }, { q: "Fatty acids with only single C–C bonds (as many hydrogens as possible) are…", a: "saturated" }]),
+  { q: "Lipids are grouped together because they are all…", a: ["hydrophobic", "nonpolar", "water-fearing"] },
+  { q: "A lipid with a polar head and two nonpolar tails.", a: ["phospholipid", "phospholipids"] },
+  Drill.turns([{ q: "The enzyme that breaks down lactose.", a: ["lactase"] }, { q: "The enzyme that breaks down cellulose (made by gut microbes, not by us).", a: ["cellulase"] }, { q: "The enzyme in saliva that breaks down starch.", a: ["amylase"] }]),
+  Drill.turns([{ q: "Two sugars joined, such as sucrose.", a: ["disaccharide", "a disaccharide"] }, { q: "Many sugars joined in a chain.", a: ["polysaccharide", "a polysaccharide"] }]),
+  Drill.turns([{ q: "The sugar that joins glucose to make sucrose.", a: "fructose" }, { q: "The sugar that joins glucose to make lactose.", a: "galactose" }]),
+  Drill.turns([{ q: "The storage polysaccharide of plants.", a: "starch" }, { q: "The storage polysaccharide of animals.", a: "glycogen" }, { q: "The structural polysaccharide of plant cell walls.", a: "cellulose" }, { q: "The structural polysaccharide of fungal walls and insect exoskeletons.", a: "chitin" }]),
+  { q: "Starch has α linkages and cellulose has ___ linkages.", a: ["beta", "β"] }
 ];
 const C_BANK = ["hydroxyl", "carbonyl", "carboxyl", "amino", "sulfhydryl", "phosphate", "methyl", "aldehyde", "ketone", "hydrophilic", "hydrophobic",
   "dehydration synthesis", "hydrolysis", "glycosidic linkage", "peptide bond", "ester linkage", "phosphodiester linkage", "amino acid", "nucleotide", "monosaccharide",
-  "polypeptide", "triglyceride", "unsaturated", "saturated", "lipids"];
-C_CARDS.push(
-  { q: "Lipids are grouped together because they are all…", a: ["hydrophobic", "nonpolar", "water-fearing"] },
-  { q: "A lipid with a polar head and two nonpolar tails.", a: ["phospholipid", "phospholipids"] },
-  { q: "The enzyme that breaks down lactose.", a: ["lactase"] },
-  { q: "The enzyme that breaks down cellulose (made by gut microbes, not by us).", a: ["cellulase"] },
-  { q: "The enzyme in saliva that breaks down starch.", a: ["amylase"] },
-  { q: "A single sugar such as glucose.", a: ["monosaccharide", "a monosaccharide"] },
-  { q: "Two sugars joined, such as sucrose.", a: ["disaccharide", "a disaccharide"] },
-  { q: "Many sugars joined in a chain.", a: ["polysaccharide", "a polysaccharide"] },
-  { q: "The sugar that joins glucose to make sucrose.", a: "fructose" },
-  { q: "The sugar that joins glucose to make lactose.", a: "galactose" },
-  { q: "The storage polysaccharide of plants.", a: "starch" },
-  { q: "The storage polysaccharide of animals.", a: "glycogen" },
-  { q: "The structural polysaccharide of plant cell walls.", a: "cellulose" },
-  { q: "The structural polysaccharide of fungal walls and insect exoskeletons.", a: "chitin" },
-  { q: "Starch has α linkages and cellulose has ___ linkages.", a: ["beta", "β"] },
-  { q: "Dietary fiber is mostly which polysaccharide?", a: "cellulose" });
-C_BANK.push("phospholipid", "lactase", "cellulase", "amylase", "disaccharide", "polysaccharide", "fructose", "galactose", "starch", "glycogen", "cellulose", "chitin", "beta", "alpha");
+  "polypeptide", "triglyceride", "unsaturated", "saturated", "phospholipid", "lactase", "cellulase", "amylase", "disaccharide", "polysaccharide", "fructose", "galactose", "starch", "glycogen", "cellulose", "chitin", "beta", "alpha"];
 let C_D = null;
 function C_start() {
   if (C_D) return;
@@ -472,7 +460,7 @@ const KX = Kit.extra({ pics: { "Starch": "potato", "Glycogen": "liver", "Cellulo
     items: [["Butter, which is solid on the counter", 0, "cheese-wedge"], ["Lard", 0], ["Its tails are straight", 0], ["Olive oil, which is a liquid on the counter", 1], ["Fish oil", 1, "salmon"], ["Its tails have double bonds that bend them", 1], ["One end likes water and the other end doesn't", 2], ["Put it in water and it makes a membrane by itself", 2], ["Works like soap or detergent", 2], ["Carries fat and cholesterol through your blood", 3]] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson4", version: 5, stages: KEYS, required: "C", bits: 14 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson4", version: 6, stages: KEYS, required: "C", bits: 14 + C_CARDS.length + KX.bits,
   onOpen: s => { if (s === "C") C_start(); if (s === "B") B_paint(); KX.open(s); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish);
     Lesson.tick("A", "rounds", true, "8 of 8"); Lesson.tick("B", "rounds", true, "6 of 6"); } });

@@ -36,7 +36,7 @@
     <div class="col">
       <div class="panel">
         <h3><span class="info" tabindex="0">The ruler<span class="tip"><span>Each mark is ten times the one to its left. A millimeter (mm) is a thousandth of a meter, a micrometer (µm) is a millionth, and a nanometer (nm) is a billionth.</span><span>Drag the marker to where you think it goes, and then click <b>Lock in</b>. You don't have to be exact. Anything within about three times the real size counts.</span></span></span></h3>
-        <canvas id="B_ruler" width="780" height="260"></canvas>
+        <canvas id="B_ruler" data-min="640" width="780" height="260"></canvas>
       </div>
     </div>
     <div class="col">
@@ -144,7 +144,7 @@ function B_lock() {
 }
 (function () {
   const cv = $("B_ruler"); let down = false;
-  const set = e => { const { x } = canvasXY(cv, e), w = cv.clientWidth; BX.at = Math.max(LO, Math.min(HI, LO + (x - 30) / (w - 60) * (HI - LO))); B_paint(); };
+  const set = e => { const { x } = canvasXY(cv, e), w = drawnW(cv); BX.at = Math.max(LO, Math.min(HI, LO + (x - 30) / (w - 60) * (HI - LO))); B_paint(); };
   cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); set(e); });
   cv.addEventListener("pointermove", e => { if (down) set(e); });
   cv.addEventListener("pointerup", () => { if (down) Lesson.bump("B"); down = false; });
@@ -190,19 +190,22 @@ function sav(S) {
 }
 C_CARDS.push(...Review.cards(7, C_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ pics: { "Prokaryotes only": "e-coli", "Eukaryotes only": "plant-cell", "Like a bacterium": "e-coli", "Like its host cell": "stem-cell" }, before: "stageC", off: 10 + C_CARDS.length, prev: "A", next: "E", stages: [
-  { key: "X1", label: "B", type: "sim", title: "How big can a cell get?", tip: "The drawing shows your cell with its size marked. Everything a cell needs has to come in through the surface. Here, a cell gets enough food if it has at least 0.3 µm² of surface for every 1 µm³ of volume.",
+  { key: "X1", label: "B", type: "sim", title: "How big can a cell get?", tip: "The drawing is your cell, sliced open. The light part gets fed, and the dark part in the middle doesn't. Everything a cell needs has to come in through the surface. Here, a cell gets enough food if it has at least 0.3 µm² of surface for every 1 µm³ of volume.",
     voice: ["A blue whale's cells aren't any bigger than yours. There are just a lot more of them. Why isn't a whale one giant cell? Because food comes in through the surface, and every bit of the inside needs to be fed. When a cell gets bigger, the inside grows a lot faster than the surface does.", "In this part, you control the shape of a cell, its size, and how many pieces it's cut into. Find out how big one can get before it starves, and then find some ways around it."],
     solved: "A big round cell can't feed its middle. You can get around that by splitting up into a lot of little cells, or by being long and thin, or by being flat. There's a nerve cell in a giraffe that is over 12 feet long, and it works because it's so skinny.",
     w: 640, h: 230,
     controls: [{ id: "shape", label: "Cell shape", type: "select", opts: [["cube", "Cube"], ["rod", "Long and thin (2 µm across)"], ["sheet", "Flat (2 µm thick)"]], val: "cube" },
-      { id: "lx", label: "Size (cube side, or the long dimension)", min: 0, max: 3.3, step: 0.01, val: 1, fmt: v => Math.round(Math.pow(10, v)) + " µm" },
+      { id: "lx", label: "Size (cube side, or the long dimension)", min: 0, max: 3.3, step: 0.05, val: 0.7, fmt: v => Math.round(Math.pow(10, v)) + " µm" },
       { id: "k", label: "Cut the cube into pieces, each side cut", min: 1, max: 10, step: 1, val: 1, fmt: v => v + (v === 1 ? " (one cell)" : " ways: " + v * v * v + " cells") }],
     readout: S => { const r = sav(S); return "surface per volume: <b>" + r.sv.toFixed(2) + " per µm</b> · " + (r.sv >= 0.3 ? '<span class="ok">fed</span>' : '<span class="off">starving</span>') + (S.shape === "cube" && S.k > 1 ? " · " + S.k * S.k * S.k + " cells, each " + (sz(S) / S.k).toFixed(1) + " µm" : ""); },
     draw(ctx, w, h, S) {
       const r = sav(S); ctx.font = "12px sans-serif"; ctx.fillStyle = "#1d1d1b";
-      if (S.shape === "cube") { const n = Math.min(S.k, 10), side = 150, cell = side / n; ctx.strokeStyle = "#2f6b8f"; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) ctx.strokeRect(30 + i * cell, 40 + j * cell, cell, cell); ctx.fillText("front face of the cube", 30, 210); }
-      else if (S.shape === "rod") { ctx.fillStyle = "#d0e1ed"; ctx.fillRect(20, 110, 280, 8); ctx.fillStyle = "#1d1d1b"; ctx.fillText("2 µm across, " + sz(S) + " µm long (not to scale)", 20, 140); }
-      else { ctx.fillStyle = "#d0e1ed"; ctx.fillRect(30, 60, 220, 110); ctx.fillStyle = "#1d1d1b"; ctx.fillText("2 µm thick, " + sz(S) + " µm across (seen from above)", 30, 190); }
+      /* fed cytoplasm is light blue; the dark middle is the share of the volume that the surface can't feed */
+      const core = Math.cbrt(Math.max(0, 1 - r.sv / 0.3)), piece = (x, y, a, b) => { ctx.fillStyle = "#d0e1ed"; ctx.fillRect(x, y, a, b); if (core > 0) { ctx.fillStyle = "#5d4a3a"; ctx.fillRect(x + a * (1 - core) / 2, y + b * (1 - core) / 2, a * core, b * core); } ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, a, b); };
+      if (S.shape === "cube") { const n = Math.min(S.k, 10), side = 150, cell = side / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) piece(30 + i * cell, 30 + j * cell, cell, cell); ctx.fillStyle = "#1d1d1b"; ctx.fillText(sz(S) + " µm on a side" + (n > 1 ? ", cut up" : "") + " (one layer, sliced open)", 30, 198); }
+      else if (S.shape === "rod") { piece(20, 110, 280, 8); ctx.fillStyle = "#1d1d1b"; ctx.fillText("2 µm across, " + sz(S) + " µm long (not to scale)", 20, 140); }
+      else { piece(30, 60, 220, 110); ctx.fillStyle = "#1d1d1b"; ctx.fillText("2 µm thick, " + sz(S) + " µm across (seen from above)", 30, 190); }
+      if (core > 0) { ctx.fillStyle = "#5d4a3a"; ctx.fillRect(30, 208, 11, 11); ctx.fillStyle = "#1d1d1b"; ctx.fillText("starving", 46, 218); }
       const bx = 380, sup = Math.min(1, r.sv / 1.2), dem = 0.3 / 1.2;
       ctx.fillStyle = "#e2e0d9"; ctx.fillRect(bx, 30, 40, 170); ctx.fillRect(bx + 90, 30, 40, 170);
       ctx.fillStyle = r.sv >= 0.3 ? "#4a7a2a" : "#a8331a"; ctx.fillRect(bx, 200 - 170 * sup, 40, 170 * sup);
@@ -210,8 +213,8 @@ const KX = Kit.extra({ pics: { "Prokaryotes only": "e-coli", "Eukaryotes only": 
       ctx.fillStyle = "#1d1d1b"; ctx.fillText("supply", bx + 2, 218); ctx.fillText("need", bx + 96, 218);
     },
     goals: [
-      { text: "Find the biggest cube that still gets enough food (within 2 µm)", test: S => S.shape === "cube" && S.k === 1 && sz(S) >= 18 && sz(S) <= 20 },
-      { text: "Take a cube that is 100 µm on a side, and cut it into as few pieces as you can so that they all get enough food", test: S => S.shape === "cube" && sz(S) === 100 && S.k === 5 },
+      { text: "Find the biggest cube that still gets enough food", test: S => S.shape === "cube" && S.k === 1 && sz(S) >= 18 && sz(S) <= 20 },
+      { text: "Take a cube that is about 100 µm on a side, and cut it into as few pieces as you can so that they all get enough food", test: S => S.shape === "cube" && sz(S) >= 85 && sz(S) <= 115 && S.k === Math.ceil(0.05 * sz(S) - 1e-9) },
       { text: "Make a cell longer than 1 mm that still gets enough food, like a nerve cell", test: S => S.shape === "rod" && sz(S) >= 1000 && sav(S).sv >= 0.3 },
       { text: "Make a cell wider than 1 mm that still gets enough food, like a flat alga", test: S => S.shape === "sheet" && sz(S) >= 1000 && sav(S).sv >= 0.3 }] },
   { key: "X2", label: "C", type: "classify", title: "Where did mitochondria come from?", pic: ["mitochondrion", "chloroplast"], tip: "Each card is a fact about mitochondria. Ask yourself whether you'd expect it from something that used to be a bacterium, or from something that belongs to the cell it's in.",

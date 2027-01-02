@@ -1,7 +1,7 @@
 // Smoke test: every lesson in headless Chromium. Confirms a student name, checks for uncaught errors, then reloads
 // as the instructor bypass and checks every stage opens and a completion code is minted.
 //   node scripts/smoke.js                 all lessons
-//   node scripts/smoke.js lesson3         one
+//   node scripts/smoke.js lesson3 lesson5 some of them. Each copy takes its own port, so several can run at once.
 const { chromium } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -11,9 +11,9 @@ const server = http.createServer((q, r) => {
   fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { "Content-Type": TYPES[path.extname(p)] || "application/octet-stream" }); r.end(b); });
 });
 (async () => {
-  await new Promise(ok => server.listen(8765, ok));
-  const only = process.argv[2];
-  const files = fs.readdirSync(path.join(ROOT, "app/lessons")).filter(f => /^lesson\d+\.html$/.test(f) && (!only || f === only + ".html"))
+  await new Promise(ok => server.listen(0, ok));
+  const only = process.argv.slice(2), base = "http://localhost:" + server.address().port;
+  const files = fs.readdirSync(path.join(ROOT, "app/lessons")).filter(f => /^lesson\d+\.html$/.test(f) && (!only.length || only.includes(f.replace(".html", ""))))
     .sort((a, b) => parseInt(a.slice(6)) - parseInt(b.slice(6)));
   const browser = await chromium.launch();
   let bad = 0;
@@ -23,7 +23,7 @@ const server = http.createServer((q, r) => {
       const errs = [];
       page.on("pageerror", e => errs.push(String(e)));
       page.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
-      await page.goto("http://localhost:8765/app/lessons/" + f);
+      await page.goto(base + "/app/lessons/" + f);
       await page.fill("#score-name-input", who); await page.click("#score-name-confirm");
       await page.waitForTimeout(600);
       const st = await page.evaluate(() => ({

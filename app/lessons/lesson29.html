@@ -131,34 +131,24 @@ const MISSING = [
   ["helicase", "Nothing opened. What was missing?"], ["primase", "No new strand was ever started. What was missing?"]
 ];
 const missCards = MISSING.map(([key, q]) => { const st = S.find(s => s.key === key) || S.find(s => s.key === "primase1"); return { q, a: st.alias, w: 380, h: 190, draw: (ctx, w, h) => Fork.draw(ctx, w, h, key === "ssb" ? 3 : 9, { missing: key === "primase" ? "primase" : key }) }; });
-const B_CARDS = nextCards.concat(missCards, [
-  { q: "New DNA is always built in which direction? (5′ to 3′ or 3′ to 5′)", a: ["5' to 3'", "5 to 3", "5'-3'", "5' 3'", "5 3"] },
-  { q: "Nucleotides are added to which end of a growing strand? (3′ or 5′)", a: ["3'", "3", "3' end", "3 prime"] },
-  { q: "The new strand built in one piece, toward the fork.", a: ["leading strand", "leading"] },
-  { q: "The new strand built in pieces, away from the fork.", a: ["lagging strand", "lagging"] },
+/* the relay has already run three times by now, so the fork's steps share cards: each comes up once, or twice after a miss */
+const B_CARDS = [Drill.turns(nextCards.slice(0, 4)), Drill.turns(nextCards.slice(4)), Drill.turns(missCards),
+  Drill.turns([{ q: "New DNA is always built in which direction? (5′ to 3′ or 3′ to 5′)", a: ["5' to 3'", "5 to 3", "5'-3'", "5' 3'", "5 3"] }, { q: "Nucleotides are added to which end of a growing strand? (3′ or 5′)", a: ["3'", "3", "3' end", "3 prime"] }]),
+  Drill.turns([{ q: "The new strand built in one piece, toward the fork.", a: ["leading strand", "leading"] }, { q: "The new strand built in pieces, away from the fork.", a: ["lagging strand", "lagging"] }]),
   { q: "The short pieces of the lagging strand.", a: ["okazaki fragments", "okazaki fragment"] },
   { q: "The short starter primase lays down is made of…", a: ["rna", "rna primer"] },
-  { q: "The Y-shaped place where the strands are being opened.", a: "replication fork" },
-  { q: "The spot on a chromosome where copying begins.", a: ["origin of replication", "origin"] },
+  Drill.turns([{ q: "The Y-shaped place where the strands are being opened.", a: "replication fork" }, { q: "The spot on a chromosome where copying begins.", a: ["origin of replication", "origin"] }]),
   { q: "A strand that is read to build a new one.", a: ["template", "template strand"] },
   { q: "Each new double helix keeps one old strand and gets one new: replication is…", a: ["semiconservative", "semi-conservative"] },
-  { q: "The enzyme that extends the ends of chromosomes in, for example, stem cells.", a: "telomerase" }
-]);
-const B_BANK = ["topoisomerase", "helicase", "single-strand binding protein", "primase", "DNA polymerase III", "DNA polymerase I", "DNA ligase", "leading strand", "lagging strand", "Okazaki fragments", "RNA", "replication fork", "origin of replication", "template", "semiconservative", "telomerase"];
-B_CARDS.push(
+  { q: "The enzyme that extends the ends of chromosomes in, for example, stem cells.", a: "telomerase" },
   { q: "Bacteria copy their circular chromosome from how many origins?", a: ["1", "one"] },
-  { q: "How many codons in the genetic code?", a: ["64", "sixty-four"] },
+  Drill.turns([{ q: "How many codons are there in the genetic code?", a: ["64", "sixty-four"] }, { q: "How many amino acids does the standard code name?", a: ["20", "twenty"] }]),
   { q: "The codon position where most synonymous changes sit (first, second or third).", a: ["third", "3rd", "3"] },
-  { q: "DNA to RNA to protein: the central…", a: ["dogma", "central dogma"] },
   { make() { const t = [0, 1, 2, 3, 4, 5].map(() => pick(["A", "T", "G", "C"])).join(""); return { q: "Template DNA strand <b class='mono'>3′-" + t + "-5′</b>. Type the mRNA, 5′ to 3′.", a: Code.mrnaFromTemplate(t).toLowerCase() }; } },
-  { make() { let c; do { c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); } while (Code.aa(c) === "Stop"); return { q: "mRNA codon <b class='mono'>" + c + "</b>. Type the tRNA anticodon that pairs with it.", a: Code.anticodon(c).toLowerCase() }; } },
-  { q: "How many amino acids does the standard code name?", a: ["20", "twenty"] },
-  { q: "The enzyme that relieves the twisting ahead of the fork.", a: ["topoisomerase", "gyrase"] },
-  { q: "A base change that turns a codon into a stop codon.", a: ["nonsense", "nonsense mutation"] },
-  { q: "A base change that changes the amino acid.", a: ["missense", "missense mutation"] },
-  { q: "A base change that leaves the amino acid the same.", a: ["silent", "silent mutation", "synonymous"] },
-  { q: "Inserting one base shifts the reading…", a: ["frame", "reading frame"] });
-B_BANK.push("64", "third", "dogma", "1", "20", "nonsense", "missense", "silent", "frame");
+  { make() { let c; do { c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); } while (Code.aa(c) === "Stop"); return { q: "mRNA codon <b class='mono'>5′-" + c + "-3′</b>. Type the tRNA anticodon that pairs with it, 3′ to 5′.", a: Code.anticodon(c).toLowerCase() }; } },
+  Drill.turns([{ q: "A base change that turns a codon into a stop codon.", a: ["nonsense", "nonsense mutation"] }, { q: "A base change that changes the amino acid.", a: ["missense", "missense mutation"] }, { q: "A base change that leaves the amino acid the same.", a: ["silent", "silent mutation", "synonymous"] }])
+];
+const B_BANK = ["topoisomerase", "helicase", "single-strand binding protein", "primase", "DNA polymerase III", "DNA polymerase I", "DNA ligase", "leading strand", "lagging strand", "Okazaki fragments", "RNA", "replication fork", "origin of replication", "template", "semiconservative", "telomerase", "third", "nonsense", "missense", "silent"];
 let B_D = null;
 function B_start() { if (B_D) return; B_D = Drill.make({ mount: $("B_drill"), bankMount: $("B_bank"), bank: B_BANK, cards: B_CARDS, onFirst: (i, ok) => Lesson.record(11 + i, ok), onProgress: (k, n) => Lesson.tick("B", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("B") }); }
 
@@ -194,7 +184,7 @@ const KX = Kit.extra({ pics: { "Prokaryotes": "e-coli", "Eukaryotes": "stem-cell
     } }
 ] });
 const KEYS = ["A"].concat(KX.keys, ["B"]);
-Lesson.init({ id: "b145_lesson29", version: 4, stages: KEYS, required: "B", bits: 11 + B_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson29", version: 5, stages: KEYS, required: "B", bits: 11 + B_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "B") B_start(); },
   onReveal: () => { B_start(); B_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "passes", true, "3 of 3"); Lesson.tick("A", "clean", true, "done"); } });
 window.addEventListener("resize", A_paint);

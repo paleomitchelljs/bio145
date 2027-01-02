@@ -180,7 +180,7 @@ $("A_mrna").addEventListener("click", e => {
 });
 $("A_wheel").addEventListener("click", e => {
   if (AX.phase !== "read") return;
-  const cv = $("A_wheel"), p = canvasXY(cv, e), w = cv.clientWidth, h = +cv.dataset.h, R = Math.min(w, h) / 2 - 4, c = Code.wheelHit(p.x, p.y, w / 2, h / 2, R); if (!c) return;
+  const cv = $("A_wheel"), p = canvasXY(cv, e), w = drawnW(cv), h = +cv.dataset.h, R = Math.min(w, h) / 2 - 4, c = Code.wheelHit(p.x, p.y, w / 2, h / 2, R); if (!c) return;
   const t = Code.translate(AX.genes[AX.cur]), want = t.aas[AX.at]; Lesson.bump("A");
   if (Code.aa(c) === want) {
     AX.prot.push(want); AX.at++; $("A_verdict").innerHTML = '<span class="ok">✓ ' + want + ".</span>";
@@ -248,44 +248,36 @@ B_open(0);
 
 /* ====== C: the drill; the wheel is shown as a picture ====== */
 const aaAns = a => [a.toLowerCase(), Code.FULL[a]];
+/* one letter of a codon changes: a card for each kind of result */
+function swapCard(want) {
+  for (;;) {
+    const c = pick(SENSE), t = pick(SENSE.concat(["UAA", "UAG", "UGA"])); if (lev(c, t) !== 1) continue;
+    const a = Code.aa(c), b = Code.aa(t), k = b === "Stop" ? "nonsense" : a === b ? "silent" : "missense";
+    if (k === want) return { q: "<b class='mono'>" + c + " (" + a + ") → " + t + (k === "nonsense" ? "" : " (" + b + ")") + "</b>. What kind of mutation?", a: [k, k + " mutation"] };
+  }
+}
 const C_CARDS = [
-  { make() { const c = pick(SENSE.concat(["AUG"])); return { q: "mRNA codon <b class='mono'>" + c + "</b>: which amino acid?", a: aaAns(Code.aa(c)) }; } },
-  { make() { const c = pick(SENSE.concat(["AUG"])); return { q: "mRNA codon <b class='mono'>" + c + "</b>: which amino acid?", a: aaAns(Code.aa(c)) }; } },
+  { need: 3, make() { const c = pick(SENSE.concat(["AUG"])); return { q: "mRNA codon <b class='mono'>" + c + "</b>: which amino acid?", a: aaAns(Code.aa(c)) }; } },
   { make() { const c = pick(SENSE.concat(["AUG"])), d = toTemplate(c); return { q: "DNA template <b class='mono'>3′-" + d + "-5′</b>: type the mRNA codon, 5′ to 3′.", a: [c] }; } },
   { make() { const c = pick(SENSE.concat(["AUG"])); return { q: "mRNA codon <b class='mono'>5′-" + c + "-3′</b>: type the tRNA anticodon that pairs with it, 3′ to 5′.", a: [Code.anticodon(c)] }; } },
-  { make() { const c = pick(SENSE), a = Code.aa(c), syn = SENSE.filter(x => Code.aa(x) === a && x !== c), mis = SENSE.filter(x => Code.aa(x) !== a && x.slice(0, 2) === c.slice(0, 2));
-      const r = Math.random(), to = syn.length && r < 0.33 ? pick(syn) : r < 0.66 && mis.length ? pick(mis) : null;
-      if (!to) { const s = c.slice(0, 2) + "A"; const stop = ["UAA", "UAG", "UGA"].find(x => lev(x, c) === 1); if (stop) return { q: "<b class='mono'>" + c + " → " + stop + "</b>. What kind of mutation?", a: ["nonsense", "nonsense mutation"] }; }
-      const t2 = to || pick(syn.concat(mis)), k = Code.aa(t2) === a ? "silent" : "missense";
-      return { q: "<b class='mono'>" + c + " (" + a + ") → " + t2 + " (" + Code.aa(t2) + ")</b>. What kind of mutation?", a: [k, k + " mutation"] }; } },
-  { q: "Making RNA from a DNA template.", a: "transcription" },
-  { q: "Making a protein from an mRNA.", a: "translation" },
-  { q: "Three mRNA bases that stand for one amino acid.", a: "codon" },
-  { q: "The three bases on a tRNA that pair with a codon.", a: "anticodon" },
-  { q: "The RNA that carries an amino acid to the ribosome (abbreviation).", a: ["trna", "transfer rna"] },
-  { q: "The RNA copied from a gene and read by the ribosome (abbreviation).", a: ["mrna", "messenger rna"] },
-  { q: "The structure that reads mRNA and joins amino acids.", a: "ribosome" },
-  { q: "The enzyme that builds mRNA.", a: "rna polymerase" },
-  { q: "The DNA sequence where RNA polymerase binds to start a gene.", a: "promoter" },
-  { q: "The start codon.", a: "aug" },
-  { q: "Name any one stop codon.", a: ["uaa", "uag", "uga"] },
-  { q: "Adding or removing one base shifts every codon after it: a…", a: ["frameshift", "frameshift mutation"] },
-  { q: "RNA uses this base in place of thymine.", a: ["uracil", "u"] }
-];
-const C_BANK = ["transcription", "translation", "codon", "anticodon", "tRNA", "mRNA", "ribosome", "RNA polymerase", "promoter", "silent", "missense", "nonsense", "frameshift", "uracil"];
-C_CARDS.push(
-  { q: "The polymerase that makes mRNA.", a: ["pol ii", "polymerase ii", "rna polymerase ii", "pol 2", "2"] },
+  Drill.turns([{ make: () => swapCard("silent") }, { make: () => swapCard("missense") }, { make: () => swapCard("nonsense") }, { q: "Adding or removing one base shifts every codon after it: a…", a: ["frameshift", "frameshift mutation"] }]),
+  Drill.turns([{ q: "Making RNA from a DNA template.", a: "transcription" }, { q: "Making a protein from an mRNA.", a: "translation" }]),
+  Drill.turns([{ q: "Three mRNA bases that stand for one amino acid.", a: "codon" }, { q: "The three bases on a tRNA that pair with a codon.", a: "anticodon" }]),
+  Drill.turns([{ q: "The RNA that carries an amino acid to the ribosome (abbreviation).", a: ["trna", "transfer rna"] }, { q: "The RNA copied from a gene and read by the ribosome (abbreviation).", a: ["mrna", "messenger rna"] }]),
+  Drill.turns([{ q: "The structure that reads mRNA and joins amino acids.", a: "ribosome" }, { q: "The enzyme that builds RNA from a gene.", a: "rna polymerase" }]),
+  { q: "Of your three RNA polymerases, the one that makes mRNA.", a: ["pol ii", "polymerase ii", "rna polymerase ii", "pol 2", "2"] },
+  Drill.turns([{ q: "The DNA sequence where RNA polymerase binds to start a gene.", a: "promoter" }, { q: "A DNA site far from the gene that boosts its transcription.", a: ["enhancer", "an enhancer"] }]),
+  Drill.turns([{ q: "The start codon.", a: "aug" }, { q: "Name any one stop codon.", a: ["uaa", "uag", "uga"] }]),
+  { q: "RNA uses this base in place of thymine.", a: ["uracil", "u"] },
   { q: "The protective cap goes on which end of the mRNA?", a: ["5'", "5′", "5", "5 prime"] },
-  { q: "Segments cut out of a pre-mRNA.", a: ["introns", "intron"] },
-  { q: "Segments kept in the mature mRNA.", a: ["exons", "exon"] },
+  Drill.turns([{ q: "Segments cut out of a pre-mRNA.", a: ["introns", "intron"] }, { q: "Segments kept in the mature mRNA.", a: ["exons", "exon"] }]),
   { q: "The machine that removes introns.", a: ["spliceosome"] },
   { q: "One gene, several proteins, by joining different exons.", a: ["alternative splicing"] },
   { q: "A bacterial mRNA that carries several genes is…", a: ["polycistronic"] },
-  { q: "A DNA site far from the gene that boosts its transcription.", a: ["enhancer", "an enhancer"] },
   { q: "An RNA that acts as an enzyme.", a: ["ribozyme", "a ribozyme"] },
-  { q: "QT45, the smallest RNA known to copy itself (2026), is how many nucleotides long?", a: ["45", "45 nucleotides"] },
-  { q: "QT45 gets about 94% of letters right. In a 45-letter copy, about how many mistakes? (whole number)", a: ["3", "about 3", "~3"] });
-C_BANK.push("Pol II", "5'", "introns", "exons", "spliceosome", "alternative splicing", "polycistronic", "enhancer", "ribozyme", "45", "3");
+  { q: "QT45, the little RNA that can copy itself, gets about 94% of letters right. In a 45-letter copy, about how many mistakes? (whole number)", a: ["3", "about 3", "~3"] }
+];
+const C_BANK = ["transcription", "translation", "codon", "anticodon", "tRNA", "mRNA", "ribosome", "RNA polymerase", "Pol II", "promoter", "enhancer", "silent", "missense", "nonsense", "frameshift", "uracil", "introns", "exons", "spliceosome", "alternative splicing", "polycistronic", "ribozyme"];
 let C_D = null;
 function C_start() {
   if (C_D) return;
@@ -319,7 +311,7 @@ const KX = Kit.extra({ pics: { "Bacteria only": "e-coli", "Eukaryotes only": "st
       { q: "A cell turns on a gene. What gets made first?", ok: "RNA", no: ["The protein", "Both of them, at the same time", "Nothing, because the DNA does the work itself"], why: "The DNA stays in the nucleus. The RNA is the copy that you take into the kitchen and spill things on." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson30", version: 5, stages: KEYS, required: "C", bits: 13 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson30", version: 6, stages: KEYS, required: "C", bits: 13 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); if (s === "B") wheelInto($("B_wheel")); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "4 of 4"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => { wheelInto($("A_wheel")); wheelInto($("B_wheel")); });

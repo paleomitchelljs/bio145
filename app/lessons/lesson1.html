@@ -95,7 +95,7 @@ const DIED = "That plant died. It can tell you what a plant needs, but not where
 /* Stage E: lizards weigh 80 g on average on island 1, and vary by about 6 g either way */
 const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
-Kit.run({ id: "b145_lesson1", num: 1, version: 5, stages: [
+Kit.run({ id: "b145_lesson1", num: 1, version: 6, stages: [
   { type: "classify", title: "Is it alive?", tip: "One card at a time. Drag it to a box, or click the box. A card you miss will come back at the end.",
     voice: ["If I start a fire with a match, how many fires do I have? If I touch that match to a piece of paper and pull it away, how many do I have now? The fire has reproduced. It uses energy and it makes more fires, and yet nobody thinks that a fire is alive. Now put a page in the copying machine. The copy looks just like the original, and nobody thinks that is alive either.",
       "For this class, something has to do two things to be alive. It needs a metabolism: it runs its own chemistry to get energy and keep itself going. And it needs heredity: when it makes copies of itself, the copies take after it. Below, you'll get a set of cards. For each one, decide whether the thing on it is alive. If it isn't, decide which of the two it is missing."],
@@ -171,33 +171,21 @@ Kit.run({ id: "b145_lesson1", num: 1, version: 5, stages: [
   { type: "drill", title: "Cards",
     bank: LEVELS.concat(["homeostasis", "metabolism", "heredity", "entropy", "null hypothesis", "p value", "0.05", "fail to reject", "no", "falsification", "inductive", "deductive", "basic science", "applied science", "control group", "carbon dioxide"]),
     cards: [
-      C("The smallest unit that can be alive.", "cell"),
-      C("A group of similar cells doing one job.", "tissue"),
-      C("Several tissues working together as one structure, like the heart.", "organ"),
-      C("Several organs working together, like the stomach, intestines and liver.", "organ system"),
-      C("All the individuals of one species living in one area.", "population"),
-      C("All the populations of every species living in one area.", "community"),
-      C("A community together with its nonliving surroundings: water, soil, light.", "ecosystem"),
-      C("Every ecosystem on Earth, taken together.", "biosphere"),
-      C("A structure inside a cell with its own job, like a mitochondrion.", "organelle"),
-      { make() { const i = rint(0, 10); return { q: "One level <b>up</b> from <b>" + LEVELS[i] + "</b>?", a: LEVELS[i + 1] }; } },
-      { make() { const i = rint(1, 11); return { q: "One level <b>down</b> from <b>" + LEVELS[i] + "</b>?", a: LEVELS[i - 1] }; } },
-      C("Keeping conditions steady inside, such as salt and water balance.", "homeostasis"),
-      C("The chemical reactions that free energy to pay for homeostasis, growth and reproduction.", "metabolism"),
+      Drill.turns([C("A structure inside a cell with its own job, like a mitochondrion.", "organelle"), C("The smallest unit that can be alive.", "cell"), C("A group of similar cells doing one job.", "tissue"),
+        C("Several tissues working together as one structure, like the heart.", "organ"), C("Several organs working together, like the stomach, intestines and liver.", "organ system")]),
+      Drill.turns([C("All the individuals of one species living in one area.", "population"), C("All the populations of every species living in one area.", "community"),
+        C("A community together with its nonliving surroundings: water, soil, light.", "ecosystem"), C("Every ecosystem on Earth, taken together.", "biosphere")]),
+      Drill.turns([{ make() { const i = rint(0, 10); return { q: "One level <b>up</b> from <b>" + LEVELS[i] + "</b>?", a: LEVELS[i + 1] }; } }, { make() { const i = rint(1, 11); return { q: "One level <b>down</b> from <b>" + LEVELS[i] + "</b>?", a: LEVELS[i - 1] }; } }]),
+      Drill.turns([C("Keeping conditions steady inside, such as salt and water balance.", "homeostasis"), C("The chemical reactions that free energy to pay for homeostasis, growth and reproduction.", "metabolism")]),
       C("Reproduction in which copies carry on the parent's features. What is the carrying-on called?", "heredity"),
       C("The drift toward disorder that energy has to be spent to hold off.", "entropy"),
-      C("A fire spreading from match to paper fails which test of life?", "heredity"),
-      C("A virus particle outside a host fails which test of life?", "metabolism"),
-      C("A hypothesis that predicts a difference of exactly zero.", ["null hypothesis", "the null hypothesis", "null"]),
-      C("The probability of data at least this extreme if the null hypothesis were true.", ["p value", "p-value", "p"]),
+      Drill.turns([C("A fire spreading from match to paper fails which test of life?", "heredity"), C("A virus particle outside a host fails which test of life?", "metabolism")]),
+      Drill.turns([C("A hypothesis that predicts a difference of exactly zero.", ["null hypothesis", "the null hypothesis", "null"]), C("The probability of data at least this extreme if the null hypothesis were true.", ["p value", "p-value", "p"])]),
       C("The usual p value threshold.", ["0.05", ".05"]),
-      C("With p = 0.3 we ___ the null hypothesis. (two or three words)", ["fail to reject", "fail to reject the null", "do not reject"]),
-      C("Does a high p value prove the null hypothesis true? (yes or no)", "no"),
+      Drill.turns([C("With p = 0.3 we ___ the null hypothesis. (two or three words)", ["fail to reject", "fail to reject the null", "do not reject"]), C("Does a high p value prove the null hypothesis true? (yes or no)", "no")]),
       C("Showing an explanation cannot be true is called…", ["falsification", "exclusion", "excluding", "falsifying"]),
-      C("Reasoning from many observations to a general rule.", ["inductive", "induction", "inductive reasoning"]),
-      C("Reasoning from a general rule to a specific prediction.", ["deductive", "deduction", "deductive reasoning"]),
-      C("Research to understand how something works, with no use in mind.", ["basic science", "basic", "basic research"]),
-      C("Research aimed at a practical problem.", ["applied science", "applied", "applied research"]),
+      Drill.turns([C("Reasoning from many observations to a general rule.", ["inductive", "induction", "inductive reasoning"]), C("Reasoning from a general rule to a specific prediction.", ["deductive", "deduction", "deductive reasoning"])]),
+      Drill.turns([C("Research to understand how something works, with no use in mind.", ["basic science", "basic", "basic research"]), C("Research aimed at a practical problem.", ["applied science", "applied", "applied research"])]),
       C("The group treated identically except for the factor being tested.", ["control group", "control"]),
       C("Most of a tree's mass comes from which gas?", ["carbon dioxide", "co2"])] }
 ] });

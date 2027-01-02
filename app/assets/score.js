@@ -140,6 +140,9 @@
     // Short unscored values a lesson carries in the code beside the bits (see
     // setNote). Persisted with the rest, so a reload keeps them.
     notes: {},
+    // How far the student got: finished stages, mastered drill cards (see keep).
+    // Persisted so a reload picks up where they left off. Never in the code.
+    kept: {},
     studentName: null,
     passcode: null,
     bypass: false,
@@ -169,7 +172,7 @@
       localStorage.setItem(storageKey(), JSON.stringify({
         bits: state.bits, answered: state.answered, finished: state.finished,
         manipulations: state.manipulations, startedAt: state.startTime,
-        activeMs: state.activeMs, notes: state.notes
+        activeMs: state.activeMs, notes: state.notes, kept: state.kept
       }));
     } catch (e) { /* storage full or disabled — fail silent */ }
   }
@@ -206,6 +209,7 @@
       if (typeof obj.activeMs === "number" && isFinite(obj.activeMs) && obj.activeMs >= 0) {
         state.activeMs = obj.activeMs;
       }
+      if (obj.kept && typeof obj.kept === "object") state.kept = obj.kept;
       state.finished = !!obj.finished;
     } catch (e) { /* parse error — ignore */ }
   }
@@ -574,6 +578,13 @@
     if (state.finished && state.mountFinalCode && !state.study) finish();
   }
   function getNote(key) { const v = state.notes[noteKey(key)]; return v == null ? null : v; }
+
+  // Progress a lesson wants back after a reload, by key: stage.js keeps "stages"
+  // (the finished ones), drill.js keeps "drill" (one 0 or 1 per card). It sits in
+  // localStorage beside the bits and is not part of the code. The instructor and
+  // study names keep nothing, so they always open on a fresh lesson.
+  function keep(key, value) { if (state.bypass || !state.studentName) return; state.kept[String(key)] = value; save(); }
+  function kept(key) { const v = state.bypass ? null : state.kept[String(key)]; return v == null ? null : v; }
   function notesToken(map) { return Object.keys(map).sort().map(k => k + "=" + map[k]).join(";"); }
   function parseNotesToken(s) {
     const out = {};
@@ -843,6 +854,7 @@
     scoring, nameToken, elapsedSeconds, activeSeconds,
     isBypass,              // instructor bypass: every stage open, code in JM's name
     isStudy,               // study mode: every stage open, no code at all
+    keep, kept,            // progress that survives a reload (finished stages, mastered cards)
     decodeCode,            // v3 verifier entry point
     DEFAULT_SALT,          // so instructor tools can prefill the salt field
     hashName, parseCode,   // legacy dash-format only

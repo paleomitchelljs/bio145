@@ -123,14 +123,15 @@
 <script>
 /* bits: A 0-4, B 5-8, C 9+ */
 /* ====== A: two valleys and a hill. Rates k = A exp(-barrier / RT), RT = 2.5 kJ/mol (about 25 °C); A = e^4, so a 10 kJ hill
-   is crossed about once a second. Measured: with the hill at 10 or below, 30 s is long enough for the share to settle at
-   1 / (1 + exp(ΔG / RT)); a hill of 24 or more leaves under 10% product in 30 s, whatever ΔG. ====== */
+   is crossed about once a second. Measured: with the hill at 12 or below, 30 s is long enough for the share to settle at
+   1 / (1 + exp(ΔG / RT)); a hill of 24 or more leaves under 10% product in 30 s, whatever ΔG. Target 3 (at most 6 of 60 as
+   product): ΔG of 6 hits 77% of the time, 7 95%, 8 and up over 99%. ====== */
 const RT = 2.5, PRE = Math.exp(4), N = 60, TEND = 30, DT = 0.05, ENZ = 20;
 const AX = { dg: 0, ea: 15, enz: false, cur: 0, solved: Array(5).fill(false), run: null, trace: [], pos: [] };
 const A_T = [
   { t: "End with about three quarters of the molecules as product.", box: [0.65, 0.85], ok: (f) => f >= 0.65 && f <= 0.85 },
   { t: "End with almost every molecule as product.", box: [0.95, 1], ok: (f) => f >= 0.95 },
-  { t: "Keep the hill low (10 or less), and end with almost nothing as product.", box: [0, 0.05], ok: (f, s) => f <= 0.05 && s.hill <= 10 },
+  { t: "Keep the hill low (12 or less), and end with almost nothing as product.", box: [0, 0.1], ok: (f, s) => f <= 0.1 && s.hill <= 12 },
   { t: "Products far downhill (ΔG of −10 or lower), yet almost nothing happens in 30 seconds.", box: [0, 0.1], ok: (f, s) => f <= 0.1 && s.dg <= -10 && !s.enz },
   { t: "Keep target 4's landscape (ΔG −10 or lower, hill 24 or more). Make it reach nearly all product without touching either.", box: [0.9, 1], ok: (f, s) => f >= 0.9 && s.dg <= -10 && s.ea >= 24 && s.enz }
 ];
@@ -187,7 +188,7 @@ function A_go() {
       if (prac) { $("A_verdict").innerHTML = "Practice: " + pct; return; }
       if (AX.solved[i]) { $("A_verdict").innerHTML = pct; return; }
       Lesson.record(i, ok); Lesson.bump("A");
-      if (ok) { AX.solved[i] = true; $("A_verdict").innerHTML = '<span class="ok">✓ Hit.</span> ' + pct; const n = AX.solved.filter(Boolean).length; Lesson.tick("A", "rounds", n === 5, n + " of 5"); if (n === 5) Lesson.finish("A"); }
+      if (ok) { AX.solved[i] = true; $("A_verdict").innerHTML = '<span class="ok">✓ Hit.</span> ' + pct; const n = AX.solved.filter(Boolean).length; Lesson.tick("A", "rounds", n === 5, n + " of 5"); if (n === 5) Lesson.finish("A"); else Pips.next($("A_verdict"), AX.solved, A_open); }
       else $("A_verdict").innerHTML = '<span class="off">✗ Missed.</span> ' + pct;
       $("A_pips").innerHTML = Pips.html(5, j => AX.solved[j], i);
     }
@@ -196,11 +197,11 @@ function A_go() {
 function A_open(i) { AX.cur = i; $("A_ttext").textContent = A_T[i].t; $("A_verdict").innerHTML = AX.solved[i] ? '<span class="ok">✓ Hit.</span>' : ""; $("A_pips").innerHTML = Pips.html(5, j => AX.solved[j], i); A_plot(); }
 (function () {
   const cv = $("A_land"); let mode = null;
-  cv.addEventListener("pointerdown", e => { if (AX.run) return; const { x } = canvasXY(cv, e), w = cv.clientWidth; mode = x > w * 0.68 ? "dg" : "ea"; cv.setPointerCapture(e.pointerId); move(e); });
+  cv.addEventListener("pointerdown", e => { if (AX.run) return; const { x } = canvasXY(cv, e), w = drawnW(cv); mode = x > w * 0.68 ? "dg" : "ea"; cv.setPointerCapture(e.pointerId); move(e); });
   const move = e => { if (!mode) return; const { y } = canvasXY(cv, e), h = +cv.dataset.h, en = 40 - (y - 40) / (h - 60) * 70;
     if (mode === "dg") AX.dg = Math.round(en * 2) / 2; else AX.ea = Math.round(en); A_clamp(); AX.trace = []; A_paint(); A_plot(); };
   cv.addEventListener("pointermove", move);
-  cv.addEventListener("pointerup", () => { if (mode) Lesson.bump("A"); mode = null; });
+  for (const ev of ["pointerup", "pointercancel"]) cv.addEventListener(ev, () => { if (mode) Lesson.bump("A"); mode = null; });
 })();
 $("A_enz").addEventListener("change", () => { AX.enz = $("A_enz").checked; A_paint(); Lesson.bump("A"); });
 $("A_go").addEventListener("click", A_go);
@@ -247,7 +248,7 @@ function B_open(i) {
 }
 $("B_shelf").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || BX.stack.length >= 4) return; BX.stack.push(b.dataset.k); Lesson.bump("B"); B_paint(); });
 $("B_bill").addEventListener("click", e => {
-  const { x } = canvasXY($("B_bill"), e), w = $("B_bill").clientWidth, bw = Math.min(90, (w - 80) / Math.max(4, BX.stack.length + 1)), i = Math.floor((x - 50) / bw) - 1;
+  const { x } = canvasXY($("B_bill"), e), w = drawnW($("B_bill")), bw = Math.min(90, (w - 80) / Math.max(4, BX.stack.length + 1)), i = Math.floor((x - 50) / bw) - 1;
   if (i >= 0 && i < BX.stack.length) { BX.stack.splice(i, 1); B_paint(); }
 });
 function B_lock() {

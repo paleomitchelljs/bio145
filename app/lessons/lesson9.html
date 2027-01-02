@@ -45,7 +45,7 @@
     </div>
     <div class="col">
       <div class="panel tcard">
-        <h3><span class="info" tabindex="0"><span id="A_tripH">Trip 1</span><span class="tip"><span>Each trip is four steps, and each step is the same four events in the same order. If you pick the wrong one, it turns red, and you can try again.</span></span></span></h3>
+        <h3><span class="info" tabindex="0"><span id="A_tripH">Trip 1</span><span class="tip"><span>Each trip is two steps, and each step is the same four events in the same order. If you pick the wrong one, it turns red, and you can try again.</span></span></span></h3>
         <p class="ttext" id="A_ttext"></p>
         <div class="enz" id="A_opts"></div>
         <div class="verdict" id="A_verdict"></div>
@@ -77,7 +77,7 @@
         <canvas id="B_track" width="780" height="150"></canvas>
       </div>
       <div class="panel">
-        <h3><span class="info" tabindex="0">Energy per step<span class="tip"><span>The left bar is the energy you get from one ATP. The right bar is the work it takes to make one step with this load. If the right bar is taller than the left one, there isn't enough energy to take a step.</span></span></span></h3>
+        <h3><span class="info" tabindex="0">Energy per step<span class="tip"><span>The left bar is the energy you get from one ATP. Some of it always gets lost as heat, and the dashed line shows how much is left to pull with. The right bar is the work it takes to make one step with this load.</span></span></span></h3>
         <canvas id="B_bill" width="780" height="170"></canvas>
       </div>
     </div>
@@ -167,7 +167,7 @@ const EV = [
   { key: "split", name: "the rear head splits its ATP; the phosphate leaves; it lets go of the track", hint: "The back head still has its ATP. What has to happen to it before the back head can let go?" }
 ];
 const DECOYS = ["ADP binds the front head", "both heads let go of the track", "the cargo pulls the heads forward", "the front head splits its ATP first"];
-const STEPS_PER_TRIP = 4;
+const STEPS_PER_TRIP = 2;
 const AX = { trip: 1, step: 0, ev: 0, wrong: 0, done: 0, clean: false, missedHere: false, firstTried: [false, false, false, false],
   pos: 0, heads: null };
 function startHeads() { return { lead: 0, h: [{ site: 1, nuc: "empty", grip: true }, { site: 0, nuc: "ADP", grip: false }] }; }
@@ -199,10 +199,11 @@ function A_paint() {
 }
 function A_show() {
   $("A_tripH").textContent = "Trip " + Math.min(AX.trip, 3) + (AX.trip > 3 ? " (extra)" : "");
-  if (AX.step >= STEPS_PER_TRIP) { $("A_ttext").innerHTML = "<b>Delivered.</b> Four steps, four ATP."; $("A_opts").innerHTML = ""; $("A_again").hidden = false; A_paint(); return; }
+  if (AX.step >= STEPS_PER_TRIP) { $("A_ttext").innerHTML = "<b>Delivered.</b> Two steps, two ATP."; $("A_opts").innerHTML = ""; $("A_again").hidden = false; A_paint(); return; }
   const e = EV[AX.ev];
   $("A_ttext").textContent = AX.trip === 1 ? e.hint : "What happens next?";
-  $("A_opts").innerHTML = shuffle(EV.map(x => x.name).concat(DECOYS.slice(0, 2))).map(n => '<button data-n="' + n + '">' + n + "</button>").join("");
+  const k = (AX.trip * 4 + AX.step * 4 + AX.ev) % DECOYS.length;   /* two of the four wrong answers, a different pair each time */
+  $("A_opts").innerHTML = shuffle(EV.map(x => x.name).concat([DECOYS[k], DECOYS[(k + 1) % DECOYS.length]])).map(n => '<button data-n="' + n + '">' + n + "</button>").join("");
   A_paint();
 }
 $("A_opts").addEventListener("click", e => {
@@ -252,8 +253,12 @@ function B_paint() {
     ctx.textAlign = "left"; ctx.fillText("steps: " + BX.pos + " of " + TRACK, x0, 24); }
   { const { ctx, w, h } = hiDPI($("B_bill")), work = STEP_NM * v("B_load"), Y = e => 150 - e * 1.4;
     const bar = (x, val, col, lab) => { ctx.fillStyle = col; ctx.fillRect(x, Y(val), 90, 150 - Y(val)); ctx.fillStyle = "#1d1d1b"; ctx.font = "12px -apple-system,sans-serif"; ctx.textAlign = "center"; ctx.fillText(lab, x + 45, 166); ctx.fillText(Math.round(val) + " pN·nm", x + 45, Y(val) - 6); };
-    bar(60, ATP_PNNM, "#2f6b8f", "one ATP"); bar(200, work, work >= ATP_PNNM * 0.84 ? "#a8331a" : "#b23a48", "one step's work");
-    ctx.strokeStyle = "#1d1d1b"; ctx.beginPath(); ctx.moveTo(40, 150); ctx.lineTo(320, 150); ctx.stroke(); }
+    bar(60, ATP_PNNM, "#a9c4d6", "one ATP"); const top = STEP_NM * STALL; ctx.fillStyle = "#2f6b8f"; ctx.fillRect(60, Y(top), 90, 150 - Y(top));
+    ctx.fillStyle = "#1d1d1b"; ctx.font = "11px -apple-system,sans-serif"; ctx.fillText("heat", 105, (Y(ATP_PNNM) + Y(top)) / 2 + 4); ctx.fillStyle = "#fff"; ctx.fillText("can pull", 105, (Y(top) + 150) / 2 + 4);
+    bar(200, work, "#b23a48", "one step's work");
+    ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(40, Y(top)); ctx.lineTo(320, Y(top)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(work >= top ? "stalled: a step takes more than one ATP can pull" : "the most one ATP can pull", 328, Y(top) + 4);
+    ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(40, 150); ctx.lineTo(320, 150); ctx.stroke(); }
 }
 function B_open(i) { BX.cur = i; BX.pos = 0; $("B_ttext").textContent = B_T[i].t; $("B_verdict").innerHTML = BX.solved[i] ? '<span class="ok">✓ Hit.</span>' : ""; $("B_pips").innerHTML = Pips.html(4, j => BX.solved[j], i); B_paint(); }
 function B_go() {
@@ -267,7 +272,7 @@ function B_go() {
       const s = { pos: BX.pos, tDone }, ok = B_T[i].ok(s, c), msg = BX.pos + " steps" + (tDone != null ? ", arrived at " + tDone.toFixed(1) + " s" : "") + ".";
       if (prac || BX.solved[i]) { $("B_verdict").textContent = (prac ? "Practice: " : "") + msg; return; }
       Lesson.record(6 + i, ok); Lesson.bump("B");
-      if (ok) { BX.solved[i] = true; $("B_verdict").innerHTML = '<span class="ok">✓ Hit.</span> ' + msg; const n = BX.solved.filter(Boolean).length; Lesson.tick("B", "rounds", n === 4, n + " of 4"); if (n === 4) Lesson.finish("B"); }
+      if (ok) { BX.solved[i] = true; $("B_verdict").innerHTML = '<span class="ok">✓ Hit.</span> ' + msg; const n = BX.solved.filter(Boolean).length; Lesson.tick("B", "rounds", n === 4, n + " of 4"); if (n === 4) Lesson.finish("B"); else Pips.next($("B_verdict"), BX.solved, B_open); }
       else $("B_verdict").innerHTML = '<span class="off">✗ Missed.</span> ' + msg;
       $("B_pips").innerHTML = Pips.html(4, j => BX.solved[j], i);
     }
@@ -292,7 +297,7 @@ function C_tick() {
   const ca = $("C_ca").checked, atp = $("C_atp").checked; let pull = 0;
   for (const h of CX.heads) {
     h.phase += 0.05 + Math.random() * 0.03; if (h.phase < 1) continue; h.phase = 0;
-    if (!h.grip && ca && CX.len > 0.62) h.grip = true;
+    if (!h.grip && ca) h.grip = true;   /* fully shortened, the heads go on gripping and letting go; nothing moves */
     else if (h.grip) { pull++; if (atp) h.grip = false; }
   }
   const gripping = CX.heads.filter(h => h.grip).length;

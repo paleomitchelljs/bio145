@@ -120,7 +120,7 @@ const Review = (function () {
   const ALL = Object.keys(CARDS).map(Number).sort((a, b) => a - b), GAPS = [[1, 0], [1, 1], [2, 2], [4, 0], [8, 1], [16, 2]];
   const low = c => [].concat(c.a).map(x => String(x).toLowerCase());
   function cards(num, own) {
-    const before = ALL.filter(n => n < num), used = new Set((own || []).filter(c => !c.make).map(c => low(c)[0])), taken = new Set(), out = [];
+    const before = ALL.filter(n => n < num), used = new Set((own || []).flatMap(c => c.set ? c.set.filter(x => !x.make) : c.make ? [] : [c]).map(c => low(c)[0])), taken = new Set(), out = [];
     GAPS.forEach(([gap, first]) => {
       const n = before[before.length - gap]; if (!n) return;
       for (let j = 0; j < 3; j++) {

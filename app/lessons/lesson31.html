@@ -28,7 +28,37 @@
 <script src="../assets/code.js"></script>
 <script>
 const C = (q, a) => ({ q, a });
-const lvl = S => { const t12 = S.hl; const k = Math.LN2 / t12; return { k, ss: S.rate / k }; };
+/* The message lab: a gene is on for two days, then off for two days. Copies get made at a steady rate and fall apart with a half-life, so the
+   level heads for rate x half-life / ln 2. The three rates and the three half-lives are rounded so that three of the nine pairs give about
+   100 copies. Half-lives: most E. coli mRNAs last 3 to 8 minutes; a typical human one lasts hours (JM uses ten). */
+const DAY = 24, ON = 2 * DAY, END = 4 * DAY;
+const MSG = S => { const hl = +S.hl, rate = +S.rate, k = Math.LN2 / hl, ss = rate / k, at = t => t <= ON ? ss * (1 - Math.exp(-k * t)) : ss * (1 - Math.exp(-k * ON)) * Math.exp(-k * (t - ON)); return { hl, rate, k, at, top: at(ON), made: rate * ON, gone: 3.32 * hl }; };
+const howLong = h => h < 1 ? Math.round(h * 60) + " minutes" : h < 10 ? h.toFixed(1) + " hours" : Math.round(h) + " hours";
+const many = n => n < 10 ? n.toFixed(1) : (+n.toPrecision(2)).toLocaleString("en-US");
+const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+function drawMsg(ctx, w, h, S, r, t) {
+  const now = r ? t * END : 0, x0 = 262, x1 = w - 14, y0 = h - 34, y1 = 34, X = u => x0 + u / END * (x1 - x0);
+  /* the cell: each dot is one copy, and it turns up somewhere else when its replacement does */
+  ctx.fillStyle = "#fbf4e2"; ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(112, 122, 100, 92, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#e9e7e0"; ctx.beginPath(); ctx.ellipse(74, 96, 34, 28, 0, 0, 7); ctx.fill(); ctx.stroke();
+  const on = r && now < ON && now > 0; ctx.fillStyle = on ? "#2f6b8f" : "#c9c5b8"; ctx.fillRect(50, 92, 48, 8);
+  ctx.font = "12px sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#1d1d1b"; ctx.fillText(on ? "gene on" : "gene off", 74, 86);
+  if (r) {
+    const n = r.at(now), shown = Math.min(260, Math.round(n));
+    for (let i = 0; i < shown; i++) { const g = Math.floor(now / (r.hl * 1.44) + hash(i, 7)); let x = 0, y = 0; for (let k = 0; k < 6; k++) { const a = hash(i, g + k * 31) * 6.283, d = Math.sqrt(hash(g + k * 17, i)); x = 112 + Math.cos(a) * d * 92; y = 122 + Math.sin(a) * d * 84; if (Math.hypot((x - 74) / 38, (y - 96) / 32) > 1) break; } ctx.fillStyle = "#b23a48"; ctx.fillRect(x - 2.5, y - 1, 5, 2); }
+    ctx.fillStyle = "#1d1d1b"; ctx.fillText(many(n) + " copies" + (n > 260 ? " (260 drawn)" : ""), 112, 234);
+  } else { ctx.fillText("no copies yet", 112, 234); }
+  /* the count over four days */
+  const top = r ? Math.max(120, r.top * 1.12) : 120, Y = v => y0 - v / top * (y0 - y1);
+  ctx.fillStyle = "#eef3f7"; ctx.fillRect(X(0), y1, X(ON) - X(0), y0 - y1);
+  ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  ctx.fillStyle = "#6b6b68"; ctx.textAlign = "center"; for (let d = 0; d <= 4; d++) ctx.fillText(d, X(d * DAY), y0 + 16); ctx.fillText("days", (x0 + x1) / 2, y0 + 30);
+  ctx.fillText("gene on", (X(0) + X(ON)) / 2, y1 - 8); ctx.fillText("gene off", (X(ON) + X(END)) / 2, y1 - 8);
+  ctx.textAlign = "right"; ctx.fillText("0", x0 - 5, y0 + 4);
+  ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(x0, Y(100)); ctx.lineTo(x1, Y(100)); ctx.stroke(); ctx.setLineDash([]); ctx.fillText("100", x0 - 5, Y(100) + 4);
+  if (r && r.top > 300) ctx.fillText(many(r.top), x0 - 5, Y(r.top) + 4);
+  if (r) { ctx.strokeStyle = "#b23a48"; ctx.lineWidth = 2; ctx.beginPath(); const step = Math.min(0.5, r.hl / 4); ctx.moveTo(X(0), Y(0)); for (let u = 0; u < now; u += step) ctx.lineTo(X(u), Y(r.at(u))); ctx.lineTo(X(now), Y(r.at(now))); ctx.stroke(); }
+}
 /* Lecture 31 order (2026 recording): tRNA, the ribosome's sites, where proteins are made, the rRNA clock, polysomes and the
    trade-off, why RNA doesn't last, two percent, interfering RNA, the RNA family, mRNA half-lives, the mature mRNA's knobs. */
 const PAIR = { A: "U", U: "A", G: "C", C: "G" };
@@ -38,19 +68,15 @@ function antiQ() {
   while (no.length < 3) { const r = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); if (r !== c && !no.includes(r)) no.push(r); }
   return { q: "A tRNA's anticodon reads <b class='mono'>3′-" + a + "-5′</b>. Which mRNA codon (5′ to 3′) does it pair with?", ok: c, no, why: c + " codes for " + Code.FULL[Code.aa(c)] + ", so this tRNA always carries it, in a bacterium and in you." };
 }
-Kit.run({ pics: { "Prokaryote": "e-coli", "Eukaryote": "stem-cell", "tRNA": "trna", "rRNA": "ribosome", "mRNA": "pre-mrna", "5′ cap": "mrna-5-cap", "Poly-A tail": "poly-a-tail", "Free ribosome": "ribosome", "Rough ER": "rough-er" }, id: "b145_lesson31", num: 31, version: 4, stages: [
+Kit.run({ id: "b145_lesson31", num: 31, version: 5, stages: [
   { type: "pick", title: "Pair the anticodon", pic: "trna", solved: "The tRNA is the part that actually knows the code. It's the only thing in the cell that touches both the codon and the amino acid.",
     tip: "A pairs with U, and G pairs with C. The anticodon is written backwards, from 3′ to 5′, so that each letter is right under the one it pairs with. The questions are different every time.",
     voice: ["A tRNA has three letters on one end and an amino acid on the other end. The three letters are called the anticodon, and they pair with a codon on the mRNA. That's how the ribosome knows which amino acid goes next.", "If you know one of them, you can work out the other one."],
-    qs: [{ make: antiQ }, { make: antiQ }, { make: antiQ }, { make: antiQ },
+    qs: [{ make: antiQ }, { make: antiQ },
       { q: "Some tRNAs are rare, so their codons get read slowly. If you swap a codon for another one that means the same thing, does it ever matter?", ok: "Yes, because the protein might get made faster or slower", no: ["No, because the amino acid is the same", "No, because every tRNA works the same way", "Yes, because it always makes a stop codon"], why: "We call them silent, but they aren't always. The ribosome has to sit there and wait for a rare tRNA to show up." }] },
   { type: "order", title: "Make a protein", pic: ["ribosome", "trna"], solved: "It does the same three steps over and over: a tRNA comes in, a bond forms, and everything moves over by one codon. There isn't a tRNA for a stop codon, so that's where it falls apart.", tip: "A tRNA comes in at the A site, moves over to the P site, and leaves from the E site.",
     voice: ["Did you watch Power Rangers as a kid? They each had their own robot, and when things got serious, the robots came together to make one big robot. A ribosome works like that. It has a small part and a large part, and they don't do anything until they come together around an mRNA.", "Put the steps in order, from the first piece showing up to the finished protein leaving."],
     items: ["The small part grabs the mRNA, and the first tRNA sits down at the start codon", "The large part joins it", "The next tRNA comes into the A site", "The two amino acids get bonded together", "The ribosome moves over by one codon", "The empty tRNA leaves from the E site", "A stop codon shows up, and a release factor binds to it", "The protein comes off, and the two parts of the ribosome split up"] },
-  { type: "classify", title: "Where is it made?", solved: "If it's leaving, or if it's going in a membrane, it goes through the ER. Everything else just gets made and stays put.", tip: "A free ribosome floats around in the cell. The rough ER has ribosomes stuck to it, and they push the protein inside as it gets made. From there, it goes to the Golgi and gets shipped.",
-    voice: ["All of your ribosomes are the same. What's different is where they're working. If a protein is going to stay in the cell, it can be made right there in the cell. If it's going to get shipped out, or stuck in a membrane, it has to go into the ER first.", "For each protein, think about where it's going to end up. Then decide where it was made."],
-    bins: ["Free ribosome", "Rough ER"],
-    items: [["Hemoglobin, which stays inside of a red blood cell", 0, "red-blood-cell"], ["The enzymes for glycolysis", 0], ["Actin, for holding up the cell", 0, "actin-filament"], ["Insulin, which goes into the blood", 1, "pancreas"], ["A sodium pump, which sits in the cell membrane", 1], ["Digestive enzymes, which go into your gut", 1], ["An antibody, which goes into the blood", 1, "plasma-cell"], ["A kinase that turns on glycolysis", 0]] },
   { type: "pick", title: "Why RNA doesn't last", pic: ["dna", "pre-mrna"], solved: "One extra oxygen makes RNA fall apart quickly. That's bad for storing things, but it's useful if you want a message that goes away.",
     tip: "Ribose is the sugar in RNA, and deoxyribose is the sugar in DNA. One question at a time. When you miss one, you can try again.",
     voice: ["In lab, you read your data into R, and then you mess around with it in R. But you never change the data file. If you ruin the copy, you can always go back and get another one. If you ruin the file, there's no command-Z.", "DNA is the file. The cell makes RNA copies, uses them until they fall apart, and then makes some more. These questions are about why it's built that way."],
@@ -60,49 +86,53 @@ Kit.run({ pics: { "Prokaryote": "e-coli", "Eukaryote": "stem-cell", "tRNA": "trn
       { q: "Why does the cell bother with a copy? Why not just read the DNA?", ok: "The original stays safe, and it doesn't matter if a copy gets ruined", no: ["DNA doesn't have the whole sequence", "Ribosomes would get stuck in the nucleus", "DNA is too short to read"], why: "You don't take your only copy of something into a messy kitchen." },
       { q: "People use a piece of the ribosome, called 16S, to work out how bacteria are related. Why is it good for that?", ok: "Every one of them has it, and it changes very slowly", no: ["It changes in every generation", "Only a few of them have it", "It's made of DNA"], why: "If you break the ribosome, the cell dies. So hardly any changes ever get passed on." },
       { q: "About how much of your DNA codes for proteins?", ok: "About 2%", no: ["About 50%", "About 20%", "Nearly all of it"], why: "Some of the rest makes useful RNA, and a lot of it doesn't do anything for you." }] },
-  { type: "classify", title: "Match the RNA to its job", solved: "Most kinds of RNA never turn into a protein. Some of them can shut down a whole lot of messages at once, if all of those messages have the same spot for it to stick to.", tip: "mRNA is the message, tRNA carries amino acids, and rRNA is what a ribosome is made of. snRNA is in the spliceosome. miRNA and siRNA shut down messages. snoRNA helps finish the ribosome. lncRNA is long and doesn't code for anything.",
-    voice: ["Only about 2% of your DNA codes for proteins. A lot of the rest still gets copied into RNA, and some of that RNA has a job to do. People keep finding more kinds, and they keep giving them names that all sound alike.", "For each job, decide which kind of RNA does it."],
-    bins: ["mRNA", "tRNA", "rRNA", "snRNA", "miRNA / siRNA", "snoRNA", "lncRNA"],
-    items: [["Carries the instructions from a gene to a ribosome", 0], ["Has three letters on one end and an amino acid on the other", 1], ["Makes up most of a ribosome", 2], ["Helps cut the introns out", 3], ["Sticks to a message and gets it shut down", 4], ["Helps make changes to the RNA in a ribosome", 5], ["Very long, like the one that shuts down one of a woman's X chromosomes", 6]] },
-  { type: "sim", title: "How long should a message last?", solved: "You can make a lot of copies that don't last, or a few copies that do. You end up with the same amount, but only one of them lets you stop in a hurry.", tip: "The curve shows how many copies of the mRNA are in the cell. The half-life is how long it takes for half of them to fall apart. When copies are made as fast as they fall apart, the number levels off.",
-    voice: ["In E. coli, half of the mRNA falls apart every four minutes. So if it stops making a message, the message is gone in about fifteen minutes. In your cells, half of it lasts for about ten hours. You can't change your mind that quickly, but you also don't have to keep making it.", "In this part, you control how fast the cell makes a message and how long the message lasts. See if you can get the same number of copies in two different ways."],
-    w: 640, h: 230,
-    controls: [{ id: "rate", label: "Transcripts made per minute", min: 0.01, max: 30, step: 0.01, val: 2, fmt: v => v.toFixed(2) }, { id: "hl", label: "Half-life", min: 1, max: 600, step: 1, val: 4, fmt: v => v + " min" }],
-    readout: S => { const l = lvl(S); return "Steady state <b>" + l.ss.toFixed(0) + "</b> copies · reaches 90% of that in <b>" + (3.32 * S.hl).toFixed(0) + "</b> min"; },
-    draw(ctx, w, h, S) {
-      const l = lvl(S), T = 120, X = t => 40 + t / T * (w - 60), mx = Math.max(110, l.ss * 1.1), Y = v => 190 - 160 * v / mx;
-      ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 2; ctx.beginPath(); for (let t = 0; t <= T; t++) { const v = l.ss * (1 - Math.exp(-l.k * t)); t ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v)); } ctx.stroke();
-      ctx.strokeStyle = "#b23a48"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(40, Y(100)); ctx.lineTo(w - 20, Y(100)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#1d1d1b"; ctx.font = "12px sans-serif"; ctx.fillText("copies per cell over 2 hours (dashed: 100)", 44, 20); ctx.fillText("0", 36, 206); ctx.fillText("120 min", w - 60, 206);
-    },
-    goals: [
-      { text: "Do it like a bacterium: with a half-life of about 4 minutes, get to 100 copies", test: S => S.hl >= 3 && S.hl <= 5 && Math.abs(lvl(S).ss - 100) <= 8 },
-      { text: "Do it like a human: with a half-life of 10 hours, get to the same 100 copies", test: S => S.hl >= 500 && Math.abs(lvl(S).ss - 100) <= 12 },
-      { text: "Make a message that's almost gone 10 minutes after you stop making it (a half-life of 3 minutes or less)", test: S => S.hl <= 3 && lvl(S).ss >= 10 },
-      { text: "Make the message last longer, until you have more than 300 copies", test: S => lvl(S).ss > 300 }] },
+  { type: "classify", title: "What is all that RNA for?", solved: "Most kinds of RNA never turn into a protein. They build things, they help out, and some of them can shut down a whole lot of messages at once.", tip: "Every one of these is a real kind of RNA. Don't worry about the names yet. Just think about what each one does.",
+    voice: ["Only about 2% of your DNA codes for proteins. A lot of the rest still gets copied into RNA, and some of that RNA has a job to do. People keep finding more kinds, and they keep giving them names that all sound alike.", "For each kind, decide whether it gets read to make a protein, or helps to make proteins, or turns genes down."],
+    bins: ["Gets read to make a protein", "Helps to make proteins", "Turns genes down"],
+    items: [{ q: "<b>mRNA</b> carries the instructions from a gene to a ribosome", bin: 0, pic: "pre-mrna" },
+      { q: "<b>tRNA</b> has three letters on one end and an amino acid on the other", bin: 1, pic: "trna" },
+      { q: "<b>rRNA</b> makes up most of a ribosome", bin: 1, pic: "ribosome" },
+      { q: "<b>snRNA</b> is part of the machine that cuts introns out of a message", bin: 1 },
+      { q: "<b>snoRNA</b> helps to finish the RNA that goes into a ribosome", bin: 1 },
+      { q: "<b>miRNA</b> is a short piece that sticks to any message that matches it, so the message doesn't get read", bin: 2 },
+      { q: "<b>siRNA</b> gets cut from a long double strand, like the ones that some viruses make, and it destroys any message that matches it", bin: 2 },
+      { q: "<b>Xist</b> is a very long RNA that covers up one of a woman's two X chromosomes", bin: 2 }] },
+  { type: "lab", title: "How long should a message last?", solved: "How many copies you have depends on how fast you make them and on how long they last. How quickly you can change your mind only depends on how long they last.", tip: "Each red mark in the cell is one copy of an mRNA. When one falls apart, it disappears, and a new one shows up somewhere else. The half-life is how long it takes for half of them to fall apart. The gene is on for two days, and then it's off for two days. The numbers are rounded.",
+    voice: ["In E. coli, half of the mRNA falls apart every four minutes. In your cells, half of it can last for ten hours. Why would anybody make something that falls apart in four minutes?", "In this part, you decide how fast a cell copies a gene and how long the copies last. Each time you run it, the gene is on for two days, and then it's off for two days. Watch how the number of copies goes up, and watch how it comes back down."],
+    w: 640, h: 246, go: "Turn the gene on", ms: 4200, task: "Work out what each setting does", askTitle: "What do your runs show?",
+    setup: [{ id: "rate", label: "The cell makes", type: "select", val: "70", opts: [["7", "7 copies an hour"], ["70", "70 copies an hour"], ["1000", "1,000 copies an hour"]] },
+      { id: "hl", label: "Half of the copies are gone in", type: "select", val: "1", opts: [[String(4 / 60), "4 minutes"], ["1", "1 hour"], ["10", "10 hours"]] }],
+    run: MSG, draw: drawMsg,
+    cols: [["Made per hour", S => (+S.rate).toLocaleString("en-US")], ["Half-life", (S, r) => r.hl < 1 ? "4 min" : r.hl + " h"], ["In the cell at once", (S, r) => many(r.top)], ["Made in all", (S, r) => many(r.made)], ["90% gone after", (S, r) => howLong(r.gone)]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "There are about 100 copies in the cell, and almost all of them are gone 15 minutes after the gene turns off", done: "To stop that fast, the cell has to keep making new copies and throwing them away the whole time.", test: (S, r) => Math.abs(r.top - 100) > 20 ? "That one had " + many(r.top) + " copies in the cell." : r.gone > 0.3 ? "That one took " + howLong(r.gone) + " to clear out." : true },
+        { text: "There are about 100 copies in the cell, and it only had to make a few hundred of them", done: "If the copies last, you hardly have to make any. But it takes more than a day to get rid of them.", test: (S, r) => Math.abs(r.top - 100) > 20 ? "That one had " + many(r.top) + " copies in the cell." : r.made > 999 ? "That one had to make " + many(r.made) + " of them." : true }] },
+      { q: "The gene stays on for two whole days, but the number of copies stops going up. Why?", ok: "They're falling apart as fast as they're being made", no: ["The gene turns itself off when there are enough", "The cell runs out of letters to make them with", "The copies stop falling apart"], why: "The more copies there are, the more of them fall apart every hour. Sooner or later, that catches up with how many get made." },
+      { q: "If you make copies faster, and they last just as long, what changes?", ok: "There are more of them, but they clear out in the same amount of time", no: ["There are more of them, and they take longer to clear out", "There are the same number of them, but they clear out faster", "Nothing, because the extra ones fall apart"], why: "Half of them are gone after one half-life, no matter how many you started with.",
+        needs: q => q.some(a => q.some(b => a.S.hl === b.S.hl && a.S.rate !== b.S.rate)), wait: "Your notebook can't answer this yet. Try two runs where the copies last just as long, but the cell makes more of them in one." },
+      { q: "One gene tells a cell that it's time to divide. What kind of message should it make?", ok: "One that's made fast and falls apart fast, so the cell can stop", no: ["One that's made slowly and lasts for days, so that it's cheap", "One that's made fast and lasts for days, so that there's plenty", "It doesn't matter, as long as there are enough copies"], why: "The real ones fall apart in less than half an hour. If something keeps them from falling apart, the cell can't stop dividing, and that can turn into cancer." },
+      { q: "A young red blood cell throws out its nucleus, and then it spends a day or two filling up with hemoglobin. What kind of message does it need?", ok: "One that lasts for a long time, because it can't make any more", no: ["One that falls apart quickly, because it needs so much protein", "One that's made very quickly, because it's in a hurry", "It doesn't need one, because the hemoglobin copies itself"], why: "Once the nucleus is gone, there isn't any DNA to copy. Hemoglobin's mRNA is one of the longest-lasting ones that you have." }] },
   { type: "order", title: "The parts of a message", tip: "The top is the 5′ end, where the ribosome gets on. The bottom is the 3′ end. UTR stands for untranslated region, which means that it doesn't get turned into protein.", solved: "The ends are there to protect the middle. If you want a message to last longer, you usually change something in the 3′ UTR or the tail.",
     voice: ["When a finished mRNA leaves the nucleus, only the middle of it is instructions for a protein. The rest is there to tell the cell how often to read it, where to send it, and when to throw it away.", "Put the parts in order, starting from the 5′ end."],
     items: ["The cap", "The 5′ UTR", "The instructions, from start to stop", "The 3′ UTR", "The tail"] },
   { type: "drill", title: "Cards",
-    bank: ["tRNA", "anticodon", "A site", "P site", "E site", "release factor", "polysome", "free ribosome", "rough ER", "16S", "ribose", "2′", "cap", "3' UTR", "poly-A tail", "half-life", "lifetime", "siRNA", "miRNA", "snRNA", "Xist", "uracil", "2"],
+    bank: ["tRNA", "anticodon", "A site", "P site", "E site", "release factor", "polysome", "free ribosome", "rough ER", "16S", "ribose", "2′", "cap", "3′ UTR", "poly-A tail", "half-life", "siRNA", "miRNA", "snRNA", "Xist"],
     cards: [
       { make() { let c; do { c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); } while (Code.aa(c) === "Stop"); return { q: "mRNA codon <b class='mono'>5′-" + c + "-3′</b>. Type the anticodon, written 3′ to 5′.", a: [...c].map(b => PAIR[b]).join("").toLowerCase() }; } },
-      C("The RNA that carries an amino acid.", ["trna", "transfer rna"]), C("The three bases on a tRNA that pair with a codon.", ["anticodon"]),
-      C("The ribosome site where the new tRNA enters.", ["a site", "a"]), C("The ribosome site that holds the growing chain.", ["p site", "p"]), C("The ribosome site where empty tRNAs leave.", ["e site", "e"]),
+      Drill.turns([C("The RNA that carries an amino acid.", ["trna", "transfer rna"]), C("The three bases on a tRNA that pair with a codon.", ["anticodon"])]),
+      Drill.turns([C("The ribosome site where the new tRNA enters.", ["a site", "a"]), C("The ribosome site that holds the growing chain.", ["p site", "p"]), C("The ribosome site where empty tRNAs leave.", ["e site", "e"])]),
       C("The protein that releases the polypeptide at a stop codon.", ["release factor"]),
       C("Several ribosomes reading one mRNA at once.", ["polysome", "polysomes", "polyribosome"]),
-      C("Where a protein that stays in the cytosol is made.", ["free ribosome", "free ribosomes"]),
-      C("Where a protein to be secreted is made.", ["rough er", "rough endoplasmic reticulum", "er"]),
+      Drill.turns([C("Where a protein that stays in the cytosol is made.", ["free ribosome", "free ribosomes"]), C("Where a protein to be secreted is made.", ["rough er", "rough endoplasmic reticulum", "er"])]),
       C("The rRNA used to tell bacterial species apart.", ["16s", "16s rrna"]),
       C("RNA's sugar.", ["ribose"]), C("RNA's sugar has an extra OH on which carbon? (like 1′)", ["2'", "2′", "2", "2 prime"]),
-      C("The protective structure at the 5′ end of a eukaryotic mRNA.", ["cap", "5' cap", "5′ cap"]),
-      C("The untranslated region after the stop codon, where many regulators bind.", ["3' utr", "3′ utr", "3 prime utr"]),
-      C("The string of A's at the end of an mRNA.", ["poly-a tail", "poly a tail", "poly-a", "poly a"]),
-      C("The time for half the copies of an mRNA to decay.", ["half-life", "half life"]),
-      C("Steady-state mRNA level = synthesis rate times…", ["lifetime", "duration", "half-life", "lifespan"]),
-      C("Small regulatory RNA made from a hairpin, turning down many mRNAs.", ["mirna", "microrna"]), C("Silencing RNA cut from a long double strand.", ["sirna"]),
-      C("RNA in the spliceosome.", ["snrna"]), C("Long noncoding RNA that silences one X chromosome.", ["xist", "lncrna"]),
-      C("RNA has this base in place of thymine.", ["uracil"]), C("Percent of the human genome that codes for protein, roughly.", ["2", "2%", "two"])] }
+      Drill.turns([C("The protective structure at the 5′ end of a eukaryotic mRNA.", ["cap", "5' cap", "5′ cap"]), C("The untranslated region after the stop codon, where many regulators bind.", ["3' utr", "3′ utr", "3 prime utr"]), C("The string of A's at the end of an mRNA.", ["poly-a tail", "poly a tail", "poly-a", "poly a"])]),
+      C("The time it takes for half of the copies of an mRNA to fall apart.", ["half-life", "half life"]),
+      C("A cell starts making an mRNA twice as fast, and each copy lasts just as long. How many times as many copies will it end up with?", ["2", "two", "twice", "twice as many", "2x"]),
+      Drill.turns([C("Small regulatory RNA made from a hairpin, turning down many mRNAs.", ["mirna", "microrna"]), C("Silencing RNA cut from a long double strand.", ["sirna"])]),
+      Drill.turns([C("RNA in the spliceosome.", ["snrna"]), C("Long noncoding RNA that silences one X chromosome.", ["xist", "lncrna"])]),
+      C("Percent of the human genome that codes for protein, roughly.", ["2", "2%", "two"])] }
 ] });
 
 </script>

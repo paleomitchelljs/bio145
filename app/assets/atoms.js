@@ -16,7 +16,7 @@ const Atoms = (function () {
   const INK = { H: "#1d1d1b", S: "#1d1d1b", F: "#1d1d1b" };
   const RAD = { H: 0.62, C: 0.85, N: 0.82, O: 0.8, F: 0.75, Na: 1.1, Mg: 1.05, P: 1.0, S: 1.0, Cl: 0.98, K: 1.2, Ca: 1.1, Li: 1.0 };
   const NAME = { H: "hydrogen", C: "carbon", N: "nitrogen", O: "oxygen", F: "fluorine", Na: "sodium", Mg: "magnesium", P: "phosphorus", S: "sulfur", Cl: "chlorine", K: "potassium", Ca: "calcium", Li: "lithium" };
-  const d = (a, b) => EN[b] - EN[a];
+  const d = (a, b) => Math.round((EN[b] - EN[a]) * 100) / 100;   /* rounded: 3.44 − 3.04 is 0.39999… in floating point, which called N–O nonpolar */
   function kind(a, b) { const x = Math.abs(d(a, b)); return x < 0.4 ? "nonpolar" : x < 1.7 ? "polar" : "ionic"; }
   function share(a, b) { const x = d(a, b); if (Math.abs(x) >= 1.7) return x > 0 ? 1 : 0; return 0.5 + 0.38 * x / 1.7; }
 
@@ -52,10 +52,11 @@ const Atoms = (function () {
     return { kind: k, share: s, diff: Math.abs(d(a, b)) };
   }
 
-  /* partial charges: each bond moves charge toward its more electronegative atom, by the difference */
+  /* partial charges: each polar bond moves charge toward its more electronegative atom, by the difference. A nonpolar bond
+     (C–H) moves none, or the three hydrogens on a carbon add up to a δ− that the lessons say isn't there */
   function charges(mol) {
     const q = mol.atoms.map(() => 0);
-    for (const [i, j] of mol.bonds) { const x = d(mol.atoms[i].el, mol.atoms[j].el); q[i] += x * 0.5; q[j] -= x * 0.5; }
+    for (const [i, j] of mol.bonds) { const x = d(mol.atoms[i].el, mol.atoms[j].el); if (Math.abs(x) < 0.4) continue; q[i] += x * 0.5; q[j] -= x * 0.5; }
     return q;   /* positive: electron-poor (δ+) */
   }
   function arrowTo(ctx, x1, y1, x2, y2, col, w) {

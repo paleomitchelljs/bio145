@@ -42,8 +42,8 @@
     <div class="col">
       <div class="panel controls">
         <h3>Set</h3>
-        <div class="tbar"><label>blue, left <input type="range" id="A_bl" min="0" max="80" value="60"></label><b id="A_bl_v"></b></div>
-        <div class="tbar"><label>blue, right <input type="range" id="A_br" min="0" max="80" value="0"></label><b id="A_br_v"></b></div>
+        <div class="tbar"><label>blue, left <input type="range" id="A_bl" min="0" max="80" value="20"></label><b id="A_bl_v"></b></div>
+        <div class="tbar"><label>blue, right <input type="range" id="A_br" min="0" max="80" value="20"></label><b id="A_br_v"></b></div>
         <div class="tbar"><label><span class="info" tabindex="0">membrane<span class="tip"><span>This is how easily a blue dot gets through when it bumps into the membrane. At 0, nothing gets through.</span></span></span> <input type="range" id="A_perm" min="0" max="100" value="50"></label><b id="A_perm_v"></b></div>
         <div class="tbar" id="A_redrow"><label>red, left <input type="range" id="A_rl" min="0" max="60" value="0"></label><b id="A_rl_v"></b></div>
         <label class="practice-row" id="A_chrow"><input type="checkbox" id="A_ch"> channels for red</label>
@@ -82,7 +82,7 @@
     <div class="col">
       <div class="panel controls">
         <h3>Set</h3>
-        <div class="tbar"><label>solute outside <input type="range" id="B_out" min="0" max="900" step="10" value="300"></label><b id="B_out_v"></b></div>
+        <div class="tbar"><label>solute outside <input type="range" id="B_out" min="0" max="900" step="10" value="700"></label><b id="B_out_v"></b></div>
         <label class="practice-row"><input type="checkbox" id="B_plant"> plant cell</label>
       </div>
       <div class="panel tcard">
@@ -135,7 +135,7 @@ const DT = 0.05, SD = 0.12, TEND = 30, CH = [[0.15, 0.25], [0.45, 0.55], [0.75, 
 const AX = { cur: 0, solved: Array(5).fill(false), dots: [], trace: [], run: null };
 const v = id => +$(id).value;
 const A_T = [
-  { t: "End with 30 blue dots on each side.", red: false, read: 30, box: { bl: [24, 36], br: [24, 36] }, ok: s => s.bl >= 24 && s.bl <= 36 && s.br >= 24 && s.br <= 36 },
+  { t: "Start with all of the blue dots on one side, and end with about 30 on each side (24 to 36).", red: false, read: 30, box: { bl: [24, 36], br: [24, 36] }, ok: (s, c) => Math.min(c.bl, c.br) === 0 && s.bl >= 24 && s.bl <= 36 && s.br >= 24 && s.br <= 36 },
   { t: "Start with more blue on the left, and still have at least 20 more on the left than the right at 30 s.", red: false, read: 30, ok: s => s.bl - s.br >= 20 },
   { t: "Start with at least 40 blue dots all on one side, and have them even (within 12) by 5 seconds.", red: false, read: 5, ok: (s, c) => (c.bl + c.br) >= 40 && Math.min(c.bl, c.br) === 0 && Math.abs(s.bl - s.br) <= 12 },
   { t: "Red dots join. Even out the blue (within 12), but keep every red dot on the left.", red: true, read: 30, ok: (s, c) => c.rl >= 10 && Math.abs(s.bl - s.br) <= 12 && (c.bl + c.br) >= 20 && s.rr === 0 },
@@ -196,7 +196,7 @@ function A_go() {
       const s = read || count(), ok = T.ok(s, c0), msg = "At " + T.read + " s: blue " + s.bl + " left, " + s.br + " right" + (T.red ? "; red " + s.rl + " left, " + s.rr + " right." : ".");
       if (prac || AX.solved[i]) { $("A_verdict").textContent = (prac ? "Practice. " : "") + msg; return; }
       Lesson.record(i, ok); Lesson.bump("A");
-      if (ok) { AX.solved[i] = true; $("A_verdict").innerHTML = '<span class="ok">✓ Hit.</span> ' + msg; const n = AX.solved.filter(Boolean).length; Lesson.tick("A", "rounds", n === 5, n + " of 5"); if (n === 5) Lesson.finish("A"); }
+      if (ok) { AX.solved[i] = true; $("A_verdict").innerHTML = '<span class="ok">✓ Hit.</span> ' + msg; const n = AX.solved.filter(Boolean).length; Lesson.tick("A", "rounds", n === 5, n + " of 5"); if (n === 5) Lesson.finish("A"); else Pips.next($("A_verdict"), AX.solved, A_open); }
       else $("A_verdict").innerHTML = '<span class="off">✗ Missed.</span> ' + msg;
       $("A_pips").innerHTML = Pips.html(5, j => AX.solved[j], i);
     }

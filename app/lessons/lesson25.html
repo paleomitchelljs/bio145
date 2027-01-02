@@ -170,7 +170,7 @@ function A_go() {
     const t = tally(kids), ok = A_T[i].ok(t);
     if (prac || AX.solved[i]) { $("A_verdict").textContent = prac ? "Practice run." : ""; return; }
     Lesson.record(i, ok); Lesson.bump("A");
-    if (ok) { AX.solved[i] = true; $("A_verdict").innerHTML = '<span class="ok">✓ Hit.</span>'; const k = AX.solved.filter(Boolean).length; Lesson.tick("A", "rounds", k === 5, k + " of 5"); if (k === 5) Lesson.finish("A"); }
+    if (ok) { AX.solved[i] = true; $("A_verdict").innerHTML = '<span class="ok">✓ Hit.</span>'; const k = AX.solved.filter(Boolean).length; Lesson.tick("A", "rounds", k === 5, k + " of 5"); if (k === 5) Lesson.finish("A"); else Pips.next($("A_verdict"), AX.solved, A_open); }
     else $("A_verdict").innerHTML = '<span class="off">✗ Missed.</span>';
     $("A_pips").innerHTML = Pips.html(5, j => AX.solved[j], i);
   }, 25);
@@ -210,7 +210,7 @@ function B_score(f2) {
   const i = BX.cur; BX.f2 = f2; B_kids(); if (BX.solved[i]) return;
   const ok = B_T[i].ok(tally(f2), +$("B_pred").value / 100) && (i !== 0 || BX.f1.every(k => Cross.pheno(SPEC, k) === "purple"));
   Lesson.record(5 + i, ok); Lesson.bump("B");
-  if (ok) { BX.solved[i] = true; $("B_verdict").innerHTML = '<span class="ok">✓ Hit.</span>'; const n = BX.solved.filter(Boolean).length; Lesson.tick("B", "rounds", n === 5, n + " of 5"); if (n === 5) Lesson.finish("B"); }
+  if (ok) { BX.solved[i] = true; $("B_verdict").innerHTML = '<span class="ok">✓ Hit.</span>'; const n = BX.solved.filter(Boolean).length; Lesson.tick("B", "rounds", n === 5, n + " of 5"); if (n === 5) Lesson.finish("B"); else Pips.next($("B_verdict"), BX.solved, B_open); }
   else $("B_verdict").innerHTML = '<span class="off">✗ Missed.</span>' + (i === 0 && !BX.f1.every(k => Cross.pheno(SPEC, k) === "purple") ? " The F1 were not all purple." : "");
   $("B_pips").innerHTML = Pips.html(5, j => BX.solved[j], i);
 }

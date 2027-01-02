@@ -16,7 +16,7 @@
 .kit-opts button.right { border-color:var(--good); background:#eef5e4; }
 .kit-read { font-size:13.5px; margin:6px 0; min-height:20px; }
 .kit-ctl { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
-.kit-row { display:flex; align-items:center; gap:8px; font-size:13.5px; }
+.kit-row { display:flex; align-items:center; gap:8px; font-size:13.5px; max-width:100%; }
 .kit-row input[type=range] { flex:1; min-width:120px; max-width:320px; }
 .kit-val { font:12.5px ui-monospace,Menlo,monospace; color:var(--muted); min-width:60px; }
 /* classify: one card at a time, dragged or clicked into a bin, with a count on each bin */
@@ -35,6 +35,8 @@
 .kit-cbins { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
 .kit-cbin { border:1.5px solid var(--rule); border-radius:6px; padding:8px; background:#fff; text-align:center; cursor:pointer; }
 .kit-cbin:hover, .kit-cbin.over { border-color:var(--ink); background:#efeee8; }
+.kit-cbin:focus-visible { outline:2.5px solid var(--accent2); outline-offset:1px; }
+.kit-card .buttons { justify-content:center; }
 .kit-cbin.flash { border-color:var(--accent2); }
 .kit-cnt { font:600 22px ui-monospace,Menlo,monospace; color:var(--ink); margin-top:2px; }
 .kit-ratio { font:12.5px ui-monospace,Menlo,monospace; color:var(--muted); margin-top:8px; min-height:16px; text-align:center; }
@@ -43,7 +45,7 @@
 .kit-binpic { display:block; height:46px; width:auto; margin:0 auto 4px; pointer-events:none; }
 .kit-cardpic { display:block; height:84px; width:auto; margin:2px auto 6px; pointer-events:none; }
 .kit-pics { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:center; padding:10px 6px 2px; }
-.kit-pic { height:96px; width:auto; }
+.kit-pic { height:96px; width:auto; max-width:100%; object-fit:contain; }
 .kit-qpics { display:flex; gap:14px; margin:0 0 8px; }
 .kit-qpic { height:88px; width:auto; }
 .tile .kit-ico { height:1.5em; }
@@ -51,7 +53,7 @@
 .kit-art svg { display:block; width:320px; max-width:100%; height:auto; margin:0 auto 6px; pointer-events:none; }
 /* lab: a run, a notebook of runs, and claims backed by a row */
 .kit-lab { min-width:150px; }
-.kit-row select { font:inherit; padding:3px 5px; border:1px solid var(--rule); border-radius:4px; background:#fff; }
+.kit-row select { font:inherit; padding:3px 5px; border:1px solid var(--rule); border-radius:4px; background:#fff; min-width:0; max-width:100%; }
 .kit-book { margin-top:12px; max-height:290px; overflow:auto; }
 .kit-book table { border-collapse:collapse; width:100%; font-size:13px; }
 .kit-book th { text-align:left; font-weight:600; color:var(--muted); padding:4px 8px; border-bottom:1px solid var(--rule); position:sticky; top:0; background:#fff; }
@@ -92,4 +94,8 @@ button.kit-piece:hover { border-color:var(--ink); background:#fff; }
 .kit-lev b { flex:0 0 104px; }
 .kit-lev div { display:flex; flex-wrap:wrap; gap:4px; }
 .kit-lev i svg { display:block; width:38px; height:auto; }
-@media (max-width:640px) { .kit-build { grid-template-columns:1fr; } .kit-pieces { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:640px) {
+  .kit-build { grid-template-columns:1fr; } .kit-pieces { grid-template-columns:repeat(3,1fr); }
+  .kit-row { flex-wrap:wrap; } .kit-row select { flex:1 1 200px; padding:6px 5px; }
+  .kit-row input[type=range] { min-width:180px; max-width:none; height:28px; }
+}
