@@ -39,23 +39,29 @@ function frameHtml(m) {
   return '<table class="mono" style="border-collapse:collapse;margin:4px 0"><tr>' + cods.map(c => '<td style="padding:1px 6px;text-align:center">' + c + "</td>").join("") + "</tr><tr>" +
     aas.map(a => '<td style="padding:1px 6px;text-align:center;color:' + (a === "Stop" ? "#a8331a" : "#6b6b68") + '">' + a + "</td>").join("") + "</tr></table>";
 }
-const mutQ = () => {
-  const frame = ["AUG"].concat(Array.from({ length: 4 }, () => pick(NONSTOP))), k = rint(1, 3), cod = frame[k], kind = pick(["silent", "missense", "nonsense", "frameshift"]);
-  let after;
+const KINDS = ["silent", "missense", "nonsense", "frameshift"];
+const mutQ = kind => {
+  const frame = ["AUG"].concat(Array.from({ length: 4 }, () => pick(NONSTOP))), k = rint(1, 3), cod = frame[k];
+  let after, why;
   if (kind === "frameshift") {
-    const i = rint(0, 2), m = frame.join(""), at = k * 3 + i;
-    after = Math.random() < 0.5 ? m.slice(0, at) + m.slice(at + 1) : m.slice(0, at) + pick("ACGU".split("")) + m.slice(at);
+    const i = rint(0, 2), m = frame.join(""), at = k * 3 + i, lost = Math.random() < 0.5;
+    after = lost ? m.slice(0, at) + m.slice(at + 1) : m.slice(0, at) + pick("ACGU".split("")) + m.slice(at);
+    why = "A letter got " + (lost ? "lost" : "added") + ", so every codon after that is read wrong.";
   } else {
     const opts = [];
     for (let i = 0; i < 3; i++) for (const b of "ACGU") { if (b === cod[i]) continue; const c = cod.slice(0, i) + b + cod.slice(i + 1), was = Code.aa(cod), now = Code.aa(c);
       if (kind === "nonsense" ? now === "Stop" : kind === "silent" ? now === was : now !== was && now !== "Stop") opts.push(c); }
-    if (!opts.length) return mutQ();
-    after = frame.slice(0, k).concat([pick(opts)], frame.slice(k + 1)).join("");
+    if (!opts.length) return mutQ(kind);
+    const now = pick(opts), was = Code.aa(cod); after = frame.slice(0, k).concat([now], frame.slice(k + 1)).join("");
+    why = kind === "silent" ? cod + " and " + now + " both mean " + was + "." : kind === "missense" ? was + " turned into " + Code.aa(now) + "." : was + " turned into a stop, so the protein ends there.";
   }
-  return { q: "One change to the gene. Before:" + frameHtml(frame.join("")) + "After:" + frameHtml(after) + "This mutation is…", a: kind };
+  return { q: "One change to the gene. Before:" + frameHtml(frame.join("")) + "After:" + frameHtml(after) + "This mutation is…", a: kind, why };
 };
-Kit.run({ id: "b145_lesson32", num: 32, version: 5, stages: [
-  { type: "sim", title: "Build a backbone", tip: "The body grows from left to right. Every time the clock ticks, the cells that just settled become one segment. The clock is an mRNA that turns off its own gene. When the mRNA falls apart, the gene turns back on. So if the mRNA falls apart faster, the clock ticks faster.",
+/* four questions in stage B, one of each kind, in any order */
+let four = [];
+const nextKind = () => { if (!four.length) four = shuffle(KINDS.slice()); return four.pop(); };
+Kit.run({ id: "b145_lesson32", num: 32, version: 6, stages: [
+  { type: "sim", title: "Build a backbone", tip: "The body grows from left to right. Every time the clock ticks, the cells that just settled become one segment. The clock is an mRNA that turns off its own gene. When the mRNA falls apart, the gene turns back on. So if the mRNA falls apart faster, the clock ticks faster. The numbers are made up so that you can build everything in two days. Your real clock ticked about once every five hours.",
     solved: "A snake doesn't have any special snake genes for this. Its message just falls apart a lot faster, so it fits in a lot more ticks before it stops growing.",
     voice: ["You start out as a blob of cells, and you need to end up with 33 vertebrae. Your cells can't count, and nobody is in charge. So how do they know when to stop?", "They use a clock. A message gets made and falls apart over and over, and every time it does, the growing tail leaves one more segment behind. In this part, you control the clock and the tail. Snakes and frogs use the same genes that we do. See if you can build one of each."],
     w: 640, h: 220,
@@ -71,11 +77,11 @@ Kit.run({ id: "b145_lesson32", num: 32, version: 5, stages: [
     },
     goals: [
       { text: "Build a frog, with exactly 5 segments", test: S => Math.floor(S.d * 60 / (4 + 4 * S.hl)) === 5 },
-      { text: "Build a human, with 33 segments that are each 100 to 150 µm long", test: S => { const P = 4 + 4 * S.hl, sz = S.v * P; return Math.floor(S.d * 60 / P) === 33 && sz >= 100 && sz <= 150; } },
+      { text: "Build a human, with 30 to 36 segments that are each 100 to 150 µm long", test: S => { const P = 4 + 4 * S.hl, sz = S.v * P, n = Math.floor(S.d * 60 / P); return n >= 30 && n <= 36 && sz >= 100 && sz <= 150; } },
       { text: "Build a snake, with more than 200 segments in 6 mm or less", test: S => { const P = 4 + 4 * S.hl, n = Math.floor(S.d * 60 / P); return n > 200 && n * S.v * P <= 6000; } }] },
   { type: "pick", title: "What did that mutation do?", solved: "Check for added or lost letters first. If there aren't any, look at the amino acid and see whether it changed.", tip: "Silent means the amino acid is the same. Missense means it's a different one. Nonsense means it turned into a stop. A frameshift means that letters were added or lost, so everything after that is read wrong. The questions are different every time.",
     voice: ["Each question shows you a piece of a gene before and after one change. Look at what happened to the amino acids, and decide what kind of mutation it was.", "The names aren't great, but people use them all the time, so you might as well learn them."],
-    qs: [0, 1, 2, 3, 4, 5].map(() => ({ make: () => { const m = mutQ(); return { q: m.q, ok: m.a, no: ["silent", "missense", "nonsense", "frameshift"].filter(x => x !== m.a), why: "" }; } })) },
+    qs: KINDS.map(() => ({ make: () => { const m = mutQ(nextKind()); return { q: m.q, ok: m.a, no: KINDS.filter(x => x !== m.a), why: m.why }; } })) },
   { type: "pick", title: "An heir and a spare", pic: ["zebrafish", "mouse", "fly", "c-elegans"], solved: "One copy keeps doing the job, so the other one is free to change. Most of the time it just breaks, but every so often it turns into something new.", tip: "One question at a time. When you miss one, you can try again.",
     voice: ["Kings used to want two sons, an heir and a spare. The heir had to behave himself, because he was going to be the king. The spare could go off and do whatever he wanted. Genes work like that too. Every so often, one gets copied by accident, and now you have two of them.", "These questions are about what happens to the spare, and about some of the animals that people use to study this kind of thing."],
     qs: [
@@ -95,14 +101,9 @@ Kit.run({ id: "b145_lesson32", num: 32, version: 5, stages: [
   { type: "drill", title: "Cards",
     bank: ["silent", "missense", "nonsense", "frameshift", "inversion", "duplication", "somatic", "germline", "mosaic", "reverse transcriptase", "retrovirus", "integrase", "somite", "model organism", "7", "promoter", "father"],
     cards: [
-      { make: () => { const m = mutQ(); return { q: m.q, a: m.a }; } },
-      { make: () => { const m = mutQ(); return { q: m.q, a: m.a }; } },
-      { make: () => { const m = mutQ(); return { q: m.q, a: m.a }; } },
-      { make: () => { const m = mutQ(); return { q: m.q, a: m.a }; } },
-      C("A change that gives the same amino acid.", ["silent", "silent mutation"]), C("A change that gives a different amino acid.", ["missense", "missense mutation"]),
-      C("A change that gives a stop codon.", ["nonsense", "nonsense mutation"]), C("An insertion or deletion not in multiples of three.", ["frameshift", "frameshift mutation"]),
-      C("A segment of DNA flipped end to end.", ["inversion"]), C("An extra copy of a segment.", ["duplication", "gene duplication"]),
-      C("Mutations in body cells are…", ["somatic"]), C("Mutations in the cells that make gametes are…", ["germline", "germ line"]),
+      Drill.turns(KINDS.map(kind => ({ make: () => ({ q: mutQ(kind).q, a: [kind, kind + " mutation"] }) }))),
+      Drill.turns([C("A segment of DNA flipped end to end.", ["inversion"]), C("An extra copy of a segment.", ["duplication", "gene duplication"])]),
+      Drill.turns([C("Mutations in body cells are…", ["somatic"]), C("Mutations in the cells that make gametes are…", ["germline", "germ line"])]),
       C("A person with two genetically different populations of cells.", ["mosaic", "a mosaic", "mosaicism"]),
       C("The enzyme that copies RNA into DNA.", ["reverse transcriptase"]), C("A virus with an RNA genome that makes DNA.", ["retrovirus", "a retrovirus"]),
       C("A block of tissue that becomes vertebrae and muscle.", ["somite", "somites"]),

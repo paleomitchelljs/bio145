@@ -29,19 +29,51 @@
 const C = (q, a) => ({ q, a });
 const chromo = (n, dup) => (ctx, w, h) => { ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; for (let i = 0; i < n; i++) { const x = w / 2 - (n - 1) * 30 + i * 60; const arm = (dx) => { ctx.beginPath(); ctx.moveTo(x + dx, 22); ctx.lineTo(x + dx, 118); ctx.stroke(); }; if (dup) { arm(-5); arm(5); ctx.fillStyle = "#b5651d"; ctx.fillRect(x - 8, 66, 16, 8); } else { arm(0); ctx.fillStyle = "#b5651d"; ctx.fillRect(x - 5, 66, 10, 8); } } };
 /* a root-tip cell in phase ph: 0 interphase, 1 prophase, 2 metaphase, 3 anaphase, 4 telophase */
-function cellDraw(ctx, w, h, ph) {
-  const cx = w / 2, cy = h / 2, W = 120, H = 90; ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5;
+function cellDraw(ctx, w, h, ph, big) {   /* big: heavier lines, for a cell that will be shrunk */
+  const cx = w / 2, cy = h / 2, W = 120, H = 90, B = big || 1; ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5 * B;
   if (ph === 4) { ctx.strokeRect(cx - W / 2, cy - H / 2, W / 2 - 2, H); ctx.strokeRect(cx + 2, cy - H / 2, W / 2 - 2, H); } else ctx.strokeRect(cx - W / 2, cy - H / 2, W, H);
-  ctx.fillStyle = "#b23a48"; ctx.strokeStyle = "#b23a48"; ctx.lineWidth = 3;
+  ctx.fillStyle = "#b23a48"; ctx.strokeStyle = "#b23a48"; ctx.lineWidth = 3 * B;
   const chrom = (x, y, a) => { ctx.beginPath(); ctx.moveTo(x - 7 * Math.cos(a), y - 7 * Math.sin(a)); ctx.lineTo(x + 7 * Math.cos(a), y + 7 * Math.sin(a)); ctx.stroke(); };
   if (ph === 0) { ctx.fillStyle = "#f4d3d7"; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, 7); ctx.fill(); ctx.fillStyle = "#b23a48"; for (let i = 0; i < 18; i++) { ctx.fillRect(cx - 15 + (i * 7) % 30, cy - 14 + Math.floor(i / 5) * 8, 2, 2); } }
-  if (ph === 1) { ctx.lineWidth = 1; ctx.strokeStyle = "#6b6b68"; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 7); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = "#b23a48"; [[-10, -8, 0.4], [6, -10, 1.6], [-4, 6, 2.6], [10, 8, 0.9], [-12, 10, 1.2]].forEach(([dx, dy, a]) => chrom(cx + dx, cy + dy, a)); }
+  if (ph === 1) { ctx.lineWidth = 1; ctx.strokeStyle = "#6b6b68"; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 7); ctx.stroke(); ctx.lineWidth = 3 * B; ctx.strokeStyle = "#b23a48"; [[-10, -8, 0.4], [6, -10, 1.6], [-4, 6, 2.6], [10, 8, 0.9], [-12, 10, 1.2]].forEach(([dx, dy, a]) => chrom(cx + dx, cy + dy, a)); }
   if (ph === 2) { for (let i = -2; i <= 2; i++) chrom(cx, cy + i * 12, 0); ctx.lineWidth = 0.6; ctx.strokeStyle = "#6b6b68"; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(cx - 50, cy); ctx.lineTo(cx - 7, cy + i * 12); ctx.moveTo(cx + 50, cy); ctx.lineTo(cx + 7, cy + i * 12); ctx.stroke(); } }
   if (ph === 3) { for (let i = -2; i <= 2; i++) { chrom(cx - 26, cy + i * 9, 0.3 * i); chrom(cx + 26, cy + i * 9, -0.3 * i); } }
   if (ph === 4) { ctx.fillStyle = "#f4d3d7"; [cx - W / 4, cx + W / 4].forEach(x => { ctx.beginPath(); ctx.arc(x, cy, 15, 0, 7); ctx.fill(); }); }
   ctx.lineWidth = 1;
 }
-Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of histones": "nucleosome", "A chromosome that is packed and ready to divide": "chromosome" }, id: "b145_lesson21", num: 21, version: 4, stages: [
+const PHASE = ["Interphase", "Prophase", "Metaphase", "Anaphase", "Telophase"];
+/* the ten sorted by hand: two of each phase, shuffled, and dealt again if somebody misses a few */
+let tenCells = [];
+const nextCell = () => { if (!tenCells.length) tenCells = shuffle([0, 0, 1, 1, 2, 2, 3, 3, 4, 4]); return tenCells.pop(); };
+/* The freezing lab: 200 cells spread evenly around a 24-hour cycle. The shares are rounded from root-tip counts. Each drug is a gate that
+   nobody gets through: one at the end of metaphase (a spindle poison), one at the start of copying (cells already copying stop where they are). */
+const ARC = [["G1", 0.38, "#eceae2"], ["S", 0.28, "#d0e1ed"], ["G2", 0.16, "#eceae2"], ["prophase", 0.07, "#f4d3d7"], ["metaphase", 0.04, "#e3a3ab"], ["anaphase", 0.03, "#f4d3d7"], ["telophase", 0.04, "#e3a3ab"]];
+const EDGE = ARC.reduce((a, x) => a.concat(a[a.length - 1] + x[1]), [0]), S_IN = EDGE[1], S_OUT = EDGE[2], META_OUT = EDGE[5];
+const phaseAt = q => { const i = EDGE.findIndex((e, k) => k && q < e - 1e-9) - 1; return i < 3 ? 0 : i - 2; };
+function moveOn(q, days, drug) {
+  if (drug === "copy" && q >= S_IN && q < S_OUT) return q;
+  const gate = drug === "spindle" ? META_OUT - 1e-6 : drug === "copy" ? S_IN : null; if (gate == null) return (q + days) % 1;
+  const room = ((gate - q) % 1 + 1) % 1; return days >= room ? gate : (q + days) % 1;
+}
+const START = Array.from({ length: 200 }, (_, i) => (i + 0.5) / 200);
+const tallyPh = qs => { const n = [0, 0, 0, 0, 0]; qs.forEach(q => n[phaseAt(q)]++); return n; };
+const freeze = S => ({ n: tallyPh(START.map(q => moveOn(q, +S.wait / 24, S.drug))) });
+const wob = i => { const x = Math.sin(i * 91.7) * 9301.3; return x - Math.floor(x); };
+function drawRing(ctx, w, h, S, r, t) {
+  const cx = 196, cy = 132, R = 92, ang = q => q * 2 * Math.PI - Math.PI / 2, hrs = r ? t * +S.wait : 0, qs = START.map(q => moveOn(q, hrs / 24, S.drug)), n = tallyPh(qs);
+  ARC.forEach(([nm, , col], i) => { ctx.strokeStyle = col; ctx.lineWidth = 34; ctx.beginPath(); ctx.arc(cx, cy, R, ang(EDGE[i]) + 0.012, ang(EDGE[i + 1]) - 0.012); ctx.stroke(); });
+  ctx.font = "12px sans-serif"; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  [0, 1, 2].forEach(i => { const a = ang((EDGE[i] + EDGE[i + 1]) / 2); ctx.fillText(ARC[i][0], cx + Math.cos(a) * (R - 32), cy + Math.sin(a) * (R - 32)); });
+  [3, 4, 5, 6].forEach((i, k) => { const a = ang((EDGE[i] + EDGE[i + 1]) / 2), y = 92 - k * 24; ctx.textAlign = "right"; ctx.fillText(ARC[i][0], 74, y); ctx.strokeStyle = "#9a968a"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(78, y); ctx.lineTo(cx + Math.cos(a) * (R + 18), cy + Math.sin(a) * (R + 18)); ctx.stroke(); });
+  qs.forEach((q, i) => { const stuck = S.drug === "spindle" ? q >= META_OUT - 2e-6 && q < META_OUT : S.drug === "copy" && q === S_IN, a = ang(stuck ? q + (S.drug === "spindle" ? -1 : 1) * wob(i + 500) * 0.034 : q), d = R + (wob(i) - 0.5) * 28; ctx.fillStyle = phaseAt(q) ? "#b23a48" : "#2f6b8f"; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 2.6, 0, 7); ctx.fill(); });
+  const gate = S.drug === "spindle" ? META_OUT : S.drug === "copy" ? S_IN : null;
+  if (gate != null) { const a = ang(gate); ctx.strokeStyle = "#1d1d1b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * (R - 22), cy + Math.sin(a) * (R - 22)); ctx.lineTo(cx + Math.cos(a) * (R + 22), cy + Math.sin(a) * (R + 22)); ctx.stroke(); }
+  ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "center"; ctx.font = "600 15px sans-serif"; ctx.fillText(Math.round(hrs) + (Math.round(hrs) === 1 ? " hour" : " hours"), cx, cy);
+  ctx.font = "13px sans-serif"; ctx.textAlign = "left"; ctx.fillText("out of 200 cells", 346, 26);
+  PHASE.forEach((p, i) => { const y = 54 + i * 38; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(p, 346, y); ctx.fillStyle = i ? "#b23a48" : "#2f6b8f"; ctx.fillRect(346, y + 9, n[i] * 1.2, 11); ctx.fillStyle = "#1d1d1b"; ctx.fillText(n[i], 346 + n[i] * 1.2 + 7, y + 15); });
+  ctx.textBaseline = "alphabetic";
+}
+Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of histones": "nucleosome", "A chromosome that is packed and ready to divide": "chromosome" }, id: "b145_lesson21", num: 21, version: 5, stages: [
   { type: "order", title: "Pack it", solved: "The spools are proteins called histones. Packing also works as a switch, because a gene that is wound up tight can't be read.", tip: "Start with plain DNA at the top. Each step after that is packed tighter than the last one.",
     voice: ["Every cell in your body has about two meters of DNA in it. If you pulled it out straight, it would be longer than I am tall. So how do you fit that into something you can't even see? You wrap it around spools, and then you coil that up, and then you fold the coils.", "Put the steps in order, from loose DNA to a chromosome that is ready for the cell to divide."],
     items: ["A plain double helix", "DNA wrapped around a spool of histones", "A row of spools, like beads on a string", "The beads coil up and fold into loops", "A chromosome that is packed and ready to divide"] },
@@ -58,16 +90,26 @@ Kit.run({ pics: { "A plain double helix": "dna", "DNA wrapped around a spool of 
     voice: ["Where does a cell come from? It gets split off of another cell. So when it's brand new, it's only about half as big as it wants to be. Think about what it has to do before it can split again, and put the steps in order."],
     items: ["G1: the cell grows", "S: it copies its DNA", "G2: it grows some more and gets ready", "M: the copies get pulled apart into two nuclei", "Cytokinesis: the rest of the cell splits in two"] },
   { type: "classify", title: "Catch cells in the act", tip: "In interphase, the nucleus is round and you can't see any chromosomes. In prophase, you can see them, but they're scattered. In metaphase, they're lined up in the middle. In anaphase, they're pulling apart. In telophase, there are two new nuclei.",
-    voice: ["The tip of an onion root is growing all the time, so it's a good place to find cells that are dividing. If you freeze it at one moment and look through a microscope, every cell will be caught at whatever it was doing right then.", "In this part, you'll see one cell at a time. Decide which phase it's in, and keep an eye on the counts. Which phase do you see the most, and why do you think that is?"],
+    voice: ["The tip of an onion root is growing all the time, so it's a good place to find cells that are dividing. If you freeze it at one moment and look through a microscope, every cell will be caught at whatever it was doing right then.", "Sort ten cells by hand first. Those ten were picked so that you'd get to see every phase. Then you can look at 200 cells that nobody picked. Before you do, take a guess: which phase are most of them going to be in?"],
     solved: "Most of the cells were in interphase, because that's where a cell spends most of its time. If you walk into a room at a random moment, you'll catch people doing whatever they do the most.",
-    bins: ["Interphase", "Prophase", "Metaphase", "Anaphase", "Telophase"], n: 40, ratio: 100,
-    make: () => { const r = Math.random(), ph = r < 0.82 ? 0 : r < 0.89 ? 1 : r < 0.93 ? 2 : r < 0.96 ? 3 : 4; return { q: "", bin: ph, w: 170, h: 120, draw: (ctx, w, h) => cellDraw(ctx, w, h, ph) }; } },
-  { type: "pick", title: "From counts to hours", solved: "If you count enough cells in one frozen picture, you can tell how long each phase takes.", tip: "One question at a time. When you miss one, you can try again.",
-    voice: ["You can use those counts as a clock. If a cell spends half of its life in one phase, then about half of the cells that you look at will be in that phase. You never have to watch a single cell divide."],
-    qs: [
-      { q: "These cells divide once every 24 hours. You count 200 of them, and 6 are in metaphase. How long does metaphase take?", ok: "About 43 minutes", no: ["About 6 hours", "About 3 minutes", "About 6 minutes"], why: "6 out of 200 is 3%, and 3% of 24 hours is about 43 minutes." },
-      { q: "170 of those 200 cells are in interphase. How much of its life does a cell spend there?", ok: "85%", no: ["17%", "50%", "100%"], why: "170 out of 200 is 85%. That's more than 20 hours out of every 24." },
-      { q: "You add a drug that keeps cells from getting out of metaphase. A few hours later, what happens to your counts?", ok: "More of the cells are in metaphase", no: ["None of the cells are in metaphase", "The counts stay the same", "All of the cells go back to interphase"], why: "Cells keep getting there, and none of them can leave. Some chemotherapy drugs work this way." }] },
+    bins: PHASE, n: 10, ratio: 100, rest: 200, fresh: true,
+    field: { w: 600, h: 232, draw: (ctx, w, h, list) => Kit.grid(ctx, list, 0, 2, 20, 30, (g, x, y, s, it) => { g.save(); g.translate(x - 19.5, y - (s - 23) / 2 - 15 - Math.floor((y - 2) / s) * 7); g.scale(0.23, 0.23); cellDraw(g, 170, 120, it.bin, 2); g.restore(); }) },
+    make: any => { const r = Math.random(), ph = !any ? nextCell() : r < 0.82 ? 0 : r < 0.89 ? 1 : r < 0.93 ? 2 : r < 0.96 ? 3 : 4; return { q: "", bin: ph, w: 170, h: 120, draw: (ctx, w, h) => cellDraw(ctx, w, h, ph) }; } },
+  { type: "lab", title: "Freeze them and count", askTitle: "What do your counts show?", solved: "A frozen picture works like a clock. The longer a phase takes, the more cells you'll catch in it. And if nobody can get out of a phase, they pile up.",
+    tip: "Each dot is one cell. Cells go around clockwise, once every 24 hours, and the picture follows the same 200 cells the whole time. The black bar is the spot where the drug stops them. The numbers are rounded.",
+    voice: ["If one table in the dining hall is always full, maybe a lot of people go there. Or maybe the people who go there just sit for a long time. Cells work the same way. You can freeze them, count who's where, and work out how long each phase takes, without ever watching a cell divide.", "In this part, you have 200 cells going around the cycle. You can add a drug, wait for a while, and then freeze them and count. One drug keeps the chromosomes from being pulled apart. The other one keeps DNA from being copied. Before each run, decide where you think the cells are going to end up."],
+    w: 600, h: 266, go: "Wait, then freeze them", ms: S => S.wait === "0" ? 300 : 3200, task: "Explain the counts",
+    setup: [{ id: "drug", label: "Add", type: "select", val: "none", opts: [["none", "nothing"], ["spindle", "a drug that keeps chromosomes from being pulled apart"], ["copy", "a drug that keeps DNA from being copied"]] },
+      { id: "wait", label: "Then wait", type: "select", val: "0", opts: [["0", "0 hours"], ["6", "6 hours"], ["12", "12 hours"], ["24", "24 hours"]] }],
+    run: freeze, draw: drawRing,
+    cols: [["Drug", S => ({ none: "none", spindle: "no pulling apart", copy: "no copying" })[S.drug]], ["Hours", S => S.wait], ["Interphase", (S, r) => r.n[0]], ["Prophase", (S, r) => r.n[1]], ["Metaphase", (S, r) => r.n[2]], ["Ana. + telo.", (S, r) => r.n[3] + r.n[4]]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "When nobody bothers them, about 4 out of 5 cells are in interphase", done: "About 4 out of 5 cells are in interphase, so a cell spends about 4/5 of its time there.", test: S => S.drug !== "none" ? "Those cells had a drug on them." : true },
+        { text: "Cells are piling up in metaphase", done: "They keep getting to metaphase, and then none of them can leave.", test: (S, r) => r.n[2] < 30 ? "Only " + r.n[2] + " of the 200 were in metaphase." : true },
+        { text: "Nobody is dividing any more. Every cell is stuck in interphase", done: "If a cell can't copy its DNA, it never gets as far as prophase.", test: (S, r) => r.n[0] < 200 ? 200 - r.n[0] + " of the 200 were in the middle of dividing." : true }] },
+      { q: "Without a drug, 8 of the 200 cells were in metaphase. These cells divide once every 24 hours. So how long does metaphase take?", ok: "About an hour", no: ["About 8 minutes", "About 4 hours", "About 8 hours"], why: "8 out of 200 is 4%, and 4% of 24 hours is about an hour." },
+      { q: "A doctor looks at a piece of a tumor, and 1 out of every 20 cells is dividing. In the healthy tissue next to it, it's 1 out of 1,000. What does that tell the doctor?", ok: "The tumor's cells are dividing a lot more often", no: ["The tumor's cells have stopped dividing", "The tumor's cells are a lot older", "The healthy tissue is dying"], why: "Doctors really do count them. It's one of the ways that they tell how dangerous a tumor is." }] },
   { type: "drill", title: "Cards",
     bank: ["histone", "chromatin", "nucleosome", "chromosome", "chromatid", "centromere", "kinetochore", "karyotype", "trisomy", "interphase", "G1", "S", "G2", "prophase", "metaphase", "anaphase", "telophase", "cytokinesis", "spindle"],
     cards: [

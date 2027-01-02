@@ -153,6 +153,10 @@ let B_D = null;
 function B_start() { if (B_D) return; B_D = Drill.make({ mount: $("B_drill"), bankMount: $("B_bank"), bank: B_BANK, cards: B_CARDS, onFirst: (i, ok) => Lesson.record(11 + i, ok), onProgress: (k, n) => Lesson.tick("B", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("B") }); }
 
 B_CARDS.push(...Review.cards(29, B_CARDS));   /* a few from earlier lessons (review.js) */
+/* stage D: the eight by hand are two of each kind; the 300 after that are random swaps, 100 in each spot */
+let eight = [], spot = 0;
+const nextTypo = () => { if (!eight.length) eight = shuffle([0, 0, 1, 1, 2, 2, 3, 3]); return eight.pop(); };
+const typo = (g, x, y, s, it) => { g.fillStyle = ["#cfccc1", "#2f6b8f", "#b23a48"][it.bin]; if (it.bin === 2) { g.fillRect(x - s * 0.42, y - s * 0.42, s * 0.84, s * 0.84); return; } g.beginPath(); g.arc(x, y, s * 0.36, 0, 7); g.fill(); };
 const KX = Kit.extra({ pics: { "Prokaryotes": "e-coli", "Eukaryotes": "stem-cell" }, before: "stageB", off: 11 + B_CARDS.length, prev: "A", next: "E", stages: [
   { key: "X1", label: "B", type: "classify", title: "Bacteria and us", tip: "Bacteria have one small chromosome that's shaped like a circle. You have 46 long, straight ones. Think about whether that would matter for each of these.",
     voice: ["Bacteria copy their DNA the same way that we do, with the same kinds of proteins. But one of them can copy everything it has in less than an hour, and it has to, because it might divide twice before lunch. You have a thousand times more DNA, and it's in straight pieces with ends.", "For each card, decide whether it's true for bacteria, for eukaryotes like us, or for both."],
@@ -169,17 +173,22 @@ const KX = Kit.extra({ pics: { "Prokaryotes": "e-coli", "Eukaryotes": "stem-cell
       { q: "But if you cut a human gene out of a chromosome and put it into bacteria, you usually get a broken protein. Why?", ok: "Our genes have extra pieces that bacteria can't cut out", no: ["Bacteria use a different code", "Human genes don't have a start codon", "Bacteria don't have ribosomes"], why: "The extra pieces are called introns. There's a way to get around it, and it's in Lesson 34." },
       { q: "Which part of the kitchen is the tRNA?", ok: "The cook, who reads the page and grabs the ingredients", no: ["The page that you printed", "The website where the recipe is stored", "The finished dish"], why: "The page is the mRNA, and the food is the protein." },
       { q: "Why doesn't the code ever change?", ok: "Every protein in the cell would come out wrong at once", no: ["Each codon can only stick to its own amino acid", "All of the codons are already taken", "It does change, about once a year"], why: "It would be like swapping what two letters mean in every book in the world, all on the same day." }] },
-  { key: "X3", label: "D", type: "classify", title: "Change one letter", pic: "mrna-5-cap", tip: "If one letter was swapped, the wheel shows you the old codon and the new one. Read the new one from the middle out. If letters were added or removed, count how many.",
-    voice: ["What happens if there's a typo in the recipe? Sometimes nothing happens. Sometimes you use the wrong ingredient. And sometimes the recipe just stops in the middle. It depends on which letter it is.", "Adding or losing a letter is a different kind of problem. The cell reads three letters at a time and doesn't know where the words are supposed to start. For each change, decide what it does to the protein."],
-    solved: "If you add or lose three letters, you get one more or one less amino acid, and everything after that is fine. If you add or lose one or two, everything after that is garbage.",
-    bins: ["Silent", "Missense", "Nonsense", "Frameshift"], n: 16,
-    make: () => {
-      if (Math.random() < 0.2) { const k = pick([1, 2, 4, 5]), ins = Math.random() < 0.5; return { q: (ins ? "Insert " : "Delete ") + k + " base" + (k > 1 ? "s" : "") + " near the start of the coding sequence", bin: 3 }; }
+  { key: "X3", label: "D", type: "classify", title: "Change one letter", pic: "mrna-5-cap", tip: "If one letter was swapped, the wheel shows you the old codon. Read the new one from the middle out. If letters were added or removed, count how many.",
+    voice: ["What happens if there's a typo in the recipe? Sometimes nothing happens. Sometimes you use the wrong ingredient. And sometimes the recipe just stops in the middle. It depends on which letter it is.", "Adding or losing a letter is a different kind of problem. The cell reads three letters at a time and doesn't know where the words are supposed to start. For each change, decide what it does to the protein.", "Do eight by hand. Then let the computer swap 300 letters at random, 100 in each spot of the codon. Before you do, guess: which kind of typo will you get the most, and does it matter which letter it is?"],
+    solved: "Most typos swap one amino acid for another. But if it's the third letter, most of the time nothing happens at all, because the codon still means the same thing. Adding or losing one or two letters is a lot worse, because everything after that is garbage.",
+    bins: ["Silent", "Missense", "Nonsense", "Frameshift"], n: 8, ratio: 100, rest: 300, fresh: true,
+    field: { w: 600, h: 206, draw(ctx, w, h, list) {
+      ["first", "second", "third"].forEach((name, p) => { const mine = list.filter(it => it.p === p).sort((a, b) => a.bin - b.bin), x = 30 + p * 195; Kit.grid(ctx, mine, x, 22, 10, 15, typo);
+        ctx.fillStyle = "#1d1d1b"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("the " + name + " letter", x + 75, 14); });
+      [["silent", 0], ["missense", 1], ["nonsense", 2]].forEach(([t, b], i) => { typo(ctx, 172 + i * 96, 194, 15, { bin: b }); ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(t, 184 + i * 96, 198); }); } },
+    make: any => {
+      const want = any ? null : nextTypo(); if (want === 3) { const k = pick([1, 2, 4, 5]), ins = Math.random() < 0.5; return { q: (ins ? "Insert " : "Delete ") + k + " base" + (k > 1 ? "s" : "") + " near the start of the coding sequence", bin: 3 }; }
+      const p = any ? spot++ % 3 : null;
       for (;;) {
         const c = [0, 1, 2].map(() => pick(Code.B.split(""))).join(""); if (Code.aa(c) === "Stop") continue;
-        const p = Math.random() < 0.5 ? 2 : rint(0, 1), nb = pick(Code.B.split("").filter(b => b !== c[p])), n2 = c.slice(0, p) + nb + c.slice(p + 1);
-        const a1 = Code.aa(c), a2 = Code.aa(n2), bin = a2 === a1 ? 0 : a2 === "Stop" ? 2 : 1;
-        return { q: "<b class='mono'>" + c + "</b> (" + a1 + ") → <b class='mono'>" + n2 + "</b>", bin, w: 300, h: 300, draw: (ctx, w, h) => Code.wheel(ctx, w / 2, h / 2, Math.min(w, h) / 2 - 4, c) };
+        const at = p == null ? rint(0, 2) : p, nb = pick(Code.B.split("").filter(b => b !== c[at])), n2 = c.slice(0, at) + nb + c.slice(at + 1);
+        const a1 = Code.aa(c), a2 = Code.aa(n2), bin = a2 === a1 ? 0 : a2 === "Stop" ? 2 : 1; if (want != null && bin !== want) continue;
+        return { q: "<b class='mono'>" + c + "</b> (" + a1 + ") → <b class='mono'>" + n2 + "</b>", bin, p: at, w: 300, h: 300, draw: (ctx, w, h) => Code.wheel(ctx, w / 2, h / 2, Math.min(w, h) / 2 - 4, c) };
       }
     } }
 ] });

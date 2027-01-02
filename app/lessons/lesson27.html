@@ -218,6 +218,15 @@ const MAPS = { "1": { ab: 12, bc: 7, ac: 19 }, "2": { ab: 20, ac: 8, bc: 12 }, "
 const mapD = S => ({ ab: Math.abs(S.b), ac: Math.abs(S.c), bc: Math.abs(S.b - S.c) });
 const mapOK = S => { const d = MAPS[S.set], m = mapD(S); return ["ab", "ac", "bc"].every(k => Math.abs(m[k] - d[k]) <= 1); };
 C_CARDS.push(...Review.cards(27, C_CARDS));   /* a few from earlier lessons (review.js) */
+/* ten flies to sort by hand, two of them recombinant, dealt again if somebody misses a few */
+let tenFlies = [];
+const nextFly = () => { if (!tenFlies.length) tenFlies = shuffle([1, 1, 0, 0, 0, 0, 0, 0, 0, 0]); return tenFlies.pop() === 1; };
+function flyDraw(ctx, x, y, gray, long) {   /* from above, head up */
+  ctx.lineWidth = 1.2; ctx.strokeStyle = "#1d1d1b"; for (const d of [-1, 1]) for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(x, y - 6 + k * 6); ctx.lineTo(x + d * 22, y - 10 + k * 14); ctx.stroke(); }
+  ctx.fillStyle = gray ? "#b9a98c" : "#2b2926"; ctx.beginPath(); ctx.ellipse(x, y + 14, 9, 17, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y - 8, 9, 10, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#a8331a"; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + d * 6, y - 22, 4.5, 5.5, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = "rgba(200,215,225,.75)"; for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + d * (long ? 13 : 9), y + (long ? 18 : 0), long ? 9 : 4, long ? 27 : 7, d * -0.3, 0, 7); ctx.fill(); ctx.stroke(); }
+}
 const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", next: "E", stages: [
   { key: "X1", label: "C", type: "sim", title: "Draw the map", pic: ["fly", "chromosome"], tip: "Gene A stays at zero. Slide B and C along the chromosome. The line under the drawing compares the distances on your map to the distances from the crosses.",
     voice: ["If two genes are far apart, there's a lot of room for a crossover to happen in between them, so they get split up a lot. If they're close together, they almost never do. So you can count the flies where they got split up, and use that as a distance. One percent is called one centimorgan.", "Morgan's students made maps of the fly's chromosomes this way, and nobody even knew what DNA was yet. You have three distances between three towns. Your job is to draw the road."],
@@ -237,14 +246,15 @@ const KX = Kit.extra({ before: "stageC", off: 9 + C_CARDS.length, prev: "B", nex
       { text: "Draw the map for set 2", test: S => S.set === "2" && mapOK(S) },
       { text: "Draw the map for set 3", test: S => S.set === "3" && mapOK(S) }] },
   { key: "X2", label: "D", type: "classify", title: "Who got shuffled?", pic: "fly", tip: "The mother got gray and long from one of her parents, and black and short from the other one. The father only has the recessive copies, so he never hides anything. If one of the offspring has the same combination as a grandparent, it's a parental type. If it's mixed, it's a recombinant.",
-    voice: ["Morgan spent years counting flies, thousands of them, by candlelight. One of his crosses was about body color and wing length. If the two genes were on different chromosomes, half of the offspring should get a mixed-up combination.", "Here are some of the flies. For each one, decide if it got one of the original combinations or a new one. Then look at the counts. Is it half?"],
+    voice: ["Morgan spent years counting flies, thousands of them, by candlelight. One of his crosses was about body color and wing length. If the two genes were on different chromosomes, half of the offspring should get a mixed-up combination.", "Here are some of the flies. For each one, decide if it got one of the original combinations or a new one. Do ten by hand, and then count 400 more at once. Is it half?"],
     solved: "It was nowhere near half. Only about 17% of the flies were mixed, so the two genes are on the same chromosome, about 17 centimorgans apart.",
-    bins: ["Parental type", "Recombinant"], n: 40, ratio: 100,
-    make: () => { const rec = Math.random() < 0.17, flip = Math.random() < 0.5, body = rec ? (flip ? "gray" : "black") : (flip ? "gray" : "black"), wing = rec ? (flip ? "vestigial" : "long") : (flip ? "long" : "vestigial");
-      return { q: "Offspring: <b>" + body + " body, " + wing + " wings</b>", bin: rec ? 1 : 0 }; } }
+    bins: ["Parental type", "Recombinant"], n: 10, ratio: 100, rest: 400,
+    field: { w: 600, h: 300, draw(ctx, w, h, list, total) { Kit.grid(ctx, list, 41, 2, 37, 14, (g, x, y, s, it) => { g.fillStyle = it.bin ? "#b23a48" : "#d9d6cc"; g.beginPath(); g.arc(x, y, it.bin ? 5.5 : 4.5, 0, 7); g.fill(); }); ctx.fillStyle = "#b23a48"; ctx.beginPath(); ctx.arc(47, 174, 5.5, 0, 7); ctx.fill(); ctx.fillStyle = "#1d1d1b"; ctx.font = "12px sans-serif"; ctx.textAlign = "left"; ctx.fillText("recombinant", 58, 178); Kit.settle(ctx, list, total, 44, 212, w - 88, 66, { bin: 1, at: 50, top: 60, label: "percent recombinant, so far (the dashed line is what you'd get on two different chromosomes)" }); } },
+    make: any => { const rec = any ? Math.random() < 0.17 : nextFly(), flip = Math.random() < 0.5, gray = flip, long = rec ? !flip : flip;
+      return { q: "", bin: rec ? 1 : 0, w: 260, h: 122, draw: (ctx, w, h) => { flyDraw(ctx, w / 2, 48, gray, long); ctx.fillStyle = "#1d1d1b"; ctx.font = "600 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText((gray ? "gray" : "black") + " body, " + (long ? "long" : "short") + " wings", w / 2, 114); } }; } }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson27", version: 6, stages: KEYS, required: "C", bits: 9 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson27", version: 7, stages: KEYS, required: "C", bits: 9 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); if (s === "B") RB.paint(); },
   onReveal: () => { RA.solved.fill(true); RB.solved.fill(true); RA.open(0); RB.open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "4 of 4"); } });
 window.addEventListener("resize", () => { RA.paint(); RB.paint(); });

@@ -26,13 +26,15 @@
 .kit-card.gone { cursor:default; box-shadow:none; }
 .kit-card canvas { display:block; margin:6px auto 0; max-width:100%; }
 .kit-cq { font-size:14.5px; line-height:1.4; }
+.kit-cwrap[hidden], .kit-dots[hidden] { display:none; }
+.kit-field canvas { display:block; margin:0 auto 10px; max-width:100%; }
 .kit-ghost { box-shadow:0 6px 18px rgba(0,0,0,.18); cursor:grabbing; }
 .kit-dots { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; min-height:12px; margin-bottom:10px; }
 .kit-dots span { width:9px; height:9px; border-radius:50%; border:1px solid #c9c5b8; }
 .kit-dots span.r { background:var(--good); border-color:var(--good); }
 .kit-dots span.w { background:var(--bad); border-color:var(--bad); }
 .kit-dots span.cur { border:1.6px solid var(--ink); }
-.kit-cbins { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+.kit-cbins { display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:8px; }
 .kit-cbin { border:1.5px solid var(--rule); border-radius:6px; padding:8px; background:#fff; text-align:center; cursor:pointer; }
 .kit-cbin:hover, .kit-cbin.over { border-color:var(--ink); background:#efeee8; }
 .kit-cbin:focus-visible { outline:2.5px solid var(--accent2); outline-offset:1px; }
@@ -42,8 +44,8 @@
 .kit-ratio { font:12.5px ui-monospace,Menlo,monospace; color:var(--muted); margin-top:8px; min-height:16px; text-align:center; }
 /* BioCartoon icons (kit.js pics / pic) */
 .kit-ico { height:1.7em; width:auto; vertical-align:middle; margin:-3px 6px -3px 0; pointer-events:none; }
-.kit-binpic { display:block; height:46px; width:auto; margin:0 auto 4px; pointer-events:none; }
-.kit-cardpic { display:block; height:84px; width:auto; margin:2px auto 6px; pointer-events:none; }
+.kit-binpic { display:block; height:46px; width:auto; max-width:100%; object-fit:contain; margin:0 auto 4px; pointer-events:none; }
+.kit-cardpic { display:block; height:84px; width:auto; max-width:100%; object-fit:contain; margin:2px auto 6px; pointer-events:none; }
 .kit-pics { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; justify-content:center; padding:10px 6px 2px; }
 .kit-pic { height:96px; width:auto; max-width:100%; object-fit:contain; }
 .kit-qpics { display:flex; gap:14px; margin:0 0 8px; }

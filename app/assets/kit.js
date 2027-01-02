@@ -12,9 +12,11 @@
        { type: "classify", title, voice, bins: ["a","b"], items: [["text", 0], { q: "html", draw, w, h, bin: 1 }, ...] }
                         or make: () => ({ q, draw?, w?, h?, bin }), n: how many to place right; ratio: true shows the counts relative to the smallest,
                         a number (4, 16) scales them to that total. rest: 300 (with make) puts up a button after the n by hand that
-                        sorts that many more at once, so the student sees the counts settle without placing them all
+                        sorts that many more at once, so the student sees the counts settle without placing them all; make(true) is
+                        asked for those. fresh: true starts the counts over for them (when the first n were picked, not random).
+                        field: { w, h, draw(ctx, w, h, list, total) } draws everything sorted so far; Kit.grid and Kit.settle help
        { type: "lab", title, voice, w, h, setup: [controls as in a sim; a select option may carry a third value, the step it appears at],
-                        go: "button text", ms, run(S) -> result r, draw(ctx,w,h,S,r,t) (r null before a run; t 0 to 1 while it plays),
+                        go: "button text", ms (a number, or S -> number), run(S) -> result r, draw(ctx,w,h,S,r,t) (r null before a run; t 0 to 1 while it plays),
                         cols: [ [heading, (S,r) -> html], ... ], steps: [ { say?, claims: [ { text, test(S,r) -> true | "why not", done? } ] },
                         { q, ok, no, why, needs?(rows) -> bool, wait? }, ... ] }
                         the student sets up a run, runs it, and each run becomes a row in the notebook. A claim is backed by
@@ -124,21 +126,21 @@ const Kit = (function () {
       if (fixed) items.forEach(it => { if (it.bin < 0) throw new Error("bad bin in classify " + st.k); });
       const n = fixed ? items.length : st.n || 20; st.bits = n;
       const m = $(st.k + "_main"), counts = st.bins.map(() => 0);
-      let queue = fixed ? shuffle(items.map((_, i) => i)) : [], cur = null, shown = 0, right = 0, done = false, resting = false; const dots = [], tried = new Set();
-      m.innerHTML = '<div class="kit-cwrap"><div class="kit-card" id="' + st.k + '_card"></div></div><div class="kit-dots" id="' + st.k + '_dots"></div>' +
+      let queue = fixed ? shuffle(items.map((_, i) => i)) : [], cur = null, shown = 0, right = 0, done = false, resting = false, hand = null, pile = []; const dots = [], tried = new Set();
+      m.innerHTML = '<div class="kit-cwrap"><div class="kit-card" id="' + st.k + '_card"></div></div>' + (st.field ? '<div class="kit-field" id="' + st.k + '_field" hidden><canvas width="' + st.field.w + '" height="' + st.field.h + '"></canvas></div>' : "") + '<div class="kit-dots" id="' + st.k + '_dots"></div>' +
         '<div class="kit-cbins">' + st.bins.map((b, i) => '<div class="kit-cbin" role="button" tabindex="0" data-bin="' + i + '">' + (picOf(st, b) ? icoH(picOf(st, b), "kit-binpic") : "") + '<div class="kit-binh">' + b + '</div><div class="kit-cnt">0</div></div>').join("") + "</div>" +
         '<div class="kit-ratio" id="' + st.k + '_ratio"></div><div class="verdict" id="' + st.k + '_v"></div>';
       task(st, "m", fixed ? "Place every card right" : "Place " + n + " right");
       if (st.rest) task(st, "r", "Then sort " + st.rest + " more at once");
       const card = $(st.k + "_card"), binEls = [...m.querySelectorAll(".kit-cbin")];
+      const sum = a => a.reduce((x, y) => x + y, 0);
+      function ratio(c) {
+        const tot = sum(c), nz = c.filter(x => x > 0), lo = nz.length ? Math.min(...nz) : 0;
+        return !tot ? "" : c.join(" : ") + " &nbsp;≈&nbsp; " + (typeof st.ratio === "number" ? c.map(x => (x / tot * st.ratio).toFixed(1)).join(" : ") + " out of " + st.ratio : c.map(x => (x / lo).toFixed(1)).join(" : "));
+      }
       function paintCounts() {
         binEls.forEach((el, i) => el.querySelector(".kit-cnt").textContent = counts[i]);
-        if (st.ratio) {
-          const tot = counts.reduce((x, y) => x + y, 0), nz = counts.filter(c => c > 0), lo = nz.length ? Math.min(...nz) : 0;
-          $(st.k + "_ratio").innerHTML = !tot ? "" : typeof st.ratio === "number"
-            ? "counts " + counts.join(" : ") + " &nbsp;≈&nbsp; " + counts.map(c => (c / tot * st.ratio).toFixed(1)).join(" : ") + " out of " + st.ratio
-            : "counts " + counts.join(" : ") + " &nbsp;≈&nbsp; " + counts.map(c => (c / lo).toFixed(1)).join(" : ");
-        }
+        if (st.ratio) $(st.k + "_ratio").innerHTML = hand ? "<div>your " + sum(hand) + " by hand: " + ratio(hand) + "</div>" + (pile.length > (st.fresh ? 0 : sum(hand)) ? "<div>" + (st.fresh ? "the next " : "all ") + sum(counts) + ": " + ratio(counts) + "</div>" : "") : sum(counts) ? "counts " + ratio(counts) : "";
         $(st.k + "_dots").innerHTML = dots.map(d => '<span class="' + (d ? "r" : "w") + '"></span>').join("") + (done ? "" : '<span class="cur"></span>');
       }
       function next() {
@@ -149,17 +151,20 @@ const Kit = (function () {
         if (cur.draw) { const c = document.createElement("canvas"); c.width = cur.w || 300; c.height = cur.h || 140; card.appendChild(c); const g = fitCanvas(c); cur.draw(g.ctx, g.w, g.h); }
         card.classList.remove("gone"); paintCounts();
       }
+      function field() { const f = $(st.k + "_field"); if (!f || f.hidden) return; const g = fitCanvas(f.firstChild); st.field.draw(g.ctx, g.w, g.h, pile, st.rest + (st.fresh ? 0 : sum(hand))); }
       function finish() { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; card.classList.add("gone"); paintCounts(); Lesson.tick(st.k, "m", true, fixed ? items.length + " of " + items.length : right + " of " + n); Lesson.finish(st.k); }
       /* the n by hand are done: the rest go in all at once, with the counts running, so the ratio can be watched settling */
+      function auto() { const it = st.make(true); counts[it.bin]++; pile.push(it); }
+      function startRest() { if (st.fresh) { counts.fill(0); pile = []; } if (st.field) { card.parentElement.hidden = true; $(st.k + "_field").hidden = false; $(st.k + "_dots").hidden = true; } $(st.k + "_v").textContent = ""; }
       function offer() {
-        resting = true; card.classList.add("gone"); paintCounts(); Lesson.tick(st.k, "m", true, right + " of " + n);
+        resting = true; hand = counts.slice(); card.classList.add("gone"); paintCounts(); Lesson.tick(st.k, "m", true, right + " of " + n);
         card.innerHTML = '<div class="kit-cq">You placed ' + n + " by hand.</div>" + '<div class="buttons"><button class="accent" id="' + st.k + '_auto">Sort ' + st.rest + " more</button></div>";
         $(st.k + "_auto").onclick = e => {
-          e.target.disabled = true; Lesson.bump(st.k); let left = st.rest;
-          const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, step = calm ? left : Math.ceil(left / 50);
+          e.target.disabled = true; Lesson.bump(st.k); let left = st.rest; startRest();
+          const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, step = calm ? left : Math.ceil(left / 60);
           (function go() {
-            for (let i = 0; i < step && left > 0; i++, left--) counts[st.make().bin]++;
-            paintCounts(); if (left > 0) { setTimeout(go, 50); return; }
+            for (let i = 0; i < step && left > 0; i++, left--) auto();
+            paintCounts(); field(); if (left > 0) { setTimeout(go, 60); return; }
             Lesson.tick(st.k, "r", true, "done"); finish();
           })();
         };
@@ -169,7 +174,7 @@ const Kit = (function () {
         const ok = b === cur.bin; Lesson.bump(st.k);
         const key = fixed ? cur.i : shown;
         if (!tried.has(key) && key < n) { tried.add(key); Lesson.record(st.off + key, ok); }
-        dots.push(ok); if (ok || !fixed) counts[cur.bin]++;
+        dots.push(ok); if (ok || !fixed) counts[cur.bin]++; if (!fixed) pile.push(cur);
         if (ok) right++; else if (fixed) queue.push(cur.i);
         $(st.k + "_v").innerHTML = ok ? '<span class="ok">✓ Correct.</span> ' + (cur.why || "") : '<span class="off">✗ Incorrect.</span> It goes in <b>' + st.bins[cur.bin] + "</b>" + (fixed ? "; it will come back. " : ". ") + (cur.why || "");
         const fb = binEls[cur.bin]; fb.classList.add("flash"); setTimeout(() => fb.classList.remove("flash"), 450);
@@ -200,7 +205,11 @@ const Kit = (function () {
       const letGo = ok => { if (!ghost) return; ghost.remove(); ghost = null; card.classList.remove("lift"); binEls.forEach(el => el.classList.remove("over")); const b = over; over = -1; if (ok && b >= 0) place(b); };
       window.addEventListener("pointerup", () => letGo(true)); window.addEventListener("pointercancel", () => letGo(false));
       st.start = () => { if (!cur && !done) next(); };
-      st.reveal = () => { if (!done) { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; } Lesson.tick(st.k, "m", true, "done"); if (st.rest) Lesson.tick(st.k, "r", true, "done"); };
+      if (st.field) st.paint = field;
+      st.reveal = () => {
+        if (!done) { done = true; card.innerHTML = '<div class="kit-cq"><b>Done.</b></div>'; if (st.rest) { for (let i = 0; i < n; i++) { const it = st.make(); counts[it.bin]++; pile.push(it); } hand = counts.slice(); startRest(); for (let i = 0; i < st.rest; i++) auto(); paintCounts(); field(); } }
+        Lesson.tick(st.k, "m", true, "done"); if (st.rest) Lesson.tick(st.k, "r", true, "done");
+      };
     };
 
     T.order = function (st) {
@@ -363,7 +372,7 @@ const Kit = (function () {
         if (busy) return; read(); const S = Object.assign({}, state), r = st.run(S); last = { S, r }; busy = true; Lesson.bump(st.k);
         const lock = on => { $(st.k + "_go").disabled = on; m.querySelectorAll(".kit-ctl input, .kit-ctl select").forEach(el => el.disabled = on); };
         lock(true);
-        const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, T0 = performance.now(), ms = calm ? 1 : st.ms || 1400;
+        const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, T0 = performance.now(), ms = calm ? 1 : typeof st.ms === "function" ? st.ms(S) : st.ms || 1400;
         (function tick(now) {
           const t = Math.max(0, Math.min(1, (now - T0) / ms)); draw(t);
           if (t < 1) { requestAnimationFrame(tick); return; }
@@ -495,5 +504,19 @@ const Kit = (function () {
       reveal: () => S.forEach(st => st.reveal && st.reveal()),
       resize: () => S.forEach(st => st.paint && st.paint()) };
   }
-  return { run, extra, ico, icoH };
+  /* ---------- pictures for a classify field ---------- */
+  /* everything sorted so far as a grid of marks: mark(ctx, x, y, size, item) draws one, centered */
+  function grid(ctx, list, x, y, cols, size, mark) { list.forEach((it, i) => mark(ctx, x + (i % cols + 0.5) * size, y + (Math.floor(i / cols) + 0.5) * size, size, it)); }
+  /* the share of one bin (in percent) as more get counted, wobbling and then settling. o: { bin, at (the long-run percent), label, top } */
+  function settle(ctx, list, total, x, y, w, h, o) {
+    const top = o.top || 100, X = i => x + i / total * w, Y = v => y + h - Math.min(top, v) / top * h;
+    ctx.font = "12px sans-serif"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#1d1d1b"; ctx.textAlign = "left"; ctx.fillText(o.label, x, y - 8);
+    ctx.strokeStyle = "#e2e0d9"; ctx.lineWidth = 1; ctx.fillStyle = "#6b6b68"; ctx.textAlign = "right";
+    [0, top / 2, top].forEach(v => { ctx.beginPath(); ctx.moveTo(x, Y(v)); ctx.lineTo(x + w, Y(v)); ctx.stroke(); ctx.fillText(v + "%", x - 5, Y(v) + 4); });
+    ctx.textAlign = "center"; [0, total / 2, total].forEach(i => ctx.fillText(Math.round(i), X(i), y + h + 15)); ctx.fillText("how many you've counted", x + w * 0.25, y + h + 15);
+    ctx.strokeStyle = "#6b6b68"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(x, Y(o.at)); ctx.lineTo(x + w, Y(o.at)); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = "left"; ctx.fillText(o.at + "%", x + w + 5, Y(o.at) + 4);
+    let k = 0; ctx.strokeStyle = "#2f6b8f"; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.beginPath(); list.forEach((it, i) => { if (it.bin === o.bin) k++; ctx[i ? "lineTo" : "moveTo"](X(i + 1), Y(100 * k / (i + 1))); }); ctx.stroke();
+    if (list.length) { ctx.fillStyle = "#2f6b8f"; ctx.beginPath(); ctx.arc(X(list.length), Y(100 * k / list.length), 4, 0, 7); ctx.fill(); }
+  }
+  return { run, extra, ico, icoH, grid, settle };
 })();

@@ -258,10 +258,11 @@ function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), ba
 
 C_CARDS.push(...Review.cards(25, C_CARDS));   /* a few from earlier lessons (review.js) */
 const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", next: "E", stages: [
-  { key: "X1", label: "C", type: "classify", title: "Count like Mendel", pic: ["flower", "flower"], tip: "Each card is one offspring, and it shows you the two copies it got. A plant with at least one working P makes purple pigment.",
-    voice: ["Mendel bred thousands of pea plants and counted them. When he crossed two plants that were carrying both versions, he kept getting about three purple ones for every white one. But it was never exactly three.", "Here are forty of them. Decide what color each one will be, and watch what happens to the counts as you go."],
-    solved: "You probably got something close to three to one, but not exactly. Mendel's own numbers were anywhere from 2.8 to 3.2. The more plants you count, the closer it gets.",
-    bins: ["Purple", "White"], n: 40, ratio: 4,
+  { key: "X1", label: "C", type: "classify", title: "Count like Mendel", tip: "Each card is one offspring, and it shows you the two copies it got. A plant with at least one working P makes purple pigment.",
+    voice: ["Mendel bred thousands of pea plants and counted them. When he crossed two plants that were carrying both versions, he kept getting about three purple ones for every white one. But it was never exactly three.", "Why did he need thousands? Do ten of them by hand, and look at what you get. Then count 300 more all at once, and watch the line. It shows what percent of the plants so far are white."],
+    solved: "Ten plants can give you almost anything. Three to one is what you get in the long run. Mendel counted thousands, and his numbers still came out anywhere from 2.8 to 3.2.",
+    bins: ["Purple", "White"], n: 10, ratio: 4, rest: 300,
+    field: { w: 600, h: 290, draw(ctx, w, h, list, total) { Kit.grid(ctx, list, 44, 2, 31, 16, (g, x, y, s, it) => { g.fillStyle = it.bin ? "#f7f6f1" : "#7c5cc4"; g.strokeStyle = it.bin ? "#8a867a" : "#5a3fa0"; g.lineWidth = 1; g.beginPath(); g.arc(x, y, s * 0.38, 0, 7); g.fill(); g.stroke(); }); Kit.settle(ctx, list, total, 44, 194, w - 88, 74, { bin: 1, at: 25, label: "percent white, so far" }); } },
     make: () => { const a = pick(["P", "p"]), b = pick(["P", "p"]), g = [a, b].sort().join(""); return { q: "Offspring <b class='mono'>" + g + "</b>", bin: g === "pp" ? 1 : 0 }; } }
   ,{ key: "X2", label: "D", type: "pick", title: "What does the protein do?", pic: ["flower", "man", "gecko"], tip: "One question at a time. When you miss one, you can try again.",
     voice: ["Think of a gene for purple flowers as a can of purple paint. A broken copy of the gene is an empty can. If you pour one full can and one empty can on a white flower, what color is it going to be? It's purple. The purple copy didn't beat up the white one. The white one just didn't do anything.", "Once you think about what the protein is doing, dominant and recessive stop being magic. Try it with some other traits."],
@@ -277,7 +278,7 @@ const KX = Kit.extra({ before: "stageC", off: 10 + C_CARDS.length, prev: "B", ne
       { q: "Which one of Mendel's ideas is wrong the most often?", ok: "One version hides the other", no: ["You get one copy from each parent", "Your two copies go into different sperm or eggs", "Genes on different chromosomes don't affect each other"], why: "Pink snapdragons are a good example. Most traits aren't all or nothing." }] }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson25", version: 5, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson25", version: 6, stages: KEYS, required: "C", bits: 10 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "5 of 5"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => KX.resize());

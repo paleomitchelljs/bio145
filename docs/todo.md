@@ -40,9 +40,14 @@ Busy work:
 - [x] Drills over 25 cards: 1, 2, 3, 4, 29, 30. Facts that get mixed up with each other now share a card (`Drill.turns`).
 - [x] 2: sorting the bonds is one click a molecule, and twice only after a miss. 9 A: three trips of two steps, not four.
 - [x] 31: eight stages down to seven. "Where is it made?" went (lesson 8 has it, and the cards stay). The seven-bin matching stage became three bins.
-- [ ] Sorting by hand past the point where the counts tell you anything: 21, 25, 26, 27.
-- [ ] 24 has ten stages.
-- [ ] Silent, missense, nonsense and frameshift get asked about 40 times across 29, 30 and 32.
+- [x] Sorting by hand past the point where the counts tell you anything: 21, 25, 26, 27. Now about ten by hand, and then a few hundred at once, drawn as a field with the percentage settling.
+- [x] 24: ten stages down to seven. The vocabulary sort went into the drill as examples, Knight went in with Mendel's rules, and the fern went in with counting through meiosis (each question there has a picture now).
+- [x] Silent, missense, nonsense and frameshift got asked about 40 times across 29, 30 and 32. Now 29 sorts eight and then tries 300 random swaps, 100 in each spot of the codon, so the third letter shows itself. 32 asks one of each.
+
+New labs, where a stage was recall:
+
+- [x] 21: freeze the cells and count, with a drug that stops them in metaphase or before copying. (Was three questions about a table of counts.)
+- [x] 24: be the gene that cheats (a hundred babies; pull toward the egg, or poison the other sperm) and raise sisters (count the matching chromosomes). Were thirteen questions.
 
 ## First
 

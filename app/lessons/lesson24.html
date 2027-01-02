@@ -28,99 +28,186 @@
 <script>
 const C = (q, a) => ({ q, a });
 /* Lecture 24 order (2026 recording): meiosis on the board, the egg's pause, four small vs one big, provisions, meiotic
-   drive, odd genomes, haploid bees, plants' gametophytes, Mendel's laws, Mendel's setting, height. */
+   drive, odd genomes, haploid bees, plants' gametophytes, Mendel's laws, Mendel's setting, height. The fern is at the end of
+   stage A, because it's about what happens to the cells that come out of meiosis. */
+const RED = "#b23a48", PINK = "#e3a3ab", BLUE = "#2f6b8f", SKY = "#a9c4d6", INK = "#1d1d1b", MUTED = "#6b6b68";
 const SPP = [["human", 46], ["dog", 78], ["fruit fly", 8], ["pea plant", 14], ["corn plant", 20], ["cat", 38], ["chicken", 78], ["onion", 16]];
 const MEIO = [["a cell about to start meiosis, before S phase", 2, 2], ["a cell after S phase, ready for meiosis I", 2, 4], ["each cell after meiosis I", 1, 2], ["each cell after meiosis II", 1, 1]];
 const cc = (c, t) => c + " chromosomes, " + t + " chromatids";
+const ball = (ctx, x, y, r, fill, line) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (line) { ctx.strokeStyle = line; ctx.lineWidth = 1.5; ctx.stroke(); } };
+const say = (ctx, txt, x, y, o = {}) => { ctx.font = (o.bold ? "600 " : "") + (o.size || 12) + "px sans-serif"; ctx.fillStyle = o.col || INK; ctx.textAlign = o.align || "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(txt, x, y); };
+/* a chromosome: one color for each strand, and the color of the end it traded, if it traded one */
+function rod(ctx, x, y, len, cols, ends = []) {
+  const bar = (dx, y1, y2, c) => { ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(x + dx, y1); ctx.lineTo(x + dx, y2); ctx.stroke(); };
+  ctx.lineCap = "round"; ctx.lineWidth = 5;
+  cols.forEach((c, i) => { const dx = cols.length > 1 ? (i ? 4 : -4) : 0; bar(dx, y - len / 2, y + len / 2, c); if (ends[i]) bar(dx, y + len * 0.22, y + len / 2, ends[i]); });
+  if (cols.length > 1) ball(ctx, x, y, 3.2, INK); ctx.lineCap = "butt";
+}
+/* the same moment of meiosis in something that only has four chromosomes: a long pair and a short pair, mom's blue and dad's red */
+function moment(ctx, w, h, k) {
+  const y = 56, L = 40, s = 20, cell = (x, r, list) => { ball(ctx, x, y, r, "#fff", MUTED); list.forEach(([dx, len, cols, ends]) => rod(ctx, x + dx, y, len, cols, ends)); };
+  if (k < 2) { const c = q => k ? [q, q] : [q]; cell(w / 2, 50, [[-30, L, c(RED)], [-10, L, c(BLUE)], [10, s, c(RED)], [30, s, c(BLUE)]]); }
+  if (k === 2) { cell(w / 2 - 56, 42, [[-13, L, [RED, RED], [null, BLUE]], [13, s, [BLUE, BLUE]]]); cell(w / 2 + 56, 42, [[-13, L, [BLUE, BLUE], [RED]], [13, s, [RED, RED]]]); }
+  if (k === 3) [[RED, null, BLUE], [RED, BLUE, BLUE], [BLUE, RED, RED], [BLUE, null, RED]].forEach(([a, e, b], i) => cell(w / 2 + (i - 1.5) * 84, 34, [[-9, L, [a], [e]], [9, s, [b]]]));
+  say(ctx, "the same moment, in something that only has 4 chromosomes", w / 2, h - 6, { col: MUTED });
+}
+/* the two fern plants: the tiny heart-shaped one and the big leafy one */
+function heart(ctx, x, y, s) {
+  ctx.strokeStyle = "#4a7a2a"; ctx.lineWidth = Math.max(0.8, s / 30); for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(x + i * s * 0.05, y + s * 0.45); ctx.lineTo(x + i * s * 0.13, y + s * 0.85); ctx.stroke(); }
+  ctx.fillStyle = "#b5cd9c"; ctx.beginPath(); ctx.moveTo(x, y - s * 0.22); ctx.bezierCurveTo(x - s * 0.15, y - s * 0.75, x - s * 0.85, y - s * 0.6, x - s * 0.66, y); ctx.bezierCurveTo(x - s * 0.52, y + s * 0.36, x - s * 0.16, y + s * 0.5, x, y + s * 0.6);
+  ctx.bezierCurveTo(x + s * 0.16, y + s * 0.5, x + s * 0.52, y + s * 0.36, x + s * 0.66, y); ctx.bezierCurveTo(x + s * 0.85, y - s * 0.6, x + s * 0.15, y - s * 0.75, x, y - s * 0.22); ctx.fill(); ctx.stroke();
+}
+function bigFern(ctx, x, y, len) {
+  ctx.strokeStyle = ctx.fillStyle = "#4a7a2a";
+  [-1.15, -0.75, -0.28, 0.28, 0.75, 1.15].forEach(a => { let px = x, py = y, th = a; const n = 16, L = len * (1 - Math.abs(a) * 0.12); ctx.lineWidth = 1.4;
+    for (let i = 1; i <= n; i++) { const nx = px + Math.sin(th) * L / n, ny = py - Math.cos(th) * L / n; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke(); const q = L * 0.15 * (1 - i / (n + 1)); if (i > 2) for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(nx + Math.cos(th) * d * q * 0.55, ny + Math.sin(th) * d * q * 0.55, q * 0.55, Math.max(0.9, q * 0.17), th + d * 0.25, 0, 7); ctx.fill(); } px = nx; py = ny; th += a * 0.055; } });
+}
+const fernPic = {
+  tiny: (ctx, w, h) => { heart(ctx, 70, 50, 52); say(ctx, "the tiny plant, blown up", 130, 44, { align: "left" }); say(ctx, "The real one would fit on your pinky nail.", 130, 62, { align: "left", col: MUTED }); },
+  big: (ctx, w, h) => bigFern(ctx, 120, 112, 100),
+  forest: (ctx, w, h) => { bigFern(ctx, 84, 104, 84); ctx.strokeStyle = "#c9c5b8"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 106); ctx.lineTo(w, 106); ctx.stroke(); [18, 46, 128, 156, 178, 211, 236, 262, 281, 309, 333, 360].forEach((x, i) => heart(ctx, x, 99 - (i % 3), 8)); } };
+const an = sp => (/^[aeiou]/.test(sp) ? "An " : "A ") + sp;
+let moments = [];
 function meioQ() {
-  const [sp, d] = SPP[rint(0, SPP.length - 1)], n = d / 2, k = rint(0, 3), opts = MEIO.map(([, a, b]) => cc(a * n, b * n));
-  return { q: "A " + sp + " has 2n = " + d + ". Count the chromosomes and chromatids in <b>" + MEIO[k][0] + "</b>.", ok: opts[k], no: opts.filter((_, i) => i !== k),
+  if (!moments.length) moments = shuffle([0, 1, 2, 3]);
+  const k = moments.pop(), [sp, d] = pick(SPP), n = d / 2, opts = MEIO.map(([, a, b]) => cc(a * n, b * n));
+  return { q: an(sp) + " has 2n = " + d + ". Count the chromosomes and chromatids in <b>" + MEIO[k][0] + "</b>.", ok: opts[k], no: opts.filter((_, i) => i !== k), w: 380, h: 128, draw: (ctx, w, h) => moment(ctx, w, h, k),
     why: ["Nothing has been copied yet, so each chromosome is one strand.", "Everything has been copied, and the copies are still stuck together.", "The pairs have been split up, but the copies are still stuck together.", "Now the copies have been split up too."][k] };
 }
-Kit.run({ pics: { "Spermatogenesis": "sperm", "Oogenesis": "oocyte", "A chicken egg": "egg", "An ostrich egg": "ostrich", "An ear of corn's kernels": "corn", "Cow's milk": "milk-carton", "A potato": "potato", "A steak": "hamburger", "A fern's little heart-shaped plant": "fern" },
-  id: "b145_lesson24", num: 24, version: 4, stages: [
-  { type: "pick", title: "Count through meiosis", pic: ["chromosome-pair", "chromosome"], solved: "One copy and two divisions leaves you with half of what you started with. The pairs split first, and then the copies do.",
-    tip: "The number for the whole species is given to you. A chromosome counts as one as long as it's held together in the middle. The questions are different every time.",
-    voice: ["To make a sperm or an egg, a cell copies everything once and then divides twice. The first division pulls apart the pairs, so one cell gets the chromosome that came from mom and the other gets the one that came from dad. The second division pulls apart the copies.", "You're going to get an animal or a plant, and one moment in the process. Count up what's in the cell."],
+/* ---------- the cheating lab: a hundred cells go through meiosis, and each one makes one baby. The 95 is made up. ---------- */
+function cheat(S) {
+  const p = S.cell === "sperm" ? (S.you === "poison" ? 1 : 0.5) : (S.you === "pull") === (S.them === "pull") ? 0.5 : S.you === "pull" ? 0.95 : 0.05;
+  const got = Array.from({ length: 100 }, () => Math.random() < p); return { got, n: got.filter(Boolean).length };
+}
+function drawCheat(ctx, w, h, S, r, t) {
+  const egg = S.cell === "egg", mine = !r || !egg || r.n >= 50, A = mine ? RED : BLUE, B = mine ? BLUE : RED, x0 = 168;
+  const link = (x1, y1, x2, y2) => { ctx.strokeStyle = "#c9c5b8"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const row2 = r && t > 0.12, row3 = r && t > 0.28, dead = r && S.you === "poison" && !egg && t > 0.42;
+  const two = egg ? [[96, 34, A], [236, 15, B]] : [[84, 27, RED], [252, 27, BLUE]], four = egg ? [[60, 34, A, 0], [146, 14, A, 0], [216, 14, B, 1], [260, 14, B, 1]] : [[46, 21, RED, 0], [122, 21, RED, 0], [214, 21, BLUE, 1], [290, 21, BLUE, 1]];
+  if (row2) two.forEach(([x]) => link(x0, 46, x, 134)); if (row3) four.forEach(([x, , , i]) => link(two[i][0], 134, x, 216));
+  /* the first cell, with a rope on each copy: thick if it's pulling */
+  [[52, S.you], [30, S.them]].forEach(([y, how]) => { if (!egg) return; const on = how === "pull"; ctx.strokeStyle = ctx.fillStyle = "#8a867a"; ctx.lineWidth = on ? 5 : 1.2; ctx.beginPath(); ctx.moveTo(x0 - 18, y + 5); ctx.lineTo(70, y + 5); ctx.stroke(); ctx.beginPath(); const a = on ? 9 : 5; ctx.moveTo(70 - a, y + 5); ctx.lineTo(70, y + 5 - a * 0.8); ctx.lineTo(70, y + 5 + a * 0.8); ctx.fill(); });
+  if (egg) { say(ctx, "toward", 30, 42, { col: MUTED }); say(ctx, "the egg", 30, 56, { col: MUTED }); }
+  ball(ctx, x0, 46, 38, "#fff", MUTED); ctx.save(); [[57, RED], [35, BLUE]].forEach(([y, c]) => { ctx.save(); ctx.translate(x0, y); ctx.rotate(Math.PI / 2); rod(ctx, 0, 0, 34, [c, c]); ctx.restore(); }); ctx.restore();
+  say(ctx, "the other copy", x0 + 46, 38, { align: "left" }); say(ctx, "you", x0 + 46, 62, { align: "left", bold: true });
+  if (row2) two.forEach(([x, q, c]) => { ball(ctx, x, 134, q, "#fff", MUTED); rod(ctx, x, 134, q > 20 ? 24 : 16, [c, c]); });
+  if (row3) { four.forEach(([x, q, c]) => { const gone = dead && c === BLUE; ball(ctx, x, 216, q, gone ? "#eceae2" : "#fff", MUTED); rod(ctx, x, 216, q > 20 ? 20 : 15, [c]); if (gone) { ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(x - d * 12, 204); ctx.lineTo(x + d * 12, 228); } ctx.stroke(); } });
+    if (egg) { say(ctx, "the egg", 60, 266); say(ctx, "polar bodies", 207, 252); } else if (dead) { say(ctx, "these are fine", 84, 256); say(ctx, "these are dead", 252, 256); } else say(ctx, "all four turn into sperm", x0, 256); }
+  const k = r ? Math.round(Math.max(0, (t - 0.45) / 0.55) * 100) : 0, n = r ? r.got.slice(0, k).filter(Boolean).length : 0;
+  for (let i = 0; i < 100; i++) { const x = 394 + i % 10 * 21, y = 44 + Math.floor(i / 10) * 18; if (i >= k) ball(ctx, x, y, 3, "#e2e0d9"); else if (r.got[i]) ball(ctx, x, y, 6.5, RED); else { ball(ctx, x, y, 5.5, "#fff"); ctx.strokeStyle = BLUE; ctx.lineWidth = 2; ctx.stroke(); } }
+  say(ctx, "100 babies", 488, 24, { size: 13 }); ball(ctx, 394, 238, 6.5, RED); say(ctx, n + " got you", 406, 242, { align: "left", size: 13 }); ball(ctx, 394, 260, 5.5, "#fff", BLUE); say(ctx, k - n + " got the other copy", 406, 264, { align: "left", size: 13 });
+}
+/* ---------- the bee lab: 16 chromosomes in a set, like a honeybee, and no crossing over, so that you can count them ---------- */
+const flips = () => Array.from({ length: 16 }, () => rint(0, 1)), match = (a, b) => a.filter((x, i) => x === b[i]).length;
+function beePair(S) {
+  if (S.who === "daughter") return { a: flips(), b: null, same: [16, 0] };
+  const one = S.dad === "one", dad = () => one ? Array(16).fill(0) : flips(), a = [flips(), dad()], b = [flips(), dad()]; return { a, b, same: [match(a[0], b[0]), match(a[1], b[1])] };
+}
+function bees(S) { const r = beePair(S); let tot = 0; for (let i = 0; i < 1000; i++) { const q = beePair(S).same; tot += q[0] + q[1]; } return Object.assign(r, { pct: Math.round((r.same[0] + r.same[1]) / 0.32), avg: Math.round(tot / 320) }); }
+function drawBees(ctx, w, h, S, r, t) {
+  const x0 = 128, s = 23, k = r ? Math.min(16, Math.floor(t * 18)) : 0, kid = S.who === "daughter", two = S.dad === "two";
+  const strip = (x, y, c) => { for (let i = 0; i < 16; i++) { ctx.fillStyle = c; ctx.fillRect(x + i * 11, y, 9, 11); } };
+  const row = (y, name, col) => { say(ctx, name, x0 - 10, y + 15, { align: "right" }); for (let i = 0; i < 16; i++) { ctx.fillStyle = i < k ? col(i) : "#eceae2"; ctx.fillRect(x0 + i * s, y, s - 3, 20); } };
+  const marks = (y, on, n) => { for (let i = 0; i < k; i++) if (on(i)) say(ctx, "✓", x0 + i * s + 10, y, { size: 13 }); if (k === 16) say(ctx, n + " of 16 match", x0 + 16 * s + 8, y - 20, { align: "left", size: 13 }); };
+  /* the parents, and what they have to give */
+  say(ctx, kid ? "The worker has two copies" : "Their mother has two copies", 20, 16, { align: "left" }); strip(20, 24, BLUE); strip(20, 39, kid ? RED : SKY);
+  say(ctx, kid ? "Her mate has " + (two ? "two copies" : "one copy") : "Their father has " + (two ? "two copies" : "one copy"), 330, 16, { align: "left" }); strip(330, 24, kid ? "#8a867a" : RED); if (two) strip(330, 39, kid ? "#c9c5b8" : PINK);
+  ctx.strokeStyle = "#e2e0d9"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, 62); ctx.lineTo(w, 62); ctx.stroke();
+  if (kid) {
+    say(ctx, "What the daughter got from the worker", x0, 82, { align: "left", bold: true }); row(90, "the daughter", i => r.a[i] ? RED : BLUE); marks(126, () => true, 16);
+    say(ctx, "What she got from her father", x0, 156, { align: "left", bold: true }); row(164, "the daughter", i => two && (i * 7) % 3 === 0 ? "#c9c5b8" : "#8a867a"); marks(200, () => false, 0);
+  } else {
+    say(ctx, "From their mother", x0, 82, { align: "left", bold: true }); row(90, "sister 1", i => r.a[0][i] ? SKY : BLUE); row(114, "sister 2", i => r.b[0][i] ? SKY : BLUE); marks(150, i => r.a[0][i] === r.b[0][i], r ? r.same[0] : 0);
+    say(ctx, "From their father", x0, 176, { align: "left", bold: true }); row(184, "sister 1", i => r.a[1][i] ? PINK : RED); row(208, "sister 2", i => r.b[1][i] ? PINK : RED); marks(244, i => r.a[1][i] === r.b[1][i], r ? r.same[1] : 0);
+  }
+  if (k === 16) say(ctx, r.same[0] + r.same[1] + " of 32 match, so these two share " + r.pct + "%.", x0, kid ? 226 : h - 8, { align: "left", size: 14, bold: true });
+}
+const LAWS = ["Segregation", "Independent assortment", "Dominance"], law = (q, i, why) => ({ q, ok: LAWS[i], no: LAWS.filter((_, k) => k !== i), why });
+Kit.run({ pics: { "Spermatogenesis": "sperm", "Oogenesis": "oocyte", "A chicken egg": "egg", "The kernels on an ear of corn": "corn", "Cow's milk": "milk-carton", "A hamburger": "hamburger" },
+  id: "b145_lesson24", num: 24, version: 5, stages: [
+  { type: "pick", title: "Count through meiosis", solved: "One copy and two divisions leaves you with half of what you started with. The pairs split first, and then the copies do. An animal makes its sperm and eggs out of those cells, and a fern grows a whole new plant out of them.",
+    tip: "The number for the whole species is given to you. A chromosome counts as one as long as it's held together in the middle. In the pictures, blue came from mom and red came from dad, and some of them have traded ends. The questions are different every time.",
+    voice: ["To make a sperm or an egg, a cell copies everything once and then divides twice. The first division pulls apart the pairs, so one cell gets the chromosome that came from mom and the other gets the one that came from dad. The second division pulls apart the copies.", "You're going to get an animal or a plant, and one moment in the process. The picture is the same moment in something that only has four chromosomes. Use it to work out the numbers for yours.", "At the end, there's a fern. In an animal, the cells that come out of meiosis turn into sperm or an egg, and that's it. A fern does something else with them first."],
     qs: [{ make: meioQ }, { make: meioQ }, { make: meioQ }, { make: meioQ },
-      { q: "Which division pulls the two copies apart?", ok: "Meiosis II", no: ["Meiosis I", "S phase", "Crossing over"], why: "Meiosis I splits the pairs. Meiosis II works just like mitosis does." },
-      { q: "Why are the four cells from one meiosis all different?", ok: "The chromosomes swap pieces at random, and they line up at random", no: ["Each cell gets its own new mutations", "The DNA gets copied again in between", "Each cell only gets the genes that it needs"], why: "That's why you don't look exactly like your siblings." }] },
+      { q: "In a fern, one of those cells grows into a tiny plant that's shaped like a heart. It has one copy of everything, it lives on the ground by itself, and it makes the eggs and sperm. What is it?", w: 380, h: 104, draw: fernPic.tiny, ok: "Gametophyte", no: ["Sporophyte", "Seed", "Polar body"], why: "<i>Phyte</i> means plant, so it's the plant that makes the gametes. You can think of it as the fern's gonads, except that they've gone off to live somewhere else." },
+      { q: "What about the big leafy fern that you would recognize?", w: 380, h: 116, draw: fernPic.big, ok: "Sporophyte", no: ["Gametophyte", "Pollen", "Egg"], why: "It has two copies of everything, and it makes spores." },
+      { q: "Why would a fern want its little plants spread out all over the forest?", w: 380, h: 112, draw: fernPic.forest, ok: "If one of them gets stepped on, there are plenty of others", no: ["They need more light than a big fern does", "The spores are too heavy to fall nearby", "So that the big fern can eat them"], why: "The parent can't get up and move, or pick a better spot. So it makes a lot of them and spreads them around." }] },
   { type: "classify", title: "Sperm or egg?", solved: "Four small cells or one enormous one. That's why eggs are so big. The yolk of an ostrich egg is a single cell.",
     tip: "Both of these start with one cell and go through the same two divisions. What's different is how the cell gets split up, and when.",
     voice: ["Say you have a cell with twenty mitochondria, and you're going to divide it into four. You could give five to each one. Or you could give all twenty to one cell and nothing to the other three. Sperm do it the first way, and eggs do it the second way. The three that get nothing are called polar bodies.", "For each card, decide whether it's about making sperm or making eggs."],
     bins: ["Spermatogenesis", "Oogenesis"],
-    items: [["You get four cells that are all the same size", 0], ["Everything in the cell gets split four ways", 0], ["You get one big cell and three tiny ones", 1], ["One cell ends up with nearly all of the mitochondria", 1], ["It started before you were born, and then it stopped to wait", 1],
-      ["It doesn't finish until it gets fertilized", 1], ["You get millions of small cells that can swim", 0], ["You get a cell so big that you could make an omelet out of it", 1, "ostrich"], ["The body keeps making new ones until old age", 0]] },
+    items: [{ q: "You get four cells that are all the same size", bin: 0 }, { q: "You get millions of small cells that can swim", bin: 0 }, { q: "The body keeps making new ones until old age", bin: 0 },
+      { q: "You get one big cell and three tiny ones", bin: 1, why: "The tiny ones are the polar bodies." }, { q: "One cell ends up with nearly all of the mitochondria", bin: 1, why: "That's a big part of why yours came from your mother." },
+      { q: "It started before the mother was even born, and then it stopped to wait", bin: 1, why: "It waits in prophase I, and that can take forty or fifty years." }, { q: "It doesn't finish until it gets fertilized", bin: 1, why: "If a sperm never shows up, the last division never happens." },
+      { q: "You get a cell so big that you could make an omelet out of it", bin: 1, pic: "ostrich" }] },
   { type: "classify", title: "What did a parent pack?", solved: "Eggs, seeds and milk are three ways to do the same thing. Try to think of a really nutritious food that isn't one of them.",
     tip: "An egg is one cell that's full of food. A seed is a baby plant with some food packed next to it. Milk gets made after the baby is born. Everything else is just a part of a plant or an animal.",
     voice: ["Look at what's in your kitchen. A lot of it is food that some parent packed for its baby, and we came along and took it. That's why it's so nutritious. It was meant to keep something alive until it could feed itself.", "For each food, decide how the parent did it, or whether it's just a body part."],
     bins: ["One huge cell", "A baby plant with a lunch", "Food made after the birth", "Just a body part"],
-    items: [["A chicken egg", 0], ["An ostrich egg", 0], ["Fish roe", 0], ["A grain of rice", 1], ["A peanut", 1], ["An ear of corn's kernels", 1], ["A sunflower seed", 1], ["Cow's milk", 2], ["Breast milk", 2],
-      ["Spinach", 3], ["A carrot", 3], ["A steak", 3], ["A potato", 3]] },
-  { type: "pick", title: "Be the gene that cheats", pic: ["oocyte", "frog", "salamander"], solved: "Meiosis looks fair because all of the genes are fighting about equally hard. Every so often, one of them comes up with a sword, and then it ends up in the egg every single time.",
-    tip: "An egg cell and its three polar bodies all come out of one meiosis. Only the egg gets to be part of a baby. One question at a time. When you miss one, you can try again.",
-    voice: ["Pretend that you're a gene, and the cell that you're in is about to make an egg. Three out of four of you are going to end up in a polar body, and that's the end of the line. Do you want to end up in a polar body? You do not.", "But who runs meiosis? Proteins do. And where do proteins come from? Genes. So a gene can cheat, if it can find a way to. These questions are about what happens when one of them does."],
-    qs: [
-      { q: "What are the odds that you end up in a polar body?", ok: "3 in 4", no: ["1 in 2", "1 in 4", "Zero, because polar bodies don't get any DNA"], why: "Four cells come out of it, and only one of them is the egg." },
-      { q: "Who decides which chromosomes go where?", ok: "Proteins, and genes make the proteins", no: ["The nucleus, and it's always fair", "Nobody. It's pure chance", "The egg, once it's fertilized"], why: "If something is happening in a cell, a protein is doing it. So a gene that makes the right protein can tilt things in its own favor." },
-      { q: "Suppose all of the genes are fighting equally hard to get into the egg. Who wins?", ok: "It's random, because the fights cancel out", no: ["The strongest one, every time", "The copy that came from the mother, every time", "Nobody, because the egg makes new DNA"], why: "When everybody is pushing with the same force, nobody gets anywhere, and it looks fair." },
-      { q: "One version of a gene gets into the egg every single time. What do we call that?", ok: "Meiotic drive", no: ["Crossing over", "Independent assortment", "Dominance"], why: "It's supposed to be a coin flip, and this gene has rigged the coin." },
-      { q: "There aren't any polar bodies when you make sperm. How could a gene cheat there?", ok: "Make its sperm kill the other sperm", no: ["Hide in a polar body", "Make its sperm bigger", "Skip the first division"], why: "If half of the sperm are dead, the ones that are left have twice the chance." },
-      { q: "There are frogs where one whole set of chromosomes always gets into the egg, no matter who the father was. What's going on?", ok: "The whole set is cheating, like a parasite", no: ["It's a dominant allele", "The frogs are clones that never mate", "The other set is broken"], why: "Anything that gets copied can play this game, even a whole genome." },
-      { q: "What is parthenogenesis?", ok: "A baby growing from an egg that was never fertilized", no: ["Two sperm fusing together", "A new animal budding off of an old one", "An animal splitting in two"], why: "Some lizards do this, and there are whole species with no males." }] },
-  { type: "pick", title: "Raise sisters", pic: "honeybee", solved: "A worker shares more with her sisters than she would with her own daughters. If she wants to make more copies of herself, she should feed her mother.",
-    tip: "A male bee comes from an egg that was never fertilized, so he only has one copy of everything. Queens and workers are female, and they have two. One question at a time. When you miss one, you can try again.",
-    voice: ["Worker bees don't have kids. They spend their whole lives raising their sisters. That seems like a bad deal, if the point is to make more copies of yourself. But bees do inheritance in a strange way, and when you add it up, it starts to make sense.", "Work through it one step at a time."],
-    qs: [
-      { q: "A male bee comes from an egg that was never fertilized. How many copies of each chromosome does he have?", ok: "One", no: ["Two", "Three", "None"], why: "He doesn't have a father, so there's nobody to get a second copy from." },
-      { q: "Two sisters have the same father. How much of what they got from him is the same?", ok: "All of it", no: ["Half", "A quarter", "None"], why: "He only has one copy of everything, so all of his sperm are identical." },
-      { q: "They have the same mother, too. How much of what they got from her is the same?", ok: "Half", no: ["All of it", "A quarter", "None"], why: "The queen has two copies of everything, so for each gene it's a coin flip." },
-      { q: "So how much do two sisters share altogether?", ok: "75%", no: ["50%", "25%", "100%"], why: "The half from dad is all the same, and that's 50%. Half of the half from mom is the same, and that's another 25%." },
-      { q: "If a worker had a daughter of her own, how much would they share?", ok: "50%", no: ["75%", "25%", "100%"], why: "That's less than what she shares with a sister. So a new sister is more like her than a new daughter would be." },
+    items: [["A chicken egg", 0], ["Fish roe", 0], ["A peanut", 1], ["The kernels on an ear of corn", 1], ["Cow's milk", 2], ["Spinach", 3], ["A carrot", 3], ["A hamburger", 3]] },
+  { type: "lab", title: "Be the gene that cheats", askTitle: "What do your runs show?", solved: "Meiosis looks fair because all of the genes are fighting about equally hard. Every so often, one of them comes up with a sword, and then it ends up in almost every egg.",
+    tip: "You're the red copy, and the other copy of the same gene is blue. An egg and its three polar bodies all come out of one meiosis, and only the egg gets to be part of a baby. The thick arrows are the ones that are pulling. The odds are made up, but there are real genes that do all of these things.",
+    voice: ["Pretend that you're a gene, and the cell that you're in is about to make an egg. Three out of four copies are going to end up in a polar body, and that's the end of the line. Do you want to end up in a polar body? You do not.", "But who runs meiosis? Proteins do. And where do proteins come from? Genes. So a gene can cheat, if it can find a way to. In this part, you decide what you do and what the other copy does. Before each run, guess how many of the 100 babies are going to get you."],
+    w: 620, h: 274, go: "Make 100 babies", ms: 3600, task: "Work out when cheating pays",
+    setup: [{ id: "cell", label: "The cell is making", type: "select", val: "egg", opts: [["egg", "an egg"], ["sperm", "sperm"]] },
+      { id: "you", label: "You", type: "select", val: "fair", opts: [["fair", "play fair"], ["pull", "pull as hard as you can toward the egg"], ["poison", "poison every sperm that doesn't have you"]] },
+      { id: "them", label: "The other copy", type: "select", val: "fair", opts: [["fair", "plays fair"], ["pull", "pulls as hard as it can toward the egg"]] }],
+    run: cheat, draw: drawCheat,
+    cols: [["Making", S => S.cell === "egg" ? "an egg" : "sperm"], ["You", S => ({ fair: "play fair", pull: "pull", poison: "poison" })[S.you]], ["Other copy", S => S.them === "pull" ? "pulls" : "plays fair"], ["Babies with you", (S, r) => r.n + " of 100"]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "Nobody cheated, and about half of the babies got you", done: "When nobody cheats, it's a coin flip.", test: S => S.you !== "fair" || S.them !== "fair" ? "Somebody was cheating in that one." : true },
+        { text: "You got into almost every egg", done: "If you can pull yourself into the egg, you never have to end up in a polar body.", test: (S, r) => S.cell !== "egg" ? "That cell was making sperm." : r.n < 80 ? "Only " + r.n + " of the babies got you." : true },
+        { text: "Both copies were pulling toward the egg, and it was a coin flip again", done: "When everybody pulls with the same force, nobody gets anywhere, and it looks fair.", test: S => S.cell !== "egg" ? "That cell was making sperm, so there wasn't an egg to pull toward." : S.you !== "pull" ? "You weren't pulling in that one." : S.them !== "pull" ? "The other copy wasn't pulling in that one." : true },
+        { text: "You cheated while the cell was making sperm, and it worked", done: "There's a way to cheat in sperm, too.", test: (S, r) => S.cell !== "sperm" ? "That cell was making an egg." : S.you === "fair" ? "You played fair in that one." : r.n < 80 ? "You cheated, but only " + r.n + " of the babies got you." : true }] },
+      { q: "Why doesn't pulling get you anywhere when the cell is making sperm?", ok: "All four cells turn into sperm, so there's no bad place to end up", no: ["Sperm don't have any chromosomes to pull on", "The other copy always pulls harder in sperm", "A cell only divides once when it makes sperm"], why: "When it's making an egg, three out of the four places are a dead end. That's why it's worth fighting over.",
+        needs: q => q.some(a => a.S.cell === "sperm" && a.S.you === "pull"), wait: "Your notebook can't answer this yet. Try pulling when the cell is making sperm." },
+      { q: "You poisoned half of the sperm. Why is that good for you?", ok: "Every sperm that's left has you in it", no: ["The ones that are left can swim faster", "The cell makes new sperm to replace them", "It isn't, because now there are fewer babies"], why: "There are only half as many sperm, but it only takes one. So you have twice the chance of being in the baby." },
+      { q: "One version of a gene gets into almost every egg. What do we call that?", ok: "Meiotic drive", no: ["Crossing over", "Independent assortment", "Dominance"], why: "It's supposed to be a coin flip, and this gene has rigged the coin." },
+      { q: "There are frogs where one whole set of chromosomes always gets into the egg, no matter who the father was. What's going on?", ok: "The whole set is cheating, like a parasite", no: ["It's a dominant allele", "The frogs are clones that never mate", "The other set is broken"], why: "Anything that gets copied can play this game, even a whole genome." }] },
+  { type: "lab", title: "Raise sisters", pic: "honeybee", askTitle: "What do your runs show?", solved: "A worker shares more with her sisters than she would with her own daughters. If she wants to make more copies of herself, she should feed her mother.",
+    tip: "Each box is one of the 16 chromosomes that a bee gets from a parent. The check marks show the ones that are the same in both bees. This is about sisters who have the same father. A real queen mates with a lot of males, so some of the bees in a hive are only half sisters.",
+    voice: ["Worker bees don't have kids. They spend their whole lives raising their sisters. That seems like a bad deal, if the point is to make more copies of yourself. But bees do inheritance in a strange way. A male bee comes from an egg that was never fertilized, so he only has one copy of everything.", "In this part, you pick two bees and count up how much of their DNA is the same. You can also give them a father like yours, who has two copies of everything. Before you run it, guess who's going to share more: two sisters, or a mother and her daughter."],
+    w: 640, h: 284, go: "Compare them", ms: 2000, task: "Find out who shares what",
+    setup: [{ id: "who", label: "Compare", type: "select", val: "sisters", opts: [["sisters", "two sisters"], ["daughter", "a worker and a daughter of her own"]] },
+      { id: "dad", label: "The father has", type: "select", val: "one", opts: [["one", "one copy of everything, like a male bee"], ["two", "two copies of everything, like your dad"]] }],
+    run: bees, draw: drawBees,
+    cols: [["Who", S => S.who === "sisters" ? "sisters" : "worker, daughter"], ["Father has", S => S.dad === "one" ? "one copy" : "two copies"], ["From mother", (S, r) => r.same[0] + "/16"], ["From father", (S, r) => r.same[1] + "/16"], ["This pair", (S, r) => r.pct + "%"], ["1,000 pairs", (S, r) => r.avg + "%"]],
+    steps: [
+      { say: "Find a run that shows each of these, click its row, and then click the claim.", claims: [
+        { text: "These two got exactly the same thing from their father", done: "Half of what a sister has comes from her father. If he only has one copy, that whole half matches.", test: (S, r) => S.who !== "sisters" ? "A mother and her daughter have different fathers." : S.dad === "two" ? "Only " + r.same[1] + " of the 16 that came from their father match." : true },
+        { text: "These two share exactly half, no matter how many times you run it", done: "A mother gives her daughter one copy of everything, and a daughter has two. That's always exactly half.", test: (S, r) => S.who !== "daughter" ? "That pair shares " + r.pct + "%. If you run it again, you'll get a different number." : true },
+        { text: "These sisters share about half on average, like you and a sister or brother would", done: "If the father has two copies, he flips a coin for each one, just like the mother does.", test: (S, r) => S.who !== "sisters" ? "Those two aren't sisters." : S.dad === "one" ? "On average, those two would share " + r.avg + "%." : true }] },
+      { q: "Why does a male bee give the same thing to every one of his daughters?", ok: "He only has one copy of everything to give", no: ["The queen throws out any sperm that don't match", "His daughters only get the genes that they need", "He gives them everything that he has, twice"], why: "He came from an egg that was never fertilized, so he doesn't have a father to get a second copy from. That's called parthenogenesis. Some lizards do it, too, and there are whole species with no males. When the males have one copy and the females have two, it's called haplodiploidy." },
+      { q: "A worker wants to get as many copies of her genes as she can into the next generation. What should she do?", ok: "Help her mother make more sisters", no: ["Leave, and have daughters of her own", "Find a male who has two copies of everything", "It doesn't matter, because it all comes out the same"], why: "A sister shares about 75% with her, and a daughter would only share 50%." },
       { q: "Your skin cells never get to be part of a baby either. Why do they work so hard for the rest of you?", ok: "They have the same DNA as the cells that do", no: ["They each make their own babies", "They only have half of your DNA", "They might turn into sperm or eggs later on"], why: "The workers feed the queen, and your skin protects your gonads. It's the same deal." }] },
-  { type: "pick", title: "Plants do it differently", pic: ["fern", "tree"], solved: "A fern scatters these little plants all over the forest floor. If a deer steps on one of them, there's another one by the next tree.",
-    tip: "The sporophyte is the big plant with two copies of everything. The gametophyte is a tiny plant with one copy. The pictures are a fern and a tree. One question at a time. When you miss one, you can try again.",
-    voice: ["In an animal, the sperm and eggs get made inside of the body. In a fern, there's a whole separate little plant that does it. It has one copy of each chromosome, and it lives on the ground by itself. You can think of it as the fern's gonads, except that they've gone off to live somewhere else.", "Why would a plant do that? Remember that it can't get up and move."],
-    qs: [
-      { q: "A fern makes a tiny plant that's shaped like a heart. It has one copy of everything, and it makes the eggs and sperm. What is it?", ok: "Gametophyte", no: ["Sporophyte", "Seed", "Polar body"], why: "<i>Phyte</i> means plant, so it's the plant that makes the gametes." },
-      { q: "What about the big leafy fern that you would recognize?", ok: "Sporophyte", no: ["Gametophyte", "Pollen", "Egg"], why: "It has two copies of everything, and it makes spores." },
-      { q: "Why would a fern want its little plants spread out all over the forest?", ok: "If one of them gets stepped on, there are plenty of others", no: ["They need more light than a big fern does", "The spores are too heavy to fall nearby", "So that the big fern can eat them"], why: "The parent can't run away or pick a better spot, so it makes a lot of them and spreads them around." }] },
-  { type: "classify", title: "Mendel's laws, and what breaks them", solved: "The first two rules are really about how meiosis works. They hold up unless a gene cheats, or two genes are neighbors on the same chromosome.", tip: "Segregation: your two copies of a gene go into different sperm or eggs. Independent assortment: what happens with one gene doesn't affect another gene. Dominance: one version hides the other one.",
-    voice: ["Mendel came up with three rules from growing peas. They're a good place to start, but they get broken all the time. The third one gets broken so often that it isn't really a rule.", "Some of these cards are one of the rules, and some of them are a way that a rule gets broken. Decide which rule each card goes with."],
-    bins: ["Segregation", "Independent assortment", "Dominance"],
-    items: [["Your two copies of a gene end up in different sperm or eggs", 0], ["A cheating gene that gets into every egg breaks this one", 0], ["Each sperm or egg gets one copy of each gene", 0], ["Whether you got mom's eye color doesn't affect whether you got her blood type", 1], ["This one gets broken when two genes are neighbors on the same chromosome", 1], ["A plant with one purple copy and one white copy is purple", 2], ["This one gets broken when a red flower and a white flower make a pink one", 2]] },
-  { type: "pick", title: "Mendel got lucky", pic: ["flower", "ruler"], solved: "Both of them did good science. Mendel happened to pick the traits that came in two clear kinds, and most traits don't.",
-    tip: "Thomas Andrew Knight and Gregor Mendel both bred peas, a few decades apart. One question at a time. When you miss one, you can try again.",
-    voice: ["Before Mendel, there was somebody named Knight who also bred peas. He was careful, he did a good job, and he didn't find any patterns. Then Mendel came along with the same kind of plant and worked out the rules for how heredity works. What was different?", "While you're thinking about it, think about how tall you are, and how tall your parents are."],
+  { type: "pick", title: "Mendel's rules, and what breaks them", pic: ["flower", "ruler"], solved: "The first two rules are really about how meiosis works. They hold up unless a gene cheats, or two genes are neighbors on the same chromosome. The third one only works for some traits.",
+    tip: "Segregation: your two copies of a gene go into different sperm or eggs. Independent assortment: what happens with one gene doesn't affect another gene. Dominance: one version hides the other one.",
+    voice: ["Before Mendel, there was somebody named Thomas Andrew Knight who also bred peas. He was careful, he did a good job, and he didn't find any patterns. Then Mendel came along with the same kind of plant and worked out the rules for how heredity works. What was different?", "Mendel came up with three rules. They're a good place to start, but they get broken all the time. The third one gets broken so often that it isn't really a rule. One question at a time. When you miss one, you can try again."],
     qs: [
       { q: "Why didn't Knight find a pattern?", ok: "The traits he picked didn't come in clear kinds", no: ["He was careless with his crosses", "Peas don't follow rules of inheritance", "He crossed too few plants to see anything"], why: "He did everything right, and he was unlucky." },
-      { q: "What did Mendel do differently?", ok: "He picked traits that came in two clear kinds", no: ["He used a different kind of plant", "He measured everything with a ruler", "He used wild plants that he collected himself"], why: "The flowers were purple or white, and the peas were round or wrinkled. There wasn't anything in between." },
-      { q: "Mendel was a monk. What was his monastery like?", ok: "It was a lot like a research university", no: ["It was cut off from the rest of the world", "It was a seed company", "It banned science"], why: "They even sent him off to study physics first, and that's probably why he thought to count everything." },
+      { q: "What did Mendel do differently?", ok: "He picked traits that came in two clear kinds", no: ["He used a different kind of plant", "He measured everything with a ruler", "He used wild plants that he collected himself"], why: "The flowers were purple or white, and the peas were round or wrinkled. There wasn't anything in between. He also counted everything, maybe because his monastery had sent him off to study physics. It was a lot like a research university." },
+      law("You got mom's version of the eye color gene. That doesn't tell you anything about which blood type gene she gave you. Which rule is that?", 1, "Each pair of chromosomes lines up without checking on any of the others."),
+      law("You have two copies of a gene, and each of your sperm or eggs only gets one of them. Which rule is that?", 0, "That's the first division of meiosis, when the pairs get pulled apart."),
+      law("A gene cheats, and it gets into every single egg. Which rule did it break?", 0, "Your two copies are supposed to have the same chance."),
+      law("Two genes are next door to each other on the same chromosome, so they almost always go together. Which rule does that break?", 1, "They're on the same train, so they get to the same place."),
+      law("A red flower and a white flower make a pink one. Which rule does that break?", 2, "Neither one of them is hiding the other one."),
       { q: "A lot of you are somewhere between your parents in height. Does height follow Mendel's rules?", ok: "No, because lots of genes and your diet all add up", no: ["Yes, because tall is dominant", "Yes, but only in sons", "No, because height isn't inherited"], why: "Each gene follows the rules. The trait doesn't, because there are thousands of genes behind it." }] },
-  { type: "classify", title: "What are we talking about?", solved: "The gene is the address, the allele is who's living there, the genotype is both of your copies, and the phenotype is what everybody else can see.", pic: ["flower", "chromosome-pair"], tip: "A phenotype is something that you can see or measure. A genotype is which two copies you have. An allele is one version of a gene. A locus is the place on the chromosome where the gene sits.",
-    voice: ["People mix these words up all the time, and then they get into arguments. If you're looking at the plant, that's one word. If you're looking at its genes, that's a different one. For each card, decide which word it goes with."],
-    bins: ["Genotype", "Phenotype", "Allele", "Locus"],
-    items: [["Pp", 0], ["pp", 0], ["Purple flowers", 1], ["Wrinkled seeds", 1], ["Five foot ten", 1], ["The version of the flower gene that makes purple", 2], ["The version of the flower gene that is broken", 2], ["The place on a chromosome where the flower-color gene sits", 3]] },
   { type: "drill", title: "Cards",
     bank: ["polar body", "prophase I", "fertilization", "meiotic drive", "haplodiploidy", "parthenogenesis", "gametophyte", "sporophyte", "segregation", "independent assortment", "dominance", "genotype", "phenotype", "allele", "locus", "Knight", "75", "50", "3/4", "1/4"],
     cards: [
-      { make() { const [sp, d] = SPP[rint(0, SPP.length - 1)]; return { q: "A " + sp + " (2n = " + d + "): how many chromosomes in one of its gametes?", a: String(d / 2) }; } },
-      { make() { const [sp, d] = SPP[rint(0, SPP.length - 1)]; return { q: "A " + sp + " (2n = " + d + "): how many chromatids in one cell after meiosis I?", a: String(d) }; } },
+      Drill.turns([{ make() { const [sp, d] = pick(SPP); return { q: an(sp) + " (2n = " + d + "): how many chromosomes in one of its gametes?", a: String(d / 2) }; } },
+        { make() { const [sp, d] = pick(SPP); return { q: an(sp) + " (2n = " + d + "): how many chromatids in one cell after meiosis I?", a: String(d) }; } }]),
       C("The small cells left over from oogenesis.", ["polar bodies", "polar body"]),
-      C("An oocyte waits in which phase from before birth until ovulation?", ["prophase i", "prophase 1", "prophase"]),
-      C("The egg finishes meiosis II at…", ["fertilization"]),
-      C("What fraction of one meiosis's cytoplasm goes to each sperm? (a fraction)", ["1/4", "a quarter", "one quarter"]),
-      C("A chromatid's odds of ending up in a polar body. (a fraction)", ["3/4", "3 in 4", "three quarters"]),
-      C("An allele that always gets into the egg, never a polar body, shows meiotic…", ["drive"]),
-      C("Development from an unfertilized egg.", ["parthenogenesis"]),
-      C("Males haploid, females diploid.", ["haplodiploidy"]),
-      C("Relatedness (%) between sister honeybee workers.", ["75", "75%"]), C("A worker's relatedness (%) to her own daughter.", ["50", "50%"]),
-      C("A plant's haploid generation, which makes the gametes.", ["gametophyte"]), C("A plant's diploid generation, which makes spores.", ["sporophyte"]),
-      C("Mendel's law that the two alleles part into different gametes.", ["segregation", "the law of segregation"]),
-      C("Mendel's law that genes on different chromosomes sort independently.", ["independent assortment"]),
-      C("The idea from Mendel that misleads the most.", ["dominance"]),
-      C("The alleles an individual carries.", ["genotype"]), C("The observable traits.", ["phenotype"]),
-      C("One version of a gene.", ["allele"]), C("A gene's place on a chromosome.", ["locus"]),
+      Drill.turns([C("An oocyte waits in which phase from before birth until ovulation?", ["prophase i", "prophase 1", "prophase"]), C("The egg doesn't finish meiosis II until…", ["fertilization", "it's fertilized", "it is fertilized"])]),
+      Drill.turns([C("What fraction of the starting cell goes to each sperm? (a fraction)", ["1/4", "a quarter", "one quarter"]), C("A chromatid's odds of ending up in a polar body. (a fraction)", ["3/4", "3 in 4", "three quarters"])]),
+      C("An allele that always gets into the egg, never a polar body, shows meiotic…", ["drive", "meiotic drive"]),
+      Drill.turns([C("Development from an unfertilized egg.", ["parthenogenesis"]), C("Males haploid, females diploid.", ["haplodiploidy"])]),
+      Drill.turns([C("How much two worker bees with the same father share, on average. (%)", ["75", "75%"]), C("How much a worker bee would share with her own daughter. (%)", ["50", "50%"])]),
+      Drill.turns([C("A plant's haploid generation, which makes the gametes.", ["gametophyte"]), C("A plant's diploid generation, which makes spores.", ["sporophyte"])]),
+      Drill.turns([C("Mendel's law that the two alleles part into different gametes.", ["segregation", "the law of segregation"]), C("Mendel's law that genes on different chromosomes sort independently.", ["independent assortment"]), C("The idea from Mendel that misleads the most.", ["dominance"])]),
+      Drill.turns([{ make: () => ({ q: "<b>" + pick(["Pp", "pp", "PP", "Two broken copies"]) + "</b> is a pea plant's…", a: ["genotype"] }) }, { make: () => ({ q: "<b>" + pick(["Purple flowers", "Wrinkled seeds", "Being three feet tall"]) + "</b> is a pea plant's…", a: ["phenotype"] }) },
+        C("One version of a gene.", ["allele"]), C("A gene's place on a chromosome.", ["locus"])]),
       C("The English pea breeder who found no pattern before Mendel.", ["knight", "thomas andrew knight", "thomas knight"])] }
 ] });
 

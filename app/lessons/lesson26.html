@@ -263,6 +263,13 @@ let C_D = null;
 function C_start() { if (C_D) return; C_D = Drill.make({ mount: $("C_drill"), bankMount: $("C_bank"), bank: C_BANK, cards: C_CARDS, onFirst: (i, ok) => Lesson.record(11 + i, ok), onProgress: (k, n) => Lesson.tick("C", "m", k === n, k + " of " + n), onDone: () => Lesson.finish("C") }); }
 
 C_CARDS.push(...Review.cards(26, C_CARDS));   /* a few from earlier lessons (review.js) */
+function puppy(g, x, y, s, col) { g.fillStyle = col; g.strokeStyle = "#1d1d1b"; g.lineWidth = 0.6; g.beginPath(); g.ellipse(x, y + s * 0.05, s * 0.28, s * 0.33, 0, 0, 7); g.fill(); g.stroke(); for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * s * 0.3, y - s * 0.08, s * 0.12, s * 0.26, d * 0.3, 0, 7); g.fill(); g.stroke(); } }
+/* the kids in rows by how many capital letters they have, like people lined up by height */
+function lineUp(ctx, w, h, list) {
+  const n = [2, 3, 4, 5, 6].map(k => list.filter(it => it.caps === k).length), x0 = 60, cw = (w - 2 * x0) / 5;
+  n.forEach((c, i) => { const x = x0 + i * cw; ctx.fillStyle = i === 2 ? "#2f6b8f" : "#a9c4d6"; for (let j = 0; j < c; j++) ctx.fillRect(x + 8 + (j % 6) * 13, h - 40 - Math.floor(j / 6) * 8, 11, 6); ctx.fillStyle = "#1d1d1b"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(c, x + 47, h - 48 - Math.ceil(c / 6) * 8); ctx.fillText(i + 2, x + 47, h - 20); });
+  ctx.fillStyle = "#6b6b68"; ctx.fillText("capital letters (both parents have 4)", w / 2, h - 3); ctx.strokeStyle = "#c9c5b8"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, h - 33); ctx.lineTo(w - x0, h - 33); ctx.stroke();
+}
 const KX = Kit.extra({ before: "stageC", off: 11 + C_CARDS.length, prev: "B", next: "G", stages: [
   { key: "X1", label: "C", type: "classify", title: "Genes in an environment", tip: "Think about identical twins who grew up in very different places. Would they be the same for this trait, a little bit different, or a lot different?",
     voice: ["Get a time machine and go find baby LeBron James. Lock him in a cage and feed him nothing but white rice until he's 37. Then play him one-on-one. I would win. He has exactly the same genes as the real one, but he isn't LeBron James anymore.", "Some traits barely change no matter what you do to somebody. Others are almost all about what happened to them. For each card, decide how much it can change."],
@@ -276,20 +283,22 @@ const KX = Kit.extra({ before: "stageC", off: 11 + C_CARDS.length, prev: "B", ne
     make: () => { const al = () => pick(["Iᴬ", "Iᴬ", "Iᴮ", "i", "i", "i"]), g = [al(), al()].sort((a, b) => (a === "i") - (b === "i") || a.localeCompare(b)), A = g.includes("Iᴬ"), B = g.includes("Iᴮ");
       return { q: "Genotype <b class='mono'>" + g.join("") + "</b>", bin: A && B ? 2 : A ? 0 : B ? 1 : 3 }; } },
   { key: "X3", label: "E", type: "classify", title: "Labrador coats", pic: "dog", tip: "The first gene makes black pigment (B) or brown pigment (bb). The second gene puts the pigment into the hair (E). A dog with ee can't do that, so it's yellow. Both of the parents are BbEe.",
-    voice: ["Making a black dog takes two steps. You have to make the pigment, and then you have to get it into the hair. If you have a factory that makes black paint, but the trucks are broken, nothing is getting painted black.", "These puppies all have the same two parents. Decide what color each one is, and keep an eye on the counts."],
+    voice: ["Making a black dog takes two steps. You have to make the pigment, and then you have to get it into the hair. If you have a factory that makes black paint, but the trucks are broken, nothing is getting painted black.", "These puppies all have the same two parents. Work out the color of the first twelve by hand. Then look at 300 more of them at once. Did you expect that many yellow ones?"],
     solved: "A yellow dog could be carrying genes for black or for brown, and you'd never know. When one gene hides another one like this, it's called epistasis. The litter comes out close to 9 black, 3 chocolate and 4 yellow.",
-    bins: ["Black", "Chocolate", "Yellow"], n: 32, ratio: 16,
+    bins: ["Black", "Chocolate", "Yellow"], n: 12, ratio: 16, rest: 300,
+    field: { w: 600, h: 176, draw: (ctx, w, h, list) => Kit.grid(ctx, list, 11, 2, 34, 17, (g, x, y, s, it) => puppy(g, x, y, s, ["#2b2926", "#7a4a2a", "#e8cf8a"][it.bin])) },
     make: () => { const loc = (x, X) => [pick([X, x]), pick([X, x])].sort().reverse().join(""), b = loc("b", "B"), e = loc("e", "E");
       return { q: "Puppy <b class='mono'>" + b + " " + e + "</b>", bin: e === "ee" ? 2 : b === "bb" ? 1 : 0 }; } }
   ,{ key: "X4", label: "F", type: "classify", title: "More than one way to be tall", pic: ["man", "woman", "ruler"], tip: "Pretend that there are only four genes for height. Each capital letter makes you a little bit taller, no matter which gene it's in. Mom is <b class='mono'>AA Bb Cc dd</b> and dad is <b class='mono'>aa Bb Cc DD</b>, so they each have 4 capital letters. Count the capital letters for each kid.",
-    voice: ["There isn't a gene for being tall. There are thousands of genes that each do a little bit. So two people can be exactly the same height for completely different reasons.", "That makes it hard to predict what their kids will be like. These two parents are the same height, and these are their kids. Is each one taller than the parents, shorter, or the same?"],
-    solved: "Two parents of the same height can have a kid who is taller than both of them, and another who is shorter than both. Most of the kids end up near the middle.",
-    bins: ["Taller than the parents", "Same as the parents", "Shorter than the parents"], n: 24, ratio: 16,
+    voice: ["There isn't a gene for being tall. There are thousands of genes that each do a little bit. So two people can be exactly the same height for completely different reasons.", "That makes it hard to predict what their kids will be like. These two parents are the same height, and these are their kids. Is each one taller than the parents, shorter, or the same? Do ten of them by hand. Then line up 240 more by height, and see what shape you get."],
+    solved: "Two parents of the same height can have a kid who is taller than both of them, and another who is shorter than both. Most of the kids end up near the middle. Add a few thousand more genes, and some good or bad meals, and you get a smooth hill.",
+    bins: ["Taller than the parents", "Same as the parents", "Shorter than the parents"], n: 10, rest: 240,
+    field: { w: 600, h: 214, draw: lineUp },
     make: () => { const two = (x, X) => [pick([X, x]), pick([X, x])].sort().join(""), b = two("b", "B"), c = two("c", "C"), g = ["Aa", b, c, "Dd"], t = g.join("").replace(/[a-z]/g, "").length;
-      return { q: "Kid <b class='mono'>" + g.join(" ") + "</b>", bin: t > 4 ? 0 : t === 4 ? 1 : 2 }; } }
+      return { q: "Kid <b class='mono'>" + g.join(" ") + "</b>", caps: t, bin: t > 4 ? 0 : t === 4 ? 1 : 2 }; } }
 ] });
 const KEYS = ["A", "B"].concat(KX.keys, ["C"]);
-Lesson.init({ id: "b145_lesson26", version: 4, stages: KEYS, required: "C", bits: 11 + C_CARDS.length + KX.bits,
+Lesson.init({ id: "b145_lesson26", version: 5, stages: KEYS, required: "C", bits: 11 + C_CARDS.length + KX.bits,
   onOpen: s => { KX.open(s); if (s === "C") C_start(); },
   onReveal: () => { AX.solved.fill(true); BX.solved.fill(true); A_open(0); B_open(0); C_start(); C_D.reveal(); KX.reveal(); KEYS.forEach(Lesson.finish); Lesson.tick("A", "rounds", true, "6 of 6"); Lesson.tick("B", "rounds", true, "5 of 5"); } });
 window.addEventListener("resize", () => KX.resize());
